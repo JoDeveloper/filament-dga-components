@@ -132,12 +132,24 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - name: Confirm the repository is still public and the tested commit is current
+        id: eligibility
+        shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           test "$(gh api "repos/$GITHUB_REPOSITORY" --jq .visibility)" = public
-          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$GITHUB_SHA"
+          latest=$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)
+          if [[ ! "$latest" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "::error::GitHub did not return a valid commit SHA for main."
+            exit 1
+          fi
+          if [[ "$latest" != "$GITHUB_SHA" ]]; then
+            echo "::notice::Skipping publication because main has advanced to $latest."
+            exit 0
+          fi
           test "$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type)" = workflow
+          echo "publish=true" >> "$GITHUB_OUTPUT"
       - name: Deploy the tested HTML
         id: deploy
+        if: steps.eligibility.outputs.publish == 'true'
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
