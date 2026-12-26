@@ -130,19 +130,28 @@ foreach ($catalog as $slug => $meta) {
     if (! isset($categories[$category])) {
         throw new RuntimeException("Translate category $category.");
     }
-    $recipes[$category][] = "<a id=\"$slug\"></a>[$titleEn](components.md#$slug)";
-    $methods[$category][] = "**[$titleEn](components.md#$slug)** · `{$base->getShortName()}`\n\n$sources\n\n$shortcuts";
-    $checks[] = "**[$titleEn](components.md#$slug)** — {$row['check']['en']}\n\n".
-        "<details>\n<summary>Binding and Arabic check</summary>\n\n{$row['binding']}\n\n".
-        "{$row['check']['ar']}\n\n[المثال العربي](components.ar.md#$slug)\n\n</details>";
     $examples = [];
     foreach (['en', 'ar'] as $lang) {
         $ar = $lang === 'ar';
+        $title = $ar ? $meta['ar'] : $titleEn;
+        $path = $ar ? 'components.ar.md' : 'components.md';
+        $link = "[$title]($path#$slug)";
+        $recipes[$lang][$category][] = "<a id=\"$slug\"></a>$link";
+        $methods[$lang][$category][] = "**$link** · `{$base->getShortName()}`\n\n$sources\n\n$shortcuts";
+        $state = $ar ? arabicState($row['binding']) : $row['binding'];
+        $summary = $ar ? 'الربط والمثال الإنجليزي' : 'Binding and Arabic check';
+        $alternative = $ar
+            ? "[المثال بالإنجليزية](components.en.md#$slug)"
+            : "{$row['check']['ar']}\n\n[المثال العربي](components.ar.md#$slug)";
+        $checks[$lang][] = "**$link** — {$row['check'][$lang]}\n\n".
+            "<details>\n<summary>$summary</summary>\n\n$state\n\n$alternative\n\n</details>";
+
         [$php, $blade] = Examples::snippets($slug, Examples::props($slug, $ar));
         $check = $ar ? 'فحص الوصول' : 'Accessibility check';
-        $state = $ar ? arabicState($row['binding']) : $row['binding'];
-        $example = "{$row[$lang]}\n\n**Filament**\n\n```php\n$php\n```\n\n";
-        $example .= "**Blade** · $state\n\n```blade\n$blade\n```\n\n";
+        $before = $ar ? "<div dir=\"ltr\">\n\n" : '';
+        $after = $ar ? "</div>\n\n" : '';
+        $example = "{$row[$lang]}\n\n**Filament**\n\n{$before}```php\n$php\n```\n\n$after";
+        $example .= "**Blade** · $state\n\n{$before}```blade\n$blade\n```\n\n$after";
         $examples[$lang] = $example."> **$check** · {$row['check'][$lang]}";
     }
 
@@ -163,7 +172,8 @@ foreach ($catalog as $slug => $meta) {
         if ($both) {
             $section .= "<details>\n<summary>Arabic example</summary>\n\n**{$meta['ar']}**\n\n{$examples['ar']}\n\n</details>\n\n";
         }
-        $section .= '['.$label('الفهرس', 'Back to index').'](#index) · ['.$label('خصائص المصدر', 'Properties')."](component-inventory.md#$slug)";
+        $inventory = $label('component-inventory.ar.md', 'component-inventory.md');
+        $section .= '['.$label('الفهرس', 'Back to index').'](#index) · ['.$label('خصائص المصدر', 'Properties')."]($inventory#$slug)";
         $section .= $lang === 'ar'
             ? " · [المثال](components.ar.md#$slug) · [English](components.en.md#$slug)"
             : " · [English](components.en.md#$slug) · [Arabic](components.ar.md#$slug)";
@@ -173,9 +183,11 @@ foreach ($catalog as $slug => $meta) {
 foreach ($editions as $file => $languages) {
     $ar = $languages[0] === 'ar';
     $document = $ar ? <<<'MD'
+<div dir="rtl" lang="ar">
+
 # دليل المكوّنات
 
-[التوثيق](README.ar.md) · [التثبيت](../README.ar.md) · [English](components.md)
+[التوثيق](README.ar.md) · [التثبيت](installation.ar.md) · [الأمثلة](examples.ar.md) · [English](components.md)
 
 اختر مكوّنًا للاطّلاع على مثالَي Filament وBlade. افتح «الطرق والقيم الافتراضية» لمعرفة الإعدادات المتاحة.
 
@@ -237,19 +249,27 @@ MD;
     foreach (array_keys($categories) as $group) {
         $document .= "\n\n".implode("\n\n", $sections[$file][$group]);
     }
+    if ($ar) {
+        $document .= "\n\n</div>";
+    }
     saveGuide($file, $document);
 }
-$api = $examples = '';
-foreach (array_keys($categories) as $group) {
-    $examples .= "**$group**\n\n".implode(" ·\n", $recipes[$group])."\n\n";
-    $api .= "<details>\n<summary>$group (".count($methods[$group]).")</summary>\n\n".
-        implode("\n\n---\n\n", $methods[$group])."\n\n</details>\n\n";
+
+foreach (['en' => '.md', 'ar' => '.ar.md'] as $lang => $suffix) {
+    $api = $examples = $safari = '';
+    foreach ($categories as $group => $arabic) {
+        $title = $lang === 'ar' ? $arabic : $group;
+        $examples .= "**$title**\n\n".implode(" ·\n", $recipes[$lang][$group])."\n\n";
+        $items = $methods[$lang][$group];
+        $api .= "<details>\n<summary>$title (".count($items).")</summary>\n\n".
+            implode("\n\n---\n\n", $items)."\n\n</details>\n\n";
+    }
+    foreach (array_chunk($checks[$lang], 10) as $i => $group) {
+        $number = $i + 1;
+        $heading = $lang === 'ar' ? "<a id=\"group-$number\"></a>\n\n### المجموعة $number" : "### Group $number";
+        $safari .= "$heading\n\n".implode("\n\n", $group)."\n\n";
+    }
+    replaceIndex('php-api'.$suffix, $api);
+    replaceIndex('examples'.$suffix, $examples);
+    replaceIndex('safari'.$suffix, $safari);
 }
-replaceIndex('php-api.md', $api);
-replaceIndex('examples.md', $examples);
-$safari = '';
-foreach (array_chunk($checks, 10) as $i => $group) {
-    $number = $i + 1;
-    $safari .= "### Group $number\n\n".implode("\n\n", $group)."\n\n";
-}
-replaceIndex('safari.md', $safari);

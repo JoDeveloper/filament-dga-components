@@ -32,11 +32,26 @@ const rows = Object.entries(metrics)
             '| ' + label + ' | ' + native[key] + ' | ' + dga[key] + ' | ' + (dga[key] - native[key]) + ' |',
     )
     .join('\n')
-writeFileSync(
-    'docs/performance.md',
-    `# Performance
+const arabicMetrics = {
+    loadMs: 'التحميل (مللي ثانية)',
+    ttfbMs: 'الاستجابة الأولى (مللي ثانية)',
+    domMs: 'فاصل DOM (مللي ثانية)',
+    htmlBytes: 'HTML (بايت)',
+    nodes: 'عناصر DOM',
+    requests: 'الطلبات',
+    wireBytes: 'POST (بايت)',
+    clickMs: 'التحديث (مللي ثانية)',
+}
+const arabicRows = Object.entries(arabicMetrics)
+    .map(
+        ([key, label]) =>
+            '| ' + label + ' | ' + native[key] + ' | ' + dga[key] + ' | ' + (dga[key] - native[key]) + ' |',
+    )
+    .join('\n')
 
-[Documentation](README.md) / [Architecture](architecture.md) / [Verification](migration-progress.md)
+const english = `# Performance
+
+[Documentation](README.md) / [Architecture](architecture.md) / [Verification](migration-progress.md) / [العربية](performance.ar.md)
 
 An enabled panel requests one stylesheet, one Alpine extension bundle and the local font subsets it uses. The native control panel makes zero package asset requests. The [browser benchmark](https://github.com/JoDeveloper/filament-dga-components/blob/main/tests/Browser/benchmark.mjs) checks both conditions.
 
@@ -85,13 +100,73 @@ node scripts/performance.mjs
 
 Inspect \`test-results/benchmark.json\` for raw samples. In production, profile authenticated flows with caches enabled. Paginate large tables, preload relationships and keep unused records out of Livewire state.
 
+`
+
+const arabic = `<div dir="rtl" lang="ar">
+
+# الأداء
+
+[التوثيق](README.ar.md) / [بنية الحزمة](architecture.ar.md) / [تقرير التحقق](migration-progress.ar.md) / [English](performance.md)
+
+تطلب اللوحة التي تستخدم الإضافة ملف تنسيق واحدًا وحزمة واحدة لإضافات Alpine وأجزاء الخطوط المحلية التي تحتاج إليها. لا تطلب لوحة المقارنة التي تستخدم Filament وحده أي ملفات من الحزمة. يتحقّق [اختبار الأداء في المتصفح](https://github.com/JoDeveloper/filament-dga-components/blob/main/tests/Browser/benchmark.mjs) من الحالتين.
+
+<a id="download-size"></a>
+
+## حجم التنزيل
+
+| الأصل | بايت | بايت بعد gzip |
+| --- | ---: | ---: |
+| CSS المقيّد | ${assets.css.raw} | ${assets.css.gzip} |
+| امتدادات Alpine | ${assets.js.raw} | ${assets.js.gzip} |
+| ${fonts.length} أجزاء WOFF2 | ${fontSize} | — |
+
+ملفات WOFF2 مضغوطة أصلًا وتُخزّن مؤقتًا بصورة مستقلة. تهيّئ Alpine عناصر التحكّم عند تركيب علاماتها، وتستخدم جميع العناصر التفاعلية ملف JavaScript واحدًا.
+
+<a id="local-measurements"></a>
+
+## القياسات المحلية
+
+تحتوي [صفحة الاختبار](https://github.com/JoDeveloper/filament-dga-components/blob/main/workbench/Benchmark.php) على حقل اسم عربي وقائمة مدن وزر وعداد Livewire. تعمل لوحة DGA في الوضع الكامل، وتستخدم اللوحتان خادم التطوير المحلي نفسه.
+
+القيم هي الوسيط لعدد ${runs} تجارب لكل لوحة. يساوي **Δ** وسيط DGA ناقص وسيط Filament الأصلي. تشمل الطلبات تحميل الخطوط، ويمثل HTML الحجم بعد فك الترميز، ويقيس POST حجم جسم طلب Livewire، ويقيس التحديث الزمن من النقر حتى ظهور التغيير.
+
+| القياس | الأصلي | DGA | Δ |
+| --- | ---: | ---: | ---: |
+${arabicRows}
+
+> استخدم هذه الأرقام لمقارنة تغيير في بيئتك. يؤثر حمل الخادم المحلي وجدولة المتصفح في كل تجربة، لذلك لا تتنبأ النتائج بسعة الإنتاج.
+
 <details>
-<summary>العربية</summary>
+<summary>طريقة القياس والتباين</summary>
 
-تحمّل اللوحة ملف تنسيق وملف برمجة واحدًا وأجزاء الخطوط المحلية التي تحتاج إليها. يقارن الجدول وسيط ${runs} محاولات لكل لوحة بعد تجربة إحماء.
+بعد تجربة إحماء واحدة لكل لوحة، تتناوب الاختبارات بين اللوحتين في سياقات Chromium جديدة بعرض 1280 وارتفاع 960 بكسل.
 
-تتأثر الأزمنة بحمل الخادم المحلي والمتصفح. قبل تقدير السعة، اختبر مسارات المستخدم الفعلية مع تشغيل التخزين المؤقت، وقسّم الجداول الكبيرة إلى صفحات، وقلّل البيانات المرسلة عبر Livewire.
+- تراوح **زمن تحميل الصفحة** بين ${range('native', 'loadMs')} مللي ثانية للوحة الأصلية وبين ${range('dga', 'loadMs')} مللي ثانية للوحة DGA.
+- تراوح **زمن استجابة النقر** بين ${range('native', 'clickMs')} مللي ثانية للوحة الأصلية وبين ${range('dga', 'clickMs')} مللي ثانية للوحة DGA.
+- يشمل **الزمن حتى أول بايت** معالجة الخادم والانتظار والنقل. ويشمل فاصل DOM التحليل والتهيئة، ولا يعزل أي منهما زمن تركيب القوالب.
+- بلغ حجم **ذاكرة JavaScript** ${native.heapBytes} بايت للوحة الأصلية و${dga.heapBytes} بايت للوحة DGA. هذه قراءة تقريبية من Chromium ولا تستبعد تسرب الذاكرة.
 
 </details>
-`,
-)
+
+<a id="repeat-the-benchmark"></a>
+
+## إعادة تشغيل الاختبار
+
+شغّل [بيئة التطوير المحلية](../CONTRIBUTING.ar.md#set-up-the-workbench)، وانتظر انتهاء الاختبارات الأخرى، ثم نفّذ الأوامر الآتية من جذر المستودع.
+
+<div dir="ltr">
+
+\`\`\`sh
+npm run benchmark
+node scripts/performance.mjs
+\`\`\`
+
+</div>
+
+افحص العينات الخام في \`test-results/benchmark.json\`. في الإنتاج، قِس مسارات الاستخدام التي تتطلب تسجيل الدخول مع تفعيل التخزين المؤقت. قسّم الجداول الكبيرة إلى صفحات، وحمّل العلاقات مسبقًا، وأبقِ السجلات غير المستخدمة خارج حالة Livewire.
+
+</div>
+`
+
+writeFileSync('docs/performance.md', english.trimEnd() + '\n')
+writeFileSync('docs/performance.ar.md', arabic.trimEnd() + '\n')

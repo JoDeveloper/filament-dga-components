@@ -1,6 +1,6 @@
 # Release checklist
 
-[Documentation](README.md) / [Contributing](../CONTRIBUTING.md) / [Changelog](../CHANGELOG.md)
+[Documentation](README.md) / [Contributing](../CONTRIBUTING.md) / [Changelog](../CHANGELOG.md) / [العربية](release.ar.md)
 
 Use this checklist for a patch release from the source repository. A Git tag makes a version installable from GitHub for readers with access. Public repository access and a Packagist listing are separate decisions.
 
@@ -40,12 +40,3 @@ Keep the version out of `composer.json`. Composer reads it from [version control
 ## Recover from a regression
 
 Restore the consuming application’s last working `composer.lock`, run `composer install` and republish assets. Refresh the application’s configuration and view caches. Publish a new patch for the fix and leave previous tags unchanged.
-
-<details>
-<summary>العربية</summary>
-
-تحقّق من ملفات التوزيع والتراخيص، ثم اختبر الوسم في تطبيقين نظيفين على Laravel 12 و13. راجع بيانات المؤلفين وسجل المستودع قبل إتاحته للعامة. تسجيل الحزمة في Packagist خطوة مستقلة تتطلب موافقة المالك.
-
-عند حدوث خلل، استعد ملف `composer.lock` السليم وأعد تثبيت الاعتماديات ونشر الأصول. أصدر التصحيح بوسم جديد.
-
-</details>

@@ -1,6 +1,6 @@
 # Notifications and tag validation
 
-[Documentation](README.md) / [Component guide](components.md)
+[Documentation](README.md) / [Component guide](components.md) / [العربية](notifications-and-tags.ar.md)
 
 Use these components for toast queues, Livewire status updates and validated tags.
 
@@ -221,7 +221,7 @@ $validated = $request->validate([
 Enter or a configured delimiter attempts to add a tag. A rejected draft remains editable. Paste processes delimiters and line breaks in order, keeping accepted fragments. Backspace on an empty draft removes the last chip. Reset restores the original list. The form submits one hidden value per accepted chip under the supplied name. The draft is never part of the submitted array.
 
 <details>
-<summary>Arabic guidance</summary>
+<summary>Additional Arabic examples</summary>
 
 عند اختيار قائمة بالاسم، يحفظ `send()` الرسالة في الجلسة لعرضها مرة واحدة. استخدم `dispatchTo($this)` لتحديث الصفحة الحالية عبر Livewire. يحدّث المعرّف المتكرر الإشعار في موضعه داخل القائمة نفسها.
 

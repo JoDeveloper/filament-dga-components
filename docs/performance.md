@@ -1,6 +1,6 @@
 # Performance
 
-[Documentation](README.md) / [Architecture](architecture.md) / [Verification](migration-progress.md)
+[Documentation](README.md) / [Architecture](architecture.md) / [Verification](migration-progress.md) / [العربية](performance.ar.md)
 
 An enabled panel requests one stylesheet, one Alpine extension bundle and the local font subsets it uses. The native control panel makes zero package asset requests. The [browser benchmark](https://github.com/JoDeveloper/filament-dga-components/blob/main/tests/Browser/benchmark.mjs) checks both conditions.
 
@@ -55,12 +55,3 @@ node scripts/performance.mjs
 ```
 
 Inspect `test-results/benchmark.json` for raw samples. In production, profile authenticated flows with caches enabled. Paginate large tables, preload relationships and keep unused records out of Livewire state.
-
-<details>
-<summary>العربية</summary>
-
-تحمّل اللوحة ملف تنسيق وملف برمجة واحدًا وأجزاء الخطوط المحلية التي تحتاج إليها. يقارن الجدول وسيط 5 محاولات لكل لوحة بعد تجربة إحماء.
-
-تتأثر الأزمنة بحمل الخادم المحلي والمتصفح. قبل تقدير السعة، اختبر مسارات المستخدم الفعلية مع تشغيل التخزين المؤقت، وقسّم الجداول الكبيرة إلى صفحات، وقلّل البيانات المرسلة عبر Livewire.
-
-</details>

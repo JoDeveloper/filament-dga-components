@@ -1,6 +1,6 @@
 # Architecture and integration
 
-[Documentation](README.md) / [Component guide](components.md)
+[Documentation](README.md) / [Component guide](components.md) / [العربية](architecture.ar.md)
 
 Use the package as native Filament components, standalone Blade tags, or Livewire controls while the host application owns state, validation and authorization.
 
@@ -183,22 +183,5 @@ Browser, visual and manual accessibility evidence is collected in the
 applications passed discovery, config and view caches, asset hash checks, all 70
 localized Blade examples and the installation script. These checks cover the
 tested versions and do not establish every compatible dependency version.
-
-<details>
-<summary>العربية</summary>
-
-للاستخدام بالعربية، ابدأ من [دليل التثبيت العربي](../README.ar.md) ثم اختر
-[دليل المكوّنات العربي](components.ar.md). أضف `FilamentDgaPlugin::make()` إلى
-اللوحة، أو استخدم `@dgaStyles` و`@dgaScripts` مرة واحدة في قالب Blade مستقل.
-
-استخدم `locale="ar" dir="rtl"` داخل `dga-provider`. تتولى حقول Filament الحالة
-والتحقق والعلاقات، بينما يمكن ربط مكوّنات Blade بـ Livewire. يعرض
-`calendar('hijri')` التقويم الهجري ويحفظ التاريخ بصيغة `Y-m-d`. يقيس
-`maxBytes()` البايتات، بينما يقيس `maxSize()` الأصلي KiB.
-
-راجع [مرجع PHP](php-api.md)، و[رموز التصميم](design-token-mapping.md)، و[تقرير
-التحقق](migration-progress.md) قبل النشر.
-
-</details>
 
 Unofficial community project. Independent of the Saudi Digital Government Authority.

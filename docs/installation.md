@@ -1,6 +1,6 @@
 # Installation
 
-[Documentation](README.md) / [Examples](examples.md) / [العربية](README.ar.md#install)
+[Documentation](README.md) / [Examples](examples.md) / [العربية](installation.ar.md)
 
 Install the package once, then choose the setup for a [Filament panel](#filament-panel) or a [standalone Blade layout](#blade).
 

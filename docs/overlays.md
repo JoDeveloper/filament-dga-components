@@ -1,6 +1,6 @@
 # Dialogs and menus
 
-[Documentation](README.md) / [Component guide](components.md)
+[Documentation](README.md) / [Component guide](components.md) / [العربية](overlays.ar.md)
 
 Use these components for dialogs, drawers, menus and popovers with Filament, Blade and Livewire.
 
@@ -103,7 +103,7 @@ A tooltip describes its trigger with `aria-describedby`. Only the trigger partic
 The panel stays inside its component DOM tree during Livewire updates. Internal surface keys are scoped to each wrapper's children. Closing or unmounting restores previous inert states and disconnects observers.
 
 <details>
-<summary>Arabic guidance</summary>
+<summary>Additional Arabic examples</summary>
 
 تمنع النوافذ المشروطة التفاعل مع الصفحة الخلفية وتوقف تمريرها مؤقتًا. استخدم `:modal="false"` للسماح بالتفاعل مع الصفحة. عند الضغط خارج نافذة غير مشروطة ينتقل التركيز إلى العنصر الذي اختاره المستخدم.
 

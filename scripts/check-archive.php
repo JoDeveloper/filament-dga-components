@@ -10,7 +10,7 @@ $root = dirname(__DIR__);
 $git = static fn (string ...$args): string => (new Process(['git', '-c', 'core.fsmonitor=false', ...$args], $root))->mustRun()->getOutput();
 $expected = [];
 foreach (explode("\0", $git('ls-files', '-z')) as $path) {
-    if (preg_match('~^(?:src/|config/|resources/(?:lang|views)/|dist/|licenses/|docs/|(?:composer\.json|LICENSE|README(?:\.ar)?\.md|CHANGELOG\.md|CONTRIBUTING\.md|SECURITY\.md)$)~', $path)) {
+    if (preg_match('~^(?:src/|config/|resources/(?:lang|views)/|dist/|licenses/|docs/|(?:composer\.json|LICENSE|(?:README|CHANGELOG|CONTRIBUTING|SECURITY)(?:\.ar)?\.md)$)~', $path)) {
         $expected[$path] = hash_file('sha256', $root.'/'.$path);
     }
 }

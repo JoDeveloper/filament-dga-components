@@ -1,0 +1,156 @@
+<div dir="rtl" lang="ar">
+
+<a id="installation"></a>
+
+# التثبيت
+
+[التوثيق](README.ar.md) / [الأمثلة](examples.ar.md) / [English](installation.md)
+
+ثبّت الحزمة مرة واحدة، ثم اختر إعدادها داخل [لوحة Filament](#filament-panel) أو [قالب Blade مستقل](#blade).
+
+<a id="requirements"></a>
+
+## المتطلبات
+
+| الاعتمادية | قيد Composer | الإصدارات المختبرة |
+| --- | --- | --- |
+| PHP | `^8.3` | 8.3.38 و8.4.29 |
+| Laravel | `^12.0` أو `^13.0` | 12.78.0 و13.49.0 |
+| Filament | `^5.12.7` | 5.12.7 |
+| Livewire | `^4.4.9` | 4.4.13 |
+
+عند النشر على PHP 8.3، أنشئ ملف القفل الخاص بالتطبيق باستخدام PHP 8.3 أو اضبط `config.platform.php` في Composer على إصدار بيئة النشر. نفّذ `composer check-platform-reqs` على الخادم المستهدف.
+
+<a id="install-with-composer"></a>
+
+## التثبيت باستخدام Composer
+
+نفّذ الأوامر التالية من مجلد تطبيق Laravel.
+
+<div dir="ltr">
+
+```sh
+composer config repositories.filament-dga vcs \
+  https://github.com/JoDeveloper/filament-dga-components.git
+composer require 'filament-dga/filament-dga-components:^0.1.3'
+php artisan filament:assets
+```
+
+</div>
+
+يكتشف Laravel مزوّد الخدمة تلقائيًا. ينشر الأمر الأخير ملفات CSS وJavaScript المجمّعة والخطوط المحلية. لا تحتاج إلى تشغيل عملية بناء للواجهة الأمامية.
+
+<a id="github-access"></a>
+
+### الوصول إلى GitHub
+
+عندما يكون المستودع خاصًا، يجب أن يملك الحساب الذي يشغّل Composer صلاحية القراءة. أعدّ [مصادقة GitHub في Composer](https://getcomposer.org/doc/articles/authentication-for-private-packages.md#github-oauth) خارج نظام التحكم في الإصدارات. تحقّق من حساب النشر أيضًا، وليس من حسابك المحلي فقط.
+
+<a id="filament-panel"></a>
+
+## لوحة Filament
+
+أضف الاستيراد في أعلى مزوّد اللوحة. داخل <span dir="ltr">`panel()`</span>، استدعِ <span dir="ltr">`plugin()`</span> على اللوحة الحالية قبل إرجاعها.
+
+<div dir="ltr">
+
+```php
+use FilamentDga\FilamentDgaPlugin;
+
+$panel->plugin(FilamentDgaPlugin::make());
+```
+
+</div>
+
+تُحمّل الإضافة الأصول لهذه اللوحة. اختر نطاق التنسيق المطلوب.
+
+| إعداد الإضافة | النطاق الذي ينسّقه |
+| --- | --- |
+| <span dir="ltr">`FilamentDgaPlugin::make()`</span> | مكوّنات DGA فقط |
+| <span dir="ltr">`FilamentDgaPlugin::make()->theme()`</span> | مكوّنات DGA وعناصر Filament الأصلية |
+| <span dir="ltr">`FilamentDgaPlugin::make()->full()`</span> | عناصر التحكم والتنقّل وهيكل اللوحة |
+
+جرّب [نموذجًا بحقلين في المورد](examples.ar.md#form). تتضمن اللوحة الأصول المطلوبة بعد تسجيل الإضافة.
+
+<a id="blade"></a>
+
+## قالب Blade
+
+خارج لوحة Filament، أضف التعليمات مرة واحدة في قالب الصفحة. يوفّر Livewire مكتبة Alpine، لذا حمّل سكربتات DGA قبلها.
+
+<div dir="ltr">
+
+```blade
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <title>الطلبات</title>
+    @livewireStyles
+    @dgaStyles
+</head>
+<body>
+    <x-dga::dga-provider locale="ar" dir="rtl">
+        <x-dga::tag variant="success-subtle">تم الاعتماد</x-dga::tag>
+    </x-dga::dga-provider>
+
+    @dgaScripts
+    @livewireScripts
+</body>
+</html>
+```
+
+</div>
+
+يظهر وسم أخضر بعنوان **تم الاعتماد**. بعد ذلك، جرّب [إرسال نموذج](examples.ar.md#blade) أو [ربط خاصية Livewire](examples.ar.md#livewire).
+
+<a id="language-and-direction"></a>
+
+## اللغة والاتجاه
+
+تتبع الحزمة لغة التطبيق المضيف. اضبط لغة طلب Laravel وسمتي `lang` و`dir` في المستند معًا. استخدم `locale="en" dir="ltr"` للإنجليزية أو `locale="ar" dir="rtl"` للعربية في المزوّد.
+
+تتبع اللوحات تفضيل Filament للوضع الفاتح أو الداكن. أضف `mode="dark"` أو `mode="light"` إلى المزوّد لتغيير منطقة واحدة.
+
+<details>
+<summary>معاينة الإنجليزية في الوضع الداكن والعربية في الوضع الفاتح</summary>
+
+![طلب ترخيص باللغتين الإنجليزية والعربية يتضمن حقل الاسم وقائمة المدينة ومفتاح التنبيهات وزر الإرسال](preview.png)
+
+</details>
+
+لتخصيص القيم الافتراضية أو الترجمات، انشر الملفات التي تريد تعديلها.
+
+<div dir="ltr">
+
+```sh
+php artisan vendor:publish --tag=filament-dga-config
+php artisan vendor:publish --tag=filament-dga-lang
+```
+
+</div>
+
+<a id="updates"></a>
+
+## تحديث الحزمة
+
+راجع [سجل التغييرات](../CHANGELOG.ar.md)، ثم حدّث الحزمة واختبرها في بيئة التطوير. يقبل القيد `^0.1.3` الإصدارات التصحيحية اللاحقة ضمن سلسلة 0.1.
+
+<div dir="ltr">
+
+```sh
+composer update filament-dga/filament-dga-components
+php artisan filament:assets
+```
+
+</div>
+
+احفظ ملف `composer.lock` الخاص بالتطبيق. عند النشر، نفّذ `composer install` وأعد نشر الأصول وأعد بناء ذاكرة الإعدادات أو القوالب المؤقتة التي يستخدمها التطبيق. راجع [حل المشكلات](README.ar.md#troubleshooting) إذا بقيت الصفحة تستخدم تنسيقًا قديمًا.
+
+<a id="licenses"></a>
+
+## التراخيص
+
+هذه الحزمة المجتمعية المستقلة غير رسمية ولا تتبع هيئة الحكومة الرقمية السعودية. تستخدم الحزمة [ترخيص MIT](../LICENSE). احتفظ بإشعارات [حزم Dev-DGA](../licenses/dev-dga-packages.txt) و[مركز التوثيق](../licenses/dev-dga-hub.txt) و[خط IBM Plex Sans Arabic](../licenses/ibm-plex-sans-arabic.txt) و[خط IBM Plex Mono](../licenses/ibm-plex-mono.txt). لا تستخدم شعارات الجهات الحكومية أو بيانات التسجيل إلا بتفويض من الجهة المصدرة.
+
+</div>

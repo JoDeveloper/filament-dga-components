@@ -1,5 +1,7 @@
 # Development guide
 
+[Documentation](docs/README.md) / [العربية](CONTRIBUTING.ar.md)
+
 This repository contains the Composer package, its local workbench, the upstream comparison project and the browser test suite. The package is an unofficial community project and has no affiliation with Saudi Arabia's Digital Government Authority.
 
 Use PHP 8.3 or 8.4, Composer 2, SQLite and the Node.js version supported by Vite 8. The reference run used Node 26.15.0. Keep the workbench on loopback. It uses development routes, simulated data, local storage and an automatically generated application key.
@@ -36,6 +38,8 @@ Use one repository definition at a time. The [tagged installation](README.md#ins
 
 Every catalog entry needs a dedicated PHP class, a Blade view, English and Arabic examples, and automated coverage. Add a regression test for behavior that changes. Use synthetic content in examples and screenshots. Keep labels, events and accessibility notes in [component-usage.json](https://github.com/JoDeveloper/filament-dga-components/blob/main/scripts/component-usage.json) in catalog order. The file stores each component's usage note, method list, binding and bilingual accessibility check.
 
+Keep English in `name.md` and add the full Arabic edition in `name.ar.md`. Link each page to its translation near the title. The [English-only component guide](docs/components.en.md) shares [its Arabic edition](docs/components.ar.md) with the bilingual guide. Put Arabic prose in an RTL container and code blocks in LTR containers.
+
 Run the guide generator after changing the catalog, usage data or examples.
 
 ```sh
@@ -43,7 +47,7 @@ php scripts/component-guide.php
 php scripts/component-guide.php --check
 ```
 
-The generator maintains the [combined](docs/components.md), [English](docs/components.en.md) and [Arabic](docs/components.ar.md) manuals. `composer dga:guides` checks both generated guides and internal documentation links. `npm run docs` regenerates the upstream inventory, migration matrix and component guides. The PHP API, Safari checklist and examples page contain generated indexes between `catalog` markers. Edit the surrounding guidance directly.
+The generator maintains the [combined](docs/components.md), [English](docs/components.en.md) and [Arabic](docs/components.ar.md) manuals. `composer dga:guides` checks generated pages, language links and internal documentation links. Keep property descriptions in [the Arabic inventory dictionary](https://github.com/JoDeveloper/filament-dga-components/blob/main/scripts/inventory-descriptions.ar.json) keyed by their exact upstream text, including code literals. `npm run docs` regenerates the upstream inventory, migration matrix and component guides. The PHP API, Safari checklist and examples page contain generated indexes between `catalog` markers. Edit the surrounding guidance directly.
 
 The preview uses the real Blade fixtures from the local workbench.
 
@@ -124,14 +128,3 @@ Work on a branch from `main`. Keep the public package notice in English and Arab
 2. Run `composer dga:audit` and `composer dga:compare`. Review `test-results/upstream-diff.json` for new or removed families, unassigned exports, source changes, token changes, dependency changes and public declaration changes. A changed baseline fails until it is reviewed.
 3. Update translations, PHP APIs, views, examples, assets and tests explicitly. Recheck official DGA guidance and attribution. The audit never updates implementation code.
 4. After approval, run `node scripts/audit.mjs --snapshot` to replace the catalog and hashes intentionally. Run the complete verification sequence, update the baseline version and commit in the documentation, then repeat consumer checks and review every changed screenshot.
-
-<details>
-<summary>العربية</summary>
-
-ثبّت اعتماديات PHP وNode في المجلد المنفصل، ثم ابنِ الأصول وانشرها وشغّل الخادم المحلي. لكل مكوّن أضف صنف PHP ووسم Blade ومثالين بالعربية والإنجليزية واختبارات للحالة والتفاعل. راجع لوحة المفاتيح والاتجاه والتباين والحالات التفاعلية. استخدم بيانات تجريبية فقط، ولا تضع بيانات حقيقية أو أذونات في المستودع.
-
-شغّل `php scripts/component-guide.php` بعد تحديث الجرد أو أمثلة الاستخدام. يتحقق `composer dga:guides` من الملفات المولّدة والروابط الداخلية. يعيد `npm run docs` بناء الجرد ومصفوفة الترحيل والأدلة. وللتوزيع شغّل `composer dga:package` على نسخة ملتزم بها بعد مراجعة الأرشيف.
-
-استخدم [قائمة سفاري العربية والإنجليزية](docs/safari.md) لفحص قارئ الشاشة يدويًا. لا يثبت الفحص الآلي نطق VoiceOver أو ترتيب Rotor. احتفظ بهذه الحدود في التقرير.
-
-</details>

@@ -1,6 +1,6 @@
 # Security policy
 
-[Documentation](docs/README.md) / [Release notes](CHANGELOG.md)
+[Documentation](docs/README.md) / [Release notes](CHANGELOG.md) / [العربية](SECURITY.ar.md)
 
 Report vulnerabilities privately. The maintainers of this independent community package handle reports about its PHP, Blade, CSS and JavaScript. This project has no affiliation with the Saudi Digital Government Authority.
 
@@ -22,12 +22,3 @@ Fixes target the latest patch of the `0.1.x` line. Check [supported framework ve
 - Escape user input. Reserve raw HTML, view attributes and JavaScript callbacks for trusted application code.
 - Keep the development workbench on loopback. Store Composer credentials outside the repository.
 - Review [data flow and validation](docs/architecture.md#validation-trust-and-data-flow) for uploads, links and reactive controls.
-
-<details>
-<summary>العربية</summary>
-
-أبلغ عن الثغرة عبر [صفحة الأمان](https://github.com/JoDeveloper/filament-dga-components/security). إن لم يتوفر الإبلاغ الخاص، افتح طلبًا للحصول على وسيلة تواصل خاصة دون ذكر تفاصيل الثغرة.
-
-اذكر نسخة الحزمة واسم المكوّن والأثر وخطوات إعادة المشكلة ببيانات تجريبية. احذف كلمات المرور ومفاتيح الوصول والبيانات الشخصية. هذه الحزمة مشروع مستقل غير رسمي ولا تتبع هيئة الحكومة الرقمية السعودية.
-
-</details>

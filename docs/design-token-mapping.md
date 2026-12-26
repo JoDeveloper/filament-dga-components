@@ -1,6 +1,6 @@
 # Design tokens and typography
 
-[Documentation](README.md) / [Component guide](components.md)
+[Documentation](README.md) / [Component guide](components.md) / [العربية](design-token-mapping.ar.md)
 
 Use semantic DGA tokens for palette, typography, spacing, responsive behavior and dark mode without changing component markup.
 
@@ -123,26 +123,5 @@ bundles Alpine providers separately. There is no browser-side token conversion.
 Review changed palettes, selectors, responsive roles and assets before updating
 the pinned versions. Rebuild and compare rendered specimens in both directions
 and modes. The build does not rewrite reviewed PHP, Blade or translations.
-
-<details>
-<summary>العربية</summary>
-
-للاستخدام بالعربية، ابدأ من [دليل التثبيت العربي](../README.ar.md) ثم اختر
-[دليل المكوّنات العربي](components.ar.md). استخدم `dga-provider` لتحديد لوحة
-الألوان والاتجاه والوضع ضمن نطاق محلي.
-
-تحتفظ الحزمة بأسماء الخصائص الأصلية وعددها 318، ويتحقق أمر البناء من تطابقها
-مع حزم الرموز ويستخرج الخطوط المحلية. بعد التثبيت انشر الأصول بالأمر
-`php artisan filament:assets`.
-
-تبدأ الهوية الافتراضية من الأخضر السعودي. عند تخصيص `--dga-brand-*` وفّر
-الدرجات المستخدمة في الحالات التفاعلية وتحقق من تباين النص في الوضعين الفاتح
-والداكن. يرث المكوّن الاتجاه من الصفحة ما لم يحدد الغلاف اتجاهًا محليًا.
-
-تأتي الخطوط محليًا ولا ترسل طلبات إلى خدمات خطوط خارجية. احتفظ بإشعارات تراخيص
-الخطوط عند إعادة التوزيع، وراجع [تقرير التحقق](migration-progress.md) بعد تغيير
-الألوان أو الخطوط.
-
-</details>
 
 Unofficial community project. Independent of the Saudi Digital Government Authority.

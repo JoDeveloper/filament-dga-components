@@ -1,6 +1,6 @@
 # Safari and VoiceOver checks
 
-[Documentation](README.md) / [Component guide](components.md)
+[Documentation](README.md) / [Component guide](components.md) / [العربية](safari.ar.md)
 
 > **Unofficial community project.** This package is independent of Saudi Arabia’s Digital Government Authority (DGA). It is not issued, maintained, endorsed or certified by DGA.
 
@@ -14,7 +14,7 @@ The skeleton is intentionally decorative. The file picker exposes one labeled ac
 
 ## Reproduce in the workbench
 
-1. Start the [local workbench](../CONTRIBUTING.md). Open the [English screen](http://127.0.0.1:8731/screen-reader) or [Arabic screen](http://127.0.0.1:8731/screen-reader?lang=ar) in Safari. Select a theme and a group of ten.
+1. Start the [local workbench](../CONTRIBUTING.md#set-up-the-workbench). Open the [English screen](http://127.0.0.1:8731/screen-reader) or [Arabic screen](http://127.0.0.1:8731/screen-reader?lang=ar) in Safari. Select a theme and a group of ten.
 2. Start VoiceOver with Command–F5. Move by heading and use the VoiceOver modifier with Right Arrow. Compare names, roles, values, descriptions and disabled states in both languages.
 3. Use Option–Tab and Shift–Option–Tab to check traversal when Safari’s Tab setting skips links. The timed focus walk visits one real element per nondecorative sample. Any key or pointer press stops it. The walk never synthesizes speech.
 4. Repeat the individual controls. Check announcements after validation, updates and dismissal, then check focus after each overlay. Record language, theme, component, action, spoken result and any difference. Restore VoiceOver’s starting state.
@@ -950,18 +950,3 @@ Trigger and slot
 </details>
 
 <!-- catalog:end -->
-
-<details>
-<summary>العربية</summary>
-
-### نطاق الفحص
-
-فُحصت شجرة الوصول الأصلية في Safari على macOS لجميع العينات السبعين باللغتين والوضعين. تعرض القائمة التفاعل المتوقع والحدث أو حالة المضيف لكل عينة. هذا دليل قابل لإعادة التنفيذ، ولا يثبت نجاح جميع التفاعلات في Safari.
-
-### إعادة الفحص
-
-شغّل [المعرض المحلي](../CONTRIBUTING.md)، وافتح صفحة الاختبار العربية في Safari، ثم فعّل VoiceOver باستخدام Command–F5. تنقّل بالعناوين وبالمفتاح VoiceOver، وقارن الاسم والدور والقيمة والوصف والحالة المعطلة. استخدم Option–Tab وShift–Option–Tab، وسجّل اللغة والمظهر والمكوّن والتفاعل والنتيجة المنطوقة. بقي التحقق من نطق VoiceOver غير مكتمل لأن جلسة الجهاز انقطعت.
-
-لا تمثل هذه النتائج اعتمادًا من هيئة الحكومة الرقمية أو شهادة WCAG.
-
-</details>

@@ -1,6 +1,6 @@
 # Changelog
 
-[Documentation](docs/README.md) · [Upgrade instructions](docs/installation.md#updates)
+[Documentation](docs/README.md) · [Upgrade instructions](docs/installation.md#updates) · [العربية](CHANGELOG.ar.md)
 
 This independent community package has no affiliation with Saudi Arabia’s Digital Government Authority.
 

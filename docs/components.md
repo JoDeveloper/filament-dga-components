@@ -178,6 +178,8 @@ DgaCheckbox::make('example')
 
 **Filament**
 
+<div dir="ltr">
+
 ```php
 use FilamentDga\Components\DgaCheckbox;
 
@@ -185,11 +187,17 @@ DgaCheckbox::make('example')
     ->dga(['label' => 'استلام الإشعارات']);
 ```
 
+</div>
+
 **Blade** · `wire:model`، `dga-change`
+
+<div dir="ltr">
 
 ```blade
 <x-dga::checkbox label="استلام الإشعارات" />
 ```
+
+</div>
 
 > **فحص الوصول** · بدّل استلام الإشعارات بالمسافة واختبر التحديد الجزئي والكامل.
 
@@ -250,6 +258,8 @@ DgaChip::make('example')
 
 **Filament**
 
+<div dir="ltr">
+
 ```php
 use FilamentDga\Components\DgaChip;
 
@@ -257,11 +267,17 @@ DgaChip::make('example')
     ->dga(['label' => 'قيد المراجعة']);
 ```
 
+</div>
+
 **Blade** · `dga-change`
+
+<div dir="ltr">
 
 ```blade
 <x-dga::chip label="قيد المراجعة" />
 ```
+
+</div>
 
 > **فحص الوصول** · اضغط قيد المراجعة وتأكد من تبدّل حالة الضغط وثبات الاسم.
 
@@ -324,6 +340,8 @@ DgaDatePicker::make('example')
 
 **Filament**
 
+<div dir="ltr">
+
 ```php
 use FilamentDga\Components\DgaDatePicker;
 
@@ -331,11 +349,17 @@ DgaDatePicker::make('example')
     ->dga(['label' => 'تاريخ التقديم', 'value' => '2026-12-20']);
 ```
 
+</div>
+
 **Blade** · `dga-change`، `dga-calendar-change`
+
+<div dir="ltr">
 
 ```blade
 <x-dga::date-picker label="تاريخ التقديم" value="2026-12-20" />
 ```
+
+</div>
 
 > **فحص الوصول** · راجع تاريخ التقديم والتقويم المحدد وبدّل التقويم ثم عُد إلى زر الفتح بمفتاح الهروب.
 
@@ -404,6 +428,8 @@ DgaDateRangePicker::make('example')
 
 **Filament**
 
+<div dir="ltr">
+
 ```php
 use FilamentDga\Components\DgaDateRangePicker;
 
@@ -414,7 +440,11 @@ DgaDateRangePicker::make('example')
     ]);
 ```
 
+</div>
+
 **Blade** · `wire:model` مع `from` و`to`
+
+<div dir="ltr">
 
 ```blade
 <x-dga::date-range-picker
@@ -422,6 +452,8 @@ DgaDateRangePicker::make('example')
     :value="['from' => '2026-12-01', 'to' => '2026-12-20']"
 />
 ```
+
+</div>
 
 > **فحص الوصول** · ميّز تاريخ البداية عن تاريخ النهاية لفترة التقديم وراجع وصف كل تاريخ.
 
@@ -490,6 +522,8 @@ DgaDropdown::make('example')
 
 **Filament**
 
+<div dir="ltr">
+
 ```php
 use FilamentDga\Components\DgaDropdown;
 
@@ -501,7 +535,11 @@ DgaDropdown::make('example')
     ]);
 ```
 
+</div>
+
 **Blade** · `wire:model`، `dga-change`
+
+<div dir="ltr">
 
 ```blade
 <x-dga::dropdown
@@ -510,6 +548,8 @@ DgaDropdown::make('example')
     required
 />
 ```
+
+</div>
 
 > **فحص الوصول** · افتح قائمة المدينة واختر مدينة بلوحة المفاتيح وراجع القيمة.
 
@@ -580,6 +620,8 @@ DgaField::make('example')
 
 **Filament**
 
+<div dir="ltr">
+
 ```php
 use FilamentDga\Components\DgaField;
 
@@ -594,7 +636,11 @@ DgaField::make('example')
     ));
 ```
 
+</div>
+
 **Blade** · اربط الحقل الموجود داخل المكوّن
+
+<div dir="ltr">
 
 ```blade
 <x-dga::field
@@ -605,6 +651,8 @@ DgaField::make('example')
     <input type="text" name="applicant">
 </x-dga::field>
 ```
+
+</div>
 
 > **فحص الوصول** · ركّز على اسم المستفيد وتأكد من ارتباط التسمية والإلزام وتوجيهات الهوية بالحقل.
 
@@ -665,6 +713,8 @@ DgaFileUpload::make('example')
 
 **Filament**
 
+<div dir="ltr">
+
 ```php
 use FilamentDga\Components\DgaFileUpload;
 
@@ -672,11 +722,17 @@ DgaFileUpload::make('example')
     ->dga(['label' => 'المرفقات', 'multiple' => true]);
 ```
 
+</div>
+
 **Blade** · `wire:model`، `dga-files-added`، `dga-files-rejected`، `dga-file-remove`
+
+<div dir="ltr">
 
 ```blade
 <x-dga::file-upload label="المرفقات" multiple />
 ```
+
+</div>
 
 > **فحص الوصول** · فعّل تصفح الملفات للمرفقات وراجع رسائل الرفض والإزالة وموضع التركيز بعد حذف آخر ملف.
 
@@ -739,6 +795,8 @@ DgaInputOTP::make('example')
 
 **Filament**
 
+<div dir="ltr">
+
 ```php
 use FilamentDga\Components\DgaInputOTP;
 
@@ -746,11 +804,17 @@ DgaInputOTP::make('example')
     ->dga(['label' => 'رمز التحقق', 'length' => 6]);
 ```
 
+</div>
+
 **Blade** · `wire:model`، `dga-complete`
+
+<div dir="ltr">
 
 ```blade
 <x-dga::input-otp label="رمز التحقق" :length="6" />
 ```
+
+</div>
 
 > **فحص الوصول** · الصق رمز التحقق كاملًا في حقل واحد وتأكد من إطلاق حدث الاكتمال مرة واحدة.
 
@@ -812,6 +876,8 @@ DgaNumberInput::make('example')
 
 **Filament**
 
+<div dir="ltr">
+
 ```php
 use FilamentDga\Components\DgaNumberInput;
 
@@ -819,11 +885,17 @@ DgaNumberInput::make('example')
     ->dga(['label' => 'عدد الفروع', 'min' => 1, 'value' => 3]);
 ```
 
+</div>
+
 **Blade** · `wire:model`، `dga-change`
+
+<div dir="ltr">
 
 ```blade
 <x-dga::number-input label="عدد الفروع" :min="1" :value="3" />
 ```
+
+</div>
 
 > **فحص الوصول** · ابدأ بثلاثة فروع وجرّب الأسهم وزري الزيادة والنقصان وحد القيمة الأدنى.
 
@@ -892,6 +964,8 @@ DgaRadio::make('example')
 
 **Filament**
 
+<div dir="ltr">
+
 ```php
 use FilamentDga\Components\DgaRadio;
 
@@ -903,7 +977,11 @@ DgaRadio::make('example')
     ]);
 ```
 
+</div>
+
 **Blade** · `wire:model`
+
+<div dir="ltr">
 
 ```blade
 <x-dga::radio
@@ -912,6 +990,8 @@ DgaRadio::make('example')
     required
 />
 ```
+
+</div>
 
 > **فحص الوصول** · انتقل من الرياض إلى جدة داخل مجموعة المدينة بالأسهم وتحقق من تحديد خيار واحد.
 
@@ -977,6 +1057,8 @@ DgaRating::make('example')
 
 **Filament**
 
+<div dir="ltr">
+
 ```php
 use FilamentDga\Components\DgaRating;
 
@@ -984,11 +1066,17 @@ DgaRating::make('example')
     ->dga(['label' => 'تقييم الخدمة', 'value' => 3.5, 'allowHalf' => true]);
 ```
 
+</div>
+
 **Blade** · `wire:model`، `dga-change`
+
+<div dir="ltr">
 
 ```blade
 <x-dga::rating label="تقييم الخدمة" :value="3.5" allow-half />
 ```
+
+</div>
 
 > **فحص الوصول** · راجع تقييم الخدمة بثلاث نجوم ونصف من خمس وغيّره بنصف نجمة بالأسهم.
 
@@ -1055,6 +1143,8 @@ DgaSearchBox::make('example')
 
 **Filament**
 
+<div dir="ltr">
+
 ```php
 use FilamentDga\Components\DgaSearchBox;
 
@@ -1062,11 +1152,17 @@ DgaSearchBox::make('example')
     ->dga(['label' => 'طلبات التراخيص', 'placeholder' => 'مراجعة الطلب']);
 ```
 
+</div>
+
 **Blade** · `wire:model`، `dga-search`، `dga-clear`
+
+<div dir="ltr">
 
 ```blade
 <x-dga::search-box label="طلبات التراخيص" placeholder="مراجعة الطلب" />
 ```
+
+</div>
 
 > **فحص الوصول** · أدخل عبارة في بحث طلبات التراخيص واختبر البحث والمسح بلوحة المفاتيح.
 
@@ -1135,6 +1231,8 @@ DgaSelect::make('example')
 
 **Filament**
 
+<div dir="ltr">
+
 ```php
 use FilamentDga\Components\DgaSelect;
 
@@ -1146,7 +1244,11 @@ DgaSelect::make('example')
     ]);
 ```
 
+</div>
+
 **Blade** · `wire:model`، `dga-change`
+
+<div dir="ltr">
 
 ```blade
 <x-dga::select
@@ -1155,6 +1257,8 @@ DgaSelect::make('example')
     required
 />
 ```
+
+</div>
 
 > **فحص الوصول** · وسّع قائمة المدينة وتأكد من استبدال اختر خيارًا بالقيمة المحددة.
 
@@ -1223,6 +1327,8 @@ DgaSlider::make('example')
 
 **Filament**
 
+<div dir="ltr">
+
 ```php
 use FilamentDga\Components\DgaSlider;
 
@@ -1234,11 +1340,17 @@ DgaSlider::make('example')
     ]);
 ```
 
+</div>
+
 **Blade** · `dga-change`، `dga-commit`
+
+<div dir="ltr">
 
 ```blade
 <x-dga::slider label="طلبات التراخيص" :value="40" show-value />
 ```
+
+</div>
 
 > **فحص الوصول** · عدّل القيمة 40 بالأسهم واختبر الحدين بمفتاحي البداية والنهاية.
 
@@ -1297,6 +1409,8 @@ DgaSwitch::make('example')
 
 **Filament**
 
+<div dir="ltr">
+
 ```php
 use FilamentDga\Components\DgaSwitch;
 
@@ -1304,11 +1418,17 @@ DgaSwitch::make('example')
     ->dga(['label' => 'استلام الإشعارات']);
 ```
 
+</div>
+
 **Blade** · `wire:model`، `dga-change`
+
+<div dir="ltr">
 
 ```blade
 <x-dga::switch label="استلام الإشعارات" />
 ```
+
+</div>
 
 > **فحص الوصول** · بدّل استلام الإشعارات بالمسافة وتحقّق من التشغيل والإيقاف.
 
@@ -1370,6 +1490,8 @@ DgaTagInput::make('example')
 
 **Filament**
 
+<div dir="ltr">
+
 ```php
 use FilamentDga\Components\DgaTagInput;
 
@@ -1377,11 +1499,17 @@ DgaTagInput::make('example')
     ->dga(['label' => 'المدينة', 'value' => ['الرياض', 'جدة']]);
 ```
 
+</div>
+
 **Blade** · `wire:model`، `dga-change`
+
+<div dir="ltr">
 
 ```blade
 <x-dga::tag-input label="المدينة" :value="['الرياض', 'جدة']" />
 ```
+
+</div>
 
 > **فحص الوصول** · راجع الرياض وجدة وأضف مدينة ثم احذفها واختبر الرسالة والتركيز.
 
@@ -1450,6 +1578,8 @@ DgaTextInput::make('example')
 
 **Filament**
 
+<div dir="ltr">
+
 ```php
 use FilamentDga\Components\DgaTextInput;
 
@@ -1461,7 +1591,11 @@ DgaTextInput::make('example')
     ]);
 ```
 
+</div>
+
 **Blade** · `wire:model`
+
+<div dir="ltr">
 
 ```blade
 <x-dga::text-input
@@ -1470,6 +1604,8 @@ DgaTextInput::make('example')
     required
 />
 ```
+
+</div>
 
 > **فحص الوصول** · تحقق من اسم المستفيد والإلزام وتعليمات الهوية ثم راجع رسالة التحقق من الخادم.
 
@@ -1530,6 +1666,8 @@ DgaTextarea::make('example')
 
 **Filament**
 
+<div dir="ltr">
+
 ```php
 use FilamentDga\Components\DgaTextarea;
 
@@ -1537,11 +1675,17 @@ DgaTextarea::make('example')
     ->dga(['label' => 'وصف الطلب', 'required' => true]);
 ```
 
+</div>
+
 **Blade** · `wire:model`
+
+<div dir="ltr">
 
 ```blade
 <x-dga::textarea label="وصف الطلب" required />
 ```
+
+</div>
 
 > **فحص الوصول** · تحقق من أن وصف الطلب حقل إلزامي متعدد الأسطر يقبل فواصل الأسطر.
 
@@ -1603,6 +1747,8 @@ DgaButton::make('example')
 
 **Filament**
 
+<div dir="ltr">
+
 ```php
 use FilamentDga\Components\DgaButton;
 
@@ -1611,11 +1757,17 @@ DgaButton::make('example')
     ->action(fn () => $this->save());
 ```
 
+</div>
+
 **Blade** · `wire:click`
+
+<div dir="ltr">
 
 ```blade
 <x-dga::button label="إرسال الطلب" variant="primary" wire:click="save" />
 ```
+
+</div>
 
 > **فحص الوصول** · فعّل إرسال الطلب مرة واحدة وتحقق من منع الإرسال المتكرر أثناء التحميل.
 
@@ -1693,6 +1845,8 @@ DgaContentSwitcher::make('example')
 
 **Filament**
 
+<div dir="ltr">
+
 ```php
 use FilamentDga\Components\DgaContentSwitcher;
 
@@ -1708,7 +1862,11 @@ DgaContentSwitcher::make('example')
     ]);
 ```
 
+</div>
+
 **Blade** · `dga-change`
+
+<div dir="ltr">
 
 ```blade
 <x-dga::content-switcher
@@ -1721,6 +1879,8 @@ DgaContentSwitcher::make('example')
     default-value="riyadh"
 />
 ```
+
+</div>
 
 > **فحص الوصول** · غيّر المدينة من الرياض إلى جدة بالسهم الأيسر وتحقق من تحديد خيار واحد.
 
@@ -1782,6 +1942,8 @@ DgaFloatingButton::make('example')
 
 **Filament**
 
+<div dir="ltr">
+
 ```php
 use FilamentDga\Components\DgaFloatingButton;
 
@@ -1790,11 +1952,17 @@ DgaFloatingButton::make('example')
     ->action(fn () => $this->save());
 ```
 
+</div>
+
 **Blade** · `wire:click`
+
+<div dir="ltr">
 
 ```blade
 <x-dga::floating-button label="طلب جديد" wire:click="save" />
 ```
+
+</div>
 
 > **فحص الوصول** · انتقل إلى طلب جديد بلوحة المفاتيح وتأكد من عدم حجب موضع التركيز.
 
@@ -1855,6 +2023,8 @@ DgaLink::make('example')
 
 **Filament**
 
+<div dir="ltr">
+
 ```php
 use FilamentDga\Components\DgaLink;
 
@@ -1862,11 +2032,17 @@ DgaLink::make('example')
     ->dga(['href' => '#records', 'label' => 'طلبات التراخيص']);
 ```
 
+</div>
+
 **Blade** · `href`
+
+<div dir="ltr">
 
 ```blade
 <x-dga::link href="#records" label="طلبات التراخيص" />
 ```
+
+</div>
 
 > **فحص الوصول** · افتح طلبات التراخيص بمفتاح الإدخال واستخدم نصًا يوضح الوجهة.
 
@@ -1926,6 +2102,8 @@ DgaToggle::make('example')
 
 **Filament**
 
+<div dir="ltr">
+
 ```php
 use FilamentDga\Components\DgaToggle;
 
@@ -1933,11 +2111,17 @@ DgaToggle::make('example')
     ->dga(['label' => 'استلام الإشعارات']);
 ```
 
+</div>
+
 **Blade** · `dga-change`
+
+<div dir="ltr">
 
 ```blade
 <x-dga::toggle label="استلام الإشعارات" />
 ```
+
+</div>
 
 > **فحص الوصول** · اضغط استلام الإشعارات وتحقق من حالة الضغط الجديدة مع ثبات الاسم.
 
@@ -2027,6 +2211,8 @@ DgaAccordion::make('example')
 
 **Filament**
 
+<div dir="ltr">
+
 ```php
 use FilamentDga\Components\DgaAccordion;
 
@@ -2047,7 +2233,11 @@ DgaAccordion::make('example')
     ]);
 ```
 
+</div>
+
 **Blade** · `dga-change`
+
+<div dir="ltr">
 
 ```blade
 <x-dga::accordion
@@ -2065,6 +2255,8 @@ DgaAccordion::make('example')
     ]"
 />
 ```
+
+</div>
 
 > **فحص الوصول** · افتح طلبًا جديدًا بالمسافة وتنقّل بين العناوين بالأسهم وتحقق من حالة التوسيع.
 
@@ -2141,6 +2333,8 @@ DgaBreadcrumb::make('example')
 
 **Filament**
 
+<div dir="ltr">
+
 ```php
 use FilamentDga\Components\DgaBreadcrumb;
 
@@ -2157,7 +2351,11 @@ DgaBreadcrumb::make('example')
     ]);
 ```
 
+</div>
+
 **Blade** · `href`
+
+<div dir="ltr">
 
 ```blade
 <x-dga::breadcrumb
@@ -2171,6 +2369,8 @@ DgaBreadcrumb::make('example')
     ]"
 />
 ```
+
+</div>
 
 > **فحص الوصول** · اتبع رابط طلبات التراخيص وتحقّق من تمييز الصفحة الحالية طلب جديد.
 
@@ -2252,6 +2452,8 @@ DgaCarousel::make('example')
 
 **Filament**
 
+<div dir="ltr">
+
 ```php
 use FilamentDga\Components\DgaCarousel;
 
@@ -2266,7 +2468,11 @@ DgaCarousel::make('example')
     ]);
 ```
 
+</div>
+
 **Blade** · `dga-index-change`
+
+<div dir="ltr">
 
 ```blade
 <x-dga::carousel
@@ -2278,6 +2484,8 @@ DgaCarousel::make('example')
     controls="both"
 />
 ```
+
+</div>
 
 > **فحص الوصول** · انتقل من الشريحة الأولى إلى التالية وتحقق من تخطي الشرائح المخفية وإمكانية الإيقاف.
 
@@ -2344,6 +2552,8 @@ DgaCollapsible::make('example')
 
 **Filament**
 
+<div dir="ltr">
+
 ```php
 use FilamentDga\Components\DgaCollapsible;
 
@@ -2355,7 +2565,11 @@ DgaCollapsible::make('example')
     ]);
 ```
 
+</div>
+
 **Blade** · `dga-open-change`
+
+<div dir="ltr">
 
 ```blade
 <x-dga::collapsible
@@ -2365,6 +2579,8 @@ DgaCollapsible::make('example')
     تجديد رخصة مزاولة الأنشطة التجارية للمنشآت الصغيرة والمتوسطة
 </x-dga::collapsible>
 ```
+
+</div>
 
 > **فحص الوصول** · افتح مراجعة الطلب ثم اطوها وتحقق من تخطي المحتوى المخفي.
 
@@ -2424,6 +2640,8 @@ DgaPagination::make('example')
 
 **Filament**
 
+<div dir="ltr">
+
 ```php
 use FilamentDga\Components\DgaPagination;
 
@@ -2431,11 +2649,17 @@ DgaPagination::make('example')
     ->dga(['page' => 3, 'totalPages' => 8]);
 ```
 
+</div>
+
 **Blade** · `page` و`href`
+
+<div dir="ltr">
 
 ```blade
 <x-dga::pagination :page="3" :total-pages="8" />
 ```
+
+</div>
 
 > **فحص الوصول** · حدّد الصفحة الثالثة واستخدم السابق والتالي ثم تأكد من تمييز الصفحة الجديدة.
 
@@ -2501,6 +2725,8 @@ DgaProgressIndicator::make('example')
 
 **Filament**
 
+<div dir="ltr">
+
 ```php
 use FilamentDga\Components\DgaProgressIndicator;
 
@@ -2511,7 +2737,11 @@ DgaProgressIndicator::make('example')
     ]);
 ```
 
+</div>
+
 **Blade** · يبدأ `current` من واحد
+
+<div dir="ltr">
 
 ```blade
 <x-dga::progress-indicator
@@ -2519,6 +2749,8 @@ DgaProgressIndicator::make('example')
     :current="2"
 />
 ```
+
+</div>
 
 > **فحص الوصول** · راجع الخطوات الثلاث وميّز المكتملة والحالية والقادمة دون الاعتماد على اللون.
 
@@ -2592,6 +2824,8 @@ DgaScrollArea::make('example')
 
 **Filament**
 
+<div dir="ltr">
+
 ```php
 use FilamentDga\Components\DgaScrollArea;
 
@@ -2605,7 +2839,11 @@ DgaScrollArea::make('example')
     ]);
 ```
 
+</div>
+
 **Blade** · محتوى منطقة التمرير
+
+<div dir="ltr">
 
 ```blade
 <x-dga::scroll-area
@@ -2617,6 +2855,8 @@ DgaScrollArea::make('example')
     ) }}
 </x-dga::scroll-area>
 ```
+
+</div>
 
 > **فحص الوصول** · ركّز على منطقة طلبات التراخيص ومررها بلوحة المفاتيح ثم اخرج منها بمفتاح الجدولة.
 
@@ -2704,6 +2944,8 @@ DgaTabs::make('example')
 
 **Filament**
 
+<div dir="ltr">
+
 ```php
 use FilamentDga\Components\DgaTabs;
 
@@ -2724,7 +2966,11 @@ DgaTabs::make('example')
     ]);
 ```
 
+</div>
+
 **Blade** · `dga-change`
+
+<div dir="ltr">
 
 ```blade
 <x-dga::tabs
@@ -2742,6 +2988,8 @@ DgaTabs::make('example')
     ]"
 />
 ```
+
+</div>
 
 > **فحص الوصول** · ابدأ بطلب جديد وانتقل إلى مراجعة الطلب بالأسهم وتحقق من اللوحة المرتبطة.
 
@@ -2823,6 +3071,8 @@ DgaCommand::make('example')
 
 **Filament**
 
+<div dir="ltr">
+
 ```php
 use FilamentDga\Components\DgaCommand;
 
@@ -2840,7 +3090,11 @@ DgaCommand::make('example')
     ]);
 ```
 
+</div>
+
 **Blade** · `dga-value-change`، `dga-select`
+
+<div dir="ltr">
 
 ```blade
 <x-dga::command
@@ -2855,6 +3109,8 @@ DgaCommand::make('example')
     trigger="مراجعة الطلب"
 />
 ```
+
+</div>
 
 > **فحص الوصول** · اكتب في بحث وتنقل بالأسهم ثم أكد الاختيار بمفتاح الإدخال.
 
@@ -2924,6 +3180,8 @@ DgaDrawer::make('example')
 
 **Filament**
 
+<div dir="ltr">
+
 ```php
 use FilamentDga\Components\DgaDrawer;
 
@@ -2935,7 +3193,11 @@ DgaDrawer::make('example')
     ]);
 ```
 
+</div>
+
 **Blade** · `dga-open-change`
+
+<div dir="ltr">
 
 ```blade
 <x-dga::drawer
@@ -2945,6 +3207,8 @@ DgaDrawer::make('example')
     تجديد رخصة مزاولة الأنشطة التجارية للمنشآت الصغيرة والمتوسطة
 </x-dga::drawer>
 ```
+
+</div>
 
 > **فحص الوصول** · افتح مراجعة الطلب وتحقق من عنوان اللوحة واحتواء التركيز ثم عودته عند الإغلاق.
 
@@ -3029,6 +3293,8 @@ DgaDropdownMenu::make('example')
 
 **Filament**
 
+<div dir="ltr">
+
 ```php
 use FilamentDga\Components\DgaDropdownMenu;
 
@@ -3046,7 +3312,11 @@ DgaDropdownMenu::make('example')
     ]);
 ```
 
+</div>
+
 **Blade** · `dga-select`، `dga-open-change`
+
+<div dir="ltr">
 
 ```blade
 <x-dga::dropdown-menu
@@ -3061,6 +3331,8 @@ DgaDropdownMenu::make('example')
     trigger="مراجعة الطلب"
 />
 ```
+
+</div>
 
 > **فحص الوصول** · افتح مراجعة الطلب وادخل القائمة الفرعية بالأسهم وعُد إلى الأصل بمفتاح الهروب.
 
@@ -3132,6 +3404,8 @@ DgaFiltration::make('example')
 
 **Filament**
 
+<div dir="ltr">
+
 ```php
 use FilamentDga\Components\DgaFiltration;
 
@@ -3143,7 +3417,11 @@ DgaFiltration::make('example')
     ]);
 ```
 
+</div>
+
 **Blade** · `dga-apply`، `dga-clear`
+
+<div dir="ltr">
 
 ```blade
 <x-dga::filtration
@@ -3152,6 +3430,8 @@ DgaFiltration::make('example')
     searchable
 />
 ```
+
+</div>
 
 > **فحص الوصول** · افتح تصفية وحدد حالة ثم طبّق التصفية وراجع عودة التركيز واختبر المسح.
 
@@ -3256,6 +3536,8 @@ DgaMenubar::make('example')
 
 **Filament**
 
+<div dir="ltr">
+
 ```php
 use FilamentDga\Components\DgaMenubar;
 
@@ -3283,7 +3565,11 @@ DgaMenubar::make('example')
     ]);
 ```
 
+</div>
+
 **Blade** · `dga-change`، `dga-select`
+
+<div dir="ltr">
 
 ```blade
 <x-dga::menubar
@@ -3305,6 +3591,8 @@ DgaMenubar::make('example')
     ]"
 />
 ```
+
+</div>
 
 > **فحص الوصول** · انتقل بين طلبات التراخيص وطلب جديد بالأسهم وراجع إغلاق القائمة الفرعية.
 
@@ -3373,6 +3661,8 @@ DgaModal::make('example')
 
 **Filament**
 
+<div dir="ltr">
+
 ```php
 use FilamentDga\Components\DgaModal;
 
@@ -3384,7 +3674,11 @@ DgaModal::make('example')
     ]);
 ```
 
+</div>
+
 **Blade** · `dga-open-change`
+
+<div dir="ltr">
 
 ```blade
 <x-dga::modal
@@ -3394,6 +3688,8 @@ DgaModal::make('example')
     تجديد رخصة مزاولة الأنشطة التجارية للمنشآت الصغيرة والمتوسطة
 </x-dga::modal>
 ```
+
+</div>
 
 > **فحص الوصول** · افتح مراجعة الطلب وراجع عنوان الحوار ثم أغلقه وتحقّق من عودة التركيز.
 
@@ -3466,6 +3762,8 @@ DgaPopover::make('example')
 
 **Filament**
 
+<div dir="ltr">
+
 ```php
 use FilamentDga\Components\DgaPopover;
 
@@ -3477,7 +3775,11 @@ DgaPopover::make('example')
     ]);
 ```
 
+</div>
+
 **Blade** · `dga-open-change`
+
+<div dir="ltr">
 
 ```blade
 <x-dga::popover
@@ -3487,6 +3789,8 @@ DgaPopover::make('example')
     تجديد رخصة مزاولة الأنشطة التجارية للمنشآت الصغيرة والمتوسطة
 </x-dga::popover>
 ```
+
+</div>
 
 > **فحص الوصول** · افتح مراجعة الطلب وتأكد من إغلاق اللوحة وعودة التركيز إلى الزر.
 
@@ -3566,6 +3870,8 @@ DgaSlideoutMenu::make('example')
 
 **Filament**
 
+<div dir="ltr">
+
 ```php
 use FilamentDga\Components\DgaSlideoutMenu;
 
@@ -3582,7 +3888,11 @@ DgaSlideoutMenu::make('example')
     ]);
 ```
 
+</div>
+
 **Blade** · `dga-open-change`
+
+<div dir="ltr">
 
 ```blade
 <x-dga::slideout-menu
@@ -3596,6 +3906,8 @@ DgaSlideoutMenu::make('example')
     ]"
 />
 ```
+
+</div>
 
 > **فحص الوصول** · افتح القائمة وراجع الروابط ثم تحقق من الإغلاق وعودة التركيز.
 
@@ -3654,6 +3966,8 @@ DgaEmptyState::make('example')
 
 **Filament**
 
+<div dir="ltr">
+
 ```php
 use FilamentDga\Components\DgaEmptyState;
 
@@ -3661,11 +3975,17 @@ DgaEmptyState::make('example')
     ->dga(['title' => 'لا توجد طلبات', 'description' => 'طلب جديد']);
 ```
 
+</div>
+
 **Blade** · العنوان والوصف
+
+<div dir="ltr">
 
 ```blade
 <x-dga::empty-state title="لا توجد طلبات" description="طلب جديد" />
 ```
+
+</div>
 
 > **فحص الوصول** · اقرأ لا توجد طلبات ثم الخطوة التالية وأبق الرسالة ظاهرة.
 
@@ -3735,6 +4055,8 @@ DgaInlineAlert::make('example')
 
 **Filament**
 
+<div dir="ltr">
+
 ```php
 use FilamentDga\Components\DgaInlineAlert;
 
@@ -3746,7 +4068,11 @@ DgaInlineAlert::make('example')
     ]);
 ```
 
+</div>
+
 **Blade** · `live`، واختياريًا `dga-dismiss`
+
+<div dir="ltr">
 
 ```blade
 <x-dga::inline-alert
@@ -3756,6 +4082,8 @@ DgaInlineAlert::make('example')
     تجديد رخصة مزاولة الأنشطة التجارية للمنشآت الصغيرة والمتوسطة
 </x-dga::inline-alert>
 ```
+
+</div>
 
 > **فحص الوصول** · اقرأ حُفظ الطلب بنجاح ووصفه واضبط الإعلان عند ظهور رسالة بعد إجراء.
 
@@ -3824,6 +4152,8 @@ DgaNotification::make('example')
 
 **Filament**
 
+<div dir="ltr">
+
 ```php
 use FilamentDga\Components\DgaNotification;
 
@@ -3835,7 +4165,11 @@ DgaNotification::make('example')
     ]);
 ```
 
+</div>
+
 **Blade** · `live`، واختياريًا `dga-dismiss`
+
+<div dir="ltr">
 
 ```blade
 <x-dga::notification
@@ -3845,6 +4179,8 @@ DgaNotification::make('example')
     تجديد رخصة مزاولة الأنشطة التجارية للمنشآت الصغيرة والمتوسطة
 </x-dga::notification>
 ```
+
+</div>
 
 > **فحص الوصول** · اقرأ حُفظ الطلب بنجاح مع الرسالة واستخدم الإعلان الفوري للأحداث العاجلة فقط.
 
@@ -3917,6 +4253,8 @@ DgaNotificationToast::make()
 
 **Filament**
 
+<div dir="ltr">
+
 ```php
 use FilamentDga\Components\DgaNotificationToast;
 
@@ -3929,7 +4267,11 @@ DgaNotificationToast::make()
     ->send();
 ```
 
+</div>
+
 **Blade** · `send()` أو `dispatchTo()`
+
+<div dir="ltr">
 
 ```blade
 <x-dga::notification-toast
@@ -3939,6 +4281,8 @@ DgaNotificationToast::make()
     تجديد رخصة مزاولة الأنشطة التجارية للمنشآت الصغيرة والمتوسطة
 </x-dga::notification-toast>
 ```
+
+</div>
 
 > **فحص الوصول** · راجع رسالة الحفظ وزر الإغلاق واختبر المؤقت عند انتقال التركيز إلى الإشعار.
 
@@ -4001,6 +4345,8 @@ DgaProgress::make('example')
 
 **Filament**
 
+<div dir="ltr">
+
 ```php
 use FilamentDga\Components\DgaProgress;
 
@@ -4008,11 +4354,17 @@ DgaProgress::make('example')
     ->dga(['label' => 'طلبات التراخيص', 'value' => 65]);
 ```
 
+</div>
+
 **Blade** · `value`، `max`
+
+<div dir="ltr">
 
 ```blade
 <x-dga::progress label="طلبات التراخيص" :value="65" />
 ```
+
+</div>
 
 > **فحص الوصول** · راجع تقدم طلبات التراخيص بقيمة 65 من 100 واترك القيمة فارغة عند جهل النسبة.
 
@@ -4071,6 +4423,8 @@ DgaSkeleton::make('example')
 
 **Filament**
 
+<div dir="ltr">
+
 ```php
 use FilamentDga\Components\DgaSkeleton;
 
@@ -4078,11 +4432,17 @@ DgaSkeleton::make('example')
     ->dga(['shape' => 'text', 'width' => '75%']);
 ```
 
+</div>
+
 **Blade** · عرض شرطي
+
+<div dir="ltr">
 
 ```blade
 <x-dga::skeleton shape="text" width="75%" />
 ```
+
+</div>
 
 > **فحص الوصول** · يتجاهل القارئ الهيكل الزخرفي. أضف حالة تحميل في المنطقة المحيطة عند الحاجة.
 
@@ -4139,6 +4499,8 @@ DgaSpinner::make('example')
 
 **Filament**
 
+<div dir="ltr">
+
 ```php
 use FilamentDga\Components\DgaSpinner;
 
@@ -4146,11 +4508,17 @@ DgaSpinner::make('example')
     ->dga(['label' => 'قيد المراجعة', 'size' => 'md']);
 ```
 
+</div>
+
 **Blade** · `label`
+
+<div dir="ltr">
 
 ```blade
 <x-dga::spinner label="قيد المراجعة" size="md" />
 ```
+
+</div>
 
 > **فحص الوصول** · تحقق من حالة قيد المراجعة مرة واحدة وأخفِ المؤشر المكرر داخل زر مسمى.
 
@@ -4222,6 +4590,8 @@ DgaTooltip::make('example')
 
 **Filament**
 
+<div dir="ltr">
+
 ```php
 use FilamentDga\Components\DgaTooltip;
 
@@ -4233,7 +4603,11 @@ DgaTooltip::make('example')
     ]);
 ```
 
+</div>
+
 **Blade** · زر الفتح والمحتوى الداخلي
+
+<div dir="ltr">
 
 ```blade
 <x-dga::tooltip
@@ -4243,6 +4617,8 @@ DgaTooltip::make('example')
     تجديد رخصة مزاولة الأنشطة التجارية للمنشآت الصغيرة والمتوسطة
 </x-dga::tooltip>
 ```
+
+</div>
 
 > **فحص الوصول** · ركّز على مراجعة الطلب وتحقق من وصف التلميح وأغلقه بمفتاح الهروب. أبقِ المعلومات الأساسية ظاهرة.
 
@@ -4306,6 +4682,8 @@ DgaAspectRatio::make('example')
 
 **Filament**
 
+<div dir="ltr">
+
 ```php
 use FilamentDga\Components\DgaAspectRatio;
 
@@ -4316,7 +4694,11 @@ DgaAspectRatio::make('example')
     ]);
 ```
 
+</div>
+
 **Blade** · المحتوى الداخلي
+
+<div dir="ltr">
 
 ```blade
 <x-dga::aspect-ratio
@@ -4325,6 +4707,8 @@ DgaAspectRatio::make('example')
     تجديد رخصة مزاولة الأنشطة التجارية للمنشآت الصغيرة والمتوسطة
 </x-dga::aspect-ratio>
 ```
+
+</div>
 
 > **فحص الوصول** · تحقّق من ترتيب وصف الخدمة عند تغيير العرض وأضف بديلًا للوسائط.
 
@@ -4389,6 +4773,8 @@ DgaAvatar::make('example')
 
 **Filament**
 
+<div dir="ltr">
+
 ```php
 use FilamentDga\Components\DgaAvatar;
 
@@ -4400,11 +4786,17 @@ DgaAvatar::make('example')
     ]);
 ```
 
+</div>
+
 **Blade** · الصورة والبديل
+
+<div dir="ltr">
 
 ```blade
 <x-dga::avatar fallback="س م" status="online" status-label="متصل" />
 ```
+
+</div>
 
 > **فحص الوصول** · تحقّق من الحرفين س م وحالة متصل وأضف وصفًا للصورة ذات المعنى.
 
@@ -4473,6 +4865,8 @@ DgaCard::make('example')
 
 **Filament**
 
+<div dir="ltr">
+
 ```php
 use FilamentDga\Components\DgaCard;
 
@@ -4483,7 +4877,11 @@ DgaCard::make('example')
     ]);
 ```
 
+</div>
+
 **Blade** · العنوان والمحتوى الداخلي
+
+<div dir="ltr">
 
 ```blade
 <x-dga::card
@@ -4492,6 +4890,8 @@ DgaCard::make('example')
     تجديد رخصة مزاولة الأنشطة التجارية للمنشآت الصغيرة والمتوسطة
 </x-dga::card>
 ```
+
+</div>
 
 > **فحص الوصول** · اقرأ عنوان طلبات التراخيص قبل المحتوى وأبقِ الإجراءات قابلة للتركيز.
 
@@ -4555,6 +4955,8 @@ DgaCodeSnippet::make('example')
 
 **Filament**
 
+<div dir="ltr">
+
 ```php
 use FilamentDga\Components\DgaCodeSnippet;
 
@@ -4564,13 +4966,19 @@ DgaCodeSnippet::make('example')
     ]);
 ```
 
+</div>
+
 **Blade** · `dga-copy`
+
+<div dir="ltr">
 
 ```blade
 <x-dga::code-snippet
     :code="'DgaButton::make(\'submit\')->label(\'إرسال الطلب\');'"
 />
 ```
+
+</div>
 
 > **فحص الوصول** · اقرأ الشيفرة بترتيبها وفعّل نسخ الشيفرة وتحقق من النتيجة.
 
@@ -4636,6 +5044,8 @@ DgaDescriptionList::make('example')
 
 **Filament**
 
+<div dir="ltr">
+
 ```php
 use FilamentDga\Components\DgaDescriptionList;
 
@@ -4645,13 +5055,19 @@ DgaDescriptionList::make('example')
     ]);
 ```
 
+</div>
+
 **Blade** · `items`
+
+<div dir="ltr">
 
 ```blade
 <x-dga::description-list
     :items="['طلبات التراخيص' => 'DGA-2048', 'المدينة' => 'الرياض']"
 />
 ```
+
+</div>
 
 > **فحص الوصول** · اقرأ كل مصطلح مع قيمته مثل المدينة والرياض.
 
@@ -4710,6 +5126,8 @@ DgaDigitalStamp::make('example')
 
 **Filament**
 
+<div dir="ltr">
+
 ```php
 use FilamentDga\Components\DgaDigitalStamp;
 
@@ -4717,11 +5135,17 @@ DgaDigitalStamp::make('example')
     ->dga(['statement' => 'بيئة تجريبية للخدمات الرقمية']);
 ```
 
+</div>
+
 **Blade** · `dga-open-change`
+
+<div dir="ltr">
 
 ```blade
 <x-dga::digital-stamp statement="بيئة تجريبية للخدمات الرقمية" />
 ```
+
+</div>
 
 > **فحص الوصول** · وسّع إرشادات التحقق من الموقع واحرص على استخدام بيانات تسجيل صحيحة عند النشر.
 
@@ -4783,6 +5207,8 @@ DgaDivider::make('example')
 
 **Filament**
 
+<div dir="ltr">
+
 ```php
 use FilamentDga\Components\DgaDivider;
 
@@ -4790,11 +5216,17 @@ DgaDivider::make('example')
     ->dga(['slot' => 'طلبات التراخيص']);
 ```
 
+</div>
+
 **Blade** · التسمية أو المحتوى الداخلي
+
+<div dir="ltr">
 
 ```blade
 <x-dga::divider>طلبات التراخيص</x-dga::divider>
 ```
+
+</div>
 
 > **فحص الوصول** · تحقّق من اسم الفاصل طلبات التراخيص وتجاهل الخطوط الزخرفية.
 
@@ -4855,6 +5287,8 @@ DgaList::make('example')
 
 **Filament**
 
+<div dir="ltr">
+
 ```php
 use FilamentDga\Components\DgaList;
 
@@ -4862,11 +5296,17 @@ DgaList::make('example')
     ->dga(['items' => ['طلب جديد', 'قيد المراجعة', 'معتمد']]);
 ```
 
+</div>
+
 **Blade** · `items`
+
+<div dir="ltr">
 
 ```blade
 <x-dga::list :items="['طلب جديد', 'قيد المراجعة', 'معتمد']" />
 ```
+
+</div>
 
 > **فحص الوصول** · تنقل بين حالات الطلب الثلاث وتحقّق من حدود كل عنصر.
 
@@ -4936,6 +5376,8 @@ DgaMetric::make('example')
 
 **Filament**
 
+<div dir="ltr">
+
 ```php
 use FilamentDga\Components\DgaMetric;
 
@@ -4948,11 +5390,17 @@ DgaMetric::make('example')
     ]);
 ```
 
+</div>
+
 **Blade** · `value`، `trend`، `data`
+
+<div dir="ltr">
 
 ```blade
 <x-dga::metric label="طلبات التراخيص" value="1,280" change="12%" trend="up" />
 ```
+
+</div>
 
 > **فحص الوصول** · اقرأ القيمة 1,280 وارتفاع 12% وتأكد من وضوح الاتجاه دون السهم.
 
@@ -5018,6 +5466,8 @@ DgaQuote::make('example')
 
 **Filament**
 
+<div dir="ltr">
+
 ```php
 use FilamentDga\Components\DgaQuote;
 
@@ -5028,7 +5478,11 @@ DgaQuote::make('example')
     ]);
 ```
 
+</div>
+
 **Blade** · المحتوى الداخلي و`author`
+
+<div dir="ltr">
 
 ```blade
 <x-dga::quote
@@ -5037,6 +5491,8 @@ DgaQuote::make('example')
     تجديد رخصة مزاولة الأنشطة التجارية للمنشآت الصغيرة والمتوسطة
 </x-dga::quote>
 ```
+
+</div>
 
 > **فحص الوصول** · اقرأ الاقتباس قبل اسم صاحبه وأضف المصدر عند توفره.
 
@@ -5097,6 +5553,8 @@ DgaSaudiRiyal::make('example')
 
 **Filament**
 
+<div dir="ltr">
+
 ```php
 use FilamentDga\Components\DgaSaudiRiyal;
 
@@ -5104,11 +5562,17 @@ DgaSaudiRiyal::make('example')
     ->dga(['value' => 1250.5, 'decimals' => 2]);
 ```
 
+</div>
+
 **Blade** · `value` و`decimals`
+
+<div dir="ltr">
 
 ```blade
 <x-dga::saudi-riyal :value="1250.5" :decimals="2" />
 ```
+
+</div>
 
 > **فحص الوصول** · راجع نطق المبلغ 1,250.50 مع اسم الريال السعودي والكسور في الاتجاهين.
 
@@ -5168,6 +5632,8 @@ DgaStatusTag::make('example')
 
 **Filament**
 
+<div dir="ltr">
+
 ```php
 use FilamentDga\Components\DgaStatusTag;
 
@@ -5175,11 +5641,17 @@ DgaStatusTag::make('example')
     ->dga(['tone' => 'success', 'slot' => 'معتمد']);
 ```
 
+</div>
+
 **Blade** · اللون والمحتوى الداخلي
+
+<div dir="ltr">
 
 ```blade
 <x-dga::status-tag tone="success">معتمد</x-dga::status-tag>
 ```
+
+</div>
 
 > **فحص الوصول** · تأكد من ظهور معتمد نصيًا دون الاعتماد على اللون الأخضر.
 
@@ -5263,6 +5735,8 @@ DgaStructuredList::make('example')
 
 **Filament**
 
+<div dir="ltr">
+
 ```php
 use FilamentDga\Components\DgaStructuredList;
 
@@ -5282,7 +5756,11 @@ DgaStructuredList::make('example')
     ]);
 ```
 
+</div>
+
 **Blade** · `rows` و`columns`
+
+<div dir="ltr">
 
 ```blade
 <x-dga::structured-list
@@ -5299,6 +5777,8 @@ DgaStructuredList::make('example')
     selectable
 />
 ```
+
+</div>
 
 > **فحص الوصول** · راجع عنوان جدول طلبات التراخيص وربط قيم الصفوف بالأعمدة.
 
@@ -5383,6 +5863,8 @@ DgaTable::make('example')
 
 **Filament**
 
+<div dir="ltr">
+
 ```php
 use FilamentDga\Components\DgaTable;
 
@@ -5402,7 +5884,11 @@ DgaTable::make('example')
     ]);
 ```
 
+</div>
+
 **Blade** · `dga-sort`، `dga-select`
+
+<div dir="ltr">
 
 ```blade
 <x-dga::table
@@ -5419,6 +5905,8 @@ DgaTable::make('example')
     selectable
 />
 ```
+
+</div>
 
 > **فحص الوصول** · تنقّل عبر أعمدة طلبات التراخيص واختبر اتجاه الفرز والتحديد بلوحة المفاتيح.
 
@@ -5480,6 +5968,8 @@ DgaTag::make('example')
 
 **Filament**
 
+<div dir="ltr">
+
 ```php
 use FilamentDga\Components\DgaTag;
 
@@ -5487,11 +5977,17 @@ DgaTag::make('example')
     ->dga(['label' => 'قيد المراجعة']);
 ```
 
+</div>
+
 **Blade** · حدث اختياري `dga-dismiss`
+
+<div dir="ltr">
 
 ```blade
 <x-dga::tag label="قيد المراجعة" />
 ```
+
+</div>
 
 > **فحص الوصول** · اقرأ قيد المراجعة وخصّص اسم زر الإزالة عندما يكون الوسم قابلًا للحذف.
 
@@ -5576,6 +6072,8 @@ DgaTimeline::make('example')
 
 **Filament**
 
+<div dir="ltr">
+
 ```php
 use FilamentDga\Components\DgaTimeline;
 
@@ -5596,7 +6094,11 @@ DgaTimeline::make('example')
     ]);
 ```
 
+</div>
+
 **Blade** · `items`، واختياريًا `statusLabel`
+
+<div dir="ltr">
 
 ```blade
 <x-dga::timeline
@@ -5606,6 +6108,8 @@ DgaTimeline::make('example')
     ]"
 />
 ```
+
+</div>
 
 > **فحص الوصول** · اقرأ كل وقت مع الحدث وحالته بما في ذلك النجاح في 09:15.
 
@@ -5684,6 +6188,8 @@ DgaCharts::make('example')
 
 **Filament**
 
+<div dir="ltr">
+
 ```php
 use FilamentDga\Components\DgaCharts;
 
@@ -5698,7 +6204,11 @@ DgaCharts::make('example')
     ]);
 ```
 
+</div>
+
 **Blade** · `data` أو `series`
+
+<div dir="ltr">
 
 ```blade
 <x-dga::charts
@@ -5710,6 +6220,8 @@ DgaCharts::make('example')
     ]"
 />
 ```
+
+</div>
 
 > **فحص الوصول** · راجع جدول طلبات التراخيص وقارن القيم 12 و8 و18 بالرسم.
 
@@ -5798,6 +6310,8 @@ DgaFooter::make('example')
 
 **Filament**
 
+<div dir="ltr">
+
 ```php
 use FilamentDga\Components\DgaFooter;
 
@@ -5820,7 +6334,11 @@ DgaFooter::make('example')
     ]);
 ```
 
+</div>
+
 **Blade** · روابط مجمّعة
+
+<div dir="ltr">
 
 ```blade
 <x-dga::footer
@@ -5840,6 +6358,8 @@ DgaFooter::make('example')
     caption="تجديد رخصة مزاولة الأنشطة التجارية للمنشآت الصغيرة والمتوسطة"
 />
 ```
+
+</div>
 
 > **فحص الوصول** · انتقل إلى روابط التذييل وراجع روابط مجموعة طلبات التراخيص.
 
@@ -5920,6 +6440,8 @@ DgaHeader::make('example')
 
 **Filament**
 
+<div dir="ltr">
+
 ```php
 use FilamentDga\Components\DgaHeader;
 
@@ -5937,7 +6459,11 @@ DgaHeader::make('example')
     ]);
 ```
 
+</div>
+
 **Blade** · الروابط وقائمة الجوال
+
+<div dir="ltr">
 
 ```blade
 <x-dga::header
@@ -5952,6 +6478,8 @@ DgaHeader::make('example')
     title="طلبات التراخيص"
 />
 ```
+
+</div>
 
 > **فحص الوصول** · حدّد التنقل الرئيسي والصفحة الحالية ثم اختبر القائمة المدمجة في العرض الضيق.
 
@@ -6010,6 +6538,8 @@ DgaLogoPlaceholder::make('example')
 
 **Filament**
 
+<div dir="ltr">
+
 ```php
 use FilamentDga\Components\DgaLogoPlaceholder;
 
@@ -6017,11 +6547,17 @@ DgaLogoPlaceholder::make('example')
     ->dga(['label' => 'طلبات التراخيص']);
 ```
 
+</div>
+
 **Blade** · `label`
+
+<div dir="ltr">
 
 ```blade
 <x-dga::logo-placeholder label="طلبات التراخيص" />
 ```
+
+</div>
 
 > **فحص الوصول** · تحقق من اسم الهوية المؤقتة واستبدلها بشعار مصرح به ووصف مناسب.
 
@@ -6100,6 +6636,8 @@ DgaSecondNavHeader::make('example')
 
 **Filament**
 
+<div dir="ltr">
+
 ```php
 use FilamentDga\Components\DgaSecondNavHeader;
 
@@ -6116,7 +6654,11 @@ DgaSecondNavHeader::make('example')
     ]);
 ```
 
+</div>
+
 **Blade** · `items`
+
+<div dir="ltr">
 
 ```blade
 <x-dga::second-nav-header
@@ -6130,6 +6672,8 @@ DgaSecondNavHeader::make('example')
     ]"
 />
 ```
+
+</div>
 
 > **فحص الوصول** · ميّز شريط التنقل الثانوي عن الرئيسي وراجع الروابط.
 
@@ -6214,6 +6758,8 @@ DgaSidebar::make('example')
 
 **Filament**
 
+<div dir="ltr">
+
 ```php
 use FilamentDga\Components\DgaSidebar;
 
@@ -6231,7 +6777,11 @@ DgaSidebar::make('example')
     ]);
 ```
 
+</div>
+
 **Blade** · `items` و`open`
+
+<div dir="ltr">
 
 ```blade
 <x-dga::sidebar
@@ -6246,6 +6796,8 @@ DgaSidebar::make('example')
     title="طلبات التراخيص"
 />
 ```
+
+</div>
 
 > **فحص الوصول** · حدّد قائمة طلبات التراخيص وتحقق من الوجهة الحالية في العرض المدمج.
 
@@ -6312,6 +6864,8 @@ DgaProvider::make('example')
 
 **Filament**
 
+<div dir="ltr">
+
 ```php
 use FilamentDga\Components\DgaProvider;
 
@@ -6323,7 +6877,11 @@ DgaProvider::make('example')
     ]);
 ```
 
+</div>
+
 **Blade** · `locale`، `dir`، `mode`
+
+<div dir="ltr">
 
 ```blade
 <x-dga::dga-provider
@@ -6333,6 +6891,8 @@ DgaProvider::make('example')
     تجديد رخصة مزاولة الأنشطة التجارية للمنشآت الصغيرة والمتوسطة
 </x-dga::dga-provider>
 ```
+
+</div>
 
 > **فحص الوصول** · تأكد من وراثة وصف الخدمة للغة والاتجاه والوضع المحدد.
 

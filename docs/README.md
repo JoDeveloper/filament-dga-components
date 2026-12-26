@@ -50,4 +50,4 @@ For a single language, use the [English edition](components.en.md) or [النس�
 
 </details>
 
-[Run the tests](../CONTRIBUTING.md) · [Security](../SECURITY.md) · [Changelog](../CHANGELOG.md) · [Release checklist](release.md) · [Licenses](installation.md#licenses)
+[Update the package](installation.md#updates) · [Run the tests](../CONTRIBUTING.md) · [Security](../SECURITY.md) · [Changelog](../CHANGELOG.md) · [Release checklist](release.md) · [Licenses](installation.md#licenses)

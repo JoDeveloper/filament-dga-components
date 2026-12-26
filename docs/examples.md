@@ -1,6 +1,6 @@
 # Working examples
 
-[Documentation](README.md) / [Component guide](components.md) / [العربية](README.ar.md#examples)
+[Documentation](README.md) / [Component guide](components.md) / [العربية](examples.ar.md)
 
 [Filament form](#form) · [Reactive preview](#reactive-preview) · [Blade](#blade) · [Livewire](#livewire) · [Actions](#confirm-an-action) · [All components](#catalog)
 

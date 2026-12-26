@@ -1,6 +1,8 @@
+<div dir="rtl" lang="ar">
+
 # دليل المكوّنات
 
-[التوثيق](README.ar.md) · [التثبيت](../README.ar.md) · [English](components.md)
+[التوثيق](README.ar.md) · [التثبيت](installation.ar.md) · [الأمثلة](examples.ar.md) · [English](components.md)
 
 اختر مكوّنًا للاطّلاع على مثالَي Filament وBlade. افتح «الطرق والقيم الافتراضية» لمعرفة الإعدادات المتاحة.
 
@@ -125,6 +127,8 @@
 
 **Filament**
 
+<div dir="ltr">
+
 ```php
 use FilamentDga\Components\DgaCheckbox;
 
@@ -132,11 +136,17 @@ DgaCheckbox::make('example')
     ->dga(['label' => 'استلام الإشعارات']);
 ```
 
+</div>
+
 **Blade** · `wire:model`، `dga-change`
+
+<div dir="ltr">
 
 ```blade
 <x-dga::checkbox label="استلام الإشعارات" />
 ```
+
+</div>
 
 > **فحص الوصول** · بدّل استلام الإشعارات بالمسافة واختبر التحديد الجزئي والكامل.
 
@@ -160,7 +170,7 @@ DgaCheckbox::make('example')
 
 </details>
 
-[الفهرس](#index) · [خصائص المصدر](component-inventory.md#checkbox) · [المثال](components.ar.md#checkbox) · [English](components.en.md#checkbox)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.ar.md#checkbox) · [المثال](components.ar.md#checkbox) · [English](components.en.md#checkbox)
 
 <a id="chip"></a>
 
@@ -170,6 +180,8 @@ DgaCheckbox::make('example')
 
 **Filament**
 
+<div dir="ltr">
+
 ```php
 use FilamentDga\Components\DgaChip;
 
@@ -177,11 +189,17 @@ DgaChip::make('example')
     ->dga(['label' => 'قيد المراجعة']);
 ```
 
+</div>
+
 **Blade** · `dga-change`
+
+<div dir="ltr">
 
 ```blade
 <x-dga::chip label="قيد المراجعة" />
 ```
+
+</div>
 
 > **فحص الوصول** · اضغط قيد المراجعة وتأكد من تبدّل حالة الضغط وثبات الاسم.
 
@@ -206,7 +224,7 @@ DgaChip::make('example')
 
 </details>
 
-[الفهرس](#index) · [خصائص المصدر](component-inventory.md#chip) · [المثال](components.ar.md#chip) · [English](components.en.md#chip)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.ar.md#chip) · [المثال](components.ar.md#chip) · [English](components.en.md#chip)
 
 <a id="date-picker"></a>
 
@@ -216,6 +234,8 @@ DgaChip::make('example')
 
 **Filament**
 
+<div dir="ltr">
+
 ```php
 use FilamentDga\Components\DgaDatePicker;
 
@@ -223,11 +243,17 @@ DgaDatePicker::make('example')
     ->dga(['label' => 'تاريخ التقديم', 'value' => '2026-12-20']);
 ```
 
+</div>
+
 **Blade** · `dga-change`، `dga-calendar-change`
+
+<div dir="ltr">
 
 ```blade
 <x-dga::date-picker label="تاريخ التقديم" value="2026-12-20" />
 ```
+
+</div>
 
 > **فحص الوصول** · راجع تاريخ التقديم والتقويم المحدد وبدّل التقويم ثم عُد إلى زر الفتح بمفتاح الهروب.
 
@@ -254,7 +280,7 @@ DgaDatePicker::make('example')
 
 </details>
 
-[الفهرس](#index) · [خصائص المصدر](component-inventory.md#date-picker) · [المثال](components.ar.md#date-picker) · [English](components.en.md#date-picker)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.ar.md#date-picker) · [المثال](components.ar.md#date-picker) · [English](components.en.md#date-picker)
 
 <a id="date-range-picker"></a>
 
@@ -263,6 +289,8 @@ DgaDatePicker::make('example')
 احفظ طرفي الفترة في مصفوفة بالمفتاحين `from` و`to`. تحقّق من الترتيب والحدود عند الإرسال.
 
 **Filament**
+
+<div dir="ltr">
 
 ```php
 use FilamentDga\Components\DgaDateRangePicker;
@@ -274,7 +302,11 @@ DgaDateRangePicker::make('example')
     ]);
 ```
 
+</div>
+
 **Blade** · `wire:model` مع `from` و`to`
+
+<div dir="ltr">
 
 ```blade
 <x-dga::date-range-picker
@@ -282,6 +314,8 @@ DgaDateRangePicker::make('example')
     :value="['from' => '2026-12-01', 'to' => '2026-12-20']"
 />
 ```
+
+</div>
 
 > **فحص الوصول** · ميّز تاريخ البداية عن تاريخ النهاية لفترة التقديم وراجع وصف كل تاريخ.
 
@@ -308,7 +342,7 @@ DgaDateRangePicker::make('example')
 
 </details>
 
-[الفهرس](#index) · [خصائص المصدر](component-inventory.md#date-range-picker) · [المثال](components.ar.md#date-range-picker) · [English](components.en.md#date-range-picker)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.ar.md#date-range-picker) · [المثال](components.ar.md#date-range-picker) · [English](components.en.md#date-range-picker)
 
 <a id="dropdown"></a>
 
@@ -317,6 +351,8 @@ DgaDateRangePicker::make('example')
 اعرض قائمة خيارات مختصرة. اربط القيم بالتسميات في `options` وفعّل `searchable` للقوائم الطويلة.
 
 **Filament**
+
+<div dir="ltr">
 
 ```php
 use FilamentDga\Components\DgaDropdown;
@@ -329,7 +365,11 @@ DgaDropdown::make('example')
     ]);
 ```
 
+</div>
+
 **Blade** · `wire:model`، `dga-change`
+
+<div dir="ltr">
 
 ```blade
 <x-dga::dropdown
@@ -338,6 +378,8 @@ DgaDropdown::make('example')
     required
 />
 ```
+
+</div>
 
 > **فحص الوصول** · افتح قائمة المدينة واختر مدينة بلوحة المفاتيح وراجع القيمة.
 
@@ -362,7 +404,7 @@ DgaDropdown::make('example')
 
 </details>
 
-[الفهرس](#index) · [خصائص المصدر](component-inventory.md#dropdown) · [المثال](components.ar.md#dropdown) · [English](components.en.md#dropdown)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.ar.md#dropdown) · [المثال](components.ar.md#dropdown) · [English](components.en.md#dropdown)
 
 <a id="field"></a>
 
@@ -371,6 +413,8 @@ DgaDropdown::make('example')
 أحط حقلًا مخصصًا واحدًا بهذا المكوّن لربط التسمية والإرشادات ورسالة الخطأ بمعرّفه. ضع الحقل داخله.
 
 **Filament**
+
+<div dir="ltr">
 
 ```php
 use FilamentDga\Components\DgaField;
@@ -386,7 +430,11 @@ DgaField::make('example')
     ));
 ```
 
+</div>
+
 **Blade** · اربط الحقل الموجود داخل المكوّن
+
+<div dir="ltr">
 
 ```blade
 <x-dga::field
@@ -397,6 +445,8 @@ DgaField::make('example')
     <input type="text" name="applicant">
 </x-dga::field>
 ```
+
+</div>
 
 > **فحص الوصول** · ركّز على اسم المستفيد وتأكد من ارتباط التسمية والإلزام وتوجيهات الهوية بالحقل.
 
@@ -418,7 +468,7 @@ DgaField::make('example')
 
 </details>
 
-[الفهرس](#index) · [خصائص المصدر](component-inventory.md#field) · [المثال](components.ar.md#field) · [English](components.en.md#field)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.ar.md#field) · [المثال](components.ar.md#field) · [English](components.en.md#field)
 
 <a id="file-upload"></a>
 
@@ -428,6 +478,8 @@ DgaField::make('example')
 
 **Filament**
 
+<div dir="ltr">
+
 ```php
 use FilamentDga\Components\DgaFileUpload;
 
@@ -435,11 +487,17 @@ DgaFileUpload::make('example')
     ->dga(['label' => 'المرفقات', 'multiple' => true]);
 ```
 
+</div>
+
 **Blade** · `wire:model`، `dga-files-added`، `dga-files-rejected`، `dga-file-remove`
+
+<div dir="ltr">
 
 ```blade
 <x-dga::file-upload label="المرفقات" multiple />
 ```
+
+</div>
 
 > **فحص الوصول** · فعّل تصفح الملفات للمرفقات وراجع رسائل الرفض والإزالة وموضع التركيز بعد حذف آخر ملف.
 
@@ -464,7 +522,7 @@ DgaFileUpload::make('example')
 
 </details>
 
-[الفهرس](#index) · [خصائص المصدر](component-inventory.md#file-upload) · [المثال](components.ar.md#file-upload) · [English](components.en.md#file-upload)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.ar.md#file-upload) · [المثال](components.ar.md#file-upload) · [English](components.en.md#file-upload)
 
 <a id="input-otp"></a>
 
@@ -474,6 +532,8 @@ DgaFileUpload::make('example')
 
 **Filament**
 
+<div dir="ltr">
+
 ```php
 use FilamentDga\Components\DgaInputOTP;
 
@@ -481,11 +541,17 @@ DgaInputOTP::make('example')
     ->dga(['label' => 'رمز التحقق', 'length' => 6]);
 ```
 
+</div>
+
 **Blade** · `wire:model`، `dga-complete`
+
+<div dir="ltr">
 
 ```blade
 <x-dga::input-otp label="رمز التحقق" :length="6" />
 ```
+
+</div>
 
 > **فحص الوصول** · الصق رمز التحقق كاملًا في حقل واحد وتأكد من إطلاق حدث الاكتمال مرة واحدة.
 
@@ -512,7 +578,7 @@ DgaInputOTP::make('example')
 
 </details>
 
-[الفهرس](#index) · [خصائص المصدر](component-inventory.md#input-otp) · [المثال](components.ar.md#input-otp) · [English](components.en.md#input-otp)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.ar.md#input-otp) · [المثال](components.ar.md#input-otp) · [English](components.en.md#input-otp)
 
 <a id="number-input"></a>
 
@@ -522,6 +588,8 @@ DgaInputOTP::make('example')
 
 **Filament**
 
+<div dir="ltr">
+
 ```php
 use FilamentDga\Components\DgaNumberInput;
 
@@ -529,11 +597,17 @@ DgaNumberInput::make('example')
     ->dga(['label' => 'عدد الفروع', 'min' => 1, 'value' => 3]);
 ```
 
+</div>
+
 **Blade** · `wire:model`، `dga-change`
+
+<div dir="ltr">
 
 ```blade
 <x-dga::number-input label="عدد الفروع" :min="1" :value="3" />
 ```
+
+</div>
 
 > **فحص الوصول** · ابدأ بثلاثة فروع وجرّب الأسهم وزري الزيادة والنقصان وحد القيمة الأدنى.
 
@@ -559,7 +633,7 @@ DgaNumberInput::make('example')
 
 </details>
 
-[الفهرس](#index) · [خصائص المصدر](component-inventory.md#number-input) · [المثال](components.ar.md#number-input) · [English](components.en.md#number-input)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.ar.md#number-input) · [المثال](components.ar.md#number-input) · [English](components.en.md#number-input)
 
 <a id="radio"></a>
 
@@ -568,6 +642,8 @@ DgaNumberInput::make('example')
 اعرض خيارات لا يمكن الجمع بينها بتسميات ظاهرة. استخدم اسم مجموعة واحدًا وقيمًا مختلفة.
 
 **Filament**
+
+<div dir="ltr">
 
 ```php
 use FilamentDga\Components\DgaRadio;
@@ -580,7 +656,11 @@ DgaRadio::make('example')
     ]);
 ```
 
+</div>
+
 **Blade** · `wire:model`
+
+<div dir="ltr">
 
 ```blade
 <x-dga::radio
@@ -589,6 +669,8 @@ DgaRadio::make('example')
     required
 />
 ```
+
+</div>
 
 > **فحص الوصول** · انتقل من الرياض إلى جدة داخل مجموعة المدينة بالأسهم وتحقق من تحديد خيار واحد.
 
@@ -613,7 +695,7 @@ DgaRadio::make('example')
 
 </details>
 
-[الفهرس](#index) · [خصائص المصدر](component-inventory.md#radio) · [المثال](components.ar.md#radio) · [English](components.en.md#radio)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.ar.md#radio) · [المثال](components.ar.md#radio) · [English](components.en.md#radio)
 
 <a id="rating"></a>
 
@@ -623,6 +705,8 @@ DgaRadio::make('example')
 
 **Filament**
 
+<div dir="ltr">
+
 ```php
 use FilamentDga\Components\DgaRating;
 
@@ -630,11 +714,17 @@ DgaRating::make('example')
     ->dga(['label' => 'تقييم الخدمة', 'value' => 3.5, 'allowHalf' => true]);
 ```
 
+</div>
+
 **Blade** · `wire:model`، `dga-change`
+
+<div dir="ltr">
 
 ```blade
 <x-dga::rating label="تقييم الخدمة" :value="3.5" allow-half />
 ```
+
+</div>
 
 > **فحص الوصول** · راجع تقييم الخدمة بثلاث نجوم ونصف من خمس وغيّره بنصف نجمة بالأسهم.
 
@@ -660,7 +750,7 @@ DgaRating::make('example')
 
 </details>
 
-[الفهرس](#index) · [خصائص المصدر](component-inventory.md#rating) · [المثال](components.ar.md#rating) · [English](components.en.md#rating)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.ar.md#rating) · [المثال](components.ar.md#rating) · [English](components.en.md#rating)
 
 <a id="search-box"></a>
 
@@ -670,6 +760,8 @@ DgaRating::make('example')
 
 **Filament**
 
+<div dir="ltr">
+
 ```php
 use FilamentDga\Components\DgaSearchBox;
 
@@ -677,11 +769,17 @@ DgaSearchBox::make('example')
     ->dga(['label' => 'طلبات التراخيص', 'placeholder' => 'مراجعة الطلب']);
 ```
 
+</div>
+
 **Blade** · `wire:model`، `dga-search`، `dga-clear`
+
+<div dir="ltr">
 
 ```blade
 <x-dga::search-box label="طلبات التراخيص" placeholder="مراجعة الطلب" />
 ```
+
+</div>
 
 > **فحص الوصول** · أدخل عبارة في بحث طلبات التراخيص واختبر البحث والمسح بلوحة المفاتيح.
 
@@ -706,7 +804,7 @@ DgaSearchBox::make('example')
 
 </details>
 
-[الفهرس](#index) · [خصائص المصدر](component-inventory.md#search-box) · [المثال](components.ar.md#search-box) · [English](components.en.md#search-box)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.ar.md#search-box) · [المثال](components.ar.md#search-box) · [English](components.en.md#search-box)
 
 <a id="select"></a>
 
@@ -715,6 +813,8 @@ DgaSearchBox::make('example')
 اربط مفاتيح الخيارات المحفوظة بتسميات مترجمة. استخدم علاقات Filament للخيارات المأخوذة من نموذج بيانات.
 
 **Filament**
+
+<div dir="ltr">
 
 ```php
 use FilamentDga\Components\DgaSelect;
@@ -727,7 +827,11 @@ DgaSelect::make('example')
     ]);
 ```
 
+</div>
+
 **Blade** · `wire:model`، `dga-change`
+
+<div dir="ltr">
 
 ```blade
 <x-dga::select
@@ -736,6 +840,8 @@ DgaSelect::make('example')
     required
 />
 ```
+
+</div>
 
 > **فحص الوصول** · وسّع قائمة المدينة وتأكد من استبدال اختر خيارًا بالقيمة المحددة.
 
@@ -760,7 +866,7 @@ DgaSelect::make('example')
 
 </details>
 
-[الفهرس](#index) · [خصائص المصدر](component-inventory.md#select) · [المثال](components.ar.md#select) · [English](components.en.md#select)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.ar.md#select) · [المثال](components.ar.md#select) · [English](components.en.md#select)
 
 <a id="slider"></a>
 
@@ -769,6 +875,8 @@ DgaSelect::make('example')
 استخدم قيمة واحدة أو عدة قيم للنطاق. سمِّ كل مقبض وحدّد الحدود والخطوة وأقل مسافة بينها.
 
 **Filament**
+
+<div dir="ltr">
 
 ```php
 use FilamentDga\Components\DgaSlider;
@@ -781,11 +889,17 @@ DgaSlider::make('example')
     ]);
 ```
 
+</div>
+
 **Blade** · `dga-change`، `dga-commit`
+
+<div dir="ltr">
 
 ```blade
 <x-dga::slider label="طلبات التراخيص" :value="40" show-value />
 ```
+
+</div>
 
 > **فحص الوصول** · عدّل القيمة 40 بالأسهم واختبر الحدين بمفتاحي البداية والنهاية.
 
@@ -814,7 +928,7 @@ DgaSlider::make('example')
 
 </details>
 
-[الفهرس](#index) · [خصائص المصدر](component-inventory.md#slider) · [المثال](components.ar.md#slider) · [English](components.en.md#slider)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.ar.md#slider) · [المثال](components.ar.md#slider) · [English](components.en.md#slider)
 
 <a id="switch"></a>
 
@@ -824,6 +938,8 @@ DgaSlider::make('example')
 
 **Filament**
 
+<div dir="ltr">
+
 ```php
 use FilamentDga\Components\DgaSwitch;
 
@@ -831,11 +947,17 @@ DgaSwitch::make('example')
     ->dga(['label' => 'استلام الإشعارات']);
 ```
 
+</div>
+
 **Blade** · `wire:model`، `dga-change`
+
+<div dir="ltr">
 
 ```blade
 <x-dga::switch label="استلام الإشعارات" />
 ```
+
+</div>
 
 > **فحص الوصول** · بدّل استلام الإشعارات بالمسافة وتحقّق من التشغيل والإيقاف.
 
@@ -858,7 +980,7 @@ DgaSwitch::make('example')
 
 </details>
 
-[الفهرس](#index) · [خصائص المصدر](component-inventory.md#switch) · [المثال](components.ar.md#switch) · [English](components.en.md#switch)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.ar.md#switch) · [المثال](components.ar.md#switch) · [English](components.en.md#switch)
 
 <a id="tag-input"></a>
 
@@ -868,6 +990,8 @@ DgaSwitch::make('example')
 
 **Filament**
 
+<div dir="ltr">
+
 ```php
 use FilamentDga\Components\DgaTagInput;
 
@@ -875,11 +999,17 @@ DgaTagInput::make('example')
     ->dga(['label' => 'المدينة', 'value' => ['الرياض', 'جدة']]);
 ```
 
+</div>
+
 **Blade** · `wire:model`، `dga-change`
+
+<div dir="ltr">
 
 ```blade
 <x-dga::tag-input label="المدينة" :value="['الرياض', 'جدة']" />
 ```
+
+</div>
 
 > **فحص الوصول** · راجع الرياض وجدة وأضف مدينة ثم احذفها واختبر الرسالة والتركيز.
 
@@ -905,7 +1035,7 @@ DgaTagInput::make('example')
 
 </details>
 
-[الفهرس](#index) · [خصائص المصدر](component-inventory.md#tag-input) · [المثال](components.ar.md#tag-input) · [English](components.en.md#tag-input)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.ar.md#tag-input) · [المثال](components.ar.md#tag-input) · [English](components.en.md#tag-input)
 
 <a id="text-input"></a>
 
@@ -914,6 +1044,8 @@ DgaTagInput::make('example')
 استقبل سطرًا واحدًا بتسمية ظاهرة. ضع تعليمات التنسيق في النص الإرشادي.
 
 **Filament**
+
+<div dir="ltr">
 
 ```php
 use FilamentDga\Components\DgaTextInput;
@@ -926,7 +1058,11 @@ DgaTextInput::make('example')
     ]);
 ```
 
+</div>
+
 **Blade** · `wire:model`
+
+<div dir="ltr">
 
 ```blade
 <x-dga::text-input
@@ -935,6 +1071,8 @@ DgaTextInput::make('example')
     required
 />
 ```
+
+</div>
 
 > **فحص الوصول** · تحقق من اسم المستفيد والإلزام وتعليمات الهوية ثم راجع رسالة التحقق من الخادم.
 
@@ -959,7 +1097,7 @@ DgaTextInput::make('example')
 
 </details>
 
-[الفهرس](#index) · [خصائص المصدر](component-inventory.md#text-input) · [المثال](components.ar.md#text-input) · [English](components.en.md#text-input)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.ar.md#text-input) · [المثال](components.ar.md#text-input) · [English](components.en.md#text-input)
 
 <a id="textarea"></a>
 
@@ -969,6 +1107,8 @@ DgaTextInput::make('example')
 
 **Filament**
 
+<div dir="ltr">
+
 ```php
 use FilamentDga\Components\DgaTextarea;
 
@@ -976,11 +1116,17 @@ DgaTextarea::make('example')
     ->dga(['label' => 'وصف الطلب', 'required' => true]);
 ```
 
+</div>
+
 **Blade** · `wire:model`
+
+<div dir="ltr">
 
 ```blade
 <x-dga::textarea label="وصف الطلب" required />
 ```
+
+</div>
 
 > **فحص الوصول** · تحقق من أن وصف الطلب حقل إلزامي متعدد الأسطر يقبل فواصل الأسطر.
 
@@ -1005,7 +1151,7 @@ DgaTextarea::make('example')
 
 </details>
 
-[الفهرس](#index) · [خصائص المصدر](component-inventory.md#textarea) · [المثال](components.ar.md#textarea) · [English](components.en.md#textarea)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.ar.md#textarea) · [المثال](components.ar.md#textarea) · [English](components.en.md#textarea)
 
 <a id="button"></a>
 
@@ -1015,6 +1161,8 @@ DgaTextarea::make('example')
 
 **Filament**
 
+<div dir="ltr">
+
 ```php
 use FilamentDga\Components\DgaButton;
 
@@ -1023,11 +1171,17 @@ DgaButton::make('example')
     ->action(fn () => $this->save());
 ```
 
+</div>
+
 **Blade** · `wire:click`
+
+<div dir="ltr">
 
 ```blade
 <x-dga::button label="إرسال الطلب" variant="primary" wire:click="save" />
 ```
+
+</div>
 
 > **فحص الوصول** · فعّل إرسال الطلب مرة واحدة وتحقق من منع الإرسال المتكرر أثناء التحميل.
 
@@ -1052,7 +1206,7 @@ DgaButton::make('example')
 
 </details>
 
-[الفهرس](#index) · [خصائص المصدر](component-inventory.md#button) · [المثال](components.ar.md#button) · [English](components.en.md#button)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.ar.md#button) · [المثال](components.ar.md#button) · [English](components.en.md#button)
 
 <a id="content-switcher"></a>
 
@@ -1061,6 +1215,8 @@ DgaButton::make('example')
 اختر طريقة واحدة لعرض البيانات نفسها. ثبّت قيم الخيارات بين اللغات وترجم التسميات وحدها.
 
 **Filament**
+
+<div dir="ltr">
 
 ```php
 use FilamentDga\Components\DgaContentSwitcher;
@@ -1077,7 +1233,11 @@ DgaContentSwitcher::make('example')
     ]);
 ```
 
+</div>
+
 **Blade** · `dga-change`
+
+<div dir="ltr">
 
 ```blade
 <x-dga::content-switcher
@@ -1090,6 +1250,8 @@ DgaContentSwitcher::make('example')
     default-value="riyadh"
 />
 ```
+
+</div>
 
 > **فحص الوصول** · غيّر المدينة من الرياض إلى جدة بالسهم الأيسر وتحقق من تحديد خيار واحد.
 
@@ -1115,7 +1277,7 @@ DgaContentSwitcher::make('example')
 
 </details>
 
-[الفهرس](#index) · [خصائص المصدر](component-inventory.md#content-switcher) · [المثال](components.ar.md#content-switcher) · [English](components.en.md#content-switcher)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.ar.md#content-switcher) · [المثال](components.ar.md#content-switcher) · [English](components.en.md#content-switcher)
 
 <a id="floating-button"></a>
 
@@ -1125,6 +1287,8 @@ DgaContentSwitcher::make('example')
 
 **Filament**
 
+<div dir="ltr">
+
 ```php
 use FilamentDga\Components\DgaFloatingButton;
 
@@ -1133,11 +1297,17 @@ DgaFloatingButton::make('example')
     ->action(fn () => $this->save());
 ```
 
+</div>
+
 **Blade** · `wire:click`
+
+<div dir="ltr">
 
 ```blade
 <x-dga::floating-button label="طلب جديد" wire:click="save" />
 ```
+
+</div>
 
 > **فحص الوصول** · انتقل إلى طلب جديد بلوحة المفاتيح وتأكد من عدم حجب موضع التركيز.
 
@@ -1162,7 +1332,7 @@ DgaFloatingButton::make('example')
 
 </details>
 
-[الفهرس](#index) · [خصائص المصدر](component-inventory.md#floating-button) · [المثال](components.ar.md#floating-button) · [English](components.en.md#floating-button)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.ar.md#floating-button) · [المثال](components.ar.md#floating-button) · [English](components.en.md#floating-button)
 
 <a id="link"></a>
 
@@ -1172,6 +1342,8 @@ DgaFloatingButton::make('example')
 
 **Filament**
 
+<div dir="ltr">
+
 ```php
 use FilamentDga\Components\DgaLink;
 
@@ -1179,11 +1351,17 @@ DgaLink::make('example')
     ->dga(['href' => '#records', 'label' => 'طلبات التراخيص']);
 ```
 
+</div>
+
 **Blade** · `href`
+
+<div dir="ltr">
 
 ```blade
 <x-dga::link href="#records" label="طلبات التراخيص" />
 ```
+
+</div>
 
 > **فحص الوصول** · افتح طلبات التراخيص بمفتاح الإدخال واستخدم نصًا يوضح الوجهة.
 
@@ -1208,7 +1386,7 @@ DgaLink::make('example')
 
 </details>
 
-[الفهرس](#index) · [خصائص المصدر](component-inventory.md#link) · [المثال](components.ar.md#link) · [English](components.en.md#link)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.ar.md#link) · [المثال](components.ar.md#link) · [English](components.en.md#link)
 
 <a id="toggle"></a>
 
@@ -1218,6 +1396,8 @@ DgaLink::make('example')
 
 **Filament**
 
+<div dir="ltr">
+
 ```php
 use FilamentDga\Components\DgaToggle;
 
@@ -1225,11 +1405,17 @@ DgaToggle::make('example')
     ->dga(['label' => 'استلام الإشعارات']);
 ```
 
+</div>
+
 **Blade** · `dga-change`
+
+<div dir="ltr">
 
 ```blade
 <x-dga::toggle label="استلام الإشعارات" />
 ```
+
+</div>
 
 > **فحص الوصول** · اضغط استلام الإشعارات وتحقق من حالة الضغط الجديدة مع ثبات الاسم.
 
@@ -1253,7 +1439,7 @@ DgaToggle::make('example')
 
 </details>
 
-[الفهرس](#index) · [خصائص المصدر](component-inventory.md#toggle) · [المثال](components.ar.md#toggle) · [English](components.en.md#toggle)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.ar.md#toggle) · [المثال](components.ar.md#toggle) · [English](components.en.md#toggle)
 
 <a id="accordion"></a>
 
@@ -1262,6 +1448,8 @@ DgaToggle::make('example')
 اجمع الإجابات المترابطة في `items`. أعطِ كل عنصر قيمة `value` ثابتة، واضبط `type="multiple"` للسماح بفتح عدة أقسام معًا.
 
 **Filament**
+
+<div dir="ltr">
 
 ```php
 use FilamentDga\Components\DgaAccordion;
@@ -1283,7 +1471,11 @@ DgaAccordion::make('example')
     ]);
 ```
 
+</div>
+
 **Blade** · `dga-change`
+
+<div dir="ltr">
 
 ```blade
 <x-dga::accordion
@@ -1301,6 +1493,8 @@ DgaAccordion::make('example')
     ]"
 />
 ```
+
+</div>
 
 > **فحص الوصول** · افتح طلبًا جديدًا بالمسافة وتنقّل بين العناوين بالأسهم وتحقق من حالة التوسيع.
 
@@ -1328,7 +1522,7 @@ DgaAccordion::make('example')
 
 </details>
 
-[الفهرس](#index) · [خصائص المصدر](component-inventory.md#accordion) · [المثال](components.ar.md#accordion) · [English](components.en.md#accordion)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.ar.md#accordion) · [المثال](components.ar.md#accordion) · [English](components.en.md#accordion)
 
 <a id="breadcrumb"></a>
 
@@ -1337,6 +1531,8 @@ DgaAccordion::make('example')
 رتّب عناصر `items` من القسم الأعلى إلى الصفحة الحالية، وأضف روابط صالحة للصفحات السابقة.
 
 **Filament**
+
+<div dir="ltr">
 
 ```php
 use FilamentDga\Components\DgaBreadcrumb;
@@ -1354,7 +1550,11 @@ DgaBreadcrumb::make('example')
     ]);
 ```
 
+</div>
+
 **Blade** · `href`
+
+<div dir="ltr">
 
 ```blade
 <x-dga::breadcrumb
@@ -1368,6 +1568,8 @@ DgaBreadcrumb::make('example')
     ]"
 />
 ```
+
+</div>
 
 > **فحص الوصول** · اتبع رابط طلبات التراخيص وتحقّق من تمييز الصفحة الحالية طلب جديد.
 
@@ -1390,7 +1592,7 @@ DgaBreadcrumb::make('example')
 
 </details>
 
-[الفهرس](#index) · [خصائص المصدر](component-inventory.md#breadcrumb) · [المثال](components.ar.md#breadcrumb) · [English](components.en.md#breadcrumb)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.ar.md#breadcrumb) · [المثال](components.ar.md#breadcrumb) · [English](components.en.md#breadcrumb)
 
 <a id="carousel"></a>
 
@@ -1399,6 +1601,8 @@ DgaBreadcrumb::make('example')
 اعرض شرائح متتابعة. تبدأ قيمة `defaultIndex` من الصفر. اترك التشغيل التلقائي معطلًا إن لم يتوفر زر للإيقاف.
 
 **Filament**
+
+<div dir="ltr">
 
 ```php
 use FilamentDga\Components\DgaCarousel;
@@ -1414,7 +1618,11 @@ DgaCarousel::make('example')
     ]);
 ```
 
+</div>
+
 **Blade** · `dga-index-change`
+
+<div dir="ltr">
 
 ```blade
 <x-dga::carousel
@@ -1426,6 +1634,8 @@ DgaCarousel::make('example')
     controls="both"
 />
 ```
+
+</div>
 
 > **فحص الوصول** · انتقل من الشريحة الأولى إلى التالية وتحقق من تخطي الشرائح المخفية وإمكانية الإيقاف.
 
@@ -1457,7 +1667,7 @@ DgaCarousel::make('example')
 
 </details>
 
-[الفهرس](#index) · [خصائص المصدر](component-inventory.md#carousel) · [المثال](components.ar.md#carousel) · [English](components.en.md#carousel)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.ar.md#carousel) · [المثال](components.ar.md#carousel) · [English](components.en.md#carousel)
 
 <a id="collapsible"></a>
 
@@ -1466,6 +1676,8 @@ DgaCarousel::make('example')
 أظهر مجموعة واحدة من التفاصيل الاختيارية بزر. استخدم `defaultOpen` لإظهارها منذ البداية.
 
 **Filament**
+
+<div dir="ltr">
 
 ```php
 use FilamentDga\Components\DgaCollapsible;
@@ -1478,7 +1690,11 @@ DgaCollapsible::make('example')
     ]);
 ```
 
+</div>
+
 **Blade** · `dga-open-change`
+
+<div dir="ltr">
 
 ```blade
 <x-dga::collapsible
@@ -1488,6 +1704,8 @@ DgaCollapsible::make('example')
     تجديد رخصة مزاولة الأنشطة التجارية للمنشآت الصغيرة والمتوسطة
 </x-dga::collapsible>
 ```
+
+</div>
 
 > **فحص الوصول** · افتح مراجعة الطلب ثم اطوها وتحقق من تخطي المحتوى المخفي.
 
@@ -1509,7 +1727,7 @@ DgaCollapsible::make('example')
 
 </details>
 
-[الفهرس](#index) · [خصائص المصدر](component-inventory.md#collapsible) · [المثال](components.ar.md#collapsible) · [English](components.en.md#collapsible)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.ar.md#collapsible) · [المثال](components.ar.md#collapsible) · [English](components.en.md#collapsible)
 
 <a id="pagination"></a>
 
@@ -1519,6 +1737,8 @@ DgaCollapsible::make('example')
 
 **Filament**
 
+<div dir="ltr">
+
 ```php
 use FilamentDga\Components\DgaPagination;
 
@@ -1526,11 +1746,17 @@ DgaPagination::make('example')
     ->dga(['page' => 3, 'totalPages' => 8]);
 ```
 
+</div>
+
 **Blade** · `page` و`href`
+
+<div dir="ltr">
 
 ```blade
 <x-dga::pagination :page="3" :total-pages="8" />
 ```
+
+</div>
 
 > **فحص الوصول** · حدّد الصفحة الثالثة واستخدم السابق والتالي ثم تأكد من تمييز الصفحة الجديدة.
 
@@ -1554,7 +1780,7 @@ DgaPagination::make('example')
 
 </details>
 
-[الفهرس](#index) · [خصائص المصدر](component-inventory.md#pagination) · [المثال](components.ar.md#pagination) · [English](components.en.md#pagination)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.ar.md#pagination) · [المثال](components.ar.md#pagination) · [English](components.en.md#pagination)
 
 <a id="progress-indicator"></a>
 
@@ -1563,6 +1789,8 @@ DgaPagination::make('example')
 اعرض مراحل العملية. ابدأ ترقيم `current` من واحد أو حدّد حالة كل عنصر صراحة.
 
 **Filament**
+
+<div dir="ltr">
 
 ```php
 use FilamentDga\Components\DgaProgressIndicator;
@@ -1574,7 +1802,11 @@ DgaProgressIndicator::make('example')
     ]);
 ```
 
+</div>
+
 **Blade** · يبدأ `current` من واحد
+
+<div dir="ltr">
 
 ```blade
 <x-dga::progress-indicator
@@ -1582,6 +1814,8 @@ DgaProgressIndicator::make('example')
     :current="2"
 />
 ```
+
+</div>
 
 > **فحص الوصول** · راجع الخطوات الثلاث وميّز المكتملة والحالية والقادمة دون الاعتماد على اللون.
 
@@ -1605,7 +1839,7 @@ DgaProgressIndicator::make('example')
 
 </details>
 
-[الفهرس](#index) · [خصائص المصدر](component-inventory.md#progress-indicator) · [المثال](components.ar.md#progress-indicator) · [English](components.en.md#progress-indicator)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.ar.md#progress-indicator) · [المثال](components.ar.md#progress-indicator) · [English](components.en.md#progress-indicator)
 
 <a id="scroll-area"></a>
 
@@ -1614,6 +1848,8 @@ DgaProgressIndicator::make('example')
 اضبط ارتفاع المنطقة الطويلة عبر `height`. سمِّ منطقة التمرير وأتح الوصول إلى محتواها بلوحة المفاتيح.
 
 **Filament**
+
+<div dir="ltr">
 
 ```php
 use FilamentDga\Components\DgaScrollArea;
@@ -1628,7 +1864,11 @@ DgaScrollArea::make('example')
     ]);
 ```
 
+</div>
+
 **Blade** · محتوى منطقة التمرير
+
+<div dir="ltr">
 
 ```blade
 <x-dga::scroll-area
@@ -1640,6 +1880,8 @@ DgaScrollArea::make('example')
     ) }}
 </x-dga::scroll-area>
 ```
+
+</div>
 
 > **فحص الوصول** · ركّز على منطقة طلبات التراخيص ومررها بلوحة المفاتيح ثم اخرج منها بمفتاح الجدولة.
 
@@ -1664,7 +1906,7 @@ DgaScrollArea::make('example')
 
 </details>
 
-[الفهرس](#index) · [خصائص المصدر](component-inventory.md#scroll-area) · [المثال](components.ar.md#scroll-area) · [English](components.en.md#scroll-area)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.ar.md#scroll-area) · [المثال](components.ar.md#scroll-area) · [English](components.en.md#scroll-area)
 
 <a id="tabs"></a>
 
@@ -1673,6 +1915,8 @@ DgaScrollArea::make('example')
 تنقّل بين لوحات مترابطة. امنح كل عنصر قيمة ثابتة وتسمية قصيرة ومحتوى للوحة.
 
 **Filament**
+
+<div dir="ltr">
 
 ```php
 use FilamentDga\Components\DgaTabs;
@@ -1694,7 +1938,11 @@ DgaTabs::make('example')
     ]);
 ```
 
+</div>
+
 **Blade** · `dga-change`
+
+<div dir="ltr">
 
 ```blade
 <x-dga::tabs
@@ -1712,6 +1960,8 @@ DgaTabs::make('example')
     ]"
 />
 ```
+
+</div>
 
 > **فحص الوصول** · ابدأ بطلب جديد وانتقل إلى مراجعة الطلب بالأسهم وتحقق من اللوحة المرتبطة.
 
@@ -1737,7 +1987,7 @@ DgaTabs::make('example')
 
 </details>
 
-[الفهرس](#index) · [خصائص المصدر](component-inventory.md#tabs) · [المثال](components.ar.md#tabs) · [English](components.en.md#tabs)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.ar.md#tabs) · [المثال](components.ar.md#tabs) · [English](components.en.md#tabs)
 
 <a id="command"></a>
 
@@ -1746,6 +1996,8 @@ DgaTabs::make('example')
 ابحث في الأوامر بالتسمية والكلمات المفتاحية. نفّذ الإجراء عند تأكيد الاختيار بعد التحقق من الصلاحيات.
 
 **Filament**
+
+<div dir="ltr">
 
 ```php
 use FilamentDga\Components\DgaCommand;
@@ -1764,7 +2016,11 @@ DgaCommand::make('example')
     ]);
 ```
 
+</div>
+
 **Blade** · `dga-value-change`، `dga-select`
+
+<div dir="ltr">
 
 ```blade
 <x-dga::command
@@ -1779,6 +2035,8 @@ DgaCommand::make('example')
     trigger="مراجعة الطلب"
 />
 ```
+
+</div>
 
 > **فحص الوصول** · اكتب في بحث وتنقل بالأسهم ثم أكد الاختيار بمفتاح الإدخال.
 
@@ -1802,7 +2060,7 @@ DgaCommand::make('example')
 
 </details>
 
-[الفهرس](#index) · [خصائص المصدر](component-inventory.md#command) · [المثال](components.ar.md#command) · [English](components.en.md#command)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.ar.md#command) · [المثال](components.ar.md#command) · [English](components.en.md#command)
 
 <a id="drawer"></a>
 
@@ -1811,6 +2069,8 @@ DgaCommand::make('example')
 اعرض مهمة فرعية بجوار المحتوى الأساسي. أضف عنوانًا وحدّد جهة الفتح عبر `side`.
 
 **Filament**
+
+<div dir="ltr">
 
 ```php
 use FilamentDga\Components\DgaDrawer;
@@ -1823,7 +2083,11 @@ DgaDrawer::make('example')
     ]);
 ```
 
+</div>
+
 **Blade** · `dga-open-change`
+
+<div dir="ltr">
 
 ```blade
 <x-dga::drawer
@@ -1833,6 +2097,8 @@ DgaDrawer::make('example')
     تجديد رخصة مزاولة الأنشطة التجارية للمنشآت الصغيرة والمتوسطة
 </x-dga::drawer>
 ```
+
+</div>
 
 > **فحص الوصول** · افتح مراجعة الطلب وتحقق من عنوان اللوحة واحتواء التركيز ثم عودته عند الإغلاق.
 
@@ -1857,7 +2123,7 @@ DgaDrawer::make('example')
 
 </details>
 
-[الفهرس](#index) · [خصائص المصدر](component-inventory.md#drawer) · [المثال](components.ar.md#drawer) · [English](components.en.md#drawer)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.ar.md#drawer) · [المثال](components.ar.md#drawer) · [English](components.en.md#drawer)
 
 <a id="dropdown-menu"></a>
 
@@ -1866,6 +2132,8 @@ DgaDrawer::make('example')
 اجمع الإجراءات تحت زر واحد. أنشئ القوائم الفرعية عبر `items` المتداخلة واستخدم قيمًا ثابتة لتمييز الإجراءات.
 
 **Filament**
+
+<div dir="ltr">
 
 ```php
 use FilamentDga\Components\DgaDropdownMenu;
@@ -1884,7 +2152,11 @@ DgaDropdownMenu::make('example')
     ]);
 ```
 
+</div>
+
 **Blade** · `dga-select`، `dga-open-change`
+
+<div dir="ltr">
 
 ```blade
 <x-dga::dropdown-menu
@@ -1899,6 +2171,8 @@ DgaDropdownMenu::make('example')
     trigger="مراجعة الطلب"
 />
 ```
+
+</div>
 
 > **فحص الوصول** · افتح مراجعة الطلب وادخل القائمة الفرعية بالأسهم وعُد إلى الأصل بمفتاح الهروب.
 
@@ -1925,7 +2199,7 @@ DgaDropdownMenu::make('example')
 
 </details>
 
-[الفهرس](#index) · [خصائص المصدر](component-inventory.md#dropdown-menu) · [المثال](components.ar.md#dropdown-menu) · [English](components.en.md#dropdown-menu)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.ar.md#dropdown-menu) · [المثال](components.ar.md#dropdown-menu) · [English](components.en.md#dropdown-menu)
 
 <a id="filtration"></a>
 
@@ -1934,6 +2208,8 @@ DgaDropdownMenu::make('example')
 اجمع قيمة تصفية واحدة أو عدة قيم. طبّقها في استعلام المكوّن الأب وأعِد الترقيم إلى الصفحة الأولى بعد التغيير.
 
 **Filament**
+
+<div dir="ltr">
 
 ```php
 use FilamentDga\Components\DgaFiltration;
@@ -1946,7 +2222,11 @@ DgaFiltration::make('example')
     ]);
 ```
 
+</div>
+
 **Blade** · `dga-apply`، `dga-clear`
+
+<div dir="ltr">
 
 ```blade
 <x-dga::filtration
@@ -1955,6 +2235,8 @@ DgaFiltration::make('example')
     searchable
 />
 ```
+
+</div>
 
 > **فحص الوصول** · افتح تصفية وحدد حالة ثم طبّق التصفية وراجع عودة التركيز واختبر المسح.
 
@@ -1982,7 +2264,7 @@ DgaFiltration::make('example')
 
 </details>
 
-[الفهرس](#index) · [خصائص المصدر](component-inventory.md#filtration) · [المثال](components.ar.md#filtration) · [English](components.en.md#filtration)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.ar.md#filtration) · [المثال](components.ar.md#filtration) · [English](components.en.md#filtration)
 
 <a id="menubar"></a>
 
@@ -1991,6 +2273,8 @@ DgaFiltration::make('example')
 نظّم عدة قوائم أوامر في شريط أفقي. خصّص لكل عنصر رئيسي قائمة إجراءات مستقلة.
 
 **Filament**
+
+<div dir="ltr">
 
 ```php
 use FilamentDga\Components\DgaMenubar;
@@ -2019,7 +2303,11 @@ DgaMenubar::make('example')
     ]);
 ```
 
+</div>
+
 **Blade** · `dga-change`، `dga-select`
+
+<div dir="ltr">
 
 ```blade
 <x-dga::menubar
@@ -2041,6 +2329,8 @@ DgaMenubar::make('example')
     ]"
 />
 ```
+
+</div>
 
 > **فحص الوصول** · انتقل بين طلبات التراخيص وطلب جديد بالأسهم وراجع إغلاق القائمة الفرعية.
 
@@ -2066,7 +2356,7 @@ DgaMenubar::make('example')
 
 </details>
 
-[الفهرس](#index) · [خصائص المصدر](component-inventory.md#menubar) · [المثال](components.ar.md#menubar) · [English](components.en.md#menubar)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.ar.md#menubar) · [المثال](components.ar.md#menubar) · [English](components.en.md#menubar)
 
 <a id="modal"></a>
 
@@ -2075,6 +2365,8 @@ DgaMenubar::make('example')
 اعرض مهمة محددة بعنوان واضح ووسيلة إغلاق صريحة وإجراء تأكيد عند الحاجة.
 
 **Filament**
+
+<div dir="ltr">
 
 ```php
 use FilamentDga\Components\DgaModal;
@@ -2087,7 +2379,11 @@ DgaModal::make('example')
     ]);
 ```
 
+</div>
+
 **Blade** · `dga-open-change`
+
+<div dir="ltr">
 
 ```blade
 <x-dga::modal
@@ -2097,6 +2393,8 @@ DgaModal::make('example')
     تجديد رخصة مزاولة الأنشطة التجارية للمنشآت الصغيرة والمتوسطة
 </x-dga::modal>
 ```
+
+</div>
 
 > **فحص الوصول** · افتح مراجعة الطلب وراجع عنوان الحوار ثم أغلقه وتحقّق من عودة التركيز.
 
@@ -2120,7 +2418,7 @@ DgaModal::make('example')
 
 </details>
 
-[الفهرس](#index) · [خصائص المصدر](component-inventory.md#modal) · [المثال](components.ar.md#modal) · [English](components.en.md#modal)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.ar.md#modal) · [المثال](components.ar.md#modal) · [English](components.en.md#modal)
 
 <a id="popover"></a>
 
@@ -2129,6 +2427,8 @@ DgaModal::make('example')
 اعرض لوحة صغيرة مرتبطة بزر وحدّد جهتها ومحاذاتها وأبقِ إجراءاتها المهمة قابلة للوصول.
 
 **Filament**
+
+<div dir="ltr">
 
 ```php
 use FilamentDga\Components\DgaPopover;
@@ -2141,7 +2441,11 @@ DgaPopover::make('example')
     ]);
 ```
 
+</div>
+
 **Blade** · `dga-open-change`
+
+<div dir="ltr">
 
 ```blade
 <x-dga::popover
@@ -2151,6 +2455,8 @@ DgaPopover::make('example')
     تجديد رخصة مزاولة الأنشطة التجارية للمنشآت الصغيرة والمتوسطة
 </x-dga::popover>
 ```
+
+</div>
 
 > **فحص الوصول** · افتح مراجعة الطلب وتأكد من إغلاق اللوحة وعودة التركيز إلى الزر.
 
@@ -2178,7 +2484,7 @@ DgaPopover::make('example')
 
 </details>
 
-[الفهرس](#index) · [خصائص المصدر](component-inventory.md#popover) · [المثال](components.ar.md#popover) · [English](components.en.md#popover)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.ar.md#popover) · [المثال](components.ar.md#popover) · [English](components.en.md#popover)
 
 <a id="slideout-menu"></a>
 
@@ -2187,6 +2493,8 @@ DgaPopover::make('example')
 انقل التنقل إلى لوحة جانبية في الشاشات الصغيرة وحافظ على عناوين المجموعات والوجهة الحالية.
 
 **Filament**
+
+<div dir="ltr">
 
 ```php
 use FilamentDga\Components\DgaSlideoutMenu;
@@ -2204,7 +2512,11 @@ DgaSlideoutMenu::make('example')
     ]);
 ```
 
+</div>
+
 **Blade** · `dga-open-change`
+
+<div dir="ltr">
 
 ```blade
 <x-dga::slideout-menu
@@ -2218,6 +2530,8 @@ DgaSlideoutMenu::make('example')
     ]"
 />
 ```
+
+</div>
 
 > **فحص الوصول** · افتح القائمة وراجع الروابط ثم تحقق من الإغلاق وعودة التركيز.
 
@@ -2243,7 +2557,7 @@ DgaSlideoutMenu::make('example')
 
 </details>
 
-[الفهرس](#index) · [خصائص المصدر](component-inventory.md#slideout-menu) · [المثال](components.ar.md#slideout-menu) · [English](components.en.md#slideout-menu)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.ar.md#slideout-menu) · [المثال](components.ar.md#slideout-menu) · [English](components.en.md#slideout-menu)
 
 <a id="empty-state"></a>
 
@@ -2253,6 +2567,8 @@ DgaSlideoutMenu::make('example')
 
 **Filament**
 
+<div dir="ltr">
+
 ```php
 use FilamentDga\Components\DgaEmptyState;
 
@@ -2260,11 +2576,17 @@ DgaEmptyState::make('example')
     ->dga(['title' => 'لا توجد طلبات', 'description' => 'طلب جديد']);
 ```
 
+</div>
+
 **Blade** · العنوان والوصف
+
+<div dir="ltr">
 
 ```blade
 <x-dga::empty-state title="لا توجد طلبات" description="طلب جديد" />
 ```
+
+</div>
 
 > **فحص الوصول** · اقرأ لا توجد طلبات ثم الخطوة التالية وأبق الرسالة ظاهرة.
 
@@ -2287,7 +2609,7 @@ DgaEmptyState::make('example')
 
 </details>
 
-[الفهرس](#index) · [خصائص المصدر](component-inventory.md#empty-state) · [المثال](components.ar.md#empty-state) · [English](components.en.md#empty-state)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.ar.md#empty-state) · [المثال](components.ar.md#empty-state) · [English](components.en.md#empty-state)
 
 <a id="inline-alert"></a>
 
@@ -2296,6 +2618,8 @@ DgaEmptyState::make('example')
 ضع التنبيه قرب المهمة المعنية بعنوان واضح وحدّد `live` للإعلانات المتغيرة.
 
 **Filament**
+
+<div dir="ltr">
 
 ```php
 use FilamentDga\Components\DgaInlineAlert;
@@ -2308,7 +2632,11 @@ DgaInlineAlert::make('example')
     ]);
 ```
 
+</div>
+
 **Blade** · `live`، واختياريًا `dga-dismiss`
+
+<div dir="ltr">
 
 ```blade
 <x-dga::inline-alert
@@ -2318,6 +2646,8 @@ DgaInlineAlert::make('example')
     تجديد رخصة مزاولة الأنشطة التجارية للمنشآت الصغيرة والمتوسطة
 </x-dga::inline-alert>
 ```
+
+</div>
 
 > **فحص الوصول** · اقرأ حُفظ الطلب بنجاح ووصفه واضبط الإعلان عند ظهور رسالة بعد إجراء.
 
@@ -2342,7 +2672,7 @@ DgaInlineAlert::make('example')
 
 </details>
 
-[الفهرس](#index) · [خصائص المصدر](component-inventory.md#inline-alert) · [المثال](components.ar.md#inline-alert) · [English](components.en.md#inline-alert)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.ar.md#inline-alert) · [المثال](components.ar.md#inline-alert) · [English](components.en.md#inline-alert)
 
 <a id="notification"></a>
 
@@ -2351,6 +2681,8 @@ DgaInlineAlert::make('example')
 اعرض رسالة داخل الصفحة. أضف مقدمة عبر `lead` أو عنوانًا عبر `title` ووضّح طريقة معالجة الخطأ.
 
 **Filament**
+
+<div dir="ltr">
 
 ```php
 use FilamentDga\Components\DgaNotification;
@@ -2363,7 +2695,11 @@ DgaNotification::make('example')
     ]);
 ```
 
+</div>
+
 **Blade** · `live`، واختياريًا `dga-dismiss`
+
+<div dir="ltr">
 
 ```blade
 <x-dga::notification
@@ -2373,6 +2709,8 @@ DgaNotification::make('example')
     تجديد رخصة مزاولة الأنشطة التجارية للمنشآت الصغيرة والمتوسطة
 </x-dga::notification>
 ```
+
+</div>
 
 > **فحص الوصول** · اقرأ حُفظ الطلب بنجاح مع الرسالة واستخدم الإعلان الفوري للأحداث العاجلة فقط.
 
@@ -2396,7 +2734,7 @@ DgaNotification::make('example')
 
 </details>
 
-[الفهرس](#index) · [خصائص المصدر](component-inventory.md#notification) · [المثال](components.ar.md#notification) · [English](components.en.md#notification)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.ar.md#notification) · [المثال](components.ar.md#notification) · [English](components.en.md#notification)
 
 <a id="notification-toast"></a>
 
@@ -2405,6 +2743,8 @@ DgaNotification::make('example')
 أرسل إشعارًا موجزًا بعد الإجراء. استخدم مخزنًا مسمى لفصل قوائم الانتظار وأبقِ التعليمات المهمة متاحة في الصفحة.
 
 **Filament**
+
+<div dir="ltr">
 
 ```php
 use FilamentDga\Components\DgaNotificationToast;
@@ -2418,7 +2758,11 @@ DgaNotificationToast::make()
     ->send();
 ```
 
+</div>
+
 **Blade** · `send()` أو `dispatchTo()`
+
+<div dir="ltr">
 
 ```blade
 <x-dga::notification-toast
@@ -2428,6 +2772,8 @@ DgaNotificationToast::make()
     تجديد رخصة مزاولة الأنشطة التجارية للمنشآت الصغيرة والمتوسطة
 </x-dga::notification-toast>
 ```
+
+</div>
 
 > **فحص الوصول** · راجع رسالة الحفظ وزر الإغلاق واختبر المؤقت عند انتقال التركيز إلى الإشعار.
 
@@ -2454,7 +2800,7 @@ DgaNotificationToast::make()
 
 </details>
 
-[الفهرس](#index) · [خصائص المصدر](component-inventory.md#notification-toast) · [المثال](components.ar.md#notification-toast) · [English](components.en.md#notification-toast)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.ar.md#notification-toast) · [المثال](components.ar.md#notification-toast) · [English](components.en.md#notification-toast)
 
 <a id="progress"></a>
 
@@ -2464,6 +2810,8 @@ DgaNotificationToast::make()
 
 **Filament**
 
+<div dir="ltr">
+
 ```php
 use FilamentDga\Components\DgaProgress;
 
@@ -2471,11 +2819,17 @@ DgaProgress::make('example')
     ->dga(['label' => 'طلبات التراخيص', 'value' => 65]);
 ```
 
+</div>
+
 **Blade** · `value`، `max`
+
+<div dir="ltr">
 
 ```blade
 <x-dga::progress label="طلبات التراخيص" :value="65" />
 ```
+
+</div>
 
 > **فحص الوصول** · راجع تقدم طلبات التراخيص بقيمة 65 من 100 واترك القيمة فارغة عند جهل النسبة.
 
@@ -2502,7 +2856,7 @@ DgaProgress::make('example')
 
 </details>
 
-[الفهرس](#index) · [خصائص المصدر](component-inventory.md#progress) · [المثال](components.ar.md#progress) · [English](components.en.md#progress)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.ar.md#progress) · [المثال](components.ar.md#progress) · [English](components.en.md#progress)
 
 <a id="skeleton"></a>
 
@@ -2512,6 +2866,8 @@ DgaProgress::make('example')
 
 **Filament**
 
+<div dir="ltr">
+
 ```php
 use FilamentDga\Components\DgaSkeleton;
 
@@ -2519,11 +2875,17 @@ DgaSkeleton::make('example')
     ->dga(['shape' => 'text', 'width' => '75%']);
 ```
 
+</div>
+
 **Blade** · عرض شرطي
+
+<div dir="ltr">
 
 ```blade
 <x-dga::skeleton shape="text" width="75%" />
 ```
+
+</div>
 
 > **فحص الوصول** · يتجاهل القارئ الهيكل الزخرفي. أضف حالة تحميل في المنطقة المحيطة عند الحاجة.
 
@@ -2546,7 +2908,7 @@ DgaSkeleton::make('example')
 
 </details>
 
-[الفهرس](#index) · [خصائص المصدر](component-inventory.md#skeleton) · [المثال](components.ar.md#skeleton) · [English](components.en.md#skeleton)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.ar.md#skeleton) · [المثال](components.ar.md#skeleton) · [English](components.en.md#skeleton)
 
 <a id="spinner"></a>
 
@@ -2556,6 +2918,8 @@ DgaSkeleton::make('example')
 
 **Filament**
 
+<div dir="ltr">
+
 ```php
 use FilamentDga\Components\DgaSpinner;
 
@@ -2563,11 +2927,17 @@ DgaSpinner::make('example')
     ->dga(['label' => 'قيد المراجعة', 'size' => 'md']);
 ```
 
+</div>
+
 **Blade** · `label`
+
+<div dir="ltr">
 
 ```blade
 <x-dga::spinner label="قيد المراجعة" size="md" />
 ```
+
+</div>
 
 > **فحص الوصول** · تحقق من حالة قيد المراجعة مرة واحدة وأخفِ المؤشر المكرر داخل زر مسمى.
 
@@ -2588,7 +2958,7 @@ DgaSpinner::make('example')
 
 </details>
 
-[الفهرس](#index) · [خصائص المصدر](component-inventory.md#spinner) · [المثال](components.ar.md#spinner) · [English](components.en.md#spinner)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.ar.md#spinner) · [المثال](components.ar.md#spinner) · [English](components.en.md#spinner)
 
 <a id="tooltip"></a>
 
@@ -2597,6 +2967,8 @@ DgaSpinner::make('example')
 أضف شرحًا مختصرًا لعنصر يقبل التركيز. استخدم لوحة منبثقة إذا كان المحتوى يتطلب تفاعلًا.
 
 **Filament**
+
+<div dir="ltr">
 
 ```php
 use FilamentDga\Components\DgaTooltip;
@@ -2609,7 +2981,11 @@ DgaTooltip::make('example')
     ]);
 ```
 
+</div>
+
 **Blade** · زر الفتح والمحتوى الداخلي
+
+<div dir="ltr">
 
 ```blade
 <x-dga::tooltip
@@ -2619,6 +2995,8 @@ DgaTooltip::make('example')
     تجديد رخصة مزاولة الأنشطة التجارية للمنشآت الصغيرة والمتوسطة
 </x-dga::tooltip>
 ```
+
+</div>
 
 > **فحص الوصول** · ركّز على مراجعة الطلب وتحقق من وصف التلميح وأغلقه بمفتاح الهروب. أبقِ المعلومات الأساسية ظاهرة.
 
@@ -2645,7 +3023,7 @@ DgaTooltip::make('example')
 
 </details>
 
-[الفهرس](#index) · [خصائص المصدر](component-inventory.md#tooltip) · [المثال](components.ar.md#tooltip) · [English](components.en.md#tooltip)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.ar.md#tooltip) · [المثال](components.ar.md#tooltip) · [English](components.en.md#tooltip)
 
 <a id="aspect-ratio"></a>
 
@@ -2654,6 +3032,8 @@ DgaTooltip::make('example')
 احجز مساحة للصورة أو الفيديو قبل التحميل. مرّر حاصل قسمة العرض على الارتفاع إلى `ratio` وضع الوسائط داخل المكوّن.
 
 **Filament**
+
+<div dir="ltr">
 
 ```php
 use FilamentDga\Components\DgaAspectRatio;
@@ -2665,7 +3045,11 @@ DgaAspectRatio::make('example')
     ]);
 ```
 
+</div>
+
 **Blade** · المحتوى الداخلي
+
+<div dir="ltr">
 
 ```blade
 <x-dga::aspect-ratio
@@ -2674,6 +3058,8 @@ DgaAspectRatio::make('example')
     تجديد رخصة مزاولة الأنشطة التجارية للمنشآت الصغيرة والمتوسطة
 </x-dga::aspect-ratio>
 ```
+
+</div>
 
 > **فحص الوصول** · تحقّق من ترتيب وصف الخدمة عند تغيير العرض وأضف بديلًا للوسائط.
 
@@ -2694,7 +3080,7 @@ DgaAspectRatio::make('example')
 
 </details>
 
-[الفهرس](#index) · [خصائص المصدر](component-inventory.md#aspect-ratio) · [المثال](components.ar.md#aspect-ratio) · [English](components.en.md#aspect-ratio)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.ar.md#aspect-ratio) · [المثال](components.ar.md#aspect-ratio) · [English](components.en.md#aspect-ratio)
 
 <a id="avatar"></a>
 
@@ -2703,6 +3089,8 @@ DgaAspectRatio::make('example')
 عرّف بالشخص عبر `src` و`alt`، واستخدم `fallback` للأحرف الأولى و`statusLabel` لوصف حالة الاتصال.
 
 **Filament**
+
+<div dir="ltr">
 
 ```php
 use FilamentDga\Components\DgaAvatar;
@@ -2715,11 +3103,17 @@ DgaAvatar::make('example')
     ]);
 ```
 
+</div>
+
 **Blade** · الصورة والبديل
+
+<div dir="ltr">
 
 ```blade
 <x-dga::avatar fallback="س م" status="online" status-label="متصل" />
 ```
+
+</div>
 
 > **فحص الوصول** · تحقّق من الحرفين س م وحالة متصل وأضف وصفًا للصورة ذات المعنى.
 
@@ -2744,7 +3138,7 @@ DgaAvatar::make('example')
 
 </details>
 
-[الفهرس](#index) · [خصائص المصدر](component-inventory.md#avatar) · [المثال](components.ar.md#avatar) · [English](components.en.md#avatar)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.ar.md#avatar) · [المثال](components.ar.md#avatar) · [English](components.en.md#avatar)
 
 <a id="card"></a>
 
@@ -2753,6 +3147,8 @@ DgaAvatar::make('example')
 اجمع العنوان والوصف والإجراءات المرتبطة في بطاقة. ضع المحتوى داخلها والإجراءات الثانوية في `footer`.
 
 **Filament**
+
+<div dir="ltr">
 
 ```php
 use FilamentDga\Components\DgaCard;
@@ -2764,7 +3160,11 @@ DgaCard::make('example')
     ]);
 ```
 
+</div>
+
 **Blade** · العنوان والمحتوى الداخلي
+
+<div dir="ltr">
 
 ```blade
 <x-dga::card
@@ -2773,6 +3173,8 @@ DgaCard::make('example')
     تجديد رخصة مزاولة الأنشطة التجارية للمنشآت الصغيرة والمتوسطة
 </x-dga::card>
 ```
+
+</div>
 
 > **فحص الوصول** · اقرأ عنوان طلبات التراخيص قبل المحتوى وأبقِ الإجراءات قابلة للتركيز.
 
@@ -2798,7 +3200,7 @@ DgaCard::make('example')
 
 </details>
 
-[الفهرس](#index) · [خصائص المصدر](component-inventory.md#card) · [المثال](components.ar.md#card) · [English](components.en.md#card)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.ar.md#card) · [المثال](components.ar.md#card) · [English](components.en.md#card)
 
 <a id="code-snippet"></a>
 
@@ -2807,6 +3209,8 @@ DgaCard::make('example')
 مرّر الشيفرة إلى `code`. حدّد عدد الأسطر عبر `maxLines` وامنح إجراء النسخ تسمية واضحة.
 
 **Filament**
+
+<div dir="ltr">
 
 ```php
 use FilamentDga\Components\DgaCodeSnippet;
@@ -2817,13 +3221,19 @@ DgaCodeSnippet::make('example')
     ]);
 ```
 
+</div>
+
 **Blade** · `dga-copy`
+
+<div dir="ltr">
 
 ```blade
 <x-dga::code-snippet
     :code="'DgaButton::make(\'submit\')->label(\'إرسال الطلب\');'"
 />
 ```
+
+</div>
 
 > **فحص الوصول** · اقرأ الشيفرة بترتيبها وفعّل نسخ الشيفرة وتحقق من النتيجة.
 
@@ -2847,7 +3257,7 @@ DgaCodeSnippet::make('example')
 
 </details>
 
-[الفهرس](#index) · [خصائص المصدر](component-inventory.md#code-snippet) · [المثال](components.ar.md#code-snippet) · [English](components.en.md#code-snippet)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.ar.md#code-snippet) · [المثال](components.ar.md#code-snippet) · [English](components.en.md#code-snippet)
 
 <a id="description-list"></a>
 
@@ -2856,6 +3266,8 @@ DgaCodeSnippet::make('example')
 اربط كل مصطلح بقيمته في ملخص للقراءة. استخدم مصفوفة ترابطية للقيم البسيطة.
 
 **Filament**
+
+<div dir="ltr">
 
 ```php
 use FilamentDga\Components\DgaDescriptionList;
@@ -2866,13 +3278,19 @@ DgaDescriptionList::make('example')
     ]);
 ```
 
+</div>
+
 **Blade** · `items`
+
+<div dir="ltr">
 
 ```blade
 <x-dga::description-list
     :items="['طلبات التراخيص' => 'DGA-2048', 'المدينة' => 'الرياض']"
 />
 ```
+
+</div>
 
 > **فحص الوصول** · اقرأ كل مصطلح مع قيمته مثل المدينة والرياض.
 
@@ -2895,7 +3313,7 @@ DgaDescriptionList::make('example')
 
 </details>
 
-[الفهرس](#index) · [خصائص المصدر](component-inventory.md#description-list) · [المثال](components.ar.md#description-list) · [English](components.en.md#description-list)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.ar.md#description-list) · [المثال](components.ar.md#description-list) · [English](components.en.md#description-list)
 
 <a id="digital-stamp"></a>
 
@@ -2905,6 +3323,8 @@ DgaDescriptionList::make('example')
 
 **Filament**
 
+<div dir="ltr">
+
 ```php
 use FilamentDga\Components\DgaDigitalStamp;
 
@@ -2912,11 +3332,17 @@ DgaDigitalStamp::make('example')
     ->dga(['statement' => 'بيئة تجريبية للخدمات الرقمية']);
 ```
 
+</div>
+
 **Blade** · `dga-open-change`
+
+<div dir="ltr">
 
 ```blade
 <x-dga::digital-stamp statement="بيئة تجريبية للخدمات الرقمية" />
 ```
+
+</div>
 
 > **فحص الوصول** · وسّع إرشادات التحقق من الموقع واحرص على استخدام بيانات تسجيل صحيحة عند النشر.
 
@@ -2939,7 +3365,7 @@ DgaDigitalStamp::make('example')
 
 </details>
 
-[الفهرس](#index) · [خصائص المصدر](component-inventory.md#digital-stamp) · [المثال](components.ar.md#digital-stamp) · [English](components.en.md#digital-stamp)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.ar.md#digital-stamp) · [المثال](components.ar.md#digital-stamp) · [English](components.en.md#digital-stamp)
 
 <a id="divider"></a>
 
@@ -2949,6 +3375,8 @@ DgaDigitalStamp::make('example')
 
 **Filament**
 
+<div dir="ltr">
+
 ```php
 use FilamentDga\Components\DgaDivider;
 
@@ -2956,11 +3384,17 @@ DgaDivider::make('example')
     ->dga(['slot' => 'طلبات التراخيص']);
 ```
 
+</div>
+
 **Blade** · التسمية أو المحتوى الداخلي
+
+<div dir="ltr">
 
 ```blade
 <x-dga::divider>طلبات التراخيص</x-dga::divider>
 ```
+
+</div>
 
 > **فحص الوصول** · تحقّق من اسم الفاصل طلبات التراخيص وتجاهل الخطوط الزخرفية.
 
@@ -2986,7 +3420,7 @@ DgaDivider::make('example')
 
 </details>
 
-[الفهرس](#index) · [خصائص المصدر](component-inventory.md#divider) · [المثال](components.ar.md#divider) · [English](components.en.md#divider)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.ar.md#divider) · [المثال](components.ar.md#divider) · [English](components.en.md#divider)
 
 <a id="list"></a>
 
@@ -2996,6 +3430,8 @@ DgaDivider::make('example')
 
 **Filament**
 
+<div dir="ltr">
+
 ```php
 use FilamentDga\Components\DgaList;
 
@@ -3003,11 +3439,17 @@ DgaList::make('example')
     ->dga(['items' => ['طلب جديد', 'قيد المراجعة', 'معتمد']]);
 ```
 
+</div>
+
 **Blade** · `items`
+
+<div dir="ltr">
 
 ```blade
 <x-dga::list :items="['طلب جديد', 'قيد المراجعة', 'معتمد']" />
 ```
+
+</div>
 
 > **فحص الوصول** · تنقل بين حالات الطلب الثلاث وتحقّق من حدود كل عنصر.
 
@@ -3032,7 +3474,7 @@ DgaList::make('example')
 
 </details>
 
-[الفهرس](#index) · [خصائص المصدر](component-inventory.md#list) · [المثال](components.ar.md#list) · [English](components.en.md#list)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.ar.md#list) · [المثال](components.ar.md#list) · [English](components.en.md#list)
 
 <a id="metric"></a>
 
@@ -3041,6 +3483,8 @@ DgaList::make('example')
 اعرض القيمة ومقدار تغيّرها. حدّد الاتجاه عبر `trend` وفترة المقارنة عبر `changeLabel`.
 
 **Filament**
+
+<div dir="ltr">
 
 ```php
 use FilamentDga\Components\DgaMetric;
@@ -3054,11 +3498,17 @@ DgaMetric::make('example')
     ]);
 ```
 
+</div>
+
 **Blade** · `value`، `trend`، `data`
+
+<div dir="ltr">
 
 ```blade
 <x-dga::metric label="طلبات التراخيص" value="1,280" change="12%" trend="up" />
 ```
+
+</div>
 
 > **فحص الوصول** · اقرأ القيمة 1,280 وارتفاع 12% وتأكد من وضوح الاتجاه دون السهم.
 
@@ -3082,7 +3532,7 @@ DgaMetric::make('example')
 
 </details>
 
-[الفهرس](#index) · [خصائص المصدر](component-inventory.md#metric) · [المثال](components.ar.md#metric) · [English](components.en.md#metric)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.ar.md#metric) · [المثال](components.ar.md#metric) · [English](components.en.md#metric)
 
 <a id="quote"></a>
 
@@ -3091,6 +3541,8 @@ DgaMetric::make('example')
 ضع نص الاقتباس داخل المكوّن واسم صاحبه في `author` وأضف مرجعًا دقيقًا.
 
 **Filament**
+
+<div dir="ltr">
 
 ```php
 use FilamentDga\Components\DgaQuote;
@@ -3102,7 +3554,11 @@ DgaQuote::make('example')
     ]);
 ```
 
+</div>
+
 **Blade** · المحتوى الداخلي و`author`
+
+<div dir="ltr">
 
 ```blade
 <x-dga::quote
@@ -3111,6 +3567,8 @@ DgaQuote::make('example')
     تجديد رخصة مزاولة الأنشطة التجارية للمنشآت الصغيرة والمتوسطة
 </x-dga::quote>
 ```
+
+</div>
 
 > **فحص الوصول** · اقرأ الاقتباس قبل اسم صاحبه وأضف المصدر عند توفره.
 
@@ -3133,7 +3591,7 @@ DgaQuote::make('example')
 
 </details>
 
-[الفهرس](#index) · [خصائص المصدر](component-inventory.md#quote) · [المثال](components.ar.md#quote) · [English](components.en.md#quote)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.ar.md#quote) · [المثال](components.ar.md#quote) · [English](components.en.md#quote)
 
 <a id="saudi-riyal"></a>
 
@@ -3143,6 +3601,8 @@ DgaQuote::make('example')
 
 **Filament**
 
+<div dir="ltr">
+
 ```php
 use FilamentDga\Components\DgaSaudiRiyal;
 
@@ -3150,11 +3610,17 @@ DgaSaudiRiyal::make('example')
     ->dga(['value' => 1250.5, 'decimals' => 2]);
 ```
 
+</div>
+
 **Blade** · `value` و`decimals`
+
+<div dir="ltr">
 
 ```blade
 <x-dga::saudi-riyal :value="1250.5" :decimals="2" />
 ```
+
+</div>
 
 > **فحص الوصول** · راجع نطق المبلغ 1,250.50 مع اسم الريال السعودي والكسور في الاتجاهين.
 
@@ -3179,7 +3645,7 @@ DgaSaudiRiyal::make('example')
 
 </details>
 
-[الفهرس](#index) · [خصائص المصدر](component-inventory.md#saudi-riyal) · [المثال](components.ar.md#saudi-riyal) · [English](components.en.md#saudi-riyal)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.ar.md#saudi-riyal) · [المثال](components.ar.md#saudi-riyal) · [English](components.en.md#saudi-riyal)
 
 <a id="status-tag"></a>
 
@@ -3189,6 +3655,8 @@ DgaSaudiRiyal::make('example')
 
 **Filament**
 
+<div dir="ltr">
+
 ```php
 use FilamentDga\Components\DgaStatusTag;
 
@@ -3196,11 +3664,17 @@ DgaStatusTag::make('example')
     ->dga(['tone' => 'success', 'slot' => 'معتمد']);
 ```
 
+</div>
+
 **Blade** · اللون والمحتوى الداخلي
+
+<div dir="ltr">
 
 ```blade
 <x-dga::status-tag tone="success">معتمد</x-dga::status-tag>
 ```
+
+</div>
 
 > **فحص الوصول** · تأكد من ظهور معتمد نصيًا دون الاعتماد على اللون الأخضر.
 
@@ -3224,7 +3698,7 @@ DgaStatusTag::make('example')
 
 </details>
 
-[الفهرس](#index) · [خصائص المصدر](component-inventory.md#status-tag) · [المثال](components.ar.md#status-tag) · [English](components.en.md#status-tag)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.ar.md#status-tag) · [المثال](components.ar.md#status-tag) · [English](components.en.md#status-tag)
 
 <a id="structured-list"></a>
 
@@ -3233,6 +3707,8 @@ DgaStatusTag::make('example')
 اعرض صفوفًا متناسقة تحت أعمدة مسماة. فعّل `compact` لتقليل التباعد وأضف رسالة لحالة الفراغ.
 
 **Filament**
+
+<div dir="ltr">
 
 ```php
 use FilamentDga\Components\DgaStructuredList;
@@ -3253,7 +3729,11 @@ DgaStructuredList::make('example')
     ]);
 ```
 
+</div>
+
 **Blade** · `rows` و`columns`
+
+<div dir="ltr">
 
 ```blade
 <x-dga::structured-list
@@ -3270,6 +3750,8 @@ DgaStructuredList::make('example')
     selectable
 />
 ```
+
+</div>
 
 > **فحص الوصول** · راجع عنوان جدول طلبات التراخيص وربط قيم الصفوف بالأعمدة.
 
@@ -3293,7 +3775,7 @@ DgaStructuredList::make('example')
 
 </details>
 
-[الفهرس](#index) · [خصائص المصدر](component-inventory.md#structured-list) · [المثال](components.ar.md#structured-list) · [English](components.en.md#structured-list)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.ar.md#structured-list) · [المثال](components.ar.md#structured-list) · [English](components.en.md#structured-list)
 
 <a id="table"></a>
 
@@ -3302,6 +3784,8 @@ DgaStructuredList::make('example')
 طابق `columns` مع مفاتيح الصفوف. استخدم `tableColumns()` لأعمدة البيانات في PHP و`columns()` لتخطيط المخطط.
 
 **Filament**
+
+<div dir="ltr">
 
 ```php
 use FilamentDga\Components\DgaTable;
@@ -3322,7 +3806,11 @@ DgaTable::make('example')
     ]);
 ```
 
+</div>
+
 **Blade** · `dga-sort`، `dga-select`
+
+<div dir="ltr">
 
 ```blade
 <x-dga::table
@@ -3339,6 +3827,8 @@ DgaTable::make('example')
     selectable
 />
 ```
+
+</div>
 
 > **فحص الوصول** · تنقّل عبر أعمدة طلبات التراخيص واختبر اتجاه الفرز والتحديد بلوحة المفاتيح.
 
@@ -3363,7 +3853,7 @@ DgaTable::make('example')
 
 </details>
 
-[الفهرس](#index) · [خصائص المصدر](component-inventory.md#table) · [المثال](components.ar.md#table) · [English](components.en.md#table)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.ar.md#table) · [المثال](components.ar.md#table) · [English](components.en.md#table)
 
 <a id="tag"></a>
 
@@ -3373,6 +3863,8 @@ DgaTable::make('example')
 
 **Filament**
 
+<div dir="ltr">
+
 ```php
 use FilamentDga\Components\DgaTag;
 
@@ -3380,11 +3872,17 @@ DgaTag::make('example')
     ->dga(['label' => 'قيد المراجعة']);
 ```
 
+</div>
+
 **Blade** · حدث اختياري `dga-dismiss`
+
+<div dir="ltr">
 
 ```blade
 <x-dga::tag label="قيد المراجعة" />
 ```
+
+</div>
 
 > **فحص الوصول** · اقرأ قيد المراجعة وخصّص اسم زر الإزالة عندما يكون الوسم قابلًا للحذف.
 
@@ -3410,7 +3908,7 @@ DgaTag::make('example')
 
 </details>
 
-[الفهرس](#index) · [خصائص المصدر](component-inventory.md#tag) · [المثال](components.ar.md#tag) · [English](components.en.md#tag)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.ar.md#tag) · [المثال](components.ar.md#tag) · [English](components.en.md#tag)
 
 <a id="timeline"></a>
 
@@ -3419,6 +3917,8 @@ DgaTag::make('example')
 رتّب الأحداث زمنيًا. مرّر النص الظاهر إلى `time` والقيمة القابلة للمعالجة إلى `dateTime`.
 
 **Filament**
+
+<div dir="ltr">
 
 ```php
 use FilamentDga\Components\DgaTimeline;
@@ -3440,7 +3940,11 @@ DgaTimeline::make('example')
     ]);
 ```
 
+</div>
+
 **Blade** · `items`، واختياريًا `statusLabel`
+
+<div dir="ltr">
 
 ```blade
 <x-dga::timeline
@@ -3450,6 +3954,8 @@ DgaTimeline::make('example')
     ]"
 />
 ```
+
+</div>
 
 > **فحص الوصول** · اقرأ كل وقت مع الحدث وحالته بما في ذلك النجاح في 09:15.
 
@@ -3472,7 +3978,7 @@ DgaTimeline::make('example')
 
 </details>
 
-[الفهرس](#index) · [خصائص المصدر](component-inventory.md#timeline) · [المثال](components.ar.md#timeline) · [English](components.en.md#timeline)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.ar.md#timeline) · [المثال](components.ar.md#timeline) · [English](components.en.md#timeline)
 
 <a id="charts"></a>
 
@@ -3481,6 +3987,8 @@ DgaTimeline::make('example')
 اختر رسمًا عموديًا أو خطيًا أو دائريًا عبر `type`. مرّر القيم وتسمياتها إلى `data` أو قارن سلاسل متعددة عبر `series` و`categories`.
 
 **Filament**
+
+<div dir="ltr">
 
 ```php
 use FilamentDga\Components\DgaCharts;
@@ -3496,7 +4004,11 @@ DgaCharts::make('example')
     ]);
 ```
 
+</div>
+
 **Blade** · `data` أو `series`
+
+<div dir="ltr">
 
 ```blade
 <x-dga::charts
@@ -3508,6 +4020,8 @@ DgaCharts::make('example')
     ]"
 />
 ```
+
+</div>
 
 > **فحص الوصول** · راجع جدول طلبات التراخيص وقارن القيم 12 و8 و18 بالرسم.
 
@@ -3536,7 +4050,7 @@ DgaCharts::make('example')
 
 </details>
 
-[الفهرس](#index) · [خصائص المصدر](component-inventory.md#charts) · [المثال](components.ar.md#charts) · [English](components.en.md#charts)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.ar.md#charts) · [المثال](components.ar.md#charts) · [English](components.en.md#charts)
 
 <a id="footer"></a>
 
@@ -3545,6 +4059,8 @@ DgaCharts::make('example')
 اجمع روابط الوجهات تحت عناوين واضحة وأضف وصف الخدمة أسفلها.
 
 **Filament**
+
+<div dir="ltr">
 
 ```php
 use FilamentDga\Components\DgaFooter;
@@ -3568,7 +4084,11 @@ DgaFooter::make('example')
     ]);
 ```
 
+</div>
+
 **Blade** · روابط مجمّعة
+
+<div dir="ltr">
 
 ```blade
 <x-dga::footer
@@ -3588,6 +4108,8 @@ DgaFooter::make('example')
     caption="تجديد رخصة مزاولة الأنشطة التجارية للمنشآت الصغيرة والمتوسطة"
 />
 ```
+
+</div>
 
 > **فحص الوصول** · انتقل إلى روابط التذييل وراجع روابط مجموعة طلبات التراخيص.
 
@@ -3610,7 +4132,7 @@ DgaFooter::make('example')
 
 </details>
 
-[الفهرس](#index) · [خصائص المصدر](component-inventory.md#footer) · [المثال](components.ar.md#footer) · [English](components.en.md#footer)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.ar.md#footer) · [المثال](components.ar.md#footer) · [English](components.en.md#footer)
 
 <a id="header"></a>
 
@@ -3619,6 +4141,8 @@ DgaFooter::make('example')
 أضف رابط الهوية والتنقل الرئيسي. ميّز العنصر النشط وحافظ على الروابط نفسها في عرض الجوال.
 
 **Filament**
+
+<div dir="ltr">
 
 ```php
 use FilamentDga\Components\DgaHeader;
@@ -3637,7 +4161,11 @@ DgaHeader::make('example')
     ]);
 ```
 
+</div>
+
 **Blade** · الروابط وقائمة الجوال
+
+<div dir="ltr">
 
 ```blade
 <x-dga::header
@@ -3652,6 +4180,8 @@ DgaHeader::make('example')
     title="طلبات التراخيص"
 />
 ```
+
+</div>
 
 > **فحص الوصول** · حدّد التنقل الرئيسي والصفحة الحالية ثم اختبر القائمة المدمجة في العرض الضيق.
 
@@ -3676,7 +4206,7 @@ DgaHeader::make('example')
 
 </details>
 
-[الفهرس](#index) · [خصائص المصدر](component-inventory.md#header) · [المثال](components.ar.md#header) · [English](components.en.md#header)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.ar.md#header) · [المثال](components.ar.md#header) · [English](components.en.md#header)
 
 <a id="logo-placeholder"></a>
 
@@ -3686,6 +4216,8 @@ DgaHeader::make('example')
 
 **Filament**
 
+<div dir="ltr">
+
 ```php
 use FilamentDga\Components\DgaLogoPlaceholder;
 
@@ -3693,11 +4225,17 @@ DgaLogoPlaceholder::make('example')
     ->dga(['label' => 'طلبات التراخيص']);
 ```
 
+</div>
+
 **Blade** · `label`
+
+<div dir="ltr">
 
 ```blade
 <x-dga::logo-placeholder label="طلبات التراخيص" />
 ```
+
+</div>
 
 > **فحص الوصول** · تحقق من اسم الهوية المؤقتة واستبدلها بشعار مصرح به ووصف مناسب.
 
@@ -3720,7 +4258,7 @@ DgaLogoPlaceholder::make('example')
 
 </details>
 
-[الفهرس](#index) · [خصائص المصدر](component-inventory.md#logo-placeholder) · [المثال](components.ar.md#logo-placeholder) · [English](components.en.md#logo-placeholder)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.ar.md#logo-placeholder) · [المثال](components.ar.md#logo-placeholder) · [English](components.en.md#logo-placeholder)
 
 <a id="second-nav-header"></a>
 
@@ -3729,6 +4267,8 @@ DgaLogoPlaceholder::make('example')
 وفّر مستوى تنقل ثانيًا داخل قسم الخدمة الحالي وامنحه اسمًا مميزًا.
 
 **Filament**
+
+<div dir="ltr">
 
 ```php
 use FilamentDga\Components\DgaSecondNavHeader;
@@ -3746,7 +4286,11 @@ DgaSecondNavHeader::make('example')
     ]);
 ```
 
+</div>
+
 **Blade** · `items`
+
+<div dir="ltr">
 
 ```blade
 <x-dga::second-nav-header
@@ -3760,6 +4304,8 @@ DgaSecondNavHeader::make('example')
     ]"
 />
 ```
+
+</div>
 
 > **فحص الوصول** · ميّز شريط التنقل الثانوي عن الرئيسي وراجع الروابط.
 
@@ -3784,7 +4330,7 @@ DgaSecondNavHeader::make('example')
 
 </details>
 
-[الفهرس](#index) · [خصائص المصدر](component-inventory.md#second-nav-header) · [المثال](components.ar.md#second-nav-header) · [English](components.en.md#second-nav-header)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.ar.md#second-nav-header) · [المثال](components.ar.md#second-nav-header) · [English](components.en.md#second-nav-header)
 
 <a id="sidebar"></a>
 
@@ -3793,6 +4339,8 @@ DgaSecondNavHeader::make('example')
 نظّم روابط الأقسام وإجراءاتها بجانب المحتوى واضبط `mobileBreakpoint` ليتناسب مع تخطيط الصفحة.
 
 **Filament**
+
+<div dir="ltr">
 
 ```php
 use FilamentDga\Components\DgaSidebar;
@@ -3811,7 +4359,11 @@ DgaSidebar::make('example')
     ]);
 ```
 
+</div>
+
 **Blade** · `items` و`open`
+
+<div dir="ltr">
 
 ```blade
 <x-dga::sidebar
@@ -3826,6 +4378,8 @@ DgaSidebar::make('example')
     title="طلبات التراخيص"
 />
 ```
+
+</div>
 
 > **فحص الوصول** · حدّد قائمة طلبات التراخيص وتحقق من الوجهة الحالية في العرض المدمج.
 
@@ -3854,7 +4408,7 @@ DgaSidebar::make('example')
 
 </details>
 
-[الفهرس](#index) · [خصائص المصدر](component-inventory.md#sidebar) · [المثال](components.ar.md#sidebar) · [English](components.en.md#sidebar)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.ar.md#sidebar) · [المثال](components.ar.md#sidebar) · [English](components.en.md#sidebar)
 
 <a id="dga-provider"></a>
 
@@ -3863,6 +4417,8 @@ DgaSidebar::make('example')
 حدّد اللغة والاتجاه والمظهر والألوان لمنطقة من الصفحة. اضبط لغة Laravel أيضًا لترجمة الرسائل.
 
 **Filament**
+
+<div dir="ltr">
 
 ```php
 use FilamentDga\Components\DgaProvider;
@@ -3875,7 +4431,11 @@ DgaProvider::make('example')
     ]);
 ```
 
+</div>
+
 **Blade** · `locale`، `dir`، `mode`
+
+<div dir="ltr">
 
 ```blade
 <x-dga::dga-provider
@@ -3885,6 +4445,8 @@ DgaProvider::make('example')
     تجديد رخصة مزاولة الأنشطة التجارية للمنشآت الصغيرة والمتوسطة
 </x-dga::dga-provider>
 ```
+
+</div>
 
 > **فحص الوصول** · تأكد من وراثة وصف الخدمة للغة والاتجاه والوضع المحدد.
 
@@ -3906,4 +4468,6 @@ DgaProvider::make('example')
 
 </details>
 
-[الفهرس](#index) · [خصائص المصدر](component-inventory.md#dga-provider) · [المثال](components.ar.md#dga-provider) · [English](components.en.md#dga-provider)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.ar.md#dga-provider) · [المثال](components.ar.md#dga-provider) · [English](components.en.md#dga-provider)
+
+</div>

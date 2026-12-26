@@ -13,6 +13,10 @@ $blocks = 0;
 $files = [...glob("$root/*.md"), ...glob("$root/docs/*.md")];
 foreach ($files as $path) {
     $page = basename($path);
+    $arabic = str_ends_with($page, '.ar.md');
+    // The bilingual components.md and English-only components.en.md share components.ar.md.
+    $alternate = preg_replace('/(?:\.(?:ar|en))?\.md$/', $arabic ? '.md' : '.ar.md', $page);
+    $switch = $arabic ? 'English' : 'العربية';
     $source = file_get_contents($path);
     $html = $renderer->convert($source)->getContent();
     $doc = new DOMDocument;
@@ -23,6 +27,21 @@ foreach ($files as $path) {
     $xpath = new DOMXPath($doc);
     if ($doc->getElementsByTagName('h1')->length !== 1) {
         $issues[] = "$page needs one title.";
+    }
+    $title = $doc->getElementsByTagName('h1')->item(0);
+    if ($arabic && (! $title || ! preg_match('/\p{Arabic}/u', $title->textContent)
+        || ! $xpath->query('ancestor::*[@dir="rtl" and @lang="ar"]', $title)->length)) {
+        $issues[] = "$page needs an Arabic title in an RTL container.";
+    }
+    $hasSwitch = false;
+    foreach ($xpath->query('//a[@href]') as $link) {
+        if ($link->getAttribute('href') === $alternate && trim($link->textContent) === $switch) {
+            $hasSwitch = true;
+            break;
+        }
+    }
+    if (! is_file(dirname($path).'/'.$alternate) || ! $hasSwitch) {
+        $issues[] = "$page needs a matching page and language link [$switch]($alternate).";
     }
     if (substr_count($source, '<details>') !== substr_count($source, '</details>')
         || $xpath->query('//details/summary')->length !== substr_count($source, '<details>')) {
@@ -47,7 +66,7 @@ foreach ($files as $path) {
     }
     foreach ($xpath->query('//h1 | //h2 | //h3 | //h4 | //h5 | //h6') as $heading) {
         $slug = preg_replace('/[^\p{L}\p{N}\p{M} _-]/u', '', mb_strtolower(trim($heading->textContent)));
-        if (! str_ends_with($page, '.ar.md') && preg_match('/\p{Arabic}/u', $heading->textContent)
+        if (! $arabic && preg_match('/\p{Arabic}/u', $heading->textContent)
             && ! $xpath->query('ancestor::details', $heading)->length) {
             $issues[] = "$page needs English headings in the default edition.";
         }

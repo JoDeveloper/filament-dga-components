@@ -1,6 +1,6 @@
 # PHP API
 
-[Documentation](README.md) / [Component guide](components.md) / [العربية](README.ar.md#examples)
+[Documentation](README.md) / [Component guide](components.md) / [العربية](php-api.ar.md)
 
 Build a Filament schema with the 70 factories in `FilamentDga\Components`. Use the [method index](#methods) to find a class or [additional factories](#additional) for charts, grouped avatars and field messages.
 
@@ -719,14 +719,3 @@ Choose a component name for its working example. The next line links to the PHP 
 - `DgaNotification` is an inline schema element. `DgaNotificationToast::make()->send()` uses native Filament delivery by default. With [a named store](notifications-and-tags.md), `send()` flashes to the next request and `dispatchTo($this)` updates the mounted viewport. The Blade viewport manages position and duration.
 - `DgaInputOTP` uses Filament's numeric OTP input. `DgaToggle` and `DgaSwitch` use the native Boolean toggle. For the reference-specific markup, standalone Blade exposes the respective individual controls.
 - `DgaFileUpload` uses Filament's storage and FilePond. `dga(['accept' => '.pdf,image/*', 'maxSize' => 1048576])` accepts one MiB per file. `maxSize(1024)` expresses the same native limit in KiB.
-
-<details>
-<summary>العربية</summary>
-
-استخدم اسم الحقل لمسار الحالة، واسمًا فريدًا للإجراء. مرّر النص إلى `content()` والحقول المتداخلة إلى `schema()`. تقبل `dga()` مصفوفة خصائص بصيغة `camelCase` أو قيمًا تحسبها دوال عند العرض.
-
-اختر اسم المكوّن للوصول إلى المثال. يليه رابط الصنف وقالب Blade والصنف الأساسي في Filament، ثم أهم الطرق المتاحة.
-
-ابدأ بالطرق الأصلية في Filament عند التعامل مع النماذج والجداول. يغيّر `calendar('hijri')` العرض ويحافظ على التاريخ الميلادي عند الحفظ. استخدم `tableColumns()` لأعمدة البيانات و`columns()` لتخطيط النموذج. يضيف `DgaNotification` تنبيهاً ضمن المحتوى، أما `DgaNotificationToast` فيرسل إشعار Filament بواسطة `send()`. عند استخدام زر أيقونة فقط، حدّد تسمية مفهومة لقارئ الشاشة.
-
-</details>

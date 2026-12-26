@@ -1,8 +1,8 @@
 # Component inventory
 
-[Documentation](README.md) / [Component guide](components.md)
+[Documentation](README.md) / [Component guide](components.md) / [العربية](component-inventory.ar.md)
 
-The reviewed upstream contract for all 70 families. Each entry links to the PHP class, Blade view and working examples, then keeps source properties and implementation mappings in an expandable section.
+The reviewed upstream contract for all 70 families. Each entry links to its PHP class, Blade view and working examples, then keeps source properties and implementation mappings in an expandable section.
 
 > **Unofficial community project.** This package is independent of Saudi Arabia’s Digital Government Authority (DGA) and is not issued, maintained, endorsed or certified by it.
 

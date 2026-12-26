@@ -1,6 +1,6 @@
 # Commands and sliders
 
-[Documentation](README.md) / [Component guide](components.md)
+[Documentation](README.md) / [Component guide](components.md) / [العربية](commands-and-sliders.ar.md)
 
 Use these components for searchable actions and validated numeric ranges in Filament, Blade and Livewire.
 
@@ -146,7 +146,7 @@ Filament's native slider remains the default for pips, nonlinear points and tool
 The DGA path checks bounds, steps, array count, ordering and gap on submission. The default step of one is enforced by the rail and Livewire. Set a decimal step when fractional values are valid. Validate scalar bounds and steps on the server for standalone form posts. [SliderRangeRule](../src/Support/SliderRangeRule.php) checks relationships inside a numeric list.
 
 <details>
-<summary>Arabic guidance</summary>
+<summary>Additional Arabic examples</summary>
 
 يمكن فرز الأوامر في المتصفح عبر مسجّل باسم ثابت، أو في الخادم عبر دالة PHP. تعني الدرجة صفر إخفاء العنصر وتظهر الدرجات الأعلى أولاً. لا يرسل الفرز المحلي طلبًا إلى الخادم.
 

@@ -1,6 +1,6 @@
 # Verification report
 
-[Documentation](README.md) / [Component guide](components.md)
+[Documentation](README.md) / [Component guide](components.md) / [العربية](migration-progress.ar.md)
 
 > **Unofficial community project.** This package is independent of Saudi Arabia’s Digital Government Authority (DGA). It is not issued, maintained, endorsed or certified by DGA.
 
@@ -23,7 +23,7 @@ This release requires PHP 8.3 or later within the supported package range. Clean
 
 The review used [React](https://www.npmjs.com/package/@dev-dga/react/v/1.9.0), [CSS](https://www.npmjs.com/package/@dev-dga/css/v/1.9.0) and [tokens](https://www.npmjs.com/package/@dev-dga/tokens/v/1.9.0) at version 1.9.0. Registry integrity values matched their lockfiles. See the [source hashes](upstream.json) and [token map](design-token-mapping.md).
 
-The public documentation baseline was [DevDhaif/dev-dga-hub at 5d598dc](https://github.com/DevDhaif/dev-dga-hub/tree/5d598dc8ef3e77cbca5cf2326d6a96646943de66). The [component directory](https://dev-dga-hub.vercel.app/components), [Storybook](https://dev-dga.vercel.app), [templates](https://dev-dga-templates.vercel.app) and [compliance material](https://dev-dga-hub.vercel.app/compliance) supplied public reference context. The Storybook index had 665 entries, which is not a browser test of every story.
+The public documentation baseline was [DevDhaif/dev-dga-hub at 5d598dc](https://github.com/DevDhaif/dev-dga-hub/tree/5d598dc8ef3e77cbca5cf2326d6a96646943de66). The [component directory](https://dev-dga-hub.vercel.app/components), [Storybook](https://dev-dga.vercel.app) and [templates](https://dev-dga-templates.vercel.app) supplied public reference context. The Storybook index had 665 entries, which is not a browser test of every story.
 
 The 65 documented families expand to 70 when Field, Header, Footer, SecondNavHeader and LogoPlaceholder are included. All 282 capitalized public exports were assigned to a family. Compound parts such as TableCell use slots and data structures. Chart types and helper controls have convenience classes. The [migration matrix](component-migration-matrix.md) lists every family and its tests.
 
@@ -210,12 +210,3 @@ Callbacks, prior tags, rejected draft retention, paste and server submission. [P
 ## Performance
 
 See the [local benchmark](performance.md). Its small samples come from a local development server. Use production workloads for capacity decisions.
-
-<details>
-<summary>العربية</summary>
-
-اكتُشفت سبعون عائلة، منها خمس إضافية على دليل المكونات المنشور. يتوفر لكل عائلة صنف PHP ومثال Blade واختبارات. تغطي التعديلات الخصائص العشر الناقصة. نجحت المقارنات البصرية البالغ عددها ١٤٠٠ بعد تطبيق الحد الأدنى لتباين النص في المرجع، وتطابقت ١٣٨٠ مقارنة مع المرجع الأصلي. بقي الاختلاف في نصّين بالوضع الداكن في لوحة الأوامر وشريط التمرير لضمان وضوح القراءة. رُوجعت شجرة الوصول في سفاري لكل المكونات باللغتين والوضعين. بقي التحقق من نطق VoiceOver ومحتوى الجهة ومساراتها الفعلية. لا تدّعي الحزمة اعتمادًا رسميًا من هيئة الحكومة الرقمية.
-
-يتطلب هذا الإصدار PHP 8.3 أو أحدث ضمن نطاق الحزمة، وقد اجتازت التطبيقات النظيفة الاختبار على PHP 8.3.38 و8.4.29 مع Laravel 12 و13.
-
-</details>

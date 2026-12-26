@@ -110,7 +110,7 @@ if ($visual['errors'] || $access['errors'] || $access['findings'] || $resizing['
 $intro = <<<'MD'
 # Component migration matrix
 
-[Documentation](README.md) / [Component guide](components.md) / [Verification report](migration-progress.md)
+[Documentation](README.md) / [Component guide](components.md) / [Verification report](migration-progress.md) / [العربية](component-migration-matrix.ar.md)
 
 Expand a category to find the PHP class, native Filament base, tested examples and visual results for each component. For filtering and sorting, download the [complete nine-column matrix](component-migration-matrix.csv).
 
@@ -119,7 +119,32 @@ Expand a category to find the PHP class, native Filament base, tested examples a
 > These results describe the tested fixtures. The Saudi Digital Government Authority has not certified this package.
 
 MD;
+$arabicCategories = [
+    'Navigation' => 'التنقّل',
+    'Data display' => 'عرض البيانات',
+    'Actions & buttons' => 'الأزرار والإجراءات',
+    'Data visualization' => 'الرسوم البيانية',
+    'Form inputs' => 'حقول النماذج',
+    'Overlays' => 'النوافذ والقوائم',
+    'Feedback' => 'التنبيهات وحالات الانتظار',
+    'App shell' => 'هيكل الصفحة',
+    'Provider & utilities' => 'اللغة والمظهر',
+];
+$arabicApi = static function (string $slug): string {
+    return match ($slug) {
+        'command' => '[ترتيب النتائج في المتصفح وPHP](commands-and-sliders.ar.md)',
+        'drawer', 'modal', 'slideout-menu', 'dropdown-menu', 'popover' => '[النوافذ التي تقيّد التركيز والتي تسمح بمغادرتها](overlays.ar.md)',
+        'notification-toast' => '[قوائم الإشعارات الخاصة وFilament](notifications-and-tags.ar.md)',
+        'slider' => '[المحاذاة والترتيب والمسافات](commands-and-sliders.ar.md)',
+        'tag-input' => '[التحقق من القيم والإرسال](notifications-and-tags.ar.md)',
+        'date-picker', 'date-range-picker' => 'قيم ISO وتحرير التاريخ الأصلي',
+        'select', 'dropdown' => 'قائمة Filament الأصلية وواجهة Blade المنسدلة',
+        'table', 'structured-list' => 'مصفوفات الصفوف وقوالب العرض',
+        default => 'واجهة متوافقة مع Filament',
+    };
+};
 $implementation = [];
+$arabicImplementation = [];
 $csv = fopen('php://temp', 'w+');
 fputcsv($csv, ['Source Component', 'Filament Equivalent', 'Strategy', 'API Parity', 'Visual Parity', 'RTL', 'Dark', 'Tests', 'Status'], escape: '');
 $native = $matched = $comparisons = $accessibleComparisons = 0;
@@ -193,6 +218,11 @@ foreach (Examples::catalog() as $slug => $meta) {
     $mapping = "[$name](component-inventory.md#$slug) · [`$phpClass`](../src/Components/$phpClass.php)";
     $implementation[$group][] = "**$mapping**\n\n$strategy · `$type` · $api\n\n".
         "Visual $passed → $accessible · RTL 2/2 · Dark 2/2 · $result · [Examples](examples.md#$slug)";
+    $arabicResult = $passed === 20 ? 'ناجح' : '[مُعدّل](migration-progress.ar.md#visual-comparison)';
+    $arabicStrategy = $custom ? 'مكوّن مخصص' : 'امتداد Filament';
+    $arabicMapping = "[{$meta['ar']}](component-inventory.ar.md#$slug) · [`$phpClass`](../src/Components/$phpClass.php)";
+    $arabicImplementation[$group][] = "**$arabicMapping**\n\n$arabicStrategy · `$type` · ".$arabicApi($slug)."\n\n".
+        "التطابق البصري $passed → $accessible · RTL 2/2 · الوضع الداكن 2/2 · $arabicResult · [الأمثلة](examples.ar.md#$slug)";
     $plain = static fn (string $link) => preg_replace('/\[(.*?)\]\(.*?\)/', '$1', $link);
     fputcsv($csv, [
         $name, $phpClass, "$strategy ($type)", $plain($api), "$passed/20 original, $accessible/20 adjusted",
@@ -221,13 +251,6 @@ The package includes **$native native extensions** and **$custom custom componen
 - **API parity** describes the Laravel adaptation. Review [property mappings](component-inventory.md) for callbacks, slots and configuration. Native Filament methods can differ from the Blade API.
 - **Visual parity** shows original matches → contrast-adjusted matches out of 20. The [comparison method](migration-progress.md#visual-comparison) uses five widths, both languages and both modes. It checks equal heights and pixel differences at threshold 0.1.
 - **RTL and dark** count gallery previews for both rendering paths. **Adjusted** identifies a measured contrast change. See the [manual accessibility checks](accessibility.md) for the remaining review.
-
-<details>
-<summary>العربية</summary>
-
-افتح الفئة للاطّلاع على صنف PHP وأساسه في Filament. يوضّح كل سجل عدد الصور المتطابقة من عشرين قبل تحسين التباين وبعده، ونتائج فحص الاتجاه والوضع الداكن، ورابط المثال. لا تثبت هذه النتائج مطابقة رسمية.
-
-</details>
 
 MD;
 foreach ($implementation as $group => $rows) {
@@ -268,9 +291,68 @@ Demo login uses sample data. Check real registration, reset and verification in 
 
 Arabic dashboard fixture. Native chart plugins and application dashboard filters need review.
 MD;
+$arabicIntro = <<<MD
+<div dir="rtl" lang="ar">
+
+# مصفوفة ترحيل المكوّنات
+
+[التوثيق](README.ar.md) / [دليل المكوّنات](components.ar.md) / [تقرير التحقّق](migration-progress.ar.md) / [English](component-migration-matrix.md)
+
+افتح الفئة للاطّلاع على صنف PHP، وصنفه الأساسي في Filament، وأمثلة التشغيل، ونتائج المقارنة البصرية لكل مكوّن. لتنزيل البيانات وفرزها استخدم [المصفوفة الكاملة ذات الأعمدة التسعة](component-migration-matrix.csv).
+
+> **مشروع مجتمعي مستقل وغير رسمي**
+>
+> تصف النتائج أمثلة الاختبار الموجودة في هذا المستودع. لم تعتمد هيئة الحكومة الرقمية السعودية هذه الحزمة.
+
+## ملخّص النتائج
+
+| القياس | النتيجة |
+| --- | ---: |
+| أصناف PHP وواجهات Blade المخصّصة | $total / $total |
+| المكوّنات التي تطابقت فيها كل الصور الأصلية | $matched / $total |
+| الصور المقارنة مع React الأصلي | $comparisons / $shots |
+| الصور بعد تعديل التباين | $accessibleComparisons / $shots |
+
+تضم الحزمة **$native امتدادات أصلية** و**$custom مكوّنًا مخصصًا**. اجتاز كل سجل 12 فحصًا للشاشات الضيقة و12 فحصًا لتغيير الحجم وARIA. تختبر [اختبارات الفهرس](https://github.com/JoDeveloper/filament-dga-components/blob/main/tests/Feature/GalleryExampleTest.php) اللغتين العربية والإنجليزية.
+
+## طريقة قراءة النتائج
+
+- يحدّد **الأسلوب** أساس Filament. يخصص الامتداد عنصر تحكم أصليًا، بينما يستخدم المكوّن المخصص عنصر schema أو field كأساس.
+- يصف **توافق الواجهة** تكييف Laravel. راجع [خرائط الخصائص](component-inventory.ar.md) للدوال الراجعة والمحتوى والإعدادات. قد تختلف دوال Filament الأصلية عن واجهة Blade.
+- يوضح **التطابق البصري** عدد المطابقات الأصلية ثم المطابقات بعد تعديل التباين من أصل 20. تستخدم [طريقة المقارنة](migration-progress.ar.md#visual-comparison) خمسة عروض وكلتا اللغتين والوضعين، وتتحقق من تساوي الارتفاعات وفروق البكسل بعتبة 0.1.
+- يبيّن **RTL والوضع الداكن** معاينات المعرض لمساري العرض. وتدل كلمة **مُعدّل** على تعديل موثّق بقياس التباين. راجع [فحوص إمكانية الوصول اليدوية](accessibility.ar.md) لبقية المراجعة.
+
+MD;
+foreach ($arabicImplementation as $group => $rows) {
+    $arabicIntro .= "\n<details>\n<summary>".($arabicCategories[$group] ?? throw new RuntimeException("Translate category $group.")).' ('.count($rows).")</summary>\n\n";
+    $arabicIntro .= implode("\n\n---\n\n", $rows)."\n\n</details>\n";
+}
+$arabicIntro .= <<<'MD'
+
+## تغطية Filament الإضافية
+
+تقع خصائص اللوحة التالية خارج عدّ المكوّنات السبعين. راجع [أنماط الحقول الأصلية](https://github.com/JoDeveloper/filament-dga-components/blob/main/resources/css/fields.css) و[محدّدات اللوحة](https://github.com/JoDeveloper/filament-dga-components/blob/main/resources/css/panel.css).
+
+**هيكل التطبيق** — يضيف الوضع الكامل الشريط الجانبي والروابط النشطة والمجموعات والشريط العلوي وعناوين الصفحات ومشغّلات القوائم ومسارات التنقّل والتذييل. تحتاج اختبارات نطاق اللوحة وتبديل المستأجر والتنقّل المطوي وكل مسار للهواتف إلى التحقّق في التطبيق المضيف.
+
+**النماذج** — تغطي الاختبارات أغلفة الحقول الأصلية والتركيز والتسميات وعناصر التحكّم والتحقّق والرفع والنص المنسّق والحاويات المتداخلة. تحتاج إضافات Builder وأشرطة أدوات المحرر إلى أمثلة من التطبيق المضيف.
+
+**الجداول** — تغطي الاختبارات حاويات الجداول والعناوين والصفوف والتحديد والمرشّحات الأصلية وعمود الحالة ومرشّحه. ترث الإجراءات الجماعية والملخصات والتجميع من Filament، لذلك تحقّق منها في التطبيق المضيف.
+
+**التخطيط** — تغطي الاختبارات الأقسام والتبويبات والمخططات المتداخلة ونوافذ الحوار والقوائم المنسدلة. تحتاج الشرائح الأصلية والشبكات المخصصة إلى مراجعة في التطبيق المضيف.
+
+**التنبيهات** — تغطي العينات جسر إشعارات Filament ومشاهد الحالة والوسوم والإشعارات المنبثقة ومؤشرات التقدم في Blade. راجع الإعلانات المباشرة باستخدام التقنية المساعدة.
+
+**المصادقة** — تشترك الصفحات البسيطة والنماذج والأزرار في القواعد نفسها. يستخدم تسجيل الدخول التجريبي بيانات عينة، فتحقّق من التسجيل وإعادة ضبط كلمة المرور والتحقق في التطبيق المضيف.
+
+**لوحات المعلومات** — تغطي الأسطح والمؤشرات والرسوم SVG والحقول. تحتاج إضافات الرسوم البيانية الأصلية ومرشّحات لوحة التطبيق إلى مراجعة إضافية.
+
+</div>
+MD;
 publishContrastPairs($visual['contrast']);
 rewind($csv);
 file_put_contents('docs/component-migration-matrix.csv', stream_get_contents($csv));
 fclose($csv);
 file_put_contents('docs/component-migration-matrix.md', $intro."\n");
+file_put_contents('docs/component-migration-matrix.ar.md', $arabicIntro."\n");
 echo "$native native, $custom custom, $matched full original matches, $comparisons original and $accessibleComparisons AA screenshot matches.\n";

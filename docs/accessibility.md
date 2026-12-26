@@ -1,6 +1,6 @@
 # Accessibility review
 
-[Documentation](README.md) / [Component guide](components.md)
+[Documentation](README.md) / [Component guide](components.md) / [العربية](accessibility.ar.md)
 
 > **Unofficial community project.** This package is independent of Saudi Arabia’s Digital Government Authority (DGA). It is not issued, maintained, endorsed or certified by DGA.
 
@@ -19,7 +19,6 @@ This is repository evidence against a WCAG 2.2 AA target. It is not a DGA approv
 1. The [DGA Platforms Code guide v1.0, pages 7 and 10](https://dga.gov.sa/sites/default/files/2024-11/دليل%20كود%20المنصات%20نظام%20التصميم%20الموحد%20للمملكة%20العربية%20السعودية-V1.0%20.pdf#page=7) describes consistent government interfaces and inclusion. Its 55-element inventory is separate from the Dev-DGA package and cannot approve this implementation.
 2. The [DGA digital accessibility policy](https://dga.gov.sa/en/digital-accessibility-policy) adopts WCAG 2.2 AA. The [digital channels guideline v2.0, DGA-1-2-4-203](https://dga.gov.sa/sites/default/files/2024-05/Guideline%20For%20Web%20Accessibility%20of%20Digital%20Channels%20Content%20to%20Serve%20People%20with%20Disabilities%20and%20the%20Elderly-V2.0_0.pdf#page=6) provides criterion guidance. The matrix links to the [W3C normative text](https://www.w3.org/TR/WCAG22/).
 3. The [official DGA site](https://dga.gov.sa/en) explains the digital stamp, domain and HTTPS context. Obtain real registration details from the [issuing service](https://dga.gov.sa/en/listing-services/issue-digital-stamp). Never present a demonstration stamp as an issued credential.
-4. [Dev-DGA](https://dev-dga-hub.vercel.app/compliance) is the visual reference. When it conflicts with an accessibility requirement, this package keeps legibility and records the difference in [visual evidence](migration-progress.md#visual-comparison).
 
 ## Compliance matrix
 
@@ -162,22 +161,3 @@ Run the [development commands](../CONTRIBUTING.md). The gallery includes PHP and
 The role and target checks run at 375 and 1280 CSS pixels in both languages and themes. The name test requires a nonempty accessible name. For targets smaller than 24 CSS pixels, the spacing test follows [the DGA page 112 illustration](https://dga.gov.sa/sites/default/files/2024-05/Guideline%20For%20Web%20Accessibility%20of%20Digital%20Channels%20Content%20to%20Serve%20People%20with%20Disabilities%20and%20the%20Elderly-V2.0_0.pdf#page=112). It uses DOM rectangles and treats a spatial slider as one control. It cannot establish spoken names or physical-device ease of use.
 
 For each [component row](component-migration-matrix.md), test relevant variants and states in Arabic and English, both themes, with keyboard and touch. Repeat with NVDA and Firefox or Chrome, VoiceOver and Safari, and a mobile screen reader. Record device, OS, browser, assistive technology, state, expected result, actual result and issue owner. Include validation, cancellation, error recovery, skip links, landmarks, media alternatives and help placement.
-
-<details>
-<summary>العربية</summary>
-
-### النطاق والنتائج
-
-تشمل المراجعة العائلات السبعين وأمثلة Blade وFilament. اجتازت 840 مراجعة للتخطيط الضيق و840 مراجعة لتغيير الحجم وARIA. قيسَت الأسماء والأهداف والتنقل بلوحة المفاتيح، ورُوجعت شجرة الوصول في سفاري. لم يكتمل التحقق من نطق VoiceOver. لا يمثل هذا التقرير اعتمادًا من الهيئة أو تدقيقًا مستقلاً.
-
-يتطلب الإصدار PHP 8.3 أو أحدث ضمن نطاق الحزمة، وقد اجتازت التطبيقات النظيفة الاختبار على PHP 8.3.38 و8.4.29 مع Laravel 12 و13.
-
-### المصادر الرسمية
-
-تستند المراجعة إلى [دليل كود المنصات من هيئة الحكومة الرقمية](https://dga.gov.sa/sites/default/files/2024-11/دليل%20كود%20المنصات%20نظام%20التصميم%20الموحد%20للمملكة%20العربية%20السعودية-V1.0%20.pdf#page=7)، و[سياسة الإتاحة الرقمية](https://dga.gov.sa/en/digital-accessibility-policy)، و[دليل إتاحة القنوات الرقمية](https://dga.gov.sa/sites/default/files/2024-05/Guideline%20For%20Web%20Accessibility%20of%20Digital%20Channels%20Content%20to%20Serve%20People%20with%20Disabilities%20and%20the%20Elderly-V2.0_0.pdf#page=6)، و[نص WCAG 2.2](https://www.w3.org/TR/WCAG22/). يوضح [موقع الهيئة](https://dga.gov.sa/en) سياق الختم الرقمي، ويجب الحصول على بيانات التسجيل من [خدمة الإصدار](https://dga.gov.sa/en/listing-services/issue-digital-stamp).
-
-### المتبقي
-
-يجب على التطبيق المضيف مراجعة الهوية والشعارات وبيانات الختم، والتباين في لوحاته المخصصة، والتكبير الحقيقي، والنطق، وترتيب القراءة، والإعلانات الحية، ومسارات الخدمة الكاملة. لا تُعد النتائج شهادة مطابقة.
-
-</details>
