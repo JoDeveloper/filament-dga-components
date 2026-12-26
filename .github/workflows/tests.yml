@@ -84,3 +84,14 @@ jobs:
           curl -fsS --retry 5 --retry-connrefused http://127.0.0.1:8731/specimens -o /dev/null
           node tests/Browser/slice.mjs
           node tests/Browser/screen-reader.mjs
+      - name: Build and test the offline component explorer
+        if: matrix.laravel == 13 && matrix.php == '8.3'
+        run: npm run demo:test
+      - name: Save the demo for repository members
+        if: github.event.repository.private && github.event_name == 'push' && matrix.laravel == 13 && matrix.php == '8.3'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: filament-dga-demo
+          path: test-results/demo/index.html
+          if-no-files-found: error
+          retention-days: 30

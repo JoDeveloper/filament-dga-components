@@ -4,7 +4,7 @@
 
 أنشئ نماذج ولوحات معلومات وصفحات خدمات بالعربية والإنجليزية في Laravel. تضم الحزمة **70 مكوّنًا**، لكل منها واجهة PHP في Filament تدعم استدعاء الدوال بالتسلسل، ووسم خاص في Blade. تدعم الحزمة Livewire والكتابة من اليمين إلى اليسار والوضع الداكن.
 
-[البداية السريعة](#quick-start) · [معاينة](#language-and-appearance) · [جميع المكوّنات](docs/components.ar.md) · [التوثيق](docs/README.ar.md) · [المصادر الرسمية](#official-sources) · [English](README.md)
+[البداية السريعة](#quick-start) · [المعرض التفاعلي](CONTRIBUTING.ar.md#offline-demo) · [جميع المكوّنات](docs/components.ar.md) · [التوثيق](docs/README.ar.md) · [المصادر الرسمية](#official-sources) · [English](README.md)
 
 **مشروع مجتمعي مستقل وغير رسمي.** لا تتبع هذه الحزمة هيئة الحكومة الرقمية السعودية، ولم تصدرها الهيئة أو تعتمدها.
 

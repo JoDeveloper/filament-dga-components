@@ -1,0 +1,282 @@
+{
+  "accordion": {
+    "en": "Group related answers into sections that open and close with the keyboard.",
+    "ar": "اجمع الإجابات المترابطة في أقسام يمكن فتحها وإغلاقها بلوحة المفاتيح."
+  },
+  "aspect-ratio": {
+    "en": "Reserve a stable shape for media or content while it loads.",
+    "ar": "احجز نسبة ثابتة للوسائط أو المحتوى أثناء تحميله."
+  },
+  "avatar": {
+    "en": "Show a person with an image, initials fallback, and optional status.",
+    "ar": "اعرض الشخص بصورة أو أحرف أولى بديلة مع حالة اختيارية."
+  },
+  "breadcrumb": {
+    "en": "Show the current location and its parent pages as links.",
+    "ar": "اعرض الموقع الحالي وصفحاته الرئيسية على شكل روابط."
+  },
+  "button": {
+    "en": "Trigger an action with a labeled, styled button.",
+    "ar": "شغّل إجراءً عبر زر منسّق يحمل تسمية واضحة."
+  },
+  "card": {
+    "en": "Group a heading, supporting content, and actions in a bordered surface.",
+    "ar": "اجمع العنوان والمحتوى المساند والإجراءات داخل مساحة محددة."
+  },
+  "carousel": {
+    "en": "Present a sequence of items with previous and next controls.",
+    "ar": "اعرض سلسلة من العناصر مع أدوات للتنقل إلى السابق والتالي."
+  },
+  "charts": {
+    "en": "Present labeled values in a compact data visualization.",
+    "ar": "اعرض القيم المسمّاة في تصور موجز للبيانات."
+  },
+  "checkbox": {
+    "en": "Let people select an independent true or false option.",
+    "ar": "اسمح للمستخدم بتحديد خيار مستقل بنعم أو لا."
+  },
+  "chip": {
+    "en": "Display a compact label for a category, filter, or value.",
+    "ar": "اعرض تسمية موجزة لفئة أو مرشح أو قيمة."
+  },
+  "code-snippet": {
+    "en": "Show formatted code with a label and optional copy action.",
+    "ar": "اعرض شفرة منسقة مع تسمية وإجراء اختياري للنسخ."
+  },
+  "collapsible": {
+    "en": "Reveal supporting content from a compact trigger.",
+    "ar": "أظهر المحتوى المساند من خلال مشغّل موجز."
+  },
+  "command": {
+    "en": "Search and choose commands with filtering and keyboard navigation.",
+    "ar": "ابحث عن الأوامر واخترها مع التصفية والتنقل بلوحة المفاتيح."
+  },
+  "content-switcher": {
+    "en": "Switch between related views using a compact set of choices.",
+    "ar": "بدّل بين عروض مترابطة عبر مجموعة موجزة من الخيارات."
+  },
+  "date-picker": {
+    "en": "Choose one date with localized calendar and keyboard controls.",
+    "ar": "اختر تاريخًا واحدًا عبر تقويم مترجم وأدوات لوحة المفاتيح."
+  },
+  "date-range-picker": {
+    "en": "Choose a start and end date from a localized calendar.",
+    "ar": "اختر تاريخ البداية والنهاية من تقويم مترجم."
+  },
+  "description-list": {
+    "en": "Present labeled values as a readable list of details.",
+    "ar": "اعرض القيم المسمّاة في قائمة تفاصيل سهلة القراءة."
+  },
+  "dga-provider": {
+    "en": "Set direction, locale, palette, and mode for a component region.",
+    "ar": "اضبط الاتجاه واللغة ولوحة الألوان والوضع لمنطقة من المكوّنات."
+  },
+  "digital-stamp": {
+    "en": "Show a sample digital-stamp layout with explicit demo content only.",
+    "ar": "اعرض تخطيطًا تجريبيًا للختم الرقمي بمحتوى توضيحي فقط."
+  },
+  "divider": {
+    "en": "Separate nearby content with a horizontal or vertical rule.",
+    "ar": "افصل المحتوى المتجاور بخط أفقي أو عمودي."
+  },
+  "drawer": {
+    "en": "Open supporting content in a side panel with focus management.",
+    "ar": "افتح المحتوى المساند في لوحة جانبية مع إدارة التركيز."
+  },
+  "dropdown": {
+    "en": "Choose one or more values from a popup list of options.",
+    "ar": "اختر قيمة أو عدة قيم من قائمة منبثقة بالخيارات."
+  },
+  "dropdown-menu": {
+    "en": "Offer grouped actions from a keyboard-friendly popup menu.",
+    "ar": "قدّم إجراءات مجمّعة من قائمة منبثقة مناسبة للوحة المفاتيح."
+  },
+  "empty-state": {
+    "en": "Explain that a collection is empty and suggest the next action.",
+    "ar": "وضّح أن المجموعة فارغة واقترح الإجراء التالي."
+  },
+  "field": {
+    "en": "Wrap custom input content with labels, help text, and errors.",
+    "ar": "لفّ محتوى الإدخال المخصص بالتسميات والنص المساعد والأخطاء."
+  },
+  "file-upload": {
+    "en": "Choose one or more files with validation and upload feedback.",
+    "ar": "اختر ملفًا أو عدة ملفات مع التحقق ورسائل حالة الرفع."
+  },
+  "filtration": {
+    "en": "Filter a set of options with a searchable control.",
+    "ar": "صفِّ مجموعة من الخيارات عبر أداة قابلة للبحث."
+  },
+  "floating-button": {
+    "en": "Keep a primary action visible as a floating control.",
+    "ar": "أبقِ الإجراء الأساسي ظاهرًا بوصفه أداة عائمة."
+  },
+  "footer": {
+    "en": "Organize supporting navigation and service information at the page end.",
+    "ar": "نظّم روابط التنقل والمعلومات المساندة في نهاية الصفحة."
+  },
+  "header": {
+    "en": "Introduce a page with a title, context, and optional actions.",
+    "ar": "قدّم الصفحة بعنوان وسياق وإجراءات اختيارية."
+  },
+  "inline-alert": {
+    "en": "Keep an important message beside the content it affects.",
+    "ar": "أبقِ الرسالة المهمة بجانب المحتوى الذي تؤثر فيه."
+  },
+  "input-otp": {
+    "en": "Collect a short one-time code in separate, labeled inputs.",
+    "ar": "اجمع رمزًا قصيرًا لمرة واحدة في خانات منفصلة ومسمّاة."
+  },
+  "link": {
+    "en": "Navigate to a page with a styled, accessible text link.",
+    "ar": "انتقل إلى صفحة عبر رابط نصي منسّق ومتاح الوصول."
+  },
+  "list": {
+    "en": "Show a sequence of related items in a readable list.",
+    "ar": "اعرض سلسلة من العناصر المترابطة في قائمة سهلة القراءة."
+  },
+  "logo-placeholder": {
+    "en": "Reserve a labeled space for a service or organization logo.",
+    "ar": "احجز مساحة تحمل تسمية لشعار خدمة أو جهة."
+  },
+  "menubar": {
+    "en": "Provide top-level actions with nested keyboard-navigable menus.",
+    "ar": "قدّم إجراءات رئيسية مع قوائم متداخلة قابلة للتنقل بلوحة المفاتيح."
+  },
+  "metric": {
+    "en": "Highlight a key value with its label, change, and trend.",
+    "ar": "أبرز قيمة رئيسية مع تسميتها وتغيرها واتجاهها."
+  },
+  "modal": {
+    "en": "Ask for attention in a dialog that manages focus and dismissal.",
+    "ar": "اطلب الانتباه في حوار يدير التركيز والإغلاق."
+  },
+  "notification": {
+    "en": "Keep a status message visible near the related content.",
+    "ar": "أبقِ رسالة الحالة ظاهرة قرب المحتوى المرتبط بها."
+  },
+  "notification-toast": {
+    "en": "Announce transient success or error feedback in a toast region.",
+    "ar": "أعلن رسائل النجاح أو الخطأ المؤقتة في منطقة إشعارات منبثقة."
+  },
+  "number-input": {
+    "en": "Enter a bounded number with increment and decrement controls.",
+    "ar": "أدخل رقمًا ضمن حدود مع أدوات للزيادة والنقصان."
+  },
+  "pagination": {
+    "en": "Move through a long collection with current, previous, and next pages.",
+    "ar": "تنقّل بين صفحات مجموعة طويلة عبر الصفحة الحالية والسابق والتالي."
+  },
+  "popover": {
+    "en": "Reveal contextual content beside its trigger without leaving the page.",
+    "ar": "أظهر محتوى سياقيًا بجانب مشغّله دون مغادرة الصفحة."
+  },
+  "progress": {
+    "en": "Show how far a task has advanced toward completion.",
+    "ar": "أظهر مدى تقدم المهمة نحو الاكتمال."
+  },
+  "progress-indicator": {
+    "en": "Show the current step in a sequence of tasks or stages.",
+    "ar": "أظهر المرحلة الحالية ضمن سلسلة من المهام أو الخطوات."
+  },
+  "quote": {
+    "en": "Set a statement apart with its author and supporting context.",
+    "ar": "ميّز تصريحًا مع صاحبه والسياق المساند له."
+  },
+  "radio": {
+    "en": "Choose exactly one value from a visible group of options.",
+    "ar": "اختر قيمة واحدة فقط من مجموعة خيارات ظاهرة."
+  },
+  "rating": {
+    "en": "Collect a rating with labeled stars and optional half steps.",
+    "ar": "اجمع تقييمًا بنجوم مسمّاة مع إمكانية استخدام أنصاف الدرجات."
+  },
+  "saudi-riyal": {
+    "en": "Format a monetary amount with the Saudi riyal symbol.",
+    "ar": "نسّق مبلغًا ماليًا مع رمز الريال السعودي."
+  },
+  "scroll-area": {
+    "en": "Keep long content inside a labeled, scrollable region.",
+    "ar": "أبقِ المحتوى الطويل داخل منطقة مسمّاة قابلة للتمرير."
+  },
+  "search-box": {
+    "en": "Search content with a labeled field and clear interaction state.",
+    "ar": "ابحث في المحتوى عبر حقل مسمّى وحالة تفاعل واضحة."
+  },
+  "second-nav-header": {
+    "en": "Add a secondary navigation row below the main page header.",
+    "ar": "أضف صف تنقل ثانويًا أسفل رأس الصفحة الرئيسي."
+  },
+  "select": {
+    "en": "Choose a value from a labeled listbox with optional search.",
+    "ar": "اختر قيمة من قائمة خيارات مسمّاة مع بحث اختياري."
+  },
+  "sidebar": {
+    "en": "Provide persistent or collapsible navigation beside page content.",
+    "ar": "قدّم تنقلًا ثابتًا أو قابلًا للطي بجانب محتوى الصفحة."
+  },
+  "skeleton": {
+    "en": "Reserve the shape of content while its data is loading.",
+    "ar": "احجز شكل المحتوى أثناء تحميل بياناته."
+  },
+  "slideout-menu": {
+    "en": "Open navigation from the side with nested keyboard-friendly items.",
+    "ar": "افتح التنقل من الجانب مع عناصر متداخلة مناسبة للوحة المفاتيح."
+  },
+  "slider": {
+    "en": "Choose a number or range by dragging and using arrow keys.",
+    "ar": "اختر رقمًا أو نطاقًا بالسحب أو باستخدام مفاتيح الأسهم."
+  },
+  "spinner": {
+    "en": "Signal that work is in progress with an accessible loading indicator.",
+    "ar": "أشر إلى أن العمل جارٍ عبر مؤشر تحميل متاح الوصول."
+  },
+  "status-tag": {
+    "en": "Mark a record with a concise status and matching tone.",
+    "ar": "ميّز السجل بحالة موجزة ونغمة مناسبة."
+  },
+  "structured-list": {
+    "en": "Present grouped records in a compact, readable list layout.",
+    "ar": "اعرض السجلات المجمّعة في تخطيط قائمة موجز وسهل القراءة."
+  },
+  "switch": {
+    "en": "Toggle a setting between on and off with a labeled control.",
+    "ar": "بدّل الإعداد بين التشغيل والإيقاف عبر أداة مسمّاة."
+  },
+  "table": {
+    "en": "Compare records in rows with optional sorting, selection, and links.",
+    "ar": "قارن السجلات في صفوف مع فرز وتحديد وروابط اختيارية."
+  },
+  "tabs": {
+    "en": "Switch between related panels with a labeled tab list.",
+    "ar": "بدّل بين لوحات مترابطة عبر قائمة علامات تبويب مسمّاة."
+  },
+  "tag": {
+    "en": "Label a record with a small, concise visual marker.",
+    "ar": "سمِّ السجل بعلامة مرئية صغيرة وموجزة."
+  },
+  "tag-input": {
+    "en": "Enter and remove multiple labels in one field.",
+    "ar": "أدخل عدة تسميات وأزلها من حقل واحد."
+  },
+  "text-input": {
+    "en": "Collect a short text value with label, help, and validation states.",
+    "ar": "اجمع قيمة نصية قصيرة مع حالات التسمية والمساعدة والتحقق."
+  },
+  "textarea": {
+    "en": "Collect longer text with a labeled, resizable writing area.",
+    "ar": "اجمع نصًا أطول في مساحة كتابة مسمّاة قابلة لتغيير الحجم."
+  },
+  "timeline": {
+    "en": "Show events in order with labels, times, and statuses.",
+    "ar": "اعرض الأحداث بالترتيب مع التسميات والأوقات والحالات."
+  },
+  "toggle": {
+    "en": "Toggle an option with a compact labeled control.",
+    "ar": "بدّل خيارًا عبر أداة موجزة تحمل تسمية واضحة."
+  },
+  "tooltip": {
+    "en": "Explain a control with brief contextual text on request.",
+    "ar": "اشرح الأداة بنص سياقي موجز عند الطلب."
+  }
+}

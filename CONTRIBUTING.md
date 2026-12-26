@@ -6,6 +6,24 @@ This repository contains the Composer package, its local workbench, the upstream
 
 Use PHP 8.3 or 8.4, Composer 2, SQLite and the Node.js version supported by Vite 8. The reference run used Node 26.15.0. Keep the workbench on loopback. It uses development routes, simulated data, local storage and an automatically generated application key.
 
+## Offline demo
+
+Browse all 70 components in one HTML file. Switch languages or themes, search with `/`, try different states and copy the Filament PHP or Blade example. The demo uses the package’s compiled assets and embedded fonts. No server or internet connection is needed to open it.
+
+1. Sign in to GitHub and open [Package checks](https://github.com/JoDeveloper/filament-dga-components/actions/workflows/tests.yml).
+2. Choose a successful push to `main` and download **filament-dga-demo** under **Artifacts**.
+3. Extract the ZIP and open `index.html` in your browser.
+
+The workflow saves this download for 30 days on private repository pushes only. To rebuild it locally, run these commands from the source checkout.
+
+```sh
+composer install
+npm ci
+npm run demo
+```
+
+Open `test-results/demo/index.html`. Run `npm run demo:test` with Playwright Chromium installed to verify the file. Actions in the portable demo stay in the browser. For server-side validation, uploads and Livewire requests, use the [Laravel workbench](#set-up-the-workbench).
+
 ## Set up the workbench
 
 Run these commands from the repository root. Use Artisan’s server so that Laravel can serve Livewire’s JavaScript route on PHP 8.3.
