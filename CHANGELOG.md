@@ -4,9 +4,11 @@
 
 This independent community package has no affiliation with Saudi Arabia’s Digital Government Authority.
 
-## Unreleased
+<a id="015-2026-12-26"></a>
 
-- [Benchmarked all 70 components](docs/component-performance.md) against v0.1.4 in English and Arabic.
+## [0.1.5](https://github.com/JoDeveloper/filament-dga-components/tree/v0.1.5) · 2026-12-26
+
+- In [benchmarks of all 70 components](docs/component-performance.md) against v0.1.4, the sum of median render times fell by 10.8% for Blade and 8.3% for Filament. Browser initialization stayed about the same.
 - Reduced work in Blade icons, field messages and Filament view bindings. Custom and published Filament wrappers keep their full method bindings.
 - Indexed selections in Accordion, Select, Dropdown, Table and Structured List. Table IDs still distinguish numbers from strings.
 - Sped up repeated command searches, table sorting and calendar navigation. Date pickers defer grid setup until the calendar opens.
