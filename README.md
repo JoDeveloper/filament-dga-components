@@ -2,7 +2,7 @@
 
 Build English and Arabic forms, dashboards and service pages in Laravel. All **70 components** have a fluent Filament PHP API and a Blade tag, with support for Livewire, right-to-left layouts and dark mode.
 
-[Quick start](#quick-start) · [Preview](#language-and-appearance) · [All 70 components](docs/components.md) · [Documentation](docs/README.md) · [العربية](README.ar.md)
+[Quick start](#quick-start) · [Preview](#language-and-appearance) · [All 70 components](docs/components.md) · [Documentation](docs/README.md) · [Official sources](#official-sources) · [العربية](README.ar.md)
 
 **Unofficial community package.** Independent of Saudi Arabia’s Digital Government Authority (DGA).
 
@@ -225,6 +225,12 @@ The [accessibility review](docs/accessibility.md) covers keyboard use, focus, ac
 [VoiceOver speech in Safari](docs/safari.md) still needs manual verification. Test your own content, keyboard interactions and screen reader announcements before launch.
 
 The package does not confer DGA approval or WCAG certification. Use the [digital stamp](docs/components.md#digital-stamp) only with authorized branding and registration details.
+
+## Official sources
+
+1. [DGA Platforms Code guide, version 1.0](https://dga.gov.sa/sites/default/files/2024-11/دليل%20كود%20المنصات%20نظام%20التصميم%20الموحد%20للمملكة%20العربية%20السعودية-V1.0%20.pdf#page=7) covers consistent, inclusive government interfaces on pages 7 and 10.
+2. The [DGA digital accessibility policy](https://dga.gov.sa/en/digital-accessibility-policy) sets the WCAG 2.2 AA target. The [digital channels accessibility guide](https://dga.gov.sa/sites/default/files/2024-05/Guideline%20For%20Web%20Accessibility%20of%20Digital%20Channels%20Content%20to%20Serve%20People%20with%20Disabilities%20and%20the%20Elderly-V2.0_0.pdf#page=6) explains how to apply the criteria.
+3. The [Digital Government Authority](https://dga.gov.sa/en) explains how to recognize official government websites. Use its [digital stamp service](https://dga.gov.sa/en/listing-services/issue-digital-stamp) to request a stamp.
 
 ## Updates and support
 
