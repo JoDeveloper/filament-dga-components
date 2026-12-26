@@ -26,7 +26,7 @@ composer require --no-interaction --no-progress --prefer-dist --update-no-dev \
     'filament-dga/filament-dga-components:dev-main'
 php artisan key:generate
 php artisan package:discover
-php artisan filament:assets
+php artisan filament-dga:install --no-interaction
 php artisan config:cache
 php artisan view:cache
 php "$source_root/tests/Installation/check.php"

@@ -50,6 +50,13 @@
         <x-dga::slider label="Disabled" name="disabled" disabled :value="35"/>
         <button type="reset">Reset sliders</button>
     </form>
+    <form id="multi-choices" x-data="{ regions: [0, '01'] }">
+        @php $regions = [0 => 'North', '01' => 'East', 1 => 'West']; @endphp
+        <x-dga::select multiple searchable name="regions[]" label="Regions" :options="$regions" :value="[0, '01']" x-model="regions" />
+        <x-dga::dropdown multiple searchable name="areas[]" label="Areas" :options="$regions" :value="[0, '01']" x-model="regions" />
+        <button type="button" x-on:click="regions.splice(0, regions.length, 1)">Choose West</button>
+        <button type="reset">Reset regions</button>
+    </form>
     <section id="events" x-data="{ menu:null, logs:[] }">
         <x-dga::select label="Region" :options="['n'=>'North','s'=>'South']" x-on:dga-open-change="logs.push($event.detail.open)" />
         <x-dga::dropdown label="City" :options="['r'=>'Riyadh','j'=>'Jeddah']" searchable x-on:dga-open-change="logs.push($event.detail.open)" />

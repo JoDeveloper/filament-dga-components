@@ -149,10 +149,12 @@ From your Laravel application directory, install the package from [Packagist](ht
 
 ```sh
 composer require filament-dga/filament-dga-components
-php artisan filament:assets
+php artisan filament-dga:install
 ```
 
-Laravel discovers the package automatically. The package ships compiled CSS, JavaScript and local fonts, so you can skip the npm build.
+Laravel discovers the package automatically. The installer publishes the compiled CSS, JavaScript and fonts. No npm build is required.
+
+If the package helps you, consider [starring it on GitHub](https://github.com/JoDeveloper/filament-dga-components). When prompted, press Enter to skip or choose Yes to open the repository.
 
 <a id="register-the-panel-plugin"></a>
 

@@ -157,12 +157,14 @@
 
 ```sh
 composer require filament-dga/filament-dga-components
-php artisan filament:assets
+php artisan filament-dga:install
 ```
 
 </div>
 
-يكتشف Laravel الحزمة تلقائيًا. تتضمّن الحزمة ملفات CSS وJavaScript الجاهزة والخطوط المحلية، لذا يمكنك استخدامها دون تشغيل أمر البناء عبر npm.
+يكتشف Laravel الحزمة تلقائيًا. ينشر أمر التثبيت ملفات CSS وJavaScript الجاهزة والخطوط، فلا تحتاج إلى تشغيل npm.
+
+إذا أفادتك الحزمة، يمكنك [إضافة نجمة إلى المشروع على GitHub](https://github.com/JoDeveloper/filament-dga-components). عند ظهور السؤال، اضغط Enter لتخطّيه أو اختر Yes لفتح المستودع.
 
 <a id="register-the-panel-plugin"></a>
 

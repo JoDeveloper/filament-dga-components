@@ -7,6 +7,7 @@ namespace FilamentDga;
 use Filament\Support\Assets\Css;
 use Filament\Support\Assets\Js;
 use Filament\Support\Facades\FilamentAsset;
+use FilamentDga\Commands\InstallCommand;
 use FilamentDga\Support\Dga;
 use FilamentDga\Support\DgaFont;
 use Illuminate\Support\Facades\Blade;
@@ -34,6 +35,7 @@ final class FilamentDgaServiceProvider extends ServiceProvider
         ], Dga::PACKAGE);
 
         if ($this->app->runningInConsole()) {
+            $this->commands([InstallCommand::class]);
             $this->publishes([__DIR__.'/../config/filament-dga.php' => config_path('filament-dga.php')], 'filament-dga-config');
             $this->publishes([__DIR__.'/../resources/lang' => lang_path('vendor/dga')], 'filament-dga-lang');
         }

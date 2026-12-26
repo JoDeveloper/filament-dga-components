@@ -21,10 +21,14 @@ From your Laravel application directory, install [Filament DGA Components from P
 
 ```sh
 composer require filament-dga/filament-dga-components
-php artisan filament:assets
+php artisan filament-dga:install
 ```
 
-Laravel discovers the service provider. The last command publishes the compiled CSS, JavaScript and local fonts. You can skip the frontend build.
+Laravel discovers the service provider automatically. The installer publishes the compiled CSS, JavaScript and local fonts. For versions before 0.1.4, use `php artisan filament:assets` instead.
+
+After a successful interactive install, you can choose to open [the repository on GitHub](https://github.com/JoDeveloper/filament-dga-components). Press Enter to decline. If you choose Yes, you can click **Star** on GitHub yourself.
+
+For automated deployments, run `php artisan filament-dga:install --no-interaction` to skip the question.
 
 <a id="github-access"></a>
 
@@ -105,7 +109,7 @@ php artisan vendor:publish --tag=filament-dga-lang
 
 ## Updates
 
-Review the [changelog](../CHANGELOG.md), then update and test in development. The `^0.1.3` constraint accepts later patches in the 0.1 series.
+Review the [changelog](../CHANGELOG.md), then update and test in development. The `^0.1.4` constraint accepts later patches in the 0.1 series.
 
 ```sh
 composer update filament-dga/filament-dga-components

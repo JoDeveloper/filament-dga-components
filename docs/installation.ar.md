@@ -31,12 +31,16 @@
 
 ```sh
 composer require filament-dga/filament-dga-components
-php artisan filament:assets
+php artisan filament-dga:install
 ```
 
 </div>
 
-يكتشف Laravel مزوّد الخدمة تلقائيًا. ينشر الأمر الأخير ملفات CSS وJavaScript المجمّعة والخطوط المحلية. لا تحتاج إلى تشغيل عملية بناء للواجهة الأمامية.
+يكتشف Laravel مزوّد الخدمة تلقائيًا. ينشر أمر التثبيت ملفات CSS وJavaScript المجمّعة والخطوط المحلية. للإصدارات السابقة للإصدار 0.1.4، استخدم `php artisan filament:assets` بدلًا منه.
+
+بعد نجاح التثبيت في الطرفية التفاعلية، يمكنك اختيار فتح [المستودع على GitHub](https://github.com/JoDeveloper/filament-dga-components). اضغط Enter للتخطّي. إذا اخترت Yes، يمكنك النقر على **Star** بنفسك في GitHub.
+
+عند النشر الآلي، شغّل `php artisan filament-dga:install --no-interaction` لتخطّي السؤال.
 
 <a id="github-access"></a>
 
@@ -141,7 +145,7 @@ php artisan vendor:publish --tag=filament-dga-lang
 
 ## تحديث الحزمة
 
-راجع [سجل التغييرات](../CHANGELOG.ar.md)، ثم حدّث الحزمة واختبرها في بيئة التطوير. يقبل القيد `^0.1.3` الإصدارات التصحيحية اللاحقة ضمن سلسلة 0.1.
+راجع [سجل التغييرات](../CHANGELOG.ar.md)، ثم حدّث الحزمة واختبرها في بيئة التطوير. يقبل القيد `^0.1.4` الإصدارات التصحيحية اللاحقة ضمن سلسلة 0.1.
 
 <div dir="ltr">
 

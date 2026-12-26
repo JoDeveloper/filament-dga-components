@@ -2,12 +2,16 @@ import { follow } from './position.js'
 
 export function choices(current, multiple, initialOpen) {
     let stop, observer, form, timer
-    function reset() {
-        queueMicrotask(() => this.read())
+    function reset(event) {
+        // A microtask can run before the browser restores the default options.
+        this.$nextTick(() => {
+            if (!event.defaultPrevented && this.$refs.native) this.read()
+        })
     }
     return {
         current,
         multiple,
+        selectedValues: multiple ? new Set() : null,
         expanded: false,
         query: '',
         options: [],
@@ -65,12 +69,20 @@ export function choices(current, multiple, initialOpen) {
         },
         write() {
             if (!this.$refs.native) return
-            for (const option of this.$refs.native.options) option.selected = this.selected(option)
+            // Keep the reactive Set stable so only changed options update their bindings.
+            if (multiple) {
+                const values = new Set((this.current ?? []).map(String))
+                const selected = this.selectedValues
+                for (const value of selected) if (!values.has(value)) selected.delete(value)
+                for (const value of values) selected.add(value)
+            }
+            for (const option of this.$refs.native.options) {
+                const selected = this.selected(option)
+                if (option.selected !== selected) option.selected = selected
+            }
         },
         selected(option) {
-            return multiple
-                ? (this.current ?? []).map(String).includes(option.value)
-                : String(this.current ?? '') === option.value
+            return multiple ? this.selectedValues.has(option.value) : String(this.current ?? '') === option.value
         },
         get display() {
             return this.options
@@ -79,7 +91,8 @@ export function choices(current, multiple, initialOpen) {
                 .join(', ')
         },
         get matches() {
-            return this.options.filter((o) => o.terms.includes(this.query.trim().toLocaleLowerCase()))
+            const term = this.query.trim().toLocaleLowerCase()
+            return term ? this.options.filter((o) => o.terms.includes(term)) : this.options
         },
         get enabled() {
             return this.matches.filter((o) => !o.disabled)
@@ -99,7 +112,8 @@ export function choices(current, multiple, initialOpen) {
             this.expanded = true
             popup.showPopover()
             stop = follow(trigger, popup, 'bottom', true)
-            this.highlight(this.enabled.find((o) => this.selected(o)) ?? this.enabled.at(last ? -1 : 0))
+            const enabled = this.enabled
+            this.highlight(enabled.find((o) => this.selected(o)) ?? enabled.at(last ? -1 : 0))
             // Pointer clicks on buttons do not focus them in every browser.
             // Keep Escape and arrow keys in this combobox, including inside dialogs.
             ;(filter ?? trigger).focus({ preventScroll: true })

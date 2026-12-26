@@ -4,11 +4,15 @@
 
 This independent community package has no affiliation with Saudi Arabia’s Digital Government Authority.
 
-## Unreleased
+<a id="014-2026-12-26"></a>
+
+## [0.1.4](https://github.com/JoDeveloper/filament-dga-components/tree/v0.1.4) · 2026-12-26
 
 - Selects and dropdowns keep the highlighted option when Livewire reorders the list. If the option disappears or becomes disabled, keyboard focus moves to an available option.
+- Select and Dropdown now look up selected values in a set and normalize search text once per filter. Resetting a form restores both the displayed and submitted selections.
 - Tables sort correctly when a page omits its language or uses a locale such as `ar_SA`.
 - Disabled pagination controls no longer open jump menus or emit page changes. Jump links and number inputs honor canceled `dga-page` events. Blade also accepts a closure that returns the URL template.
+- Added `php artisan filament-dga:install` to publish package assets after installation and offer an optional GitHub star invitation only in an interactive terminal.
 - Added Arabic editions of the remaining guides and direct links to official DGA sources in both READMEs. English remains the default.
 - CI installs the distribution archive in fresh Laravel 12 and 13 applications without development dependencies.
 

@@ -90,6 +90,36 @@ try {
     await pagination.locator('summary').click()
     await pagination.locator('.ddga-pagination__menu-item').first().press('Enter')
     assert.equal(await pagination.getAttribute('data-requested'), '5')
+
+    // Both controls share an Alpine model. Numeric 1 must stay distinct from "01".
+    await page.goto(base + '/controls')
+    const form = page.locator('#multi-choices')
+    const checkSelection = async (label, values) => {
+        await page.waitForFunction((expected) =>
+            [...document.querySelectorAll('#multi-choices button[role=combobox]')].every(
+                (trigger) => trigger.textContent.trim() === expected,
+            ), label)
+        const submitted = await form.evaluate((el) => [...new FormData(el).values()])
+        assert.deepEqual(submitted, [...values, ...values])
+    }
+    await checkSelection('North, East', ['0', '01'])
+    await form.getByText('Choose West').click()
+    await checkSelection('West', ['1'])
+    for (const kind of ['select', 'dropdown']) {
+        await form.locator('[data-slot=' + kind + '-trigger]').press('ArrowDown')
+        const search = form.locator('input[type=search]:visible')
+        await search.fill('  eaST  ')
+        const east = form.getByRole('option', { name: 'East', exact: true })
+        await east.waitFor()
+        await search.press('Enter')
+        assert.equal(await east.getAttribute('aria-selected'), 'true')
+        await checkSelection('East, West', ['01', '1'])
+        await search.press('Enter')
+        await checkSelection('West', ['1'])
+        await search.press('Escape')
+    }
+    await form.getByText('Reset regions').click()
+    await checkSelection('North, East', ['0', '01'])
     assert.deepEqual(errors, [])
 } finally {
     console.log(errors)

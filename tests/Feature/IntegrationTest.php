@@ -89,7 +89,7 @@ class IntegrationTest extends TestCase
         $english = Blade::render('<x-dga::dga-provider locale="en">Test</x-dga::dga-provider>');
         self::assertStringContainsString('dir="ltr"', $english);
         self::assertSame('ar', app()->getLocale());
-        foreach (['ui', 'nav', 'validation'] as $file) {
+        foreach (['ui', 'nav', 'validation', 'install'] as $file) {
             $ar = trans('dga::'.$file, [], 'ar');
             $en = trans('dga::'.$file, [], 'en');
             self::assertIsArray($ar);
