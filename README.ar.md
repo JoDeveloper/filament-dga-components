@@ -2,6 +2,11 @@
 
 # مكوّنات Filament DGA
 
+[![أحدث إصدار مستقر على Packagist](https://img.shields.io/packagist/v/filament-dga/filament-dga-components)](https://packagist.org/packages/filament-dga/filament-dga-components)
+[![إجمالي التنزيلات على Packagist](https://img.shields.io/packagist/dt/filament-dga/filament-dga-components)](https://packagist.org/packages/filament-dga/filament-dga-components/stats)
+[![ترخيص MIT](https://img.shields.io/packagist/l/filament-dga/filament-dga-components)](https://github.com/JoDeveloper/filament-dga-components/blob/main/LICENSE)
+[![حالة فحوص الحزمة على فرع main في GitHub Actions](https://github.com/JoDeveloper/filament-dga-components/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/JoDeveloper/filament-dga-components/actions/workflows/tests.yml)
+
 أنشئ نماذج ولوحات معلومات وصفحات خدمات بالعربية والإنجليزية في Laravel. تضم الحزمة **70 مكوّنًا**، لكل منها واجهة PHP في Filament تدعم استدعاء الدوال بالتسلسل، ووسم خاص في Blade. تدعم الحزمة Livewire والكتابة من اليمين إلى اليسار والوضع الداكن.
 
 **[المعرض التفاعلي عبر الإنترنت](https://jodeveloper.github.io/filament-dga-components/#ar/button)** · جرّب المكوّنات السبعين بالعربية أو الإنجليزية. [تصفّحها دون اتصال](CONTRIBUTING.ar.md#offline-demo)
