@@ -8,6 +8,14 @@
 
 **مشروع مجتمعي مستقل وغير رسمي.** لا تتبع هذه الحزمة هيئة الحكومة الرقمية السعودية، ولم تصدرها الهيئة أو تعتمدها.
 
+<a id="official-sources"></a>
+
+## المصادر الرسمية
+
+1. يتناول [دليل كود المنصات، الإصدار 1.0](https://dga.gov.sa/sites/default/files/2024-11/دليل%20كود%20المنصات%20نظام%20التصميم%20الموحد%20للمملكة%20العربية%20السعودية-V1.0%20.pdf#page=7) في الصفحتين 7 و10 اتساق الواجهات الحكومية وشمولها لجميع المستخدمين.
+2. تتبنّى [سياسة الإتاحة الرقمية لهيئة الحكومة الرقمية](https://dga.gov.sa/en/digital-accessibility-policy) المستوى AA من إرشادات WCAG 2.2. ويشرح [دليل إتاحة محتوى القنوات الرقمية](https://dga.gov.sa/sites/default/files/2024-05/Guideline%20For%20Web%20Accessibility%20of%20Digital%20Channels%20Content%20to%20Serve%20People%20with%20Disabilities%20and%20the%20Elderly-V2.0_0.pdf#page=6) كيفية تطبيق المعايير.
+3. يوضّح [موقع هيئة الحكومة الرقمية](https://dga.gov.sa/en) كيفية التعرّف على المواقع الحكومية الرسمية. لطلب ختم، استخدم [خدمة إصدار الختم الرقمي](https://dga.gov.sa/en/listing-services/issue-digital-stamp).
+
 ## المزايا
 
 | المجال | ما يمكنك فعله |
@@ -247,14 +255,6 @@ public static function form(Schema $schema): Schema
 ما زال [نطق VoiceOver في Safari](docs/safari.ar.md) بحاجة إلى تحقّق يدوي. قبل الإطلاق، اختبر محتوى تطبيقك والتنقّل بلوحة المفاتيح وما يعلنه قارئ الشاشة.
 
 استخدام الحزمة لا يمنح تطبيقك اعتماد هيئة الحكومة الرقمية أو شهادة مطابقة لمعايير WCAG. استخدم [الختم الرقمي](docs/components.ar.md#digital-stamp) فقط مع عناصر الهوية وبيانات التسجيل المصرّح لك باستخدامها.
-
-<a id="official-sources"></a>
-
-## المصادر الرسمية
-
-1. يتناول [دليل كود المنصات، الإصدار 1.0](https://dga.gov.sa/sites/default/files/2024-11/دليل%20كود%20المنصات%20نظام%20التصميم%20الموحد%20للمملكة%20العربية%20السعودية-V1.0%20.pdf#page=7) في الصفحتين 7 و10 اتساق الواجهات الحكومية وشمولها لجميع المستخدمين.
-2. تتبنّى [سياسة الإتاحة الرقمية لهيئة الحكومة الرقمية](https://dga.gov.sa/en/digital-accessibility-policy) المستوى AA من إرشادات WCAG 2.2. ويشرح [دليل إتاحة محتوى القنوات الرقمية](https://dga.gov.sa/sites/default/files/2024-05/Guideline%20For%20Web%20Accessibility%20of%20Digital%20Channels%20Content%20to%20Serve%20People%20with%20Disabilities%20and%20the%20Elderly-V2.0_0.pdf#page=6) كيفية تطبيق المعايير.
-3. يوضّح [موقع هيئة الحكومة الرقمية](https://dga.gov.sa/en) كيفية التعرّف على المواقع الحكومية الرسمية. لطلب ختم، استخدم [خدمة إصدار الختم الرقمي](https://dga.gov.sa/en/listing-services/issue-digital-stamp).
 
 ## التحديث والدعم
 
