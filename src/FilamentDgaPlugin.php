@@ -1,0 +1,95 @@
+<?php
+
+declare(strict_types=1);
+
+namespace FilamentDga;
+
+use Filament\Contracts\Plugin;
+use Filament\Panel;
+use Filament\View\PanelsRenderHook;
+use FilamentDga\Enums\IntegrationMode;
+use Illuminate\Contracts\View\View;
+
+final class FilamentDgaPlugin implements Plugin
+{
+    private IntegrationMode $mode = IntegrationMode::Components;
+
+    private ?bool $dark = null;
+
+    /** @var array<int|string,string> */
+    private array $brand = [];
+
+    public static function make(): self
+    {
+        return app(self::class);
+    }
+
+    public function getId(): string
+    {
+        return 'filament-dga';
+    }
+
+    public function getMode(): IntegrationMode
+    {
+        return $this->mode;
+    }
+
+    public function componentsOnly(): self
+    {
+        $this->mode = IntegrationMode::Components;
+
+        return $this;
+    }
+
+    public function theme(): self
+    {
+        $this->mode = IntegrationMode::Theme;
+
+        return $this;
+    }
+
+    public function full(): self
+    {
+        $this->mode = IntegrationMode::Full;
+
+        return $this;
+    }
+
+    public function darkMode(bool $enabled = true): self
+    {
+        $this->dark = $enabled;
+
+        return $this;
+    }
+
+    /** @param array<int|string,string> $palette */
+    public function brand(array $palette): self
+    {
+        $this->brand = $palette;
+
+        return $this;
+    }
+
+    public function register(Panel $panel): void
+    {
+        if ($this->dark !== null) {
+            $panel->darkMode($this->dark);
+        }
+
+        $panel
+            ->renderHook(PanelsRenderHook::STYLES_AFTER, fn (): View|string => filament()->getCurrentPanel() === $panel
+                ? view('dga::filament.styles', ['brand' => $this->brand]) : '')
+            ->renderHook(PanelsRenderHook::SCRIPTS_BEFORE, fn (): View|string => filament()->getCurrentPanel() === $panel
+                ? view('dga::filament.scripts') : '');
+
+        if ($this->mode !== IntegrationMode::Components) {
+            $panel->renderHook(PanelsRenderHook::BODY_START, fn (): View|string => filament()->getCurrentPanel() === $panel
+                ? view('dga::filament.theme', ['classes' => $this->mode->classes()]) : '');
+        }
+    }
+
+    public function boot(Panel $panel): void
+    {
+        // No global Filament state changes when this panel boots.
+    }
+}

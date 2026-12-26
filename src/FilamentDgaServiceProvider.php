@@ -1,0 +1,41 @@
+<?php
+
+declare(strict_types=1);
+
+namespace FilamentDga;
+
+use Filament\Support\Assets\Css;
+use Filament\Support\Assets\Js;
+use Filament\Support\Facades\FilamentAsset;
+use FilamentDga\Support\Dga;
+use FilamentDga\Support\DgaFont;
+use Illuminate\Support\Facades\Blade;
+use Illuminate\Support\ServiceProvider;
+
+final class FilamentDgaServiceProvider extends ServiceProvider
+{
+    public function register(): void
+    {
+        $this->mergeConfigFrom(__DIR__.'/../config/filament-dga.php', 'filament-dga');
+    }
+
+    public function boot(): void
+    {
+        $this->loadViewsFrom(__DIR__.'/../resources/views', 'dga');
+        $this->loadTranslationsFrom(__DIR__.'/../resources/lang', 'dga');
+
+        Blade::directive('dgaStyles', static fn (): string => "<?php echo view('dga::filament.styles')->render(); ?>");
+        Blade::directive('dgaScripts', static fn (): string => "<?php echo view('dga::filament.scripts')->render(); ?>");
+
+        FilamentAsset::register([
+            DgaFont::make('dga', __DIR__.'/../dist/fonts')->loadedOnRequest(),
+            Css::make('filament-dga', __DIR__.'/../dist/filament-dga.css')->loadedOnRequest(),
+            Js::make('filament-dga', __DIR__.'/../dist/filament-dga.js')->loadedOnRequest(),
+        ], Dga::PACKAGE);
+
+        if ($this->app->runningInConsole()) {
+            $this->publishes([__DIR__.'/../config/filament-dga.php' => config_path('filament-dga.php')], 'filament-dga-config');
+            $this->publishes([__DIR__.'/../resources/lang' => lang_path('vendor/dga')], 'filament-dga-lang');
+        }
+    }
+}

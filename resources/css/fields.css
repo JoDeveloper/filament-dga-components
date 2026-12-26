@@ -1,0 +1,105 @@
+/* Opt-in native field wrappers retain Filament's validation, focus and Livewire handlers. */
+.dga-theme[data-dga-component] .fi-fo-field-label-content {
+    color: var(--ddga-text-primary);
+    font-size: var(--ddga-font-size-sm);
+    font-weight: var(--ddga-font-weight-regular);
+    line-height: var(--ddga-font-line-height-sm);
+}
+.dga-theme[data-dga-component=select] :is(.fi-select-input, .fi-select-input-btn) {
+    min-block-size: 36px;
+    padding-inline: var(--ddga-space-4);
+}
+.dga-theme[data-dga-component=select][data-dga-size=sm] :is(.fi-select-input, .fi-select-input-btn) {
+    min-block-size: 32px;
+    font-size: var(--ddga-font-size-sm);
+    padding-inline: var(--ddga-space-3);
+}
+.dga-theme:is([data-dga-component=text-input], [data-dga-component=number-input], [data-dga-component=textarea],
+    [data-dga-component=search-box], [data-dga-component=dropdown], [data-dga-component=date-picker])
+    :is(.fi-input-wrp, .fi-fo-textarea):not(.fi-invalid, .fi-disabled, :focus-within, :has([aria-invalid=true])) {
+    box-shadow: inset 0 0 0 1px var(--ddga-gray-400);
+}
+.dga-theme:is([data-dga-component=text-input], [data-dga-component=search-box]) .fi-input {
+    padding-inline: var(--ddga-space-2) var(--ddga-space-4);
+}
+.dga-theme[data-dga-component=textarea] textarea {
+    padding-block: var(--ddga-space-3);
+    padding-inline: var(--ddga-space-4);
+    font-size: var(--ddga-font-size-base);
+    line-height: var(--ddga-font-line-height-base);
+    min-block-size: calc(3 * var(--ddga-font-line-height-base) + 2 * var(--ddga-space-3) + 2px);
+}
+.dga-theme[data-dga-component=checkbox] .fi-checkbox-input,
+.dga-theme[data-dga-component=radio] .fi-radio-input {
+    inline-size: var(--ddga-space-6);
+    block-size: var(--ddga-space-6);
+    box-shadow: none;
+    border: 1px solid var(--ddga-gray-500);
+}
+.dga-theme[data-dga-component=checkbox] .fi-checkbox-input { border-radius: var(--ddga-radius-xs); }
+.dga-theme[data-dga-component=checkbox][data-dga-size=sm] .fi-checkbox-input { inline-size: var(--ddga-space-5); block-size: var(--ddga-space-5); }
+.dga-theme[data-dga-component=checkbox][data-dga-size=xs] .fi-checkbox-input { inline-size: var(--ddga-space-4); block-size: var(--ddga-space-4); }
+.dga-theme[data-dga-component=checkbox] .fi-checkbox-input:checked,
+.dga-theme[data-dga-component=radio] .fi-radio-input:checked { border-color: var(--ddga-color-primary); }
+.dga-theme[data-dga-component=checkbox][data-dga-variant=neutral] .fi-checkbox-input:checked {
+    border-color: var(--ddga-text-primary);
+    background-color: var(--ddga-text-primary);
+}
+.dga-theme:is([data-dga-component=checkbox],[data-dga-component=switch],[data-dga-component=radio]) .fi-fo-field-label-content {
+    font-size: var(--ddga-font-size-base);
+    font-weight: var(--ddga-font-weight-medium);
+    line-height: var(--ddga-font-line-height-base);
+}
+.dga-theme[data-dga-component=switch] .fi-toggle {
+    --dga-switch-off: var(--ddga-gray-950);
+    inline-size: var(--ddga-space-12);
+    block-size: var(--ddga-space-6);
+    border: 0;
+    padding: var(--ddga-space-1);
+}
+:is([data-theme=dark],.dark) .dga-theme[data-dga-component=switch] .fi-toggle { --dga-switch-off: var(--ddga-gray-300); }
+.dga-theme[data-dga-component=switch] .fi-toggle-off { background-color: transparent; box-shadow: inset 0 0 0 1px var(--dga-switch-off); }
+.dga-theme[data-dga-component=switch] .fi-toggle > div:first-child {
+    inline-size: var(--ddga-space-4);
+    block-size: var(--ddga-space-4);
+    box-shadow: none;
+    background-color: var(--dga-switch-off);
+}
+.dga-theme[data-dga-component=switch] .fi-toggle-on > div:first-child {
+    background-color: var(--ddga-color-background);
+    translate: var(--ddga-space-6);
+}
+.dga-theme[data-dga-component=switch] .fi-toggle-on:dir(rtl) > div:first-child { translate: calc(-1 * var(--ddga-space-6)); }
+.dga-theme[data-dga-component=input-otp] .fi-one-time-code-input-digit {
+    inline-size: 2.75rem;
+    max-inline-size: 100%;
+    block-size: 2.75rem;
+    border-radius: var(--ddga-radius-md);
+}
+.dga-theme[data-dga-component=input-otp] .fi-one-time-code-input-digit:not(:focus-visible,[aria-invalid=true]) {
+    box-shadow: inset 0 0 0 1px var(--ddga-color-input);
+}
+.dga-theme[data-dga-component=slider] .fi-fo-slider.noUi-horizontal {
+    --dga-rail: var(--ddga-space-2);
+    --dga-thumb: var(--ddga-space-4);
+    block-size: var(--dga-rail);
+    border-radius: var(--ddga-radius-sm);
+    box-shadow: none;
+}
+.dga-theme[data-dga-component=slider][data-dga-size=sm] .fi-fo-slider.noUi-horizontal {
+    --dga-rail: var(--ddga-space-1);
+    --dga-thumb: var(--ddga-space-3);
+}
+.dga-theme[data-dga-component=slider] .noUi-connects { background-color: var(--ddga-color-muted); }
+.dga-theme[data-dga-component=slider] .noUi-connect { background-color: var(--ddga-color-primary); }
+.dga-theme[data-dga-component=slider] .noUi-horizontal .noUi-handle {
+    inline-size: var(--dga-thumb);
+    block-size: var(--dga-thumb);
+    inset-block-start: calc((var(--dga-rail) - var(--dga-thumb)) / 2);
+    inset-inline-end: calc(var(--dga-thumb) / -2);
+    border: 1px solid var(--ddga-success-700);
+    border-radius: var(--ddga-radius-full);
+    background-color: var(--ddga-color-primary);
+}
+.dga-theme[data-dga-component=slider] .noUi-horizontal .noUi-handle::before,
+.dga-theme[data-dga-component=slider] .noUi-horizontal .noUi-handle::after { display: none; }

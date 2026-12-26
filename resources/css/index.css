@@ -1,0 +1,96 @@
+@layer ddga-base {
+    :where(.dga):lang(en) { font-family: var(--ddga-font-en); }
+    :where(.dga, .dga *) { min-inline-size: 0; }
+    :where(.dga, .dga *):focus-visible { outline: 2px solid var(--ddga-color-focus-ring); outline-offset: 2px; }
+}
+
+.dga [x-cloak], .dga[x-cloak], .dga [hidden], .dga[hidden] { display: none !important; }
+.dga-contents { display: contents; }
+.dga-dialog { margin: 0; border: 0; max-height: none; max-width: none; }
+.dga-dialog:not([open]) { display: none; }
+.dga-dialog::backdrop { background: transparent; }
+.dga-dialog[open] { width: 100%; height: 100%; }
+.dga-dialog .ddga-modal, .dga-dialog .ddga-drawer { inset-block-end: auto; }
+.dga-dialog .ddga-drawer:is(.ddga-drawer--start,.ddga-drawer--end,.ddga-drawer--bottom) { inset-block-end: 0; }
+.dga-field-popup { position: relative; }
+.dga-popup { position: fixed; margin: 0; inset: auto; max-inline-size: calc(100vw - 2 * var(--ddga-space-2)); overflow: auto; }
+.dga-popup:not(:popover-open) { display: none; }
+.dga .ddga-select-content { overflow-y: auto; }
+.dga .ddga-select-trigger span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) {
+    :where(.dga, .dga *, .dga *::before, .dga *::after) {
+        animation-duration: 0s !important;
+        transition-duration: 0s !important;
+        scroll-behavior: auto !important;
+    }
+}
+.dga-provider { background-color: var(--ddga-color-background); }
+.ddga-number-input__field { appearance: textfield; }
+.ddga-number-input__field::-webkit-inner-spin-button,
+.ddga-number-input__field::-webkit-outer-spin-button { appearance: none; }
+.dga-binary { position: relative; }
+.dga-binary > input { position: absolute; inset: 0; z-index: 1; inline-size: 100%; block-size: 100%; cursor: inherit; opacity: 0; }
+.dga-binary:has(>input:focus-visible) { outline: 2px solid var(--ddga-color-focus-ring); outline-offset: 2px; }
+.dga-binary[data-disabled] { opacity: .5; cursor: not-allowed; }
+.dga-slider-input { appearance: none; position: absolute; inset: 0; inline-size: 100%; block-size: 100%; background: transparent; cursor: pointer; }
+/* A larger transparent rail remains clickable outside the visible thumb.
+   The rail delegates overlapping targets to the closest handle. */
+.dga .ddga-slider .dga-slider-input {
+    block-size:max(24px, var(--ddga-slider-thumb));
+    inset-block:auto;
+    inset-block-start:calc((100% - max(24px, var(--ddga-slider-thumb))) / 2);
+    margin:0;
+    touch-action:none;
+}
+.dga .ddga-slider .dga-slider-input:focus-visible { outline:none; }
+.dga-slider-input::-webkit-slider-thumb { appearance: none; pointer-events: auto; border-radius: var(--ddga-radius-full); width: var(--ddga-slider-thumb); height: var(--ddga-slider-thumb); background: var(--ddga-color-primary); border: 1px solid var(--ddga-success-700); }
+.dga-slider-input::-moz-range-thumb { pointer-events: auto; border-radius: var(--ddga-radius-full); width: var(--ddga-slider-thumb); height: var(--ddga-slider-thumb); background: var(--ddga-color-primary); border: 1px solid var(--ddga-success-700); }
+.dga .ddga-slider--error .dga-slider-input::-webkit-slider-thumb {background:var(--ddga-color-error); border-color:var(--ddga-color-error)}
+.dga .ddga-slider--error .dga-slider-input::-moz-range-thumb {background:var(--ddga-color-error); border-color:var(--ddga-color-error)}
+.dga-floating { overflow: visible; }
+.dga-floating > .dga-arrow { position: absolute; inset-inline-start: 50%; translate: -50% 0; }
+.dga-floating[data-side=top] > .dga-arrow { top: 100%; }
+.dga-floating[data-side=bottom] > .dga-arrow { bottom: 100%; rotate: 180deg; }
+.dga-floating[data-side=left] > .dga-arrow { top: 50%; left: 100%; rotate: -90deg; }
+.dga-floating[data-side=right] > .dga-arrow { top: 50%; right: 100%; rotate: 90deg; }
+.dga-tabs-scroll, .dga.ddga-content-switcher { overflow-x: auto; max-inline-size: 100%; }
+.dga-overflow { position: relative; }
+.dga-overflow select { opacity: 0; position: absolute; inset: 0; width: 100%; cursor: pointer; }
+.dga-overflow:focus-within { outline: 2px solid var(--ddga-color-focus-ring); }
+.dga-date-field { position: relative; }
+.dga-date-field input { appearance: none; font: inherit; color: inherit; background: transparent; border: 0; max-inline-size: 100%; }
+.dga-date-field input::-webkit-calendar-picker-indicator { display: none; }
+.dga-date-hidden:not(:focus) { position: absolute; inset: 0; inline-size:100%; opacity: 0; }
+.dga-date-display { display:inline-flex; pointer-events:none; }
+.dga-date-field:focus-within .dga-date-display { display: none; }
+.dga-popup.ddga-calendar-popover { border: 0; }
+.dga .ddga-calendar__cell:hover:enabled { background-color: var(--ddga-color-muted); color: var(--ddga-text-primary); }
+.dga .ddga-calendar__cell:focus-visible,
+.dga .ddga-calendar__nav:focus-visible,
+.dga .ddga-date-picker__open:focus-visible,
+.dga .ddga-date-range-picker__open:focus-visible { outline: 2px solid var(--ddga-color-focus-ring); outline-offset: -2px; }
+.dga .ddga-slider[data-orientation=vertical] {
+    writing-mode: vertical-lr;
+    direction: rtl;
+    flex: none;
+    inline-size: var(--dga-slider-length, 12rem);
+}
+.dga .ddga-slider[data-orientation=vertical][data-inverted],
+.dga .ddga-slider[data-orientation=horizontal][data-inverted]:dir(rtl) { direction:ltr; }
+.dga .ddga-slider[data-orientation=horizontal][data-inverted]:dir(ltr) { direction:rtl; }
+.dga .ddga-slider[data-orientation=vertical] input { writing-mode:inherit; direction:inherit; }
+/* Center lets half of each thumb extend beyond the rail. The other alignments
+   use the native input's inset travel for the visual position. */
+.dga .ddga-slider[data-alignment="center"] .dga-slider-input {
+    inline-size:calc(100% + var(--ddga-slider-thumb));
+    inset-inline-start:calc(var(--ddga-slider-thumb) / -2);
+}
+.dga .ddga-slider .dga-slider-input {direction:inherit}
+.dga .ddga-slider:where(:not([data-disabled],[data-readonly])) {cursor:pointer}
+.dga .ddga-slider:is([data-disabled],[data-readonly]) .dga-slider-input {cursor:default}
+.dga .ddga-slider .dga-slider-input:focus-visible::-webkit-slider-thumb {outline:2px solid var(--ddga-color-focus-ring);outline-offset:2px}
+.dga .ddga-slider .dga-slider-input:focus-visible::-moz-range-thumb {outline:2px solid var(--ddga-color-focus-ring);outline-offset:2px}
+@media (forced-colors:active) {
+    .dga-slider-input::-webkit-slider-thumb {background:Highlight;border-color:CanvasText}
+    .dga-slider-input::-moz-range-thumb {background:Highlight;border-color:CanvasText}
+}

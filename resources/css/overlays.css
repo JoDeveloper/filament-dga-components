@@ -1,0 +1,11 @@
+/* This rule stops document scrolling only while a DGA modal occupies the top layer. */
+:root:has(.dga [data-dga-modal="true"]:is(:modal, :popover-open)) {
+    overflow: hidden;
+}
+
+.dga-dialog[data-dga-modal="false"] {
+    pointer-events: none;
+    background: transparent;
+    animation: none;
+}
+.dga-dialog[data-dga-modal="false"] > * { pointer-events: auto; }
