@@ -19,10 +19,10 @@
             @if(!$nav && $n > $previous+1)
                 <li class="ddga-pagination__item">
                     @if($disabled)
-                        <span class="ddga-pagination__link ddga-pagination__overflow" aria-hidden="true"><x-dga::glyph name="MoreHorizontal" class="ddga-pagination__ellipsis-icon"/></span>
+                        <span class="ddga-pagination__link ddga-pagination__overflow" aria-hidden="true">{{ \FilamentDga\Support\Dga::glyph('MoreHorizontal', ['class' => 'ddga-pagination__ellipsis-icon']) }}</span>
                     @else
                         <details class="dga-page-jump">
-                            <summary class="ddga-pagination__link ddga-pagination__overflow" aria-label="{{ __('dga::nav.more') }}"><x-dga::glyph name="MoreHorizontal" class="ddga-pagination__ellipsis-icon"/></summary>
+                            <summary class="ddga-pagination__link ddga-pagination__overflow" aria-label="{{ __('dga::nav.more') }}">{{ \FilamentDga\Support\Dga::glyph('MoreHorizontal', ['class' => 'ddga-pagination__ellipsis-icon']) }}</summary>
                             <div class="ddga-pagination__menu">
                                 @if($n-$previous<=100)
                                     @for($i=$previous+1;$i<$n;$i++)
@@ -47,7 +47,7 @@
                     aria-label="{{ $nav ? __('dga::nav.'.$entry) : __('dga::nav.page').' '.$n }}"
                     data-page="{{ $n }}"
                     @unless($inactive) x-on:click="if (!$dispatch('dga-page', { page: Number($el.dataset.page) })) $event.preventDefault()" @endunless>
-                    @if($nav)<x-dga::glyph :name="$entry==='next'?'ArrowRight':'ArrowLeft'" class="ddga-pagination__nav-icon"/>
+                    @if($nav){{ \FilamentDga\Support\Dga::glyph($entry==='next'?'ArrowRight':'ArrowLeft', ['class' => 'ddga-pagination__nav-icon']) }}
                     @else{{ $n }}@endif
                 </a>
             </li>

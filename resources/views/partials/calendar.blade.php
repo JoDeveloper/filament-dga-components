@@ -14,7 +14,7 @@
     x-modelable="current" {{ $attributes->whereStartsWith(['wire:model','x-model','x-on:dga-','@dga-']) }}
     x-on:click.outside="hide(false)" x-on:keydown.escape="if (expanded) { $event.preventDefault(); $event.stopPropagation(); hide() }"
     x-on:focusout="if ($event.relatedTarget && !$el.contains($event.relatedTarget)) hide(false)">
-    @include('dga::partials.label')
+    @includeWhen(filled($label), 'dga::partials.label')
     <div x-ref="trigger" data-slot="{{ $kind }}-trigger"
         class="{{ $base }}-trigger {{ $base }}-trigger--{{ $size }} {{ $base }}-trigger--{{ $variant }} {{ $field->invalid ? $base.'-trigger--error' : '' }} {{ $attributes->get('class') }}"
         @if ($disabled) data-disabled @endif @if ($readOnly) data-readonly @endif x-bind:data-pressed="expanded ? '' : null">
@@ -74,14 +74,14 @@
                                     <option x-bind:value="item" x-bind:selected="item === year" x-text="item"></option>
                                 </template>
                             </select>
-                            <x-dga::glyph name="ChevronDown" class="ddga-calendar__year-chevron"/>
+                            {{ \FilamentDga\Support\Dga::glyph('ChevronDown', ['class' => 'ddga-calendar__year-chevron']) }}
                         </span>
                     </div>
                     <div class="ddga-calendar__nav-group">
                         @foreach ([-1=>'prev',1=>'next'] as $amount=>$direction)
                             <button type="button" class="ddga-calendar__nav" data-slot="{{ $kind }}-calendar-{{ $direction }}" aria-label="{{ __('dga::ui.'.$direction) }}"
                                 x-on:click="step({{ $amount }})">
-                                <x-dga::glyph :name="$amount < 0 ? 'ChevronLeft' : 'ChevronRight'" class="ddga-icon-flip"/>
+                                {{ \FilamentDga\Support\Dga::glyph($amount < 0 ? 'ChevronLeft' : 'ChevronRight', ['class' => 'ddga-icon-flip']) }}
                             </button>
                         @endforeach
                     </div>
@@ -113,5 +113,5 @@
             </div>
         </div>
     </div>
-    @include('dga::partials.message')
+    @includeWhen(filled($field->message), 'dga::partials.message')
 </div>

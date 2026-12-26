@@ -45,7 +45,7 @@
             {{ $text ?? $slot }}
             @if ($showCloseButton)
                 <button type="button" class="ddga-popover__close" data-slot="popover-close" aria-label="{{ $closeLabel ?? __('dga::ui.close') }}" x-on:click="hide(true)">
-                    <x-dga::glyph name="Close"/>
+                    {{ \FilamentDga\Support\Dga::glyph('Close') }}
                 </button>
             @endif
         @endif

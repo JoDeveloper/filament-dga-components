@@ -168,10 +168,12 @@ export function navigation() {
             } catch {
                 collator = new Intl.Collator(undefined, { numeric: true })
             }
-            const value = (row) => row.cells[cell.cellIndex].textContent.trim()
-            const rows = [...body.rows].filter((row) => row.cells.length > cell.cellIndex)
-            rows.sort((a, b) => collator.compare(value(a), value(b)) * (ascending ? 1 : -1))
-            body.append(...rows)
+            const index = cell.cellIndex
+            const rows = [...body.rows]
+                .filter((row) => row.cells.length > index)
+                .map((row) => [row, row.cells[index].textContent.trim()])
+            rows.sort((a, b) => collator.compare(a[1], b[1]) * (ascending ? 1 : -1))
+            body.append(...rows.map(([row]) => row))
         },
         filterColumn(button) {
             const active = button.ariaPressed !== 'true'

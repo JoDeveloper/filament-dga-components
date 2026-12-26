@@ -4,6 +4,15 @@
 
 This independent community package has no affiliation with Saudi Arabia’s Digital Government Authority.
 
+## Unreleased
+
+- [Benchmarked all 70 components](docs/component-performance.md) against v0.1.4 in English and Arabic.
+- Reduced work in Blade icons, field messages and Filament view bindings. Custom and published Filament wrappers keep their full method bindings.
+- Indexed selections in Accordion, Select, Dropdown, Table and Structured List. Table IDs still distinguish numbers from strings.
+- Sped up repeated command searches, table sorting and calendar navigation. Date pickers defer grid setup until the calendar opens.
+
+Run `php artisan filament:assets` after updating to refresh the JavaScript bundle.
+
 <a id="014-2026-12-26"></a>
 
 ## [0.1.4](https://github.com/JoDeveloper/filament-dga-components/tree/v0.1.4) · 2026-12-26

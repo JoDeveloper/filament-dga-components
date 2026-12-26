@@ -7,6 +7,7 @@
     $field = new \FilamentDga\Support\FieldState('rating', $attributes, $id, $name, $error, $errorMessage, $helperText, $errors ?? null);
     $max = max(1, (int) $max);
     $locked = $readOnly || $disabled;
+    $star = $icon ?: \FilamentDga\Support\Dga::glyph('Star');
 @endphp
 <div class="dga ddga-field" data-slot="rating-field"
     x-data="dgaRating(@js((float) ($value ?? $defaultValue)), @js($max), @js((bool) $allowHalf), @js((bool) $locked))"
@@ -28,7 +29,7 @@
                 @foreach (['bg','fill'] as $layer)
                     <span class="ddga-rating__star-{{ $layer }}" aria-hidden="true">
                         @if ($layer === 'fill')<span class="ddga-rating__star-fg">@endif
-                        @if ($icon){{ $icon }}@else<x-dga::glyph name="Star"/>@endif
+                        {{ $star }}
                         @if ($layer === 'fill')</span>@endif
                     </span>
                 @endforeach
@@ -37,5 +38,5 @@
     </div>
     <input type="text" class="ddga-sr-only" aria-hidden="true" tabindex="-1" @if ($name) name="{{ $name }}" @endif @if ($form) form="{{ $form }}" @endif
         x-bind:value="current || ''" @disabled($disabled) @required($required && !$readOnly) x-on:invalid.prevent="$refs.track.focus()">
-    @include('dga::partials.message')
+    @includeWhen(filled($field->message), 'dga::partials.message')
 </div>

@@ -4,7 +4,11 @@ declare(strict_types=1);
 
 namespace FilamentDga\Support;
 
+use Illuminate\Support\HtmlString;
 use Illuminate\Support\Str;
+use Illuminate\View\ComponentAttributeBag;
+use Illuminate\View\ComponentSlot;
+use Illuminate\View\Factory;
 use InvalidArgumentException;
 
 final class Dga
@@ -14,6 +18,34 @@ final class Dga
     public static function id(?string $id = null): string
     {
         return filled($id) ? $id : 'dga-'.Str::ulid();
+    }
+
+    /** @internal Only minimize bindings for unmodified package views. */
+    public static function usesPackageWrapper(string $view, string $wrapper): bool
+    {
+        $factory = view();
+
+        return $factory instanceof Factory
+            && $view === 'dga::filament.'.$wrapper
+            && $factory->getFinder()->find($view) === dirname(__DIR__, 2).'/resources/views/filament/'.$wrapper.'.blade.php';
+    }
+
+    /**
+     * Render a built-in icon without mounting a second Blade component.
+     *
+     * @internal
+     *
+     * @param  array<string,string>  $attributes
+     */
+    public static function glyph(string $name, array $attributes = []): HtmlString
+    {
+        $bag = new ComponentAttributeBag;
+
+        return new HtmlString(view('dga::components.glyph', [
+            'name' => $name,
+            'attributes' => $attributes ? $bag->merge($attributes) : $bag,
+            'slot' => new ComponentSlot,
+        ])->render());
     }
 
     /** Allow ordinary links and local paths, excluding script and protocol-relative URLs. */

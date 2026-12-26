@@ -6,7 +6,7 @@
 ])
 @php($field = new \FilamentDga\Support\FieldState('text-input', $attributes, $id, $name, $error, $errorMessage, $helperText, $errors ?? null))
 <div class="dga ddga-field" data-slot="text-input-field">
-    @include('dga::partials.label')
+    @includeWhen(filled($label), 'dga::partials.label')
     <div class="ddga-text-input ddga-text-input--{{ $size }} ddga-text-input--{{ $variant }} {{ $field->invalid ? 'ddga-text-input--error' : '' }} {{ $attributes->get('class') }}" data-slot="text-input-control">
         @if (filled($startAdornment))
             <span class="ddga-text-input__adornment ddga-text-input__adornment--start" data-slot="text-input-adornment">{{ $startAdornment }}</span>
@@ -17,5 +17,5 @@
             <span class="ddga-text-input__adornment ddga-text-input__adornment--end" data-slot="text-input-adornment">{{ $endAdornment }}</span>
         @endif
     </div>
-    @include('dga::partials.message')
+    @includeWhen(filled($field->message), 'dga::partials.message')
 </div>

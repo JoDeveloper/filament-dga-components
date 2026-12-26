@@ -31,7 +31,7 @@
     </svg>
     @if ($value !== null && ($status || $showValue || $description))
         <span class="ddga-circular-progress__label" aria-hidden="true">
-            @if ($status)<span class="ddga-circular-progress__badge ddga-circular-progress__badge--{{ $state }}"><x-dga::glyph :name="$state === 'success' ? 'Check' : 'Close'"/></span>
+            @if ($status)<span class="ddga-circular-progress__badge ddga-circular-progress__badge--{{ $state }}">{{ \FilamentDga\Support\Dga::glyph($state === 'success' ? 'Check' : 'Close') }}</span>
             @elseif ($showValue)<span class="ddga-circular-progress__value">{{ $count >= 2 ? $filled.'/'.$count : round(100*$pct).'%' }}</span>@endif
             @if ($description)<span class="ddga-circular-progress__text">{{ $description }}</span>@endif
         </span>

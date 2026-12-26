@@ -4,12 +4,27 @@ declare(strict_types=1);
 
 namespace FilamentDga\Concerns;
 
+use Closure;
+use FilamentDga\Support\Dga;
 use Illuminate\Contracts\View\View;
 use Illuminate\View\ComponentAttributeBag;
 use Illuminate\View\ComponentSlot;
 
 trait RendersDgaControl
 {
+    /** @return array<string, Closure> */
+    protected function extractPublicMethods(): array
+    {
+        if (isset($this->view) && Dga::usesPackageWrapper($this->getView(), 'control')) {
+            return [
+                'getFieldWrapperView' => $this->getFieldWrapperView(...),
+                'getControlView' => $this->getControlView(...),
+            ];
+        }
+
+        return parent::extractPublicMethods();
+    }
+
     /** @return array<string,mixed> */
     protected function getControlProperties(): array
     {

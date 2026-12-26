@@ -8,6 +8,7 @@ use Closure;
 use Filament\Schemas\Components\Component;
 use FilamentDga\Concerns\HasDgaProperties;
 use FilamentDga\Concerns\HasDgaSize;
+use FilamentDga\Support\Dga;
 use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Contracts\View\View;
 use Illuminate\View\ComponentAttributeBag;
@@ -46,6 +47,16 @@ abstract class DgaComponent extends Component
         if ($name === 'disabled') {
             $this->disabled($value);
         }
+    }
+
+    /** @return array<string, Closure> */
+    protected function extractPublicMethods(): array
+    {
+        if (Dga::usesPackageWrapper($this->getView(), 'component')) {
+            return ['getDgaView' => $this->getDgaView(...)];
+        }
+
+        return parent::extractPublicMethods();
     }
 
     public function getDgaView(): View

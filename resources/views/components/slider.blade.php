@@ -60,5 +60,5 @@
         </div>
         @if ($showValue)<span class="ddga-slider__value" aria-hidden="true" x-text="values.map(v=>format(v)).join(' – ')"></span>@endif
     </div>
-    @include('dga::partials.message')
+    @includeWhen(filled($field->message), 'dga::partials.message')
 </div>

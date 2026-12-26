@@ -18,7 +18,7 @@
                 title="{{ $item['label'] }}" aria-label="{{ $item['label'] }}">
                 @isset($item['icon']){{ $item['icon'] }}@elseif($sidebar)<x-dga::glyph name="Link" x-show="!expanded" x-cloak/>@endisset
                 <span @class(['ddga-slideout-menu__item-label'=>!$sidebar])>{{ $item['label'] }}</span>
-                @if($children)<x-dga::glyph name="ChevronDown" class="ddga-slideout-menu__chevron"/>@endif
+                @if($children){{ \FilamentDga\Support\Dga::glyph('ChevronDown', ['class' => 'ddga-slideout-menu__chevron']) }}@endif
                 @isset($item['trailing'])<span class="{{ $sidebar?'ddga-sidebar__menu-badge':'ddga-slideout-menu__item-trailing' }}">{{ $item['trailing'] }}</span>@endisset
             </{{ $tag }}>
             @if($children)

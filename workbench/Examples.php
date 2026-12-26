@@ -11,7 +11,9 @@ final class Examples
 {
     public static function catalog(): array
     {
-        return json_decode(file_get_contents(dirname(__DIR__).'/resources/catalog.json'), true, flags: JSON_THROW_ON_ERROR);
+        static $catalog;
+
+        return $catalog ??= json_decode(file_get_contents(dirname(__DIR__).'/resources/catalog.json'), true, flags: JSON_THROW_ON_ERROR);
     }
 
     public static function component(string $slug): string

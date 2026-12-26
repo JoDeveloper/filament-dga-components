@@ -39,9 +39,10 @@ final readonly class FieldState
             $attributes = $attributes->merge(['wire:key' => 'dga-'.$kind.'-'.$binding]);
         }
         $errorMessage ??= $model && $errors ? $errors->first($model) : null;
-        $this->invalid = $error || filled($errorMessage);
-        $this->message = filled($errorMessage) ? $errorMessage : $helperText;
-        $this->messageKind = filled($errorMessage) ? 'error' : 'helper';
+        $hasErrorMessage = filled($errorMessage);
+        $this->invalid = $error || $hasErrorMessage;
+        $this->message = $hasErrorMessage ? $errorMessage : $helperText;
+        $this->messageKind = $hasErrorMessage ? 'error' : 'helper';
         $description = trim(implode(' ', [
             $attributes->get('aria-describedby'),
             filled($this->message) ? $this->id.'-'.$this->messageKind : null,

@@ -29,7 +29,7 @@
             <button type="button" class="ddga-carousel__nav ddga-carousel__nav--{{ $arrowStyle }} ddga-carousel__nav--{{ $arrowSize }}"
                 data-slot="carousel-{{ $direction }}" aria-label="{{ __('dga::nav.'.$direction) }}"
                 x-on:click="go(current+({{ $by }}))" x-bind:aria-disabled="String(count<2 || (!wrap && (current+({{ $by }})<0 || current+({{ $by }})>=count)))">
-                <x-dga::glyph :name="$by===1?'ChevronRight':'ChevronLeft'" class="ddga-carousel__nav-icon"/>
+                {{ \FilamentDga\Support\Dga::glyph($by===1?'ChevronRight':'ChevronLeft', ['class' => 'ddga-carousel__nav-icon']) }}
             </button>
         @endforeach
     @endif

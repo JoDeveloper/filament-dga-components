@@ -6,7 +6,7 @@
     @else
         @if ($icon !== false)
             <div data-slot="empty-state-media" class="ddga-empty-state__media" aria-hidden="true">
-                @if ($icon){{ $icon }}@else<x-dga::glyph :name="['search'=>'Search','error'=>'AlertCircle','success'=>'Check'][$variant] ?? 'Inbox'"/>@endif
+                @if ($icon){{ $icon }}@else{{ \FilamentDga\Support\Dga::glyph(['search'=>'Search','error'=>'AlertCircle','success'=>'Check'][$variant] ?? 'Inbox') }}@endif
             </div>
         @endif
         @if ($title)<h3 data-slot="empty-state-title" class="ddga-empty-state__title">{{ $title }}</h3>@endif

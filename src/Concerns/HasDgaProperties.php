@@ -48,7 +48,14 @@ trait HasDgaProperties
     /** @return array<string,mixed> */
     public function getDgaProps(): array
     {
-        return array_map(fn (mixed $value): mixed => $this->evaluate($value), $this->dgaProperties);
+        $props = $this->dgaProperties;
+        foreach ($props as $name => $value) {
+            if ($value instanceof Closure) {
+                $props[$name] = $this->evaluate($value);
+            }
+        }
+
+        return $props;
     }
 
     public function variant(string|Closure $variant): static

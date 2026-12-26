@@ -4,7 +4,7 @@
         @foreach($items as $key=>$item)
             @php $item = is_array($item) ? $item : ['label'=>$item,'href'=>is_string($key) ? $key : null]; @endphp
             @unless($loop->first)
-                <li aria-hidden="true" class="ddga-breadcrumb__separator">@isset($separator){{ $separator }}@else<x-dga::glyph name="ChevronRight"/>@endisset</li>
+                <li aria-hidden="true" class="ddga-breadcrumb__separator">@isset($separator){{ $separator }}@else{{ \FilamentDga\Support\Dga::glyph('ChevronRight') }}@endisset</li>
             @endunless
             <li class="ddga-breadcrumb__item">
                 @if(isset($item['items']))

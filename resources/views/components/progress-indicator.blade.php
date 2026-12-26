@@ -8,7 +8,7 @@
         @endphp
         <li class="ddga-progress-indicator__step ddga-progress-indicator__step--{{ $state }}" data-state="{{ $state }}" @if($state==='current') aria-current="step" @endif>
             <span aria-hidden="true" class="ddga-progress-indicator__indicator">
-                <x-dga::glyph name="Check" class="ddga-progress-indicator__indicator-check"/>
+                {{ \FilamentDga\Support\Dga::glyph('Check', ['class' => 'ddga-progress-indicator__indicator-check']) }}
                 <span class="ddga-progress-indicator__indicator-number">{{ $item['step'] ?? $loop->iteration }}</span>
             </span>
             <div class="ddga-progress-indicator__content">

@@ -36,5 +36,5 @@
         @endforeach
         {{ $slot }}
     </div>
-    @include('dga::partials.message')
+    @includeWhen(filled($field->message), 'dga::partials.message')
 </div>

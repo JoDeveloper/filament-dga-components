@@ -28,8 +28,8 @@
         </div>
         @if ($helperText)
             <span class="ddga-progress__helper" data-slot="progress-helper">
-                @if ($status)<span class="ddga-progress__badge ddga-progress__badge--{{ $state }}"><x-dga::glyph :name="$state === 'success' ? 'Check' : 'Close'"/></span>
-                @else<span class="ddga-progress__helper-icon"><x-dga::glyph name="HelpCircle"/></span>@endif
+                @if ($status)<span class="ddga-progress__badge ddga-progress__badge--{{ $state }}">{{ \FilamentDga\Support\Dga::glyph($state === 'success' ? 'Check' : 'Close') }}</span>
+                @else<span class="ddga-progress__helper-icon">{{ \FilamentDga\Support\Dga::glyph('HelpCircle') }}</span>@endif
                 <span class="ddga-progress__helper-text">{{ $helperText }}</span>
             </span>
         @endif

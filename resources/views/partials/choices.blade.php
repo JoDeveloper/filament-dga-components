@@ -1,7 +1,7 @@
 @php
     $field = new \FilamentDga\Support\FieldState($kind, $attributes, $id, $name, $error, $errorMessage, $helperText, $errors ?? null);
     $current = $value ?? $defaultValue ?? ($multiple ? [] : '');
-    $selected = array_map('strval', (array) $current);
+    $selected = array_fill_keys(array_map('strval', (array) $current), true);
     $base = 'ddga-'.$kind;
     $options = \FilamentDga\Support\FieldState::options($options);
     if (($getLabel ?? null) instanceof Closure || is_array($getLabel ?? null)) {
@@ -18,15 +18,15 @@
     x-modelable="current" {{ $attributes->whereStartsWith($bindings) }}
     x-on:click.outside="hide(false)" x-on:focusout="if ($event.relatedTarget && !$el.contains($event.relatedTarget)) hide(false)"
     x-on:keydown="key($event)">
-    @include('dga::partials.label')
+    @includeWhen(filled($label), 'dga::partials.label')
     <select x-ref="native" @if($autoComplete) autocomplete="{{ $autoComplete }}" @endif class="ddga-sr-only" aria-hidden="true" tabindex="-1" x-on:invalid.prevent="$refs.trigger.focus()"
         @if ($name) name="{{ $name }}" @endif @if ($form) form="{{ $form }}" @endif @if ($multiple) multiple @endif
         @required($required && !$readOnly) @disabled($disabled) x-on:change="read()">
         @if (!$multiple)
-            <option value="" @disabled($emptyOption === null) @selected(in_array('', $selected, true))>{{ $emptyOption ?? '' }}</option>
+            <option value="" @disabled($emptyOption === null) @selected(isset($selected['']))>{{ $emptyOption ?? '' }}</option>
         @endif
         @foreach ($options as $option)
-            <option value="{{ $option['value'] }}" @disabled($option['disabled']) @selected(in_array((string) $option['value'], $selected, true))
+            <option value="{{ $option['value'] }}" @disabled($option['disabled']) @selected(isset($selected[(string) $option['value']]))
                 data-keywords="{{ implode(' ', (array) ($option['keywords'] ?? [])) }}">{{ $option['label'] }}</option>
         @endforeach
         {{ $slot }}
@@ -74,5 +74,5 @@
             <p role="status" class="ddga-dropdown-empty" x-show="!matches.length">{{ $emptyMessage ?? __('dga::ui.no_results') }}</p>
         </div>
     </div>
-    @include('dga::partials.message')
+    @includeWhen(filled($field->message), 'dga::partials.message')
 </div>

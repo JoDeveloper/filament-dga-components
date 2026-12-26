@@ -10,7 +10,7 @@
     <div class="ddga-sidebar-inset">
         <div x-show="mobile" x-cloak><x-dga::slideout-menu :sidebar-button="true" :items="$items" :side="$side" :title="$title" :footer="$footer"/></div>
         @if($collapsible!=='none')
-            <button type="button" class="ddga-sidebar__trigger" x-show="!mobile" x-on:click="toggleSidebar()" x-bind:aria-expanded="String(expanded)" aria-label="{{ __('dga::nav.toggle') }}"><x-dga::glyph name="PanelLeft"/></button>
+            <button type="button" class="ddga-sidebar__trigger" x-show="!mobile" x-on:click="toggleSidebar()" x-bind:aria-expanded="String(expanded)" aria-label="{{ __('dga::nav.toggle') }}">{{ \FilamentDga\Support\Dga::glyph('PanelLeft') }}</button>
         @endif
         {{ $slot }}
     </div>

@@ -11,20 +11,20 @@
     x-data="{ expanded:@js((bool) ($open ?? $defaultOpen)) }" x-modelable="expanded" x-bind:data-state="expanded ? 'open' : 'closed'">
     <div class="ddga-digital-stamp__row">
         <div class="ddga-digital-stamp__lead">
-            <x-dga::glyph name="SaudiFlag" class="ddga-digital-stamp__flag"/>
+            {{ \FilamentDga\Support\Dga::glyph('SaudiFlag', ['class' => 'ddga-digital-stamp__flag']) }}
             <p class="ddga-digital-stamp__statement">{{ $statement ?? __('dga::ui.stamp') }}</p>
         </div>
         <button type="button" class="ddga-digital-stamp__trigger" aria-controls="{{ $panel }}" x-bind:aria-expanded="String(expanded)"
             x-on:click="expanded = !expanded; $dispatch('dga-open-change',{open:expanded})">
             <span class="ddga-digital-stamp__trigger-label">{{ $triggerLabel ?? __('dga::ui.verify_action') }}</span>
-            <x-dga::glyph name="ChevronDown" class="ddga-digital-stamp__chevron"/>
+            {{ \FilamentDga\Support\Dga::glyph('ChevronDown', ['class' => 'ddga-digital-stamp__chevron']) }}
         </button>
     </div>
     <div class="ddga-digital-stamp__panel" id="{{ $panel }}" x-cloak x-show="expanded">
         <div class="ddga-digital-stamp__extension">
             @foreach (['domain-verification'=>'Link','security-confirmation'=>'Lock'] as $part=>$glyph)
                 <div class="ddga-digital-stamp__column" data-slot="{{ $part }}">
-                    <span class="ddga-digital-stamp__icon"><x-dga::glyph :name="$glyph"/></span>
+                    <span class="ddga-digital-stamp__icon">{{ \FilamentDga\Support\Dga::glyph($glyph) }}</span>
                     <div class="ddga-digital-stamp__content">
                         @if ($glyph === 'Link')
                             <p class="ddga-digital-stamp__title">

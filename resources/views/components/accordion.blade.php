@@ -7,6 +7,8 @@
     $id = \FilamentDga\Support\Dga::id($id);
     $items = $items ?: [['label' => $title ?? $label, 'content' => $slot ?? '']];
     $initial = $value ?? $defaultValue ?? ($type === 'multiple' ? [] : '');
+    $expandedValues = $type === 'multiple' ? array_fill_keys(array_map('strval', (array) $initial), true) : [];
+    $chevron = \FilamentDga\Support\Dga::glyph('ChevronDown', ['class' => 'ddga-accordion__chevron', 'data-slot' => 'accordion-chevron']);
 @endphp
 <div {{ $attributes->class(['dga ddga-accordion', 'ddga-accordion--'.$size, 'ddga-accordion--icon-leading' => $iconAlign === 'leading', 'ddga-accordion--flush' => $flush]) }}
      data-slot="accordion" data-orientation="{{ $orientation }}" id="{{ $id }}" x-data="dgaAccordion(@js($initial), @js($type === 'multiple'), @js((bool) $collapsible))" x-modelable="current">
@@ -15,7 +17,7 @@
             $item = is_array($item) ? $item : ['label' => $key, 'content' => $item];
             $token = (string) ($item['value'] ?? $key);
             $uid = $id.'-'.$loop->index;
-            $expanded = $type === 'multiple' ? in_array($token, array_map('strval', (array) $initial), true) : (string) $initial === $token;
+            $expanded = $type === 'multiple' ? isset($expandedValues[$token]) : (string) $initial === $token;
         @endphp
         <div class="ddga-accordion__item" data-slot="accordion-item" x-bind:data-state="state(@js($token))">
             <h3 class="ddga-accordion__header">
@@ -25,7 +27,7 @@
                     @disabled($disabled || ($item['disabled'] ?? false))
                     x-on:keydown="move($event)" x-on:click="toggle(@js($token))">
                     <span class="ddga-accordion__title">{{ $item['label'] ?? $item['title'] ?? $key }}</span>
-                    <x-dga::glyph name="ChevronDown" class="ddga-accordion__chevron" data-slot="accordion-chevron"/>
+                    {{ $chevron }}
                 </button>
             </h3>
             <div data-slot="accordion-content" class="ddga-accordion__content" id="{{ $uid }}-panel" role="region" aria-labelledby="{{ $uid }}-trigger"

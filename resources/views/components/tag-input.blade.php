@@ -12,7 +12,7 @@
     data-added="{{ $formatAnnouncement['add'] ?? __('dga::ui.tag_added') }}"
     data-removed="{{ $formatAnnouncement['remove'] ?? __('dga::ui.tag_removed') }}"
     x-modelable="current" {{ $attributes->whereStartsWith($bindings) }}>
-    @include('dga::partials.label')
+    @includeWhen(filled($label), 'dga::partials.label')
     <div data-slot="tag-input-control" class="ddga-tag-input ddga-tag-input--{{ $size }} {{ $field->invalid ? 'ddga-tag-input--error' : '' }}"
         @if ($disabled) data-disabled @endif x-on:mousedown="focusBox($event)">
         <ul data-slot="tag-input-list" class="ddga-tag-input__list" role="list" x-show="tags.length">
@@ -21,7 +21,7 @@
                     <span class="ddga-tag ddga-tag--{{ $chipVariant }} ddga-tag--{{ $size === 'lg' ? 'md' : 'sm' }}" data-slot="tag">
                         <span x-text="tag"></span>
                         @unless ($locked)
-                            <button type="button" class="ddga-tag__close" x-bind:aria-label="@js($removeLabel ?? __('dga::ui.dismiss'))+' '+tag" x-on:click="remove(index)" x-bind:disabled="pending"><x-dga::glyph name="Close"/></button>
+                            <button type="button" class="ddga-tag__close" x-bind:aria-label="@js($removeLabel ?? __('dga::ui.dismiss'))+' '+tag" x-on:click="remove(index)" x-bind:disabled="pending">{{ \FilamentDga\Support\Dga::glyph('Close') }}</button>
                         @endunless
                     </span>
                     @if ($name)<input type="hidden" name="{{ $name }}" @if ($attributes->has('form')) form="{{ $attributes->get('form') }}" @endif x-bind:value="tag" @disabled($disabled)>@endif
@@ -34,5 +34,5 @@
             @unless ($locked) x-bind:readonly="pending" x-on:keydown="key($event)" x-on:paste="paste($event)" @endunless>
     </div>
     <div data-slot="tag-input-live" class="ddga-sr-only" role="status" aria-live="polite" x-text="announcement"></div>
-    @include('dga::partials.message')
+    @includeWhen(filled($field->message), 'dga::partials.message')
 </div>

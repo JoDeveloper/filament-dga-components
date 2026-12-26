@@ -27,7 +27,7 @@
             </div>
             @if ($overflow)
                 <label class="ddga-tabs__more dga-overflow" x-cloak x-show="hiddenFrom < {{ count($options) }}">
-                    <span class="ddga-tabs__more-button" aria-hidden="true"><x-dga::glyph name="MoreHorizontal" class="ddga-tabs__more-icon"/></span>
+                    <span class="ddga-tabs__more-button" aria-hidden="true">{{ \FilamentDga\Support\Dga::glyph('MoreHorizontal', ['class' => 'ddga-tabs__more-icon']) }}</span>
                     <select aria-label="{{ $moreLabel ?? __('dga::ui.more_tabs') }}" x-on:change="activate($el.selectedOptions[0])">
                         <option value="" hidden>{{ $moreLabel ?? __('dga::ui.more_tabs') }}</option>
                         @foreach ($options as $i => $item)

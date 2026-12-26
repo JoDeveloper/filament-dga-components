@@ -12,13 +12,21 @@ const today = () => {
 const calendarName = system => system === 'hijri' ? 'islamic-umalqura' : 'gregory'
 
 export function calendar(current, range, system, minimum, maximum, secondary) {
-    let stop, locale, numeric, monthName, longDate, opposite
-    const parts = time => Object.fromEntries(numeric.formatToParts(time).map(p => [p.type, Number(p.value)]))
-    const first = time => time - (parts(time).day - 1) * day
+    let stop, locale, numeric, monthName, longDate, opposite, minimumYear, maximumYear, gridToday
+    const parts = time => {
+        const result = {}
+        for (const part of numeric.formatToParts(time)) {
+            if (part.type === 'year' || part.type === 'month' || part.type === 'day') result[part.type] = Number(part.value)
+        }
+        return result
+    }
+    const first = (time, dateParts = parts(time)) => time - (dateParts.day - 1) * day
     const adjacent = (time, direction) => first(first(time) + (direction < 0 ? -1 : 32) * day)
-    const clip = time => Math.max(Date.parse(minimum), Math.min(Date.parse(maximum), time))
     minimum = valid(minimum) ? minimum : '0001-01-01'
     maximum = valid(maximum) ? maximum : '9999-12-31'
+    const minimumTime = Date.parse(minimum)
+    const maximumTime = Date.parse(maximum)
+    const clip = time => Math.max(minimumTime, Math.min(maximumTime, time))
     return {
         current, expanded: false, system, cursor: '', selecting: false, caption: '',
         month: 0, year: 0, weekdays: [], weeks: [], months: [], years: [],
@@ -34,9 +42,17 @@ export function calendar(current, range, system, minimum, maximum, secondary) {
         prepare() {
             const options = { calendar: calendarName(this.system), timeZone: 'UTC', numberingSystem: 'latn' }
             numeric = new Intl.DateTimeFormat('en-US', { ...options, year:'numeric', month:'numeric', day:'numeric' })
-            monthName = new Intl.DateTimeFormat(locale, { ...options, month:'long' })
             longDate = new Intl.DateTimeFormat(locale, { ...options, dateStyle:'full' })
-            opposite = new Intl.DateTimeFormat(locale, { ...options, calendar: this.hijri ? 'gregory' : 'islamic-umalqura', day:'numeric' })
+            // Reset the grid when switching calendars. A closed picker only
+            // needs the formatters for the visible and spoken input values.
+            gridToday = null
+        },
+        prepareGrid() {
+            const options = { calendar: calendarName(this.system), timeZone: 'UTC', numberingSystem: 'latn' }
+            minimumYear = parts(minimumTime).year
+            maximumYear = parts(maximumTime).year
+            monthName = new Intl.DateTimeFormat(locale, { ...options, month:'long' })
+            if (secondary) opposite = new Intl.DateTimeFormat(locale, { ...options, calendar: this.hijri ? 'gregory' : 'islamic-umalqura', day:'numeric' })
             const weekday = new Intl.DateTimeFormat(locale, { ...options, weekday: 'short' })
             this.weekdays = Array.from({ length:7 }, (_,i) => {
                 const label = weekday.format(Date.UTC(2024,8,1+i))
@@ -85,14 +101,20 @@ export function calendar(current, range, system, minimum, maximum, secondary) {
             time = clip(time)
             this.cursor = iso(time)
             const p = parts(time)
+            const localToday = today()
+            // Focus and selection bind directly to cursor/current. Rebuild the
+            // cells only when the visible month, calendar or civil day changes.
+            const sameYear = gridToday && this.year === p.year
+            if (sameYear && this.month === p.month && gridToday === localToday) return
+            if (!gridToday) this.prepareGrid()
+            gridToday = localToday
             this.month = p.month
             this.year = p.year
-            const start = first(time)
+            const start = first(time, p)
             this.caption = monthName.format(start) + ' ' + this.year
             const startOfGrid = start - new Date(start).getUTCDay() * day
             const end = adjacent(start, 1)
             const rows = []
-            const localToday = today()
             for (let t = startOfGrid; t < end; t += 7 * day) {
                 rows.push(Array.from({ length:7 }, (_,i) => {
                     const stamp = t + i * day
@@ -105,6 +127,7 @@ export function calendar(current, range, system, minimum, maximum, secondary) {
                 }))
             }
             this.weeks = rows
+            if (sameYear) return
             let jan = start
             for (let i = 1; i < p.month; i++) jan = adjacent(jan,-1)
             this.months = Array.from({ length:12 }, (_,i) => {
@@ -112,8 +135,8 @@ export function calendar(current, range, system, minimum, maximum, secondary) {
                 jan = adjacent(jan,1)
                 return { id:i+1, label }
             })
-            const lo = Math.max(p.year - 100, parts(Date.parse(minimum)).year)
-            const hi = Math.min(p.year + 100, parts(Date.parse(maximum)).year)
+            const lo = Math.max(p.year - 100, minimumYear)
+            const hi = Math.min(p.year + 100, maximumYear)
             this.years = Array.from({length:hi-lo+1}, (_,i) => lo+i)
         },
         jump(year, month) {

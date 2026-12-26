@@ -19,7 +19,7 @@
          @if(is_string($filter)) data-scorer="{{ $filter }}" @endif
          @if($filterComponentKey) data-component="{{ $filterComponentKey }}" @endif>
         <div class="ddga-command__input-wrapper">
-            <x-dga::glyph name="Search" class="ddga-command__search-icon"/>
+            {{ \FilamentDga\Support\Dga::glyph('Search', ['class' => 'ddga-command__search-icon']) }}
             <input class="ddga-command__input" x-ref="input" role="combobox" autocomplete="off" @disabled($disabled) placeholder="{{ $placeholder ?? $label }}" aria-label="{{ $label }}" aria-autocomplete="list"
                 aria-expanded="true" aria-controls="{{ $uid }}-list" x-bind:aria-activedescendant="activeId" x-on:input="if (!$event.isComposing) findCommands($el.value,null,false,true)" x-on:keydown="commandKey($event)" />
         </div>

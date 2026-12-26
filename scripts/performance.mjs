@@ -53,6 +53,8 @@ const english = `# Performance
 
 [Documentation](README.md) / [Architecture](architecture.md) / [Verification](migration-progress.md) / [العربية](performance.ar.md)
 
+See [before-and-after results for all 70 components](component-performance.md) for individual Blade, Filament and Chromium timings and large-list benchmarks.
+
 An enabled panel requests one stylesheet, one Alpine extension bundle and the local font subsets it uses. The native control panel makes zero package asset requests. The [browser benchmark](https://github.com/JoDeveloper/filament-dga-components/blob/main/tests/Browser/benchmark.mjs) checks both conditions.
 
 ## Download size
@@ -107,6 +109,8 @@ const arabic = `<div dir="rtl" lang="ar">
 # الأداء
 
 [التوثيق](README.ar.md) / [بنية الحزمة](architecture.ar.md) / [تقرير التحقق](migration-progress.ar.md) / [English](performance.md)
+
+اطّلع على [نتائج المكوّنات السبعين قبل التحسين وبعده](component-performance.ar.md) لمراجعة أزمنة كل مكوّن في Blade وFilament وChromium واختبارات القوائم الكبيرة.
 
 تطلب اللوحة التي تستخدم الإضافة ملف تنسيق واحدًا وحزمة واحدة لإضافات Alpine وأجزاء الخطوط المحلية التي تحتاج إليها. لا تطلب لوحة المقارنة التي تستخدم Filament وحده أي ملفات من الحزمة. يتحقّق [اختبار الأداء في المتصفح](https://github.com/JoDeveloper/filament-dga-components/blob/main/tests/Browser/benchmark.mjs) من الحالتين.
 

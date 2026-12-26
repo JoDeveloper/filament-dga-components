@@ -12,7 +12,7 @@
 @endphp
 <div class="dga ddga-field" data-slot="input-otp-field" x-data="dgaOtp(@js((string) ($value ?? $defaultValue)), @js($length), @js($pattern))"
     x-modelable="current" {{ $attributes->whereStartsWith(['wire:model','x-model','x-on:dga-','@dga-']) }}>
-    @include('dga::partials.label')
+    @includeWhen(filled($label), 'dga::partials.label')
     <div data-slot="input-otp" class="ddga-input-otp ddga-input-otp--{{ $size }} {{ $field->invalid ? 'ddga-input-otp--error' : '' }}">
         <input {{ $field->attributes->whereDoesntStartWith(['wire:model','x-model','x-on:dga-','@dga-'])->class('ddga-input-otp__input')->merge(compact('pattern','form')) }}
             data-slot="input-otp-input" type="text" dir="ltr" inputmode="{{ $pattern === '[0-9]*' ? 'numeric' : 'text' }}"
@@ -35,5 +35,5 @@
             @endforeach
         </div>
     </div>
-    @include('dga::partials.message')
+    @includeWhen(filled($field->message), 'dga::partials.message')
 </div>

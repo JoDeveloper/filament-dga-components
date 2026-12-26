@@ -7,7 +7,7 @@
         if (@js($field->invalid)) c.setAttribute('aria-invalid','true');
         const described = @js($field->attributes->get('aria-describedby'));
         if (described) c.setAttribute('aria-describedby', [described, c.getAttribute('aria-describedby')].filter(Boolean).join(' ')) }">
-    @include('dga::partials.label')
+    @includeWhen(filled($label), 'dga::partials.label')
     <div class="dga-contents" x-ref="control">{{ $slot }}</div>
-    @include('dga::partials.message')
+    @includeWhen(filled($field->message), 'dga::partials.message')
 </div>

@@ -10,6 +10,6 @@
     @if ($endIcon)<span class="ddga-tag__icon" aria-hidden="true">{{ $endIcon }}</span>@endif
     @if ($dismissible)
         <button type="button" data-slot="tag-close" class="ddga-tag__close" aria-label="{{ $closeLabel ?? __('dga::ui.dismiss') }}"
-            x-on:click="visible = false; $dispatch('dga-dismiss')"><x-dga::glyph name="Close" /></button>
+            x-on:click="visible = false; $dispatch('dga-dismiss')">{{ \FilamentDga\Support\Dga::glyph('Close') }}</button>
     @endif
 </span>

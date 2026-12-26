@@ -28,7 +28,7 @@
             @if ($footer)<div class="ddga-{{ $kind }}__footer" data-slot="{{ $kind }}-footer">{{ $footer }}</div>@endif
             @if ($showCloseButton)
                 <button type="button" data-slot="{{ $kind }}-close-x" class="ddga-{{ $kind }}__close" aria-label="{{ $closeLabel ?? __('dga::ui.close') }}"
-                    x-on:click="expanded = false"><x-dga::glyph name="Close"/></button>
+                    x-on:click="expanded = false">{{ \FilamentDga\Support\Dga::glyph('Close') }}</button>
             @endif
         </div>
     </dialog>

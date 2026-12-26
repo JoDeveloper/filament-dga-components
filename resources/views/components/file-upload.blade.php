@@ -16,7 +16,7 @@
 <div data-slot="file-upload-field" data-variant="{{ $variant }}" class="dga ddga-field ddga-file-upload"
     {{ $attributes->whereStartsWith(['x-on:dga-','@dga-']) }} x-data="dgaFiles(@js($limit),@js($maxSize),@js($files))"
     x-on:livewire-upload-start="busy = true" x-on:livewire-upload-finish="busy = false" x-on:livewire-upload-error="busy = false" x-on:livewire-upload-cancel="busy = false">
-    @if ($drop)@include('dga::partials.label')@endif
+    @if ($drop)@includeWhen(filled($label), 'dga::partials.label')@endif
     <div class="{{ $drop ? 'ddga-file-upload__dropzone' : 'ddga-file-upload__header' }}"
         @if ($drop)
             data-slot="file-upload-dropzone" x-bind:data-dragging="dragging ? 'true' : null"
@@ -25,11 +25,11 @@
         @endif @if ($disabled) data-disabled="true" aria-disabled="true" @endif>
         @if ($drop)
             <svg class="ddga-file-upload__border" aria-hidden="true" focusable="false"><rect width="100%" height="100%" rx="4" ry="4"/></svg>
-            <x-dga::glyph name="Upload" class="ddga-file-upload__icon"/>
+            {{ \FilamentDga\Support\Dga::glyph('Upload', ['class' => 'ddga-file-upload__icon']) }}
             <div class="ddga-file-upload__copy">
                 <span class="ddga-file-upload__title">{{ $title ?? __('dga::ui.drop') }}</span>
         @else
-            @include('dga::partials.label')
+            @includeWhen(filled($label), 'dga::partials.label')
         @endif
         @if ($description && !$field->invalid)<span id="{{ $field->id }}-helper" class="ddga-file-upload__description">{{ $description }}</span>@endif
         @if ($drop)
@@ -58,14 +58,14 @@
                     </span>
                     <span class="ddga-file-upload__file-name" dir="auto" x-text="row.name"></span>
                     <button type="button" class="ddga-file-upload__file-remove" x-bind:aria-label="@js($removeLabel ?? __('dga::ui.dismiss'))+' '+row.name" @disabled($disabled) x-on:click="remove(index)">
-                        <x-dga::glyph name="Close"/>
+                        {{ \FilamentDga\Support\Dga::glyph('Close') }}
                     </button>
                 </div>
                 <span class="ddga-file-upload__file-error" role="alert" x-show="row.error" x-text="row.error"></span>
             </li>
         </template>
     </ul>
-    @if ($field->invalid)@include('dga::partials.message')@endif
+    @if ($field->invalid)@includeWhen(filled($field->message), 'dga::partials.message')@endif
     <div role="alert" id="{{ $field->id }}-rejections" class="ddga-file-upload__file-error" x-show="errors.length" x-text="errors.join(', ')" x-cloak
         x-ref="messages" data-large="{{ __('dga::ui.file_size') }}" data-type="{{ __('dga::ui.file_type') }}" data-count="{{ __('dga::ui.file_count') }}"></div>
 </div>

@@ -5,11 +5,11 @@
 ])
 @php($field = new \FilamentDga\Support\FieldState('textarea', $attributes, $id, $name, $error, $errorMessage, $helperText, $errors ?? null))
 <div class="dga ddga-field" data-slot="textarea-field">
-    @include('dga::partials.label')
+    @includeWhen(filled($label), 'dga::partials.label')
     <div data-slot="textarea-control" class="ddga-textarea ddga-textarea--{{ $variant }} {{ $field->invalid ? 'ddga-textarea--error' : '' }} {{ $attributes->get('class') }}">
         <textarea {{ $field->attributes->except('class')->merge(compact('placeholder','rows')) }} data-slot="textarea"
             class="ddga-textarea__field ddga-textarea__field--resize-{{ $resize === 'none' ? 'none' : 'vertical' }}"
             @required($required) @disabled($disabled) @readonly($readOnly)>{{ $value ?? $slot }}</textarea>
     </div>
-    @include('dga::partials.message')
+    @includeWhen(filled($field->message), 'dga::partials.message')
 </div>

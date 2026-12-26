@@ -62,6 +62,21 @@ try {
     assert.deepEqual(await page.evaluate(() => window.selected), ['renew'])
     await search.fill('تجديد')
     assert.deepEqual(await options(palette), ['Renew'])
+    const renew = palette.locator('[role=option][data-value="renew"] .ddga-command__item-label')
+    await search.evaluate((input) => {
+        const option = input.closest('[x-data]').querySelector('[role=option][data-value="renew"]')
+        option.querySelector('.ddga-command__item-label').textContent = 'Permit renewal'
+        option.dataset.keywords = '["permit"]'
+        input.value = 'permit'
+        input.dispatchEvent(new Event('input', { bubbles: true }))
+    })
+    assert.deepEqual(await options(palette), ['Permit renewal'])
+    await renew.evaluate((el) => {
+        el.textContent = 'Renew'
+        el.closest('[role=option]').dataset.keywords = '["license","تجديد"]'
+    })
+    await search.fill('تجديد')
+    assert.deepEqual(await options(palette), ['Renew'])
     await search.fill('none')
     await palette.getByRole('status').waitFor()
     assert.equal(await active(search), undefined)

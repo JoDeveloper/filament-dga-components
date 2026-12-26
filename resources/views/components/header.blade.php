@@ -17,7 +17,7 @@
                             @if($item['active']??false) data-selected="true" aria-current="page" @endif>
                             @isset($item['icon'])<span class="ddga-header__icon">{{ $item['icon'] }}</span>@endisset
                             <span class="ddga-header__label">{{ $item['label'] }}</span>
-                            @if($child)<x-dga::glyph name="ChevronDown" class="ddga-header__chevron"/>@endif
+                            @if($child){{ \FilamentDga\Support\Dga::glyph('ChevronDown', ['class' => 'ddga-header__chevron']) }}@endif
                             <span class="ddga-header__indicator"></span>
                         </{{ $child ? 'button':'a' }}>
                         @if($child)
@@ -32,7 +32,7 @@
                                             </a></li>
                                         @endforeach
                                     </ul>
-                                    <button type="button" class="ddga-header__submenu-close" aria-label="{{ __('dga::nav.close') }}" x-on:click="$refs['item'+menu].focus();menu=null"><x-dga::glyph name="Close"/></button>
+                                    <button type="button" class="ddga-header__submenu-close" aria-label="{{ __('dga::nav.close') }}" x-on:click="$refs['item'+menu].focus();menu=null">{{ \FilamentDga\Support\Dga::glyph('Close') }}</button>
                                 </div>
                             </div>
                         @endif

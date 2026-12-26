@@ -16,7 +16,7 @@
             @if ($change !== null || $changeLabel)
                 <div class="ddga-metric__info">
                     <span class="ddga-metric__change {{ $trend ? 'ddga-metric__change--'.$trend : '' }}" data-slot="metric-change">
-                        @if ($trend)<span class="ddga-metric__change-icon" aria-hidden="true"><x-dga::glyph :name="($changeType === '02' ? 'Trend' : 'Arrow').ucfirst($trend)"/></span>@endif
+                        @if ($trend)<span class="ddga-metric__change-icon" aria-hidden="true">{{ \FilamentDga\Support\Dga::glyph(($changeType === '02' ? 'Trend' : 'Arrow').ucfirst($trend)) }}</span>@endif
                         @if (in_array($trend, ['up', 'down'], true))<span class="ddga-sr-only">{{ __('dga::ui.trend_'.$trend) }} </span>@endif
                         {{ $change }}
                     </span>

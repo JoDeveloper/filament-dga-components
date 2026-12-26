@@ -7,5 +7,5 @@
     @if ($startIcon)<span class="ddga-link__icon {{ $iconFlip ? 'ddga-icon-flip' : '' }}" aria-hidden="true" data-slot="link-start-icon">{{ $startIcon }}</span>@endif
     {{ $label ?? $slot }}
     @if ($endIcon)<span class="ddga-link__icon {{ $iconFlip ? 'ddga-icon-flip' : '' }}" aria-hidden="true" data-slot="link-end-icon">{{ $endIcon }}</span>
-    @elseif ($external && $externalIcon)<span class="ddga-link__icon ddga-link__icon--external" aria-hidden="true" data-slot="link-external-icon"><x-dga::glyph name="ExternalLink"/></span>@endif
+    @elseif ($external && $externalIcon)<span class="ddga-link__icon ddga-link__icon--external" aria-hidden="true" data-slot="link-external-icon">{{ \FilamentDga\Support\Dga::glyph('ExternalLink') }}</span>@endif
 </a>

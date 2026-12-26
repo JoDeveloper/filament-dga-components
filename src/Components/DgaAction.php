@@ -78,6 +78,7 @@ class DgaAction extends Action
         $variant = $this->getDgaProperty('variant', 'primary');
         $kind = $this->getDgaName();
         $base = 'ddga-'.$kind;
+        $inline = $kind === 'link' && $this->getDgaProperty('inline');
         $loading = (bool) $this->getDgaProperty('loading');
         if ($kind === 'link') {
             $tone = $this->getDgaProperty('tone', $variant);
@@ -90,8 +91,8 @@ class DgaAction extends Action
                 "{$base}--loading" => $loading,
                 "{$base}--on-color" => $this->getDgaProperty('onColor'),
                 "{$base}--full-width" => $this->getDgaProperty('fullWidth'),
-                'ddga-link--inline' => $kind === 'link' && $this->getDgaProperty('inline'),
-                'ddga-link--standalone' => $kind === 'link' && ! $this->getDgaProperty('inline'),
+                'ddga-link--inline' => $inline,
+                'ddga-link--standalone' => $kind === 'link' && ! $inline,
             ])->merge([
                 'aria-busy' => $loading ? 'true' : null,
                 'data-dga-component' => $kind,

@@ -20,7 +20,7 @@
     <span class="{{ $base }}__stripe" aria-hidden="true"></span>
     <div class="{{ $base }}__header">
         @if ($icon !== false && ($icon || $symbol))
-            <span class="{{ $base }}__icon" aria-hidden="true">@if ($icon){{ $icon }}@else<x-dga::glyph :name="$symbol"/>@endif</span>
+            <span class="{{ $base }}__icon" aria-hidden="true">@if ($icon){{ $icon }}@else{{ \FilamentDga\Support\Dga::glyph($symbol) }}@endif</span>
         @endif
         <div class="{{ $base }}__text">
             @if ($title)<p class="{{ $base }}__title" data-slot="{{ $kind }}-title">{{ $title }}</p>@endif
@@ -28,7 +28,7 @@
         </div>
         @if ($dismissible)
             <button type="button" class="{{ $base }}__close" aria-label="{{ $closeLabel ?? __('dga::ui.close') }}" x-on:click="dismiss()">
-                <x-dga::glyph :name="$toast ? 'Close' : 'CloseSolid'"/>
+                {{ \FilamentDga\Support\Dga::glyph($toast ? 'Close' : 'CloseSolid') }}
             </button>
         @endif
     </div>

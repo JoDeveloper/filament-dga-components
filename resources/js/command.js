@@ -11,21 +11,14 @@ window.DgaCommand = {
     },
 }
 
-function match(option, query, filter) {
-    const { value, keywords } = option.dataset
-    const terms = JSON.parse(keywords || '[]')
+function match(option, query, filter, metadata) {
     if (filter) {
         const scorer = filters.get(filter)
         if (!scorer) throw Error('Unregistered command filter')
-        return scorer(value, query, terms)
+        return scorer(option.dataset.value, query.text, JSON.parse(option.dataset.keywords || '[]'))
     }
-    const haystack = [option.textContent, value, ...terms].join(' ').toLocaleLowerCase()
-    return query
-        .toLocaleLowerCase()
-        .split(/\s+/)
-        .every((term) => haystack.includes(term))
-        ? 1
-        : 0
+    const haystack = metadata(option)
+    return query.terms.every((term) => haystack.includes(term)) ? 1 : 0
 }
 
 // Keep the DOM, keyboard traversal, and assistive technology reading order identical.
@@ -45,6 +38,27 @@ export function command() {
         generation = 0,
         observer,
         previous
+    const metadata = new Map()
+    const getMetadata = (option) => {
+        let value = metadata.get(option)
+        if (value === undefined) {
+            const terms = JSON.parse(option.dataset.keywords || '[]')
+            value = [option.textContent, option.dataset.value, ...terms].join(' ').toLocaleLowerCase()
+            metadata.set(option, value)
+        }
+        return value
+    }
+    const invalidate = (records) => {
+        if (
+            records.some(
+                (record) =>
+                    record.type !== 'attributes' ||
+                    ['data-command-key', 'data-value', 'data-keywords'].includes(record.attributeName),
+            )
+        ) {
+            metadata.clear()
+        }
+    }
     return {
         activeId: null,
         current: null,
@@ -64,19 +78,20 @@ export function command() {
                 })
                 if (this.$refs.commandDialog?.hasAttribute('data-initial-open')) this.toggleDialog()
                 // Recompute after a Livewire morph changes the available commands or labels.
-                observer = new MutationObserver(() =>
+                observer = new MutationObserver((records) => {
+                    invalidate(records)
                     this.findCommands(
                         this.$refs.input.value,
                         this.current ?? this.active()?.dataset.value,
                         true,
-                    ),
-                )
+                    )
+                })
                 observer.observe(list, {
                     childList: true,
                     subtree: true,
                     characterData: true,
                     attributes: true,
-                    attributeFilter: ['data-value', 'data-keywords', 'aria-disabled', 'id'],
+                    attributeFilter: ['data-command-key', 'data-value', 'data-keywords', 'aria-disabled', 'id'],
                 })
             })
         },
@@ -133,8 +148,13 @@ export function command() {
             return this.options().find((el) => el.id === this.activeId)
         },
         findCommands(search = '', initial = null, refresh = false, fromInput = false) {
+            invalidate(observer?.takeRecords() || [])
             const root = this.$refs.command
             const term = root.dataset.filter === '1' ? search.trim() : ''
+            const query = {
+                terms: term.toLocaleLowerCase().split(/\s+/),
+                text: term,
+            }
             const job = ++generation
             clearTimeout(timer)
             this.failed = false
@@ -150,7 +170,7 @@ export function command() {
                             ? 1
                             : scores
                               ? scores[option.dataset.commandKey]
-                              : match(option, term, root.dataset.scorer)
+                              : match(option, query, root.dataset.scorer, getMetadata)
                     const weight = Number.isFinite(raw) ? Math.min(1, Math.max(0, raw)) : 0
                     weights.set(option, weight)
                     option.hidden = !weight
@@ -188,23 +208,21 @@ export function command() {
             }
             // Unrelated Livewire updates can restore the original DOM order. Reuse
             // the last result only when both query and command definitions match.
-            const signature = JSON.stringify([
+            // A DOM reorder alone does not invalidate server scores. Defer the
+            // snapshot until the debounce expires so cancelled searches do no work.
+            const signature = () => JSON.stringify([
                 root.dataset.component,
                 term,
                 [...this.$refs.list.querySelectorAll('[role=option]')]
-                    .map((el) => [
-                        el.dataset.commandKey,
-                        el.dataset.value,
-                        el.dataset.keywords,
-                        el.textContent,
-                    ])
+                    .map((el) => [el.dataset.commandKey, el.dataset.value, el.dataset.keywords, el.textContent])
                     .sort((a, b) => a[0].localeCompare(b[0])),
             ])
-            if (refresh && previous?.signature === signature) return apply(previous.scores)
+            if (refresh && previous && previous.signature === signature()) return apply(previous.scores)
             this.busy = true
             this.activeId = null
             timer = setTimeout(async () => {
                 try {
+                    const snapshot = signature()
                     const scores = await this.$wire.callSchemaComponentMethod(
                         root.dataset.component,
                         'scoreCommands',
@@ -212,7 +230,7 @@ export function command() {
                     )
                     if (!scores || typeof scores !== 'object') return fail()
                     if (job !== generation) return
-                    previous = { signature, scores }
+                    previous = { signature: snapshot, scores }
                     apply(scores)
                 } catch {
                     fail()

@@ -10,6 +10,13 @@
         ['striped'=>$striped,'sticky'=>$stickyHeader,$size=>true];
     $flags['contained'] = $contained;
     $classes = collect($flags)->filter()->keys()->map(fn ($key) => $base.'--'.$key)->all();
+    // PHP coerces numeric string keys. Keep integer and string IDs separate.
+    $selectedIds = [];
+    foreach ($selected as $selectedId) {
+        if (is_int($selectedId) || is_string($selectedId)) {
+            $selectedIds[gettype($selectedId)][$selectedId] = true;
+        }
+    }
 @endphp
 <div class="dga ddga-table__region" role="region" tabindex="0" aria-label="{{ $region }}"
     @if($attributes->has('aria-labelledby')) aria-labelledby="{{ $attributes->get('aria-labelledby') }}" @endif
@@ -35,10 +42,10 @@
                                 @else x-on:click="sortColumn($el)" @endif>
                                 <span>{{ $label }}<span class="ddga-sr-only"> {{ $filterable ? ($col['filterLabel'] ?? __('dga::nav.filter')) : ($col['sortLabel'] ?? __('dga::nav.sort')) }}</span></span>
                                 <span class="ddga-table__icon-box" data-active="{{ ($sort || ($col['filterActive'] ?? false)) ? 'true' : 'false' }}" aria-hidden="true">
-                                    @if($filterable)<x-dga::glyph name="FilterSolid" />
+                                    @if($filterable){{ \FilamentDga\Support\Dga::glyph('FilterSolid') }}
                                     @else
                                         @foreach(['none'=>'SortDefault','ascending'=>'SortAscending','descending'=>'SortDescending'] as $direction=>$glyph)
-                                            <x-dga::glyph :name="$glyph" data-sort="{{ $direction }}"/>
+                                            {{ \FilamentDga\Support\Dga::glyph($glyph, ['data-sort' => $direction]) }}
                                         @endforeach
                                     @endif
                                 </span>
@@ -53,7 +60,9 @@
                 @forelse($rows as $index=>$row)
                     @php
                         $keyValue = $row['id'] ?? $index;
-                        $checked = $row['selected'] ?? in_array($keyValue,$selected,true);
+                        $checked = $row['selected'] ?? ((is_int($keyValue) || is_string($keyValue))
+                            ? isset($selectedIds[gettype($keyValue)][$keyValue])
+                            : in_array($keyValue, $selected, true));
                     @endphp
                     <tr class="{{ $base }}__row" data-state="{{ $checked ? 'selected' : 'unselected' }}" @if($row['disabled']??false) data-disabled="" @endif>
                         @foreach($columns as $key=>$col)

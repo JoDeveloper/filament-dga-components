@@ -8,7 +8,7 @@
     <button type="button" aria-haspopup="dialog" aria-controls="{{ $uid }}" x-ref="trigger" data-slot="slideout-menu-trigger" x-on:click="expanded=!expanded" x-bind:aria-expanded="String(expanded)"
         @class(['ddga-button ddga-button--ghost ddga-button--icon'=>$headerButton,'ddga-sidebar__trigger'=>$sidebarButton,'ddga-button ddga-button--md ddga-button--primary'=>!$headerButton && !$sidebarButton])
         @disabled($disabled) aria-label="{{ $trigger ?? __('dga::nav.menu') }}">
-        @if($headerButton)<x-dga::glyph name="Menu" class="ddga-header__glyph"/>@elseif($sidebarButton)<x-dga::glyph name="PanelLeft"/>@else{{ $trigger ?? __('dga::nav.menu') }}@endif
+        @if($headerButton){{ \FilamentDga\Support\Dga::glyph('Menu', ['class' => 'ddga-header__glyph']) }}@elseif($sidebarButton){{ \FilamentDga\Support\Dga::glyph('PanelLeft') }}@else{{ $trigger ?? __('dga::nav.menu') }}@endif
     </button>
     @if($headerButton)</div>@endif
     <dialog id="{{ $uid }}" x-ref="dialog" data-slot="slideout-menu-overlay"
@@ -23,7 +23,7 @@
                     <h2 id="{{ $uid }}-title" class="ddga-slideout-menu__title">{{ $title ?? __('dga::nav.menu') }}</h2>
                     @if($description)<p id="{{ $uid }}-description" class="ddga-slideout-menu__description">{{ $description }}</p>@endif
                 </div>
-                @if($showCloseButton)<button class="ddga-slideout-menu__close" type="button" x-on:click="expanded=false" aria-label="{{ $closeLabel ?? __('dga::nav.close') }}"><x-dga::glyph name="Close"/></button>@endif
+                @if($showCloseButton)<button class="ddga-slideout-menu__close" type="button" x-on:click="expanded=false" aria-label="{{ $closeLabel ?? __('dga::nav.close') }}">{{ \FilamentDga\Support\Dga::glyph('Close') }}</button>@endif
             </div>
             <div class="ddga-slideout-menu__body">
                 @include('dga::partials.links',['kind'=>'slideout','depth'=>0])

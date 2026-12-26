@@ -10,7 +10,7 @@
     <div class="ddga-notification__title">
         <div class="ddga-notification__content">
             @if ($icon !== false)
-                <span class="ddga-notification__icon" aria-hidden="true">@if ($icon){{ $icon }}@else<x-dga::glyph :name="$symbol"/>@endif</span>
+                <span class="ddga-notification__icon" aria-hidden="true">@if ($icon){{ $icon }}@else{{ \FilamentDga\Support\Dga::glyph($symbol) }}@endif</span>
             @endif
             @if ($lead)<span class="ddga-notification__lead" data-slot="notification-lead">{{ $lead }}</span>@endif
             @if (filled($description))<p class="ddga-notification__message" data-slot="notification-message">{{ $description }}</p>@endif
@@ -18,7 +18,7 @@
         </div>
         @if ($dismissible)
             <button type="button" class="ddga-notification__close" x-on:click="visible = false; $dispatch('dga-dismiss')" aria-label="{{ $closeLabel ?? __('dga::ui.close') }}">
-                <x-dga::glyph name="CloseSolid"/>
+                {{ \FilamentDga\Support\Dga::glyph('CloseSolid') }}
             </button>
         @endif
     </div>

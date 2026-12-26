@@ -9,9 +9,9 @@
 <div data-slot="filtration" {{ $attributes->class('dga') }} x-data="dgaNavigation" x-modelable="selection" x-init="selection=@js($initial)">
     @if($overlay)
         <x-dga::button class="ddga-filtration__trigger" x-ref="filterTrigger" aria-controls="{{ $uid }}" variant="black" :size="$size" popovertarget="{{ $uid }}" aria-haspopup="dialog" aria-expanded="false" :disabled="$disabled">
-            <x-slot:startIcon><x-dga::glyph name="Filter"/></x-slot:startIcon>
+            <x-slot:startIcon>{{ \FilamentDga\Support\Dga::glyph('Filter') }}</x-slot:startIcon>
             {{ $trigger ?? __('dga::nav.filter') }}
-            <x-slot:endIcon><x-dga::glyph name="ChevronDown"/></x-slot:endIcon>
+            <x-slot:endIcon>{{ \FilamentDga\Support\Dga::glyph('ChevronDown') }}</x-slot:endIcon>
         </x-dga::button>
     @endif
     <div id="{{ $uid }}" x-ref="panel" @if($overlay) popover="auto" role="dialog" tabindex="-1" x-on:toggle.self="filterToggle()" x-on:keydown.escape.stop.prevent="closeFilter()" @if(!$disabled && ($open??$defaultOpen)) x-init="$nextTick(()=>$el.showPopover())" @endif @endif

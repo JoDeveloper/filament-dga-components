@@ -41,7 +41,7 @@
                     @unless ($hideIcon)
                         <span class="ddga-notification-toast__icon" aria-hidden="true">
                             @foreach (['default'=>'Info','info'=>'Info','success'=>'CheckCircle','warning'=>'AlertCircle','destructive'=>'AlertTriangle'] as $type => $symbol)
-                                <template x-if="item.variant === @js($type)"><x-dga::glyph :name="$symbol" /></template>
+                                <template x-if="item.variant === @js($type)">{{ \FilamentDga\Support\Dga::glyph($symbol) }}</template>
                             @endforeach
                         </span>
                     @endunless
@@ -51,7 +51,7 @@
                     </div>
                     @if ($closeButton)
                         <button type="button" class="ddga-notification-toast__close" aria-label="{{ $closeLabel ?? __('dga::ui.dismiss') }}" x-on:click="dismiss(item.id)">
-                            <x-dga::glyph name="Close" />
+                            {{ \FilamentDga\Support\Dga::glyph('Close') }}
                         </button>
                     @endif
                 </div>
