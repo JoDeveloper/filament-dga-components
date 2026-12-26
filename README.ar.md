@@ -1,14 +1,137 @@
+<div dir="rtl" lang="ar">
+
 # مكوّنات Filament DGA
 
-تضم الحزمة 70 مكوّنًا لتطبيقات Filament وBlade وLivewire. تدعم العربية والإنجليزية، واتجاه الكتابة من اليمين إلى اليسار، والوضع الداكن.
+أنشئ نماذج ولوحات معلومات وصفحات خدمات بالعربية والإنجليزية في Laravel. تضم الحزمة **70 مكوّنًا**، لكل منها واجهة PHP في Filament تدعم استدعاء الدوال بالتسلسل، ووسم خاص في Blade. تدعم الحزمة Livewire والكتابة من اليمين إلى اليسار والوضع الداكن.
 
-[التوثيق](docs/README.ar.md) · [تصفّح المكوّنات](docs/components.ar.md) · [أمثلة عملية](docs/README.ar.md#examples) · [English](README.md)
+[البداية السريعة](#quick-start) · [معاينة](#language-and-appearance) · [جميع المكوّنات](docs/components.ar.md) · [التوثيق](docs/README.ar.md) · [English](README.md)
 
-**مشروع مستقل غير رسمي.** لا تتبع هذه الحزمة هيئة الحكومة الرقمية السعودية ولم تصدرها الهيئة أو تعتمدها.
+**مشروع مجتمعي مستقل وغير رسمي.** لا تتبع هذه الحزمة هيئة الحكومة الرقمية السعودية، ولم تصدرها الهيئة أو تعتمدها.
 
-## التثبيت
+## المزايا
 
-ابدأ من مجلد تطبيقك. تحتاج إلى PHP من الإصدار 8.3 وLaravel 12 أو 13 وFilament من الإصدار 5.12.7 وLivewire من الإصدار 4.4.9.
+| المجال | ما يمكنك فعله |
+| --- | --- |
+| النماذج | تحقّق من قيم الحقول، وابحث في السجلات، وارفع الملفات، وأضف حقولًا لرموز التحقّق لمرة واحدة والتقييمات و[الوسوم](docs/notifications-and-tags.md#validate-tags-in-filament). |
+| التواريخ والعملات | اعرض التواريخ بالهجري أو الميلادي، وتحقّق من نطاقاتها، ونسّق المبالغ [بالريال السعودي](docs/components.ar.md#saudi-riyal) بأرقام عربية أو لاتينية. |
+| البحث والتصفية | رتّب [الأوامر](docs/commands-and-sliders.md#filter-commands) حسب صلتها بالبحث، وصفِّ النتائج، واضبط [أشرطة اختيار النطاق](docs/commands-and-sliders.md#start-with-a-range) لدعم اللمس ولوحة المفاتيح. |
+| الإجراءات والتنبيهات | اطلب [تأكيد الإجراء](docs/examples.md#confirm-an-action)، واعرض تقدّم العملية أو تنبيهًا ضمن الصفحة، ونظّم [الإشعارات المنبثقة في قوائم انتظار منفصلة](docs/notifications-and-tags.md). |
+| التنقّل | أنشئ ترويسات وأشرطة جانبية ومسارات تنقّل وتبويبات. افتح [القوائم واللوحات الجانبية ونوافذ الحوار](docs/overlays.md) بلوحة المفاتيح. عند الإغلاق، يعود التركيز إلى العنصر الذي فتحها. |
+| التقارير | اجمع مؤشرات الأداء والمخططات الزمنية و[الرسوم البيانية](docs/components.ar.md#charts). أضف أعمدة الحالة والمرشّحات وعناصر قوائم المعلومات إلى [موارد Filament](docs/php-api.md#confirm-an-action). |
+
+<details>
+<summary>تصفّح المكوّنات السبعين حسب الفئة</summary>
+
+**حقول النماذج**
+
+[مربع اختيار](docs/components.ar.md#checkbox) ·
+[شريحة](docs/components.ar.md#chip) ·
+[منتقي التاريخ](docs/components.ar.md#date-picker) ·
+[منتقي نطاق التاريخ](docs/components.ar.md#date-range-picker) ·
+[قائمة منسدلة](docs/components.ar.md#dropdown) ·
+[مجموعة الحقل](docs/components.ar.md#field) ·
+[رفع الملفات](docs/components.ar.md#file-upload) ·
+[رمز تحقق](docs/components.ar.md#input-otp) ·
+[حقل رقمي](docs/components.ar.md#number-input) ·
+[زر اختيار](docs/components.ar.md#radio) ·
+[تقييم](docs/components.ar.md#rating) ·
+[مربع بحث](docs/components.ar.md#search-box) ·
+[قائمة اختيار](docs/components.ar.md#select) ·
+[شريط تمرير](docs/components.ar.md#slider) ·
+[مفتاح تبديل](docs/components.ar.md#switch) ·
+[حقل الوسوم](docs/components.ar.md#tag-input) ·
+[حقل نصي](docs/components.ar.md#text-input) ·
+[منطقة نصية](docs/components.ar.md#textarea)
+
+**الأزرار والإجراءات**
+
+[زر](docs/components.ar.md#button) ·
+[مبدل المحتوى](docs/components.ar.md#content-switcher) ·
+[زر عائم](docs/components.ar.md#floating-button) ·
+[رابط](docs/components.ar.md#link) ·
+[زر تبديل](docs/components.ar.md#toggle)
+
+**التنقّل**
+
+[أكورديون](docs/components.ar.md#accordion) ·
+[مسار تنقل](docs/components.ar.md#breadcrumb) ·
+[معرض متحرك](docs/components.ar.md#carousel) ·
+[عنصر قابل للطي](docs/components.ar.md#collapsible) ·
+[ترقيم صفحات](docs/components.ar.md#pagination) ·
+[مؤشر خطوات](docs/components.ar.md#progress-indicator) ·
+[منطقة تمرير](docs/components.ar.md#scroll-area) ·
+[تبويبات](docs/components.ar.md#tabs)
+
+**النوافذ والقوائم**
+
+[لوحة أوامر](docs/components.ar.md#command) ·
+[لوح جانبي](docs/components.ar.md#drawer) ·
+[قائمة إجراءات](docs/components.ar.md#dropdown-menu) ·
+[لوح تصفية](docs/components.ar.md#filtration) ·
+[شريط قوائم](docs/components.ar.md#menubar) ·
+[نافذة حوار](docs/components.ar.md#modal) ·
+[لوح منبثق](docs/components.ar.md#popover) ·
+[قائمة منزلقة](docs/components.ar.md#slideout-menu)
+
+**التنبيهات وحالات الانتظار**
+
+[حالة فارغة](docs/components.ar.md#empty-state) ·
+[تنبيه مضمن](docs/components.ar.md#inline-alert) ·
+[إشعار](docs/components.ar.md#notification) ·
+[إشعار منبثق](docs/components.ar.md#notification-toast) ·
+[مؤشر تقدم](docs/components.ar.md#progress) ·
+[هيكل تحميل](docs/components.ar.md#skeleton) ·
+[مؤشر تحميل](docs/components.ar.md#spinner) ·
+[تلميح](docs/components.ar.md#tooltip)
+
+**عرض البيانات**
+
+[نسبة الأبعاد](docs/components.ar.md#aspect-ratio) ·
+[صورة رمزية](docs/components.ar.md#avatar) ·
+[بطاقة](docs/components.ar.md#card) ·
+[مقتطف كود](docs/components.ar.md#code-snippet) ·
+[قائمة وصف](docs/components.ar.md#description-list) ·
+[ختم رقمي](docs/components.ar.md#digital-stamp) ·
+[فاصل](docs/components.ar.md#divider) ·
+[قائمة](docs/components.ar.md#list) ·
+[مؤشر أداء](docs/components.ar.md#metric) ·
+[اقتباس](docs/components.ar.md#quote) ·
+[الريال السعودي](docs/components.ar.md#saudi-riyal) ·
+[وسم الحالة](docs/components.ar.md#status-tag) ·
+[قائمة منظمة](docs/components.ar.md#structured-list) ·
+[جدول](docs/components.ar.md#table) ·
+[وسم](docs/components.ar.md#tag) ·
+[مخطط زمني](docs/components.ar.md#timeline)
+
+**الرسوم البيانية**
+
+[مخططات](docs/components.ar.md#charts)
+
+**هيكل الصفحة**
+
+[التذييل](docs/components.ar.md#footer) ·
+[الترويسة](docs/components.ar.md#header) ·
+[موضع الشعار](docs/components.ar.md#logo-placeholder) ·
+[شريط التنقل الثانوي](docs/components.ar.md#second-nav-header) ·
+[شريط جانبي](docs/components.ar.md#sidebar)
+
+**اللغة والمظهر**
+
+[المزود](docs/components.ar.md#dga-provider)
+
+</details>
+
+<a id="quick-start"></a>
+
+## البداية السريعة
+
+<a id="install-in-an-existing-filament-application"></a>
+
+### التثبيت
+
+ابدأ من تطبيق يعمل بإصدار Laravel 12 أو 13. تحتاج إلى PHP 8.3 فأحدث، وFilament 5.12.7 فأحدث، وLivewire 4.4.9 فأحدث. راجع [الإصدارات المدعومة](docs/installation.md#requirements) وتحقّق من [صلاحية الوصول إلى المستودع على GitHub](docs/README.ar.md#install) قبل التثبيت.
+
+<div dir="ltr">
 
 ```sh
 composer config repositories.filament-dga vcs \
@@ -17,11 +140,17 @@ composer require 'filament-dga/filament-dga-components:^0.1.3'
 php artisan filament:assets
 ```
 
-تتضمن الحزمة ملفات التنسيق والبرمجة والخطوط الجاهزة. إذا تعذّر التثبيت، تحقّق من [صلاحية القراءة في GitHub](docs/README.ar.md#install).
+</div>
 
-## تسجيل الإضافة
+يكتشف Laravel الحزمة تلقائيًا. تتضمّن الحزمة ملفات CSS وJavaScript الجاهزة والخطوط المحلية، لذا يمكنك استخدامها دون تشغيل أمر البناء عبر npm.
 
-استورد صنف الإضافة في مزوّد اللوحة وأضفها إلى إعدادات اللوحة الحالية.
+<a id="register-the-panel-plugin"></a>
+
+### تسجيل الإضافة
+
+استورد صنف الإضافة في مزوّد اللوحة، ثم استدعِ `plugin()` على اللوحة الحالية قبل إرجاعها من دالة `panel()`.
+
+<div dir="ltr">
 
 ```php
 use FilamentDga\FilamentDgaPlugin;
@@ -29,23 +158,100 @@ use FilamentDga\FilamentDgaPlugin;
 $panel->plugin(FilamentDgaPlugin::make());
 ```
 
-## إضافة حقل
+</div>
 
-استورد الصنف في ملف المورد، ثم أضف الحقل إلى مخطط النموذج.
+إذا كانت الصفحة خارج لوحة Filament، فتجاوز خطوة التسجيل واستخدم [قالب Blade المستقل](docs/README.ar.md#blade).
+
+<a id="add-a-field"></a>
+
+### إنشاء نموذج
+
+أضف أسطر الاستيراد إلى أعلى ملف المورد في Filament، ثم عرّف الحقول داخل دالة `form()`.
+
+<div dir="ltr">
 
 ```php
+use Filament\Schemas\Schema;
+use FilamentDga\Components\DgaDatePicker;
 use FilamentDga\Components\DgaTextInput;
 
-DgaTextInput::make('name')
-    ->label('اسم المستفيد')
-    ->required()
-    ->maxLength(255);
+public static function form(Schema $schema): Schema
+{
+    return $schema->components([
+        DgaTextInput::make('name')
+            ->label('اسم المستفيد')
+            ->required()
+            ->maxLength(255),
+
+        DgaDatePicker::make('requested_on')
+            ->label('التاريخ المطلوب')
+            ->calendar('hijri')
+            ->required(),
+    ]);
+}
 ```
 
-[إنشاء نموذج كامل](docs/README.ar.md#examples) · [استخدام Blade](docs/README.ar.md#blade) · [ربط Livewire](docs/README.ar.md#livewire)
+</div>
+
+يعرض الحقل التاريخ بالهجري ويُرجع قيمته بالميلادي بصيغة `Y-m-d`. استخدم <span dir="ltr">`->calendar('gregorian')`</span> لعرض التاريخ الميلادي مع بقاء صيغة التخزين كما هي.
+
+استخدم الدوال المجهولة لتغيير تسميات الحقول والتحكّم في ظهورها أثناء تعبئة النموذج، أو [لمعاينة قيمة حقل](docs/examples.md#reactive-preview). يوضّح [فهرس دوال PHP](docs/php-api.md#methods) الصنف الأساسي في Filament وطرق إعداد كل مكوّن.
+
+## استخدام Blade وLivewire
+
+في [قالب Blade مستقل](docs/README.ar.md#blade)، ضع `@dgaStyles` داخل `<head>` وأضف `@dgaScripts` قبل `@livewireScripts`. يحمّل Livewire مكتبة Alpine تلقائيًا.
+
+لمعاينة الاسم أثناء تعبئة النموذج، عرّف الخاصية <span dir="ltr">`public string $name = '';`</span> في صنف مكوّن Livewire، ثم استخدم القالب التالي.
+
+<div dir="ltr">
+
+```blade
+<x-dga::dga-provider locale="ar" dir="rtl">
+    <x-dga::text-input
+        label="اسم المستفيد"
+        wire:model.blur="name"
+    />
+
+    <x-dga::tag>{{ $name ?: 'لم تُدخل اسمًا بعد' }}</x-dga::tag>
+</x-dga::dga-provider>
+```
+
+</div>
+
+أدخل اسمًا واضغط مفتاح `Tab`. يرسل الحقل التحديث عند انتقال التركيز إلى عنصر آخر. يعرض الوسم الاسم داخل المكوّن الأب دون إرسال طلب إضافي إلى الخادم.
+
+عند استخدام [نموذج HTML عادي](docs/examples.md#blade)، ضع `name="name"` بدلًا من `wire:model.blur` وتحقّق من القيمة المرسلة على الخادم.
+
+<a id="language-and-appearance"></a>
+
+## اللغة والمظهر
+
+تفتح صفحات التوثيق و[معرض المكوّنات](CONTRIBUTING.md#set-up-the-workbench) بالإنجليزية افتراضيًا. تتبع الحزمة اللغة المحددة في Laravel. اضبط `lang` و`dir` في الصفحة بما يناسب المحتوى. استخدم `ar` مع `rtl` للعربية، و`en` مع `ltr` للإنجليزية.
+
+![نموذج طلب ترخيص بالحقول نفسها، بالعربية في الوضع الفاتح على اليمين وبالإنجليزية في الوضع الداكن على اليسار](docs/preview.png)
+
+### تحديد نطاق التنسيق في اللوحة
+
+- **المكوّنات فقط**. يطبّق `FilamentDgaPlugin::make()` التنسيق افتراضيًا على مكوّنات الحزمة وحدها في اللوحة التي سجّلت فيها الإضافة.
+- **السمة**. استخدم `FilamentDgaPlugin::make()->theme()` لتطبيق التنسيق أيضًا على عناصر التحكّم الأصلية في Filament.
+- **اللوحة بالكامل**. استخدم `FilamentDgaPlugin::make()->full()` ليشمل التنسيق عناصر التنقّل وهيكل اللوحة.
+
+تُحمّل [ملفات الحزمة وخطوطها المحلية](docs/performance.md) في اللوحات التي تسجّل فيها الإضافة فقط. لا تضيف الحزمة مسارات إلى التطبيق أو جداول إلى قاعدة البيانات، ولا تعيد ضبط تنسيقات الموقع بأكمله.
+
+تتبع اللوحات إعداد الوضع الداكن في Filament. استخدم <span dir="ltr">[`->brand()`](docs/architecture.md#panel-scope-and-themes)</span> لتخصيص ألوان اللوحة. يمكنك أيضًا ضبط اتجاه الكتابة والألوان والوضع الفاتح أو الداكن داخل قسم واحد باستخدام [المزوّد](docs/components.ar.md#dga-provider). راجع [خصائص التصميم والخطوط](docs/design-token-mapping.md) لمعرفة الإعدادات المتاحة.
+
+## إمكانية الوصول والتحقّق
+
+تغطّي [مراجعة إمكانية الوصول](docs/accessibility.md) استخدام لوحة المفاتيح وانتقال التركيز والتسميات التي يقرأها قارئ الشاشة وتقليل الحركة والتباين والعرض على الشاشات الضيقة باللغتين. يشرح [تقرير التحقّق](docs/migration-progress.md#visual-comparison) التعديلات الستة التي أُجريت لتحسين التباين مقارنةً بمرجع Dev-DGA.
+
+ما زال [نطق VoiceOver في Safari](docs/safari.md) بحاجة إلى تحقّق يدوي. قبل الإطلاق، اختبر محتوى تطبيقك والتنقّل بلوحة المفاتيح وما يعلنه قارئ الشاشة.
+
+استخدام الحزمة لا يمنح تطبيقك اعتماد هيئة الحكومة الرقمية أو شهادة مطابقة لمعايير WCAG. استخدم [الختم الرقمي](docs/components.ar.md#digital-stamp) فقط مع عناصر الهوية وبيانات التسجيل المصرّح لك باستخدامها.
 
 ## التحديث والدعم
 
-بعد كل تحديث شغّل `php artisan filament:assets` وراجع [خطوات التحديث](docs/README.ar.md#updates).
+بعد كل تحديث، شغّل `php artisan filament:assets`. يشرح [دليل التحديث](docs/installation.md#updates) قيود الإصدارات وكيفية تحديث ذاكرة التخزين المؤقت.
 
-[سجل التغييرات](CHANGELOG.md) · [حل المشكلات](docs/README.ar.md#troubleshooting) · [المساهمة](CONTRIBUTING.md) · [الأمان](SECURITY.md) · [ترخيص MIT](LICENSE)
+[أمثلة عملية](docs/README.ar.md#examples) · [حل المشكلات](docs/README.ar.md#troubleshooting) · [سجل التغييرات](CHANGELOG.md) · [المساهمة](CONTRIBUTING.md) · [الأمان](SECURITY.md) · [ترخيص MIT](LICENSE) · [إشعارات الأطراف الثالثة](docs/installation.md#licenses)
+
+</div>
