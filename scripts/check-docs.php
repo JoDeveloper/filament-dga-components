@@ -1,0 +1,75 @@
+<?php
+
+declare(strict_types=1);
+
+use Dom\HTMLDocument;
+use League\CommonMark\GithubFlavoredMarkdownConverter;
+
+require dirname(__DIR__).'/vendor/autoload.php';
+
+$root = dirname(__DIR__);
+$renderer = new GithubFlavoredMarkdownConverter;
+$anchors = $links = $issues = [];
+$blocks = 0;
+$files = [...glob("$root/*.md"), ...glob("$root/docs/*.md")];
+foreach ($files as $path) {
+    $page = basename($path);
+    $source = file_get_contents($path);
+    $html = $renderer->convert($source)->getContent();
+    $doc = HTMLDocument::createFromString('<!DOCTYPE html><html><body>'.$html.'</body></html>', LIBXML_NOERROR, 'UTF-8');
+    if ($doc->querySelectorAll('h1')->length !== 1) {
+        $issues[] = "$page needs one title.";
+    }
+    if (substr_count($source, '<details>') !== substr_count($source, '</details>')
+        || $doc->querySelectorAll('details > summary')->length !== substr_count($source, '<details>')) {
+        $issues[] = "$page has an invalid disclosure.";
+    }
+    $code = $doc->querySelectorAll('pre > code');
+    $blocks += $code->length;
+    if (preg_match_all('/^```/m', $source) !== 2 * $code->length) {
+        $issues[] = "$page has a broken or unrendered code block.";
+    }
+    foreach ($code as $block) {
+        if (trim($block->textContent) === '' || ! $block->hasAttribute('class')) {
+            $issues[] = "$page needs code and a language for each example.";
+        }
+    }
+    foreach ($doc->querySelectorAll('[id]') as $node) {
+        $id = $node->id;
+        if (isset($anchors[$path][$id])) {
+            $issues[] = "$page has a duplicate anchor #$id.";
+        }
+        $anchors[$path][$id] = true;
+    }
+    foreach ($doc->querySelectorAll('h1,h2,h3,h4,h5,h6') as $heading) {
+        $slug = preg_replace('/[^\p{L}\p{N}\p{M} _-]/u', '', mb_strtolower(trim($heading->textContent)));
+        $anchors[$path][str_replace(' ', '-', $slug)] = true;
+    }
+    foreach ($doc->querySelectorAll('a[href],img[src]') as $node) {
+        $image = $node->localName === 'img';
+        $url = $node->getAttribute($image ? 'src' : 'href');
+        if ($image && trim((string) $node->getAttribute('alt')) === '') {
+            $issues[] = "$page needs alternative text for $url.";
+        }
+        // Keep development references usable in Composer archives that omit the test suite.
+        if (preg_match('~^https://github.com/JoDeveloper/filament-dga-components/(?:blob|tree)/main/(.+)$~', $url, $match)) {
+            $links[] = [$root.'/README.md', $match[1]];
+        } elseif (! preg_match('~^(https?://|mailto:)~', $url)) {
+            $links[] = [$path, $url];
+        }
+    }
+}
+
+foreach ($links as [$path, $url]) {
+    [$file, $fragment] = array_pad(explode('#', $url, 2), 2, '');
+    $target = $file === '' ? $path : realpath(dirname($path).'/'.rawurldecode($file));
+    if ($url === '' || ! $target || ! str_starts_with($target, $root.'/')
+        || ($fragment !== '' && str_ends_with($target, '.md') && ! isset($anchors[$target][rawurldecode($fragment)]))) {
+        $issues[] = basename($path)." → $url";
+    }
+}
+printf("%d Markdown pages, %d rendered code blocks, %d local links.\n", count($files), $blocks, count($links));
+if ($issues) {
+    fwrite(STDERR, implode("\n", array_unique($issues))."\n");
+    exit(1);
+}

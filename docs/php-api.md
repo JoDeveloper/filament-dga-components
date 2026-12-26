@@ -1,22 +1,24 @@
-# PHP API · مرجع واجهة PHP
+# PHP API · مرجع PHP
 
-**Unofficial community project.** This package is not issued, maintained, endorsed or certified by Saudi Arabia’s Digital Government Authority (DGA).
+[Documentation](README.md) / [Component guide](components.en.md) / [دليل المكوّنات](components.ar.md)
 
-**مشروع مستقل غير رسمي.** لا تتبع الحزمة هيئة الحكومة الرقمية السعودية، ولم تصدرها الهيئة أو تعتمدها ولا تتولى صيانتها.
+Build a Filament schema with the 70 factories in `FilamentDga\Components`. Use the [method index](#methods) to find a class or [additional factories](#additional) for charts, grouped avatars and field messages.
 
-[Complete guide for all 70 components · دليل المكونات السبعين](components.md) · [Safari and VoiceOver checks · فحص قارئ الشاشة](safari.md)
+> **Unofficial community project · مشروع مستقل غير رسمي**
+> This library is independent of the Saudi Digital Government Authority (DGA). لم تصدر هيئة الحكومة الرقمية هذه الحزمة ولم تعتمدها.
 
-Use the classes under `FilamentDga\Components`. All 70 catalog families have dedicated factories. The table links the PHP implementation and standalone Blade view. The extra factories below the table cover selected compound elements. Pass a unique field or action name, a display component key or the heading expected by the native layout. A notification's optional argument is its ID.
+## Choose a factory
 
-Each factory accepts `->dga(['propertyName' => $value])`. A value may be a closure evaluated with Filament's dependency injection. With schema display components, use `content()` for the default slot, `schema()` for nested controls and `extraAttributes()` for trusted template attributes. Filament methods such as `visible()`, `disabled()`, `live()`, `default()`, `required()`, `relationship()` and `authorize()` remain available on the corresponding native types.
+- **Fields** take a state path. Use native Filament methods for validation, relationships, visibility and reactivity.
+- **Actions** take a unique name. Check authorization in the action handler.
+- **Display components** take a key or a native heading. Use `content()` for the default slot and `schema()` for nested fields.
+- **Notifications** accept an optional identifier. Send them from a handler.
 
-For display components, the linked view's `@props` declaration defines the supported names and defaults. For native subclasses, prefer Filament's own methods. The adapter maps common labels, options, values and constraints to the appropriate native methods. A React callback name in an array does not register a browser listener. Use the Blade component's DOM events or native Filament action and state hooks. Some styling options are specific to the standalone view. See [architecture](architecture.md) and [migration matrix](component-migration-matrix.md).
+Every factory accepts `dga(['propertyName' => $value])`. A closure can receive injected Filament utilities. The default values in the guides come from Blade. Some presentation options apply only to the standalone view.
 
-توجد جميع الأصناف في النطاق `FilamentDga\Components`. يربط الجدول كل مكوّن بصنف PHP وقالب Blade ويعرض أهم الطرق المتاحة. استخدم اسماً فريداً للحقل أو الإجراء، ومرّر النص إلى `content()` في مكونات العرض أو استخدم `schema()` لدمج حقول متداخلة. تستقبل `dga()` مصفوفة من الخصائص بأسماء camelCase، ويمكن أن تكون القيمة دالة تُقيّم عند العرض. استخدم طرق Filament الأصلية للعلاقات والتحقق والصلاحيات، وأحداث Blade للتفاعل في المتصفح.
+**بالعربية** — استخدم اسم الحقل لمسار الحالة، واسمًا فريدًا للإجراء. مرّر النص إلى `content()` والحقول المتداخلة إلى `schema()`. تقبل `dga()` مصفوفة خصائص بصيغة `camelCase` أو قيمًا تحسبها دوال عند العرض.
 
-The [command and slider guide](commands-and-sliders.md) covers the scorer, controlled selection and range handling. [Overlay behavior](overlays.md) covers modal and nonmodal focus management. See [toast queues and tag validation](notifications-and-tags.md) for named stores and browser and server validators.
-
-## Usage · أمثلة الاستخدام
+## Build a form · إنشاء نموذج
 
 ```php
 use Filament\Schemas\Components\Utilities\Get;
@@ -44,6 +46,8 @@ $schema->components([
 
 The relationship example requires a schema bound to an Eloquent model with a `department()` relationship. With a static list, use `->options(['riyadh' => 'الرياض'])` or `->items([['value' => 'riyadh', 'label' => 'الرياض', 'disabled' => false]])` instead.
 
+## Confirm an action · تأكيد إجراء
+
 ```php
 use FilamentDga\Components\DgaAction;
 use FilamentDga\Components\DgaNotificationToast;
@@ -52,7 +56,10 @@ use FilamentDga\Tables\Columns\DgaStatusColumn;
 use FilamentDga\Tables\Filters\DgaStatusFilter;
 
 $action = DgaAction::make('approve')->label('اعتماد')->requiresConfirmation()
-    ->action(fn () => DgaNotificationToast::make()->title('تمت المراجعة')->success()->send());
+    ->action(fn () => DgaNotificationToast::make()
+        ->title('تمت المراجعة')
+        ->success()
+        ->send());
 
 $entry = DgaTagEntry::make('status')->variant('info-subtle');
 $column = DgaStatusColumn::make('status')->sortable()
@@ -63,94 +70,487 @@ $filter = DgaStatusFilter::make('status')
 
 Use the column and filter in a native table with `->columns([$column])->filters([$filter])`. The action example sends a notification only. For a persistent change enforce an application policy and perform the authorized write inside the action. A custom `formatStateUsing()` replaces the tag formatter on the entry or column.
 
+<a id="methods"></a>
+
 ## Method index · فهرس الطرق
 
-The method column lists DGA shortcuts and selected inherited methods. `make()`, `dga()` and shared schema methods are omitted for space. The base column identifies the Filament type at the integration boundary.
+Choose a component name for its working example. The next line links to the PHP source and Blade template, followed by its Filament base. The lists show selected shortcuts beyond `make()` and `dga()`.
 
-| Class · الصنف | Blade | Filament base | Selected methods · الطرق |
-|---|---|---|---|
-| [`DgaAccordion`](../src/Components/DgaAccordion.php) أكورديون | [`x-dga::accordion`](../resources/views/components/accordion.blade.php) | `Component` | `multiple()`, `collapsible()`, `defaultValue()`, `flush()`, `iconAlign()`, `label()`, `size()`, `items()`, `orientation()` |
-| [`DgaAspectRatio`](../src/Components/DgaAspectRatio.php) نسبة الأبعاد | [`x-dga::aspect-ratio`](../resources/views/components/aspect-ratio.blade.php) | `Component` | `ratio()` |
-| [`DgaAvatar`](../src/Components/DgaAvatar.php) صورة رمزية | [`x-dga::avatar`](../resources/views/components/avatar.blade.php) | `Component` | `src()`, `alt()`, `fallback()`, `shape()`, `status()`, `statusLabel()`, `border()`, `colorScheme()`, `label()`, `size()` |
-| [`DgaBreadcrumb`](../src/Components/DgaBreadcrumb.php) مسار تنقل | [`x-dga::breadcrumb`](../resources/views/components/breadcrumb.blade.php) | `Component` | `breadcrumbSeparator()`, `label()`, `size()`, `items()` |
-| [`DgaButton`](../src/Components/DgaButton.php) زر | [`x-dga::button`](../resources/views/components/button.blade.php) | `Action` | `label()`, `icon()`, `action()`, `requiresConfirmation()`, `authorize()`, `href()`, `loading()`, `fullWidth()`, `variant()` |
-| [`DgaCard`](../src/Components/DgaCard.php) بطاقة | [`x-dga::card`](../resources/views/components/card.blade.php) | `Section` | `heading()`, `description()`, `collapsible()`, `footerActions()`, `title()`, `content()`, `size()`, `variant()` |
-| [`DgaCarousel`](../src/Components/DgaCarousel.php) معرض متحرك | [`x-dga::carousel`](../resources/views/components/carousel.blade.php) | `Component` | `index()`, `loop()`, `autoplay()`, `autoplayInterval()`, `controls()`, `swipe()`, `slideGap()`, `slideSize()`, `arrowPlacement()`, `label()`, `items()`, `announce()` |
-| [`DgaCharts`](../src/Components/DgaCharts.php) مخططات | [`x-dga::charts`](../resources/views/components/charts.blade.php) | `Component` | `data()`, `chartType()`, `palette()`, `title()`, `legend()`, `stacked()`, `series()`, `categories()`, `donut()`, `area()`, `yMax()`, `width()`, `height()`, `xAxisLabel()`, `yAxisLabel()`, `size()` |
-| [`DgaCheckbox`](../src/Components/DgaCheckbox.php) مربع اختيار | [`x-dga::checkbox`](../resources/views/components/checkbox.blade.php) | `Checkbox` | `label()`, `required()`, `accepted()`, `default()`, `size()`, `variant()` |
-| [`DgaChip`](../src/Components/DgaChip.php) شريحة | [`x-dga::chip`](../resources/views/components/chip.blade.php) | `Component` | `selected()`, `rounded()`, `onColor()`, `leadingIcon()`, `trailingIcon()`, `label()`, `variant()`, `size()` |
-| [`DgaCodeSnippet`](../src/Components/DgaCodeSnippet.php) مقتطف كود | [`x-dga::code-snippet`](../resources/views/components/code-snippet.blade.php) | `Component` | `languages()`, `code()`, `value()`, `lineNumbers()`, `maxLines()`, `copyLabel()`, `inline()`, `showMoreLabel()`, `showLessLabel()`, `label()`, `renderCode()` |
-| [`DgaCollapsible`](../src/Components/DgaCollapsible.php) عنصر قابل للطي | [`x-dga::collapsible`](../resources/views/components/collapsible.blade.php) | `Component` | `trigger()`, `open()`, `defaultOpen()`, `label()` |
-| [`DgaCommand`](../src/Components/DgaCommand.php) لوحة أوامر | [`x-dga::command`](../resources/views/components/command.blade.php) | `Component` | `trigger()`, `placeholder()`, `loop()`, `dialog()`, `shortcut()`, `shouldFilter()`, `emptyMessage()`, `label()`, `items()`, `defaultValue()`, `filter()`, `value()`, `disablePointerSelection()`, `vimBindings()`, `open()`, `defaultOpen()`, `description()` |
-| [`DgaContentSwitcher`](../src/Components/DgaContentSwitcher.php) مبدل المحتوى | [`x-dga::content-switcher`](../resources/views/components/content-switcher.blade.php) | `ToggleButtons` | `label()`, `options()`, `grouped()`, `multiple()`, `items()` |
-| [`DgaDatePicker`](../src/Components/DgaDatePicker.php) منتقي التاريخ | [`x-dga::date-picker`](../resources/views/components/date-picker.blade.php) | `DatePicker` | `label()`, `minDate()`, `maxDate()`, `native()`, `calendar()`, `size()`, `variant()` |
-| [`DgaDateRangePicker`](../src/Components/DgaDateRangePicker.php) منتقي نطاق التاريخ | [`x-dga::date-range-picker`](../resources/views/components/date-range-picker.blade.php) | `Field` | `minDate()`, `maxDate()`, `readOnly()`, `readOnlyOn()`, `size()`, `extraInputAttributes()`, `variant()`, `calendar()` |
-| [`DgaDescriptionList`](../src/Components/DgaDescriptionList.php) قائمة وصف | [`x-dga::description-list`](../resources/views/components/description-list.blade.php) | `Component` | `orientation()`, `divided()`, `items()` |
-| [`DgaProvider`](../src/Components/DgaProvider.php) المزود | [`x-dga::dga-provider`](../resources/views/components/dga-provider.blade.php) | `Component` | `dir()`, `locale()`, `mode()`, `theme()` |
-| [`DgaDigitalStamp`](../src/Components/DgaDigitalStamp.php) ختم رقمي | [`x-dga::digital-stamp`](../resources/views/components/digital-stamp.blade.php) | `Component` | `extension()`, `registrationNumber()`, `registrationHref()`, `statement()`, `triggerLabel()`, `open()` |
-| [`DgaDivider`](../src/Components/DgaDivider.php) فاصل | [`x-dga::divider`](../resources/views/components/divider.blade.php) | `Component` | `orientation()`, `tone()`, `decorative()`, `labelPosition()`, `label()`, `variant()` |
-| [`DgaDrawer`](../src/Components/DgaDrawer.php) لوح جانبي | [`x-dga::drawer`](../resources/views/components/drawer.blade.php) | `Component` | `side()`, `trigger()`, `footer()`, `open()`, `dismissible()`, `showCloseButton()`, `icon()`, `size()`, `title()`, `description()`, `modal()`, `defaultOpen()` |
-| [`DgaDropdown`](../src/Components/DgaDropdown.php) قائمة منسدلة | [`x-dga::dropdown`](../resources/views/components/dropdown.blade.php) | `Select` | `label()`, `options()`, `multiple()`, `searchable()`, `preload()`, `relationship()`, `items()`, `variant()`, `size()` |
-| [`DgaDropdownMenu`](../src/Components/DgaDropdownMenu.php) قائمة إجراءات | [`x-dga::dropdown-menu`](../resources/views/components/dropdown-menu.blade.php) | `Component` | `trigger()`, `open()`, `align()`, `side()`, `sideOffset()`, `loop()`, `label()`, `items()`, `modal()`, `defaultOpen()` |
-| [`DgaEmptyState`](../src/Components/DgaEmptyState.php) حالة فارغة | [`x-dga::empty-state`](../resources/views/components/empty-state.blade.php) | `EmptyState` | `heading()`, `description()`, `footer()`, `title()`, `content()`, `size()`, `variant()` |
-| [`DgaField`](../src/Components/DgaField.php) مجموعة الحقل | [`x-dga::field`](../resources/views/components/field.blade.php) | `Component` | `required()`, `helperText()`, `errorMessage()`, `error()`, `helperIcon()`, `label()` |
-| [`DgaFileUpload`](../src/Components/DgaFileUpload.php) رفع الملفات | [`x-dga::file-upload`](../resources/views/components/file-upload.blade.php) | `FileUpload` | `label()`, `multiple()`, `acceptedFileTypes()`, `maxSize()`, `maxFiles()`, `accept()`, `maxBytes()`, `variant()` |
-| [`DgaFiltration`](../src/Components/DgaFiltration.php) لوح تصفية | [`x-dga::filtration`](../resources/views/components/filtration.blade.php) | `Component` | `trigger()`, `overlay()`, `open()`, `options()`, `multiple()`, `searchable()`, `closeOnApply()`, `label()`, `size()`, `items()` |
-| [`DgaFloatingButton`](../src/Components/DgaFloatingButton.php) زر عائم | [`x-dga::floating-button`](../resources/views/components/floating-button.blade.php) | `Action` | `label()`, `icon()`, `action()`, `requiresConfirmation()`, `authorize()`, `href()`, `loading()`, `fullWidth()`, `variant()` |
-| [`DgaFooter`](../src/Components/DgaFooter.php) التذييل | [`x-dga::footer`](../resources/views/components/footer.blade.php) | `Component` | `caption()`, `background()`, `items()` |
-| [`DgaHeader`](../src/Components/DgaHeader.php) الترويسة | [`x-dga::header`](../resources/views/components/header.blade.php) | `Component` | `title()`, `fullWidth()`, `brand()`, `href()`, `background()`, `label()`, `items()` |
-| [`DgaInlineAlert`](../src/Components/DgaInlineAlert.php) تنبيه مضمن | [`x-dga::inline-alert`](../resources/views/components/inline-alert.blade.php) | `Callout` | `success()`, `warning()`, `danger()`, `actions()`, `type()`, `title()`, `content()` |
-| [`DgaInputOTP`](../src/Components/DgaInputOTP.php) رمز تحقق | [`x-dga::input-otp`](../resources/views/components/input-otp.blade.php) | `OneTimeCodeInput` | `label()`, `length()`, `submitOnCompletion()`, `size()` |
-| [`DgaLink`](../src/Components/DgaLink.php) رابط | [`x-dga::link`](../resources/views/components/link.blade.php) | `Action` | `label()`, `icon()`, `action()`, `requiresConfirmation()`, `authorize()`, `tone()`, `inline()`, `href()`, `loading()`, `fullWidth()` |
-| [`DgaList`](../src/Components/DgaList.php) قائمة | [`x-dga::list`](../resources/views/components/list.blade.php) | `Component` | `tone()`, `variant()`, `items()` |
-| [`DgaLogoPlaceholder`](../src/Components/DgaLogoPlaceholder.php) موضع الشعار | [`x-dga::logo-placeholder`](../resources/views/components/logo-placeholder.blade.php) | `Component` | `layout()`, `mark()`, `label()`, `size()` |
-| [`DgaMenubar`](../src/Components/DgaMenubar.php) شريط قوائم | [`x-dga::menubar`](../resources/views/components/menubar.blade.php) | `Component` | `loop()`, `label()`, `variant()`, `size()`, `items()` |
-| [`DgaMetric`](../src/Components/DgaMetric.php) مؤشر أداء | [`x-dga::metric`](../resources/views/components/metric.blade.php) | `Component` | `value()`, `change()`, `trend()`, `layout()`, `changeLabel()`, `footer()`, `data()`, `changeType()`, `icon()`, `label()` |
-| [`DgaModal`](../src/Components/DgaModal.php) نافذة حوار | [`x-dga::modal`](../resources/views/components/modal.blade.php) | `Component` | `trigger()`, `footer()`, `open()`, `dismissible()`, `showCloseButton()`, `icon()`, `size()`, `title()`, `description()`, `modal()`, `defaultOpen()` |
-| [`DgaNotification`](../src/Components/DgaNotification.php) إشعار | [`x-dga::notification`](../resources/views/components/notification.blade.php) | `Component` | `type()`, `lead()`, `icon()`, `open()`, `success()`, `dismissible()`, `title()`, `description()` |
-| [`DgaNotificationToast`](../src/Components/DgaNotificationToast.php) إشعار منبثق | [`x-dga::notification-toast`](../resources/views/components/notification-toast.blade.php) | `Notification` | `title()`, `body()`, `success()`, `danger()`, `duration()`, `send()`, `variant()`, `store()`, `toastAction()`, `secondaryToastAction()`, `dispatchTo()`, `dismissFrom()`, `toToast()` |
-| [`DgaNumberInput`](../src/Components/DgaNumberInput.php) حقل رقمي | [`x-dga::number-input`](../resources/views/components/number-input.blade.php) | `TextInput` | `label()`, `placeholder()`, `required()`, `maxLength()`, `readOnly()`, `prefix()`, `suffix()`, `size()`, `variant()` |
-| [`DgaPagination`](../src/Components/DgaPagination.php) ترقيم صفحات | [`x-dga::pagination`](../resources/views/components/pagination.blade.php) | `Component` | `page()`, `totalPages()`, `siblings()`, `href()`, `label()`, `size()` |
-| [`DgaPopover`](../src/Components/DgaPopover.php) لوح منبثق | [`x-dga::popover`](../resources/views/components/popover.blade.php) | `Component` | `trigger()`, `open()`, `side()`, `text()`, `title()`, `align()`, `arrow()`, `label()`, `size()`, `modal()`, `defaultOpen()` |
-| [`DgaProgress`](../src/Components/DgaProgress.php) مؤشر تقدم | [`x-dga::progress`](../resources/views/components/progress.blade.php) | `Component` | `value()`, `max()`, `progressState()`, `helperText()`, `showValue()`, `description()`, `segments()`, `circular()`, `label()`, `variant()`, `size()`, `valueLabel()` |
-| [`DgaProgressIndicator`](../src/Components/DgaProgressIndicator.php) مؤشر خطوات | [`x-dga::progress-indicator`](../resources/views/components/progress-indicator.blade.php) | `Component` | `current()`, `appearance()`, `orientation()`, `items()` |
-| [`DgaQuote`](../src/Components/DgaQuote.php) اقتباس | [`x-dga::quote`](../resources/views/components/quote.blade.php) | `Component` | `quoteTitle()`, `author()`, `authorTitle()`, `cite()`, `whiteBackground()`, `size()` |
-| [`DgaRadio`](../src/Components/DgaRadio.php) زر اختيار | [`x-dga::radio`](../resources/views/components/radio.blade.php) | `Radio` | `label()`, `options()`, `inline()`, `items()`, `variant()` |
-| [`DgaRating`](../src/Components/DgaRating.php) تقييم | [`x-dga::rating`](../resources/views/components/rating.blade.php) | `Field` | `max()`, `allowHalf()`, `tone()`, `readOnly()`, `readOnlyOn()`, `size()`, `extraInputAttributes()`, `formatValueText()` |
-| [`DgaSaudiRiyal`](../src/Components/DgaSaudiRiyal.php) الريال السعودي | [`x-dga::saudi-riyal`](../resources/views/components/saudi-riyal.blade.php) | `Component` | `value()`, `decimals()`, `numerals()`, `tone()`, `currencyLabel()`, `symbolOnly()`, `appearance()`, `locale()`, `size()` |
-| [`DgaScrollArea`](../src/Components/DgaScrollArea.php) منطقة تمرير | [`x-dga::scroll-area`](../resources/views/components/scroll-area.blade.php) | `Component` | `orientation()`, `height()`, `type()`, `scrollHideDelay()`, `label()`, `viewportProps()` |
-| [`DgaSearchBox`](../src/Components/DgaSearchBox.php) مربع بحث | [`x-dga::search-box`](../resources/views/components/search-box.blade.php) | `TextInput` | `label()`, `placeholder()`, `required()`, `maxLength()`, `readOnly()`, `prefix()`, `suffix()`, `size()`, `variant()` |
-| [`DgaSecondNavHeader`](../src/Components/DgaSecondNavHeader.php) شريط التنقل الثانوي | [`x-dga::second-nav-header`](../resources/views/components/second-nav-header.blade.php) | `Component` | `fullWidth()`, `background()`, `divider()`, `items()` |
-| [`DgaSelect`](../src/Components/DgaSelect.php) قائمة اختيار | [`x-dga::select`](../resources/views/components/select.blade.php) | `Select` | `label()`, `options()`, `multiple()`, `searchable()`, `preload()`, `relationship()`, `items()`, `variant()`, `size()` |
-| [`DgaSidebar`](../src/Components/DgaSidebar.php) شريط جانبي | [`x-dga::sidebar`](../resources/views/components/sidebar.blade.php) | `Component` | `title()`, `side()`, `collapsible()`, `footer()`, `open()`, `mobileBreakpoint()`, `variant()`, `size()`, `items()` |
-| [`DgaSkeleton`](../src/Components/DgaSkeleton.php) هيكل تحميل | [`x-dga::skeleton`](../resources/views/components/skeleton.blade.php) | `Component` | `shape()`, `animation()`, `width()`, `height()` |
-| [`DgaSlideoutMenu`](../src/Components/DgaSlideoutMenu.php) قائمة منزلقة | [`x-dga::slideout-menu`](../resources/views/components/slideout-menu.blade.php) | `Component` | `trigger()`, `open()`, `footer()`, `side()`, `background()`, `title()`, `description()`, `items()`, `modal()`, `defaultOpen()` |
-| [`DgaSlider`](../src/Components/DgaSlider.php) شريط تمرير | [`x-dga::slider`](../resources/views/components/slider.blade.php) | `Slider` | `range()`, `step()`, `tooltips()`, `size()`, `orientation()`, `inverted()`, `minStepsBetweenThumbs()`, `thumbAlignment()`, `preserveThumbOrder()`, `thumbLabels()`, `formatValue()`, `showValue()`, `readOnly()` |
-| [`DgaSpinner`](../src/Components/DgaSpinner.php) مؤشر تحميل | [`x-dga::spinner`](../resources/views/components/spinner.blade.php) | `Component` | `tone()`, `accessibleLabel()`, `label()`, `size()` |
-| [`DgaStatusTag`](../src/Components/DgaStatusTag.php) وسم الحالة | [`x-dga::status-tag`](../resources/views/components/status-tag.blade.php) | `Component` | `tone()`, `status()`, `success()`, `label()`, `size()` |
-| [`DgaStructuredList`](../src/Components/DgaStructuredList.php) قائمة منظمة | [`x-dga::structured-list`](../resources/views/components/structured-list.blade.php) | `Component` | `compact()`, `rowDivider()`, `colDivider()`, `tableColumns()`, `rows()`, `caption()`, `contained()`, `selectable()`, `selected()`, `emptyMessage()` |
-| [`DgaSwitch`](../src/Components/DgaSwitch.php) مفتاح تبديل | [`x-dga::switch`](../resources/views/components/switch.blade.php) | `Toggle` | `label()`, `default()`, `onColor()`, `offColor()` |
-| [`DgaTable`](../src/Components/DgaTable.php) جدول | [`x-dga::table`](../resources/views/components/table.blade.php) | `Component` | `tableColumns()`, `rows()`, `caption()`, `striped()`, `contained()`, `stickyHeader()`, `selectable()`, `selected()`, `maxHeight()`, `emptyMessage()`, `size()` |
-| [`DgaTabs`](../src/Components/DgaTabs.php) تبويبات | [`x-dga::tabs`](../resources/views/components/tabs.blade.php) | `Tabs` | `tabs()`, `activeTab()`, `vertical()`, `items()`, `size()` |
-| [`DgaTag`](../src/Components/DgaTag.php) وسم | [`x-dga::tag`](../resources/views/components/tag.blade.php) | `Component` | `success()`, `shape()`, `outlined()`, `dismissible()`, `color()`, `startIcon()`, `endIcon()`, `label()`, `variant()`, `size()` |
-| [`DgaTagInput`](../src/Components/DgaTagInput.php) حقل الوسوم | [`x-dga::tag-input`](../resources/views/components/tag-input.blade.php) | `TagsInput` | `label()`, `splitKeys()`, `suggestions()`, `maxTags()`, `size()`, `validate()`, `clientValidator()`, `allowDuplicates()`, `caseSensitive()`, `readOnly()` |
-| [`DgaTextInput`](../src/Components/DgaTextInput.php) حقل نصي | [`x-dga::text-input`](../resources/views/components/text-input.blade.php) | `TextInput` | `label()`, `placeholder()`, `required()`, `maxLength()`, `readOnly()`, `prefix()`, `suffix()`, `size()`, `variant()` |
-| [`DgaTextarea`](../src/Components/DgaTextarea.php) منطقة نصية | [`x-dga::textarea`](../resources/views/components/textarea.blade.php) | `Textarea` | `label()`, `placeholder()`, `rows()`, `maxLength()`, `required()`, `readOnly()`, `variant()` |
-| [`DgaTimeline`](../src/Components/DgaTimeline.php) مخطط زمني | [`x-dga::timeline`](../resources/views/components/timeline.blade.php) | `Component` | `orientation()`, `size()`, `items()` |
-| [`DgaToggle`](../src/Components/DgaToggle.php) زر تبديل | [`x-dga::toggle`](../resources/views/components/toggle.blade.php) | `Toggle` | `label()`, `default()`, `onColor()`, `offColor()`, `size()`, `variant()` |
-| [`DgaTooltip`](../src/Components/DgaTooltip.php) تلميح | [`x-dga::tooltip`](../resources/views/components/tooltip.blade.php) | `Component` | `trigger()`, `text()`, `side()`, `open()`, `delayDuration()`, `title()`, `align()`, `arrow()`, `label()`, `disableHoverableContent()` |
+اختر اسم المكوّن للوصول إلى المثال. يليه رابط الصنف وقالب Blade والصنف الأساسي في Filament، ثم أهم الطرق المتاحة.
 
-## Additional factories · مكونات إضافية
+<!-- catalog:start -->
 
-| Class · الصنف | Blade | Filament base | Selected methods · الطرق |
-|---|---|---|---|
-| [`DgaAvatarGroup`](../src/Components/DgaAvatarGroup.php)  | [`x-dga::avatar-group`](../resources/views/components/avatar-group.blade.php) | `Component` | `max()`, `shape()`, `size()`, `items()` |
-| [`DgaCircularProgress`](../src/Components/DgaCircularProgress.php)  | [`x-dga::circular-progress`](../resources/views/components/circular-progress.blade.php) | `Component` | `value()`, `max()`, `progressState()`, `showValue()`, `description()`, `segments()`, `label()`, `variant()`, `size()` |
-| [`DgaFieldMessage`](../src/Components/DgaFieldMessage.php)  | [`x-dga::field-message`](../resources/views/components/field-message.blade.php) | `Component` | `message()`, `icon()`, `variant()` |
-| [`DgaHelpIcon`](../src/Components/DgaHelpIcon.php)  | [`x-dga::help-icon`](../resources/views/components/help-icon.blade.php) | `Component` | `trigger()`, `text()`, `side()`, `open()`, `delayDuration()`, `title()`, `align()`, `arrow()`, `label()` |
-| [`DgaBarChart`](../src/Components/DgaBarChart.php)  | [`x-dga::charts`](../resources/views/components/charts.blade.php) | `Component` | `data()`, `chartType()`, `palette()`, `title()`, `legend()`, `stacked()`, `series()`, `categories()`, `donut()`, `area()`, `yMax()`, `width()`, `height()`, `xAxisLabel()`, `yAxisLabel()`, `size()` |
-| [`DgaLineChart`](../src/Components/DgaLineChart.php)  | [`x-dga::charts`](../resources/views/components/charts.blade.php) | `Component` | `data()`, `chartType()`, `palette()`, `title()`, `legend()`, `stacked()`, `series()`, `categories()`, `donut()`, `area()`, `yMax()`, `width()`, `height()`, `xAxisLabel()`, `yAxisLabel()`, `size()` |
-| [`DgaPieChart`](../src/Components/DgaPieChart.php)  | [`x-dga::charts`](../resources/views/components/charts.blade.php) | `Component` | `data()`, `chartType()`, `palette()`, `title()`, `legend()`, `stacked()`, `series()`, `categories()`, `donut()`, `area()`, `yMax()`, `width()`, `height()`, `xAxisLabel()`, `yAxisLabel()`, `size()` |
+### Form inputs · حقول النماذج
+
+**[Checkbox](components.en.md#checkbox) · [مربع اختيار](components.ar.md#checkbox)**
+
+[`DgaCheckbox`](../src/Components/DgaCheckbox.php) · [`x-dga::checkbox`](../resources/views/components/checkbox.blade.php) · `Checkbox`
+
+`label()`, `required()`, `accepted()`, `default()`, `size()`, `variant()`
+
+**[Chip](components.en.md#chip) · [شريحة](components.ar.md#chip)**
+
+[`DgaChip`](../src/Components/DgaChip.php) · [`x-dga::chip`](../resources/views/components/chip.blade.php) · `Component`
+
+`selected()`, `rounded()`, `onColor()`, `leadingIcon()`, `trailingIcon()`, `label()`, `variant()`, `size()`
+
+**[DatePicker](components.en.md#date-picker) · [منتقي التاريخ](components.ar.md#date-picker)**
+
+[`DgaDatePicker`](../src/Components/DgaDatePicker.php) · [`x-dga::date-picker`](../resources/views/components/date-picker.blade.php) · `DatePicker`
+
+`label()`, `minDate()`, `maxDate()`, `native()`, `calendar()`, `size()`, `variant()`
+
+**[DateRangePicker](components.en.md#date-range-picker) · [منتقي نطاق التاريخ](components.ar.md#date-range-picker)**
+
+[`DgaDateRangePicker`](../src/Components/DgaDateRangePicker.php) · [`x-dga::date-range-picker`](../resources/views/components/date-range-picker.blade.php) · `Field`
+
+`minDate()`, `maxDate()`, `readOnly()`, `readOnlyOn()`, `size()`, `extraInputAttributes()`, `variant()`, `calendar()`
+
+**[Dropdown](components.en.md#dropdown) · [قائمة منسدلة](components.ar.md#dropdown)**
+
+[`DgaDropdown`](../src/Components/DgaDropdown.php) · [`x-dga::dropdown`](../resources/views/components/dropdown.blade.php) · `Select`
+
+`label()`, `options()`, `multiple()`, `searchable()`, `preload()`, `relationship()`, `items()`, `variant()`, `size()`
+
+**[Field](components.en.md#field) · [مجموعة الحقل](components.ar.md#field)**
+
+[`DgaField`](../src/Components/DgaField.php) · [`x-dga::field`](../resources/views/components/field.blade.php) · `Component`
+
+`required()`, `helperText()`, `errorMessage()`, `error()`, `helperIcon()`, `label()`
+
+**[FileUpload](components.en.md#file-upload) · [رفع الملفات](components.ar.md#file-upload)**
+
+[`DgaFileUpload`](../src/Components/DgaFileUpload.php) · [`x-dga::file-upload`](../resources/views/components/file-upload.blade.php) · `FileUpload`
+
+`label()`, `multiple()`, `acceptedFileTypes()`, `maxSize()`, `maxFiles()`, `accept()`, `maxBytes()`, `variant()`
+
+**[InputOTP](components.en.md#input-otp) · [رمز تحقق](components.ar.md#input-otp)**
+
+[`DgaInputOTP`](../src/Components/DgaInputOTP.php) · [`x-dga::input-otp`](../resources/views/components/input-otp.blade.php) · `OneTimeCodeInput`
+
+`label()`, `length()`, `submitOnCompletion()`, `size()`
+
+**[NumberInput](components.en.md#number-input) · [حقل رقمي](components.ar.md#number-input)**
+
+[`DgaNumberInput`](../src/Components/DgaNumberInput.php) · [`x-dga::number-input`](../resources/views/components/number-input.blade.php) · `TextInput`
+
+`label()`, `placeholder()`, `required()`, `maxLength()`, `readOnly()`, `prefix()`, `suffix()`, `size()`, `variant()`
+
+**[Radio](components.en.md#radio) · [زر اختيار](components.ar.md#radio)**
+
+[`DgaRadio`](../src/Components/DgaRadio.php) · [`x-dga::radio`](../resources/views/components/radio.blade.php) · `Radio`
+
+`label()`, `options()`, `inline()`, `items()`, `variant()`
+
+**[Rating](components.en.md#rating) · [تقييم](components.ar.md#rating)**
+
+[`DgaRating`](../src/Components/DgaRating.php) · [`x-dga::rating`](../resources/views/components/rating.blade.php) · `Field`
+
+`max()`, `allowHalf()`, `tone()`, `readOnly()`, `readOnlyOn()`, `size()`, `extraInputAttributes()`, `formatValueText()`
+
+**[SearchBox](components.en.md#search-box) · [مربع بحث](components.ar.md#search-box)**
+
+[`DgaSearchBox`](../src/Components/DgaSearchBox.php) · [`x-dga::search-box`](../resources/views/components/search-box.blade.php) · `TextInput`
+
+`label()`, `placeholder()`, `required()`, `maxLength()`, `readOnly()`, `prefix()`, `suffix()`, `size()`, `variant()`
+
+**[Select](components.en.md#select) · [قائمة اختيار](components.ar.md#select)**
+
+[`DgaSelect`](../src/Components/DgaSelect.php) · [`x-dga::select`](../resources/views/components/select.blade.php) · `Select`
+
+`label()`, `options()`, `multiple()`, `searchable()`, `preload()`, `relationship()`, `items()`, `variant()`, `size()`
+
+**[Slider](components.en.md#slider) · [شريط تمرير](components.ar.md#slider)**
+
+[`DgaSlider`](../src/Components/DgaSlider.php) · [`x-dga::slider`](../resources/views/components/slider.blade.php) · `Slider`
+
+`range()`, `step()`, `tooltips()`, `size()`, `orientation()`, `inverted()`, `minStepsBetweenThumbs()`, `thumbAlignment()`, `preserveThumbOrder()`, `thumbLabels()`, `formatValue()`, `showValue()`, `readOnly()`
+
+**[Switch](components.en.md#switch) · [مفتاح تبديل](components.ar.md#switch)**
+
+[`DgaSwitch`](../src/Components/DgaSwitch.php) · [`x-dga::switch`](../resources/views/components/switch.blade.php) · `Toggle`
+
+`label()`, `default()`, `onColor()`, `offColor()`
+
+**[TagInput](components.en.md#tag-input) · [حقل الوسوم](components.ar.md#tag-input)**
+
+[`DgaTagInput`](../src/Components/DgaTagInput.php) · [`x-dga::tag-input`](../resources/views/components/tag-input.blade.php) · `TagsInput`
+
+`label()`, `splitKeys()`, `suggestions()`, `maxTags()`, `size()`, `validate()`, `clientValidator()`, `allowDuplicates()`, `caseSensitive()`, `readOnly()`
+
+**[TextInput](components.en.md#text-input) · [حقل نصي](components.ar.md#text-input)**
+
+[`DgaTextInput`](../src/Components/DgaTextInput.php) · [`x-dga::text-input`](../resources/views/components/text-input.blade.php) · `TextInput`
+
+`label()`, `placeholder()`, `required()`, `maxLength()`, `readOnly()`, `prefix()`, `suffix()`, `size()`, `variant()`
+
+**[Textarea](components.en.md#textarea) · [منطقة نصية](components.ar.md#textarea)**
+
+[`DgaTextarea`](../src/Components/DgaTextarea.php) · [`x-dga::textarea`](../resources/views/components/textarea.blade.php) · `Textarea`
+
+`label()`, `placeholder()`, `rows()`, `maxLength()`, `required()`, `readOnly()`, `variant()`
+
+### Actions & buttons · الأزرار والإجراءات
+
+**[Button](components.en.md#button) · [زر](components.ar.md#button)**
+
+[`DgaButton`](../src/Components/DgaButton.php) · [`x-dga::button`](../resources/views/components/button.blade.php) · `Action`
+
+`label()`, `icon()`, `action()`, `requiresConfirmation()`, `authorize()`, `href()`, `loading()`, `fullWidth()`, `variant()`
+
+**[ContentSwitcher](components.en.md#content-switcher) · [مبدل المحتوى](components.ar.md#content-switcher)**
+
+[`DgaContentSwitcher`](../src/Components/DgaContentSwitcher.php) · [`x-dga::content-switcher`](../resources/views/components/content-switcher.blade.php) · `ToggleButtons`
+
+`label()`, `options()`, `grouped()`, `multiple()`, `items()`
+
+**[FloatingButton](components.en.md#floating-button) · [زر عائم](components.ar.md#floating-button)**
+
+[`DgaFloatingButton`](../src/Components/DgaFloatingButton.php) · [`x-dga::floating-button`](../resources/views/components/floating-button.blade.php) · `Action`
+
+`label()`, `icon()`, `action()`, `requiresConfirmation()`, `authorize()`, `href()`, `loading()`, `fullWidth()`, `variant()`
+
+**[Link](components.en.md#link) · [رابط](components.ar.md#link)**
+
+[`DgaLink`](../src/Components/DgaLink.php) · [`x-dga::link`](../resources/views/components/link.blade.php) · `Action`
+
+`label()`, `icon()`, `action()`, `requiresConfirmation()`, `authorize()`, `tone()`, `inline()`, `href()`, `loading()`, `fullWidth()`
+
+**[Toggle](components.en.md#toggle) · [زر تبديل](components.ar.md#toggle)**
+
+[`DgaToggle`](../src/Components/DgaToggle.php) · [`x-dga::toggle`](../resources/views/components/toggle.blade.php) · `Toggle`
+
+`label()`, `default()`, `onColor()`, `offColor()`, `size()`, `variant()`
+
+### Navigation · التنقّل
+
+**[Accordion](components.en.md#accordion) · [أكورديون](components.ar.md#accordion)**
+
+[`DgaAccordion`](../src/Components/DgaAccordion.php) · [`x-dga::accordion`](../resources/views/components/accordion.blade.php) · `Component`
+
+`multiple()`, `collapsible()`, `defaultValue()`, `flush()`, `iconAlign()`, `label()`, `size()`, `items()`, `orientation()`
+
+**[Breadcrumb](components.en.md#breadcrumb) · [مسار تنقل](components.ar.md#breadcrumb)**
+
+[`DgaBreadcrumb`](../src/Components/DgaBreadcrumb.php) · [`x-dga::breadcrumb`](../resources/views/components/breadcrumb.blade.php) · `Component`
+
+`breadcrumbSeparator()`, `label()`, `size()`, `items()`
+
+**[Carousel](components.en.md#carousel) · [معرض متحرك](components.ar.md#carousel)**
+
+[`DgaCarousel`](../src/Components/DgaCarousel.php) · [`x-dga::carousel`](../resources/views/components/carousel.blade.php) · `Component`
+
+`index()`, `loop()`, `autoplay()`, `autoplayInterval()`, `controls()`, `swipe()`, `slideGap()`, `slideSize()`, `arrowPlacement()`, `label()`, `items()`, `announce()`
+
+**[Collapsible](components.en.md#collapsible) · [عنصر قابل للطي](components.ar.md#collapsible)**
+
+[`DgaCollapsible`](../src/Components/DgaCollapsible.php) · [`x-dga::collapsible`](../resources/views/components/collapsible.blade.php) · `Component`
+
+`trigger()`, `open()`, `defaultOpen()`, `label()`
+
+**[Pagination](components.en.md#pagination) · [ترقيم صفحات](components.ar.md#pagination)**
+
+[`DgaPagination`](../src/Components/DgaPagination.php) · [`x-dga::pagination`](../resources/views/components/pagination.blade.php) · `Component`
+
+`page()`, `totalPages()`, `siblings()`, `href()`, `label()`, `size()`
+
+**[ProgressIndicator](components.en.md#progress-indicator) · [مؤشر خطوات](components.ar.md#progress-indicator)**
+
+[`DgaProgressIndicator`](../src/Components/DgaProgressIndicator.php) · [`x-dga::progress-indicator`](../resources/views/components/progress-indicator.blade.php) · `Component`
+
+`current()`, `appearance()`, `orientation()`, `items()`
+
+**[ScrollArea](components.en.md#scroll-area) · [منطقة تمرير](components.ar.md#scroll-area)**
+
+[`DgaScrollArea`](../src/Components/DgaScrollArea.php) · [`x-dga::scroll-area`](../resources/views/components/scroll-area.blade.php) · `Component`
+
+`orientation()`, `height()`, `type()`, `scrollHideDelay()`, `label()`, `viewportProps()`
+
+**[Tabs](components.en.md#tabs) · [تبويبات](components.ar.md#tabs)**
+
+[`DgaTabs`](../src/Components/DgaTabs.php) · [`x-dga::tabs`](../resources/views/components/tabs.blade.php) · `Tabs`
+
+`tabs()`, `activeTab()`, `vertical()`, `items()`, `size()`
+
+### Overlays · النوافذ والقوائم
+
+**[Command](components.en.md#command) · [لوحة أوامر](components.ar.md#command)**
+
+[`DgaCommand`](../src/Components/DgaCommand.php) · [`x-dga::command`](../resources/views/components/command.blade.php) · `Component`
+
+`trigger()`, `placeholder()`, `loop()`, `dialog()`, `shortcut()`, `shouldFilter()`, `emptyMessage()`, `label()`, `items()`, `defaultValue()`, `filter()`, `value()`, `disablePointerSelection()`, `vimBindings()`, `open()`, `defaultOpen()`, `description()`
+
+**[Drawer](components.en.md#drawer) · [لوح جانبي](components.ar.md#drawer)**
+
+[`DgaDrawer`](../src/Components/DgaDrawer.php) · [`x-dga::drawer`](../resources/views/components/drawer.blade.php) · `Component`
+
+`side()`, `trigger()`, `footer()`, `open()`, `dismissible()`, `showCloseButton()`, `icon()`, `size()`, `title()`, `description()`, `modal()`, `defaultOpen()`
+
+**[DropdownMenu](components.en.md#dropdown-menu) · [قائمة إجراءات](components.ar.md#dropdown-menu)**
+
+[`DgaDropdownMenu`](../src/Components/DgaDropdownMenu.php) · [`x-dga::dropdown-menu`](../resources/views/components/dropdown-menu.blade.php) · `Component`
+
+`trigger()`, `open()`, `align()`, `side()`, `sideOffset()`, `loop()`, `label()`, `items()`, `modal()`, `defaultOpen()`
+
+**[Filtration](components.en.md#filtration) · [لوح تصفية](components.ar.md#filtration)**
+
+[`DgaFiltration`](../src/Components/DgaFiltration.php) · [`x-dga::filtration`](../resources/views/components/filtration.blade.php) · `Component`
+
+`trigger()`, `overlay()`, `open()`, `options()`, `multiple()`, `searchable()`, `closeOnApply()`, `label()`, `size()`, `items()`
+
+**[Menubar](components.en.md#menubar) · [شريط قوائم](components.ar.md#menubar)**
+
+[`DgaMenubar`](../src/Components/DgaMenubar.php) · [`x-dga::menubar`](../resources/views/components/menubar.blade.php) · `Component`
+
+`loop()`, `label()`, `variant()`, `size()`, `items()`
+
+**[Modal](components.en.md#modal) · [نافذة حوار](components.ar.md#modal)**
+
+[`DgaModal`](../src/Components/DgaModal.php) · [`x-dga::modal`](../resources/views/components/modal.blade.php) · `Component`
+
+`trigger()`, `footer()`, `open()`, `dismissible()`, `showCloseButton()`, `icon()`, `size()`, `title()`, `description()`, `modal()`, `defaultOpen()`
+
+**[Popover](components.en.md#popover) · [لوح منبثق](components.ar.md#popover)**
+
+[`DgaPopover`](../src/Components/DgaPopover.php) · [`x-dga::popover`](../resources/views/components/popover.blade.php) · `Component`
+
+`trigger()`, `open()`, `side()`, `text()`, `title()`, `align()`, `arrow()`, `label()`, `size()`, `modal()`, `defaultOpen()`
+
+**[SlideoutMenu](components.en.md#slideout-menu) · [قائمة منزلقة](components.ar.md#slideout-menu)**
+
+[`DgaSlideoutMenu`](../src/Components/DgaSlideoutMenu.php) · [`x-dga::slideout-menu`](../resources/views/components/slideout-menu.blade.php) · `Component`
+
+`trigger()`, `open()`, `footer()`, `side()`, `background()`, `title()`, `description()`, `items()`, `modal()`, `defaultOpen()`
+
+### Feedback · التنبيهات وحالات الانتظار
+
+**[EmptyState](components.en.md#empty-state) · [حالة فارغة](components.ar.md#empty-state)**
+
+[`DgaEmptyState`](../src/Components/DgaEmptyState.php) · [`x-dga::empty-state`](../resources/views/components/empty-state.blade.php) · `EmptyState`
+
+`heading()`, `description()`, `footer()`, `title()`, `content()`, `size()`, `variant()`
+
+**[InlineAlert](components.en.md#inline-alert) · [تنبيه مضمن](components.ar.md#inline-alert)**
+
+[`DgaInlineAlert`](../src/Components/DgaInlineAlert.php) · [`x-dga::inline-alert`](../resources/views/components/inline-alert.blade.php) · `Callout`
+
+`success()`, `warning()`, `danger()`, `actions()`, `type()`, `title()`, `content()`
+
+**[Notification](components.en.md#notification) · [إشعار](components.ar.md#notification)**
+
+[`DgaNotification`](../src/Components/DgaNotification.php) · [`x-dga::notification`](../resources/views/components/notification.blade.php) · `Component`
+
+`type()`, `lead()`, `icon()`, `open()`, `success()`, `dismissible()`, `title()`, `description()`
+
+**[NotificationToast](components.en.md#notification-toast) · [إشعار منبثق](components.ar.md#notification-toast)**
+
+[`DgaNotificationToast`](../src/Components/DgaNotificationToast.php) · [`x-dga::notification-toast`](../resources/views/components/notification-toast.blade.php) · `Notification`
+
+`title()`, `body()`, `success()`, `danger()`, `duration()`, `send()`, `variant()`, `store()`, `toastAction()`, `secondaryToastAction()`, `dispatchTo()`, `dismissFrom()`, `toToast()`
+
+**[Progress](components.en.md#progress) · [مؤشر تقدم](components.ar.md#progress)**
+
+[`DgaProgress`](../src/Components/DgaProgress.php) · [`x-dga::progress`](../resources/views/components/progress.blade.php) · `Component`
+
+`value()`, `max()`, `progressState()`, `helperText()`, `showValue()`, `description()`, `segments()`, `circular()`, `label()`, `variant()`, `size()`, `valueLabel()`
+
+**[Skeleton](components.en.md#skeleton) · [هيكل تحميل](components.ar.md#skeleton)**
+
+[`DgaSkeleton`](../src/Components/DgaSkeleton.php) · [`x-dga::skeleton`](../resources/views/components/skeleton.blade.php) · `Component`
+
+`shape()`, `animation()`, `width()`, `height()`
+
+**[Spinner](components.en.md#spinner) · [مؤشر تحميل](components.ar.md#spinner)**
+
+[`DgaSpinner`](../src/Components/DgaSpinner.php) · [`x-dga::spinner`](../resources/views/components/spinner.blade.php) · `Component`
+
+`tone()`, `accessibleLabel()`, `label()`, `size()`
+
+**[Tooltip](components.en.md#tooltip) · [تلميح](components.ar.md#tooltip)**
+
+[`DgaTooltip`](../src/Components/DgaTooltip.php) · [`x-dga::tooltip`](../resources/views/components/tooltip.blade.php) · `Component`
+
+`trigger()`, `text()`, `side()`, `open()`, `delayDuration()`, `title()`, `align()`, `arrow()`, `label()`, `disableHoverableContent()`
+
+### Data display · عرض البيانات
+
+**[AspectRatio](components.en.md#aspect-ratio) · [نسبة الأبعاد](components.ar.md#aspect-ratio)**
+
+[`DgaAspectRatio`](../src/Components/DgaAspectRatio.php) · [`x-dga::aspect-ratio`](../resources/views/components/aspect-ratio.blade.php) · `Component`
+
+`ratio()`
+
+**[Avatar](components.en.md#avatar) · [صورة رمزية](components.ar.md#avatar)**
+
+[`DgaAvatar`](../src/Components/DgaAvatar.php) · [`x-dga::avatar`](../resources/views/components/avatar.blade.php) · `Component`
+
+`src()`, `alt()`, `fallback()`, `shape()`, `status()`, `statusLabel()`, `border()`, `colorScheme()`, `label()`, `size()`
+
+**[Card](components.en.md#card) · [بطاقة](components.ar.md#card)**
+
+[`DgaCard`](../src/Components/DgaCard.php) · [`x-dga::card`](../resources/views/components/card.blade.php) · `Section`
+
+`heading()`, `description()`, `collapsible()`, `footerActions()`, `title()`, `content()`, `size()`, `variant()`
+
+**[CodeSnippet](components.en.md#code-snippet) · [مقتطف كود](components.ar.md#code-snippet)**
+
+[`DgaCodeSnippet`](../src/Components/DgaCodeSnippet.php) · [`x-dga::code-snippet`](../resources/views/components/code-snippet.blade.php) · `Component`
+
+`languages()`, `code()`, `value()`, `lineNumbers()`, `maxLines()`, `copyLabel()`, `inline()`, `showMoreLabel()`, `showLessLabel()`, `label()`, `renderCode()`
+
+**[DescriptionList](components.en.md#description-list) · [قائمة وصف](components.ar.md#description-list)**
+
+[`DgaDescriptionList`](../src/Components/DgaDescriptionList.php) · [`x-dga::description-list`](../resources/views/components/description-list.blade.php) · `Component`
+
+`orientation()`, `divided()`, `items()`
+
+**[DigitalStamp](components.en.md#digital-stamp) · [ختم رقمي](components.ar.md#digital-stamp)**
+
+[`DgaDigitalStamp`](../src/Components/DgaDigitalStamp.php) · [`x-dga::digital-stamp`](../resources/views/components/digital-stamp.blade.php) · `Component`
+
+`extension()`, `registrationNumber()`, `registrationHref()`, `statement()`, `triggerLabel()`, `open()`
+
+**[Divider](components.en.md#divider) · [فاصل](components.ar.md#divider)**
+
+[`DgaDivider`](../src/Components/DgaDivider.php) · [`x-dga::divider`](../resources/views/components/divider.blade.php) · `Component`
+
+`orientation()`, `tone()`, `decorative()`, `labelPosition()`, `label()`, `variant()`
+
+**[List](components.en.md#list) · [قائمة](components.ar.md#list)**
+
+[`DgaList`](../src/Components/DgaList.php) · [`x-dga::list`](../resources/views/components/list.blade.php) · `Component`
+
+`tone()`, `variant()`, `items()`
+
+**[Metric](components.en.md#metric) · [مؤشر أداء](components.ar.md#metric)**
+
+[`DgaMetric`](../src/Components/DgaMetric.php) · [`x-dga::metric`](../resources/views/components/metric.blade.php) · `Component`
+
+`value()`, `change()`, `trend()`, `layout()`, `changeLabel()`, `footer()`, `data()`, `changeType()`, `icon()`, `label()`
+
+**[Quote](components.en.md#quote) · [اقتباس](components.ar.md#quote)**
+
+[`DgaQuote`](../src/Components/DgaQuote.php) · [`x-dga::quote`](../resources/views/components/quote.blade.php) · `Component`
+
+`quoteTitle()`, `author()`, `authorTitle()`, `cite()`, `whiteBackground()`, `size()`
+
+**[SaudiRiyal](components.en.md#saudi-riyal) · [الريال السعودي](components.ar.md#saudi-riyal)**
+
+[`DgaSaudiRiyal`](../src/Components/DgaSaudiRiyal.php) · [`x-dga::saudi-riyal`](../resources/views/components/saudi-riyal.blade.php) · `Component`
+
+`value()`, `decimals()`, `numerals()`, `tone()`, `currencyLabel()`, `symbolOnly()`, `appearance()`, `locale()`, `size()`
+
+**[StatusTag](components.en.md#status-tag) · [وسم الحالة](components.ar.md#status-tag)**
+
+[`DgaStatusTag`](../src/Components/DgaStatusTag.php) · [`x-dga::status-tag`](../resources/views/components/status-tag.blade.php) · `Component`
+
+`tone()`, `status()`, `success()`, `label()`, `size()`
+
+**[StructuredList](components.en.md#structured-list) · [قائمة منظمة](components.ar.md#structured-list)**
+
+[`DgaStructuredList`](../src/Components/DgaStructuredList.php) · [`x-dga::structured-list`](../resources/views/components/structured-list.blade.php) · `Component`
+
+`compact()`, `rowDivider()`, `colDivider()`, `tableColumns()`, `rows()`, `caption()`, `contained()`, `selectable()`, `selected()`, `emptyMessage()`
+
+**[Table](components.en.md#table) · [جدول](components.ar.md#table)**
+
+[`DgaTable`](../src/Components/DgaTable.php) · [`x-dga::table`](../resources/views/components/table.blade.php) · `Component`
+
+`tableColumns()`, `rows()`, `caption()`, `striped()`, `contained()`, `stickyHeader()`, `selectable()`, `selected()`, `maxHeight()`, `emptyMessage()`, `size()`
+
+**[Tag](components.en.md#tag) · [وسم](components.ar.md#tag)**
+
+[`DgaTag`](../src/Components/DgaTag.php) · [`x-dga::tag`](../resources/views/components/tag.blade.php) · `Component`
+
+`success()`, `shape()`, `outlined()`, `dismissible()`, `color()`, `startIcon()`, `endIcon()`, `label()`, `variant()`, `size()`
+
+**[Timeline](components.en.md#timeline) · [مخطط زمني](components.ar.md#timeline)**
+
+[`DgaTimeline`](../src/Components/DgaTimeline.php) · [`x-dga::timeline`](../resources/views/components/timeline.blade.php) · `Component`
+
+`orientation()`, `size()`, `items()`
+
+### Data visualization · الرسوم البيانية
+
+**[Charts](components.en.md#charts) · [مخططات](components.ar.md#charts)**
+
+[`DgaCharts`](../src/Components/DgaCharts.php) · [`x-dga::charts`](../resources/views/components/charts.blade.php) · `Component`
+
+`data()`, `chartType()`, `palette()`, `title()`, `legend()`, `stacked()`, `series()`, `categories()`, `donut()`, `area()`, `yMax()`, `width()`, `height()`, `xAxisLabel()`, `yAxisLabel()`, `size()`
+
+### App shell · هيكل الصفحة
+
+**[Footer](components.en.md#footer) · [التذييل](components.ar.md#footer)**
+
+[`DgaFooter`](../src/Components/DgaFooter.php) · [`x-dga::footer`](../resources/views/components/footer.blade.php) · `Component`
+
+`caption()`, `background()`, `items()`
+
+**[Header](components.en.md#header) · [الترويسة](components.ar.md#header)**
+
+[`DgaHeader`](../src/Components/DgaHeader.php) · [`x-dga::header`](../resources/views/components/header.blade.php) · `Component`
+
+`title()`, `fullWidth()`, `brand()`, `href()`, `background()`, `label()`, `items()`
+
+**[LogoPlaceholder](components.en.md#logo-placeholder) · [موضع الشعار](components.ar.md#logo-placeholder)**
+
+[`DgaLogoPlaceholder`](../src/Components/DgaLogoPlaceholder.php) · [`x-dga::logo-placeholder`](../resources/views/components/logo-placeholder.blade.php) · `Component`
+
+`layout()`, `mark()`, `label()`, `size()`
+
+**[SecondNavHeader](components.en.md#second-nav-header) · [شريط التنقل الثانوي](components.ar.md#second-nav-header)**
+
+[`DgaSecondNavHeader`](../src/Components/DgaSecondNavHeader.php) · [`x-dga::second-nav-header`](../resources/views/components/second-nav-header.blade.php) · `Component`
+
+`fullWidth()`, `background()`, `divider()`, `items()`
+
+**[Sidebar](components.en.md#sidebar) · [شريط جانبي](components.ar.md#sidebar)**
+
+[`DgaSidebar`](../src/Components/DgaSidebar.php) · [`x-dga::sidebar`](../resources/views/components/sidebar.blade.php) · `Component`
+
+`title()`, `side()`, `collapsible()`, `footer()`, `open()`, `mobileBreakpoint()`, `variant()`, `size()`, `items()`
+
+### Provider & utilities · اللغة والمظهر
+
+**[DgaProvider](components.en.md#dga-provider) · [المزود](components.ar.md#dga-provider)**
+
+[`DgaProvider`](../src/Components/DgaProvider.php) · [`x-dga::dga-provider`](../resources/views/components/dga-provider.blade.php) · `Component`
+
+`dir()`, `locale()`, `mode()`, `theme()`
+
+<!-- catalog:end -->
+
+<a id="additional"></a>
+
+## Additional factories · مكوّنات إضافية
+
+**[`DgaAvatarGroup`](../src/Components/DgaAvatarGroup.php)** · [`x-dga::avatar-group`](../resources/views/components/avatar-group.blade.php) · `Component`
+
+`max()`, `shape()`, `size()`, `items()`
+
+**[`DgaCircularProgress`](../src/Components/DgaCircularProgress.php)** · [`x-dga::circular-progress`](../resources/views/components/circular-progress.blade.php) · `Component`
+
+`value()`, `max()`, `progressState()`, `showValue()`, `description()`, `segments()`, `label()`, `variant()`, `size()`
+
+**[`DgaFieldMessage`](../src/Components/DgaFieldMessage.php)** · [`x-dga::field-message`](../resources/views/components/field-message.blade.php) · `Component`
+
+`message()`, `icon()`, `variant()`
+
+**[`DgaHelpIcon`](../src/Components/DgaHelpIcon.php)** · [`x-dga::help-icon`](../resources/views/components/help-icon.blade.php) · `Component`
+
+`trigger()`, `text()`, `side()`, `open()`, `delayDuration()`, `title()`, `align()`, `arrow()`, `label()`
+
+**[`DgaBarChart`](../src/Components/DgaBarChart.php)** · [`x-dga::charts`](../resources/views/components/charts.blade.php) · `Component`
+
+`data()`, `chartType()`, `palette()`, `title()`, `legend()`, `stacked()`, `series()`, `categories()`, `donut()`, `area()`, `yMax()`, `width()`, `height()`, `xAxisLabel()`, `yAxisLabel()`, `size()`
+
+**[`DgaLineChart`](../src/Components/DgaLineChart.php)** · [`x-dga::charts`](../resources/views/components/charts.blade.php) · `Component`
+
+`data()`, `chartType()`, `palette()`, `title()`, `legend()`, `stacked()`, `series()`, `categories()`, `donut()`, `area()`, `yMax()`, `width()`, `height()`, `xAxisLabel()`, `yAxisLabel()`, `size()`
+
+**[`DgaPieChart`](../src/Components/DgaPieChart.php)** · [`x-dga::charts`](../resources/views/components/charts.blade.php) · `Component`
+
+`data()`, `chartType()`, `palette()`, `title()`, `legend()`, `stacked()`, `series()`, `categories()`, `donut()`, `area()`, `yMax()`, `width()`, `height()`, `xAxisLabel()`, `yAxisLabel()`, `size()`
 
 ## Adapter details · ملاحظات التكامل
 

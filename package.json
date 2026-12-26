@@ -15,7 +15,7 @@
     "slider:reference": "node tests/Browser/slider-reference.mjs",
     "parity": "node tests/Browser/themes.mjs && node tests/Browser/field-events.mjs && node tests/Browser/control-parity.mjs && node tests/Browser/overlays.mjs && node tests/Browser/notifications.mjs",
     "browser": "node tests/Browser/slice.mjs && node tests/Browser/interaction.mjs && npm run controls && npm run parity && npm run accessibility && npm test",
-    "docs": "node scripts/inventory.mjs && php scripts/report.php && php scripts/component-guide.php",
+    "docs": "node scripts/inventory.mjs && php scripts/report.php && php scripts/component-guide.php && php scripts/check-docs.php",
     "regression": "node tests/Browser/visual.mjs --accessible && npm run slider:reference"
   },
   "devDependencies": {
@@ -25,7 +25,7 @@
     "@eslint/js": "^10.0.1",
     "@fontsource/ibm-plex-mono": "5.2.7",
     "@fontsource/ibm-plex-sans-arabic": "5.2.9",
-    "esbuild": "^0.27.0",
+    "esbuild": "^0.28.2",
     "eslint": "^10.17.0",
     "globals": "^17.15.1",
     "pixelmatch": "^7.1.0",

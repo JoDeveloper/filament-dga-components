@@ -6,3 +6,11 @@
 /phpunit.xml.dist export-ignore
 /phpstan.neon.dist export-ignore
 /composer.lock export-ignore
+/.editorconfig export-ignore
+/scripts export-ignore
+/package.json export-ignore
+/package-lock.json export-ignore
+/eslint.config.js export-ignore
+/resources/css export-ignore
+/resources/js export-ignore
+/resources/catalog.json export-ignore

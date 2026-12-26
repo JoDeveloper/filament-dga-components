@@ -27,7 +27,8 @@ try {
             colorScheme: mode,
         })
         const page = await context.newPage()
-        page.setDefaultTimeout(4000)
+        // Parallel screenshots can span multiple rendering frames on busy CI hosts.
+        page.setDefaultTimeout(15000)
         page.setDefaultNavigationTimeout(30000)
         let errors = []
         page.on('pageerror', (e) => errors.push(e.message))

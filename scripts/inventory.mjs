@@ -1,6 +1,9 @@
 import { readFileSync, writeFileSync, existsSync } from 'node:fs'
+
 const json = (path) => JSON.parse(readFileSync(path, 'utf8'))
 const catalog = json('resources/catalog.json')
+const { inventory } = json('docs/upstream.json')
+
 const events = {
     onCheckedChange: 'dga-change',
     onSelectedChange: 'dga-change',
@@ -23,8 +26,7 @@ const events = {
     onValueCommit: 'dga-commit',
     onDismiss: 'dga-dismiss',
 }
-const unmapped = []
-let rootProps = 0
+
 const focused = {
     command: { filter: 'Command scorer' },
     modal: { modal: 'Modal behavior' },
@@ -36,152 +38,155 @@ const focused = {
     slider: { thumbAlignment: 'Thumb alignment', preserveThumbOrder: 'Thumb crossing' },
     'tag-input': { validate: 'Candidate validator' },
 }
+
 const guides = {
     filter: 'commands-and-sliders',
     modal: 'overlays',
     store: 'notifications-and-tags',
     validate: 'notifications-and-tags',
 }
-const { inventory } = json('docs/upstream.json')
-let body = `# Dev-DGA 1.9.0 component inventory
 
-**Unofficial community project.** This package is not issued, maintained, endorsed or certified by Saudi Arabia’s Digital Government Authority (DGA).
+const categories = [...new Set(Object.values(catalog).map((component) => component.category))]
+const unmapped = []
+let rootProps = 0
 
-**مشروع مستقل غير رسمي.** لا تتبع الحزمة هيئة الحكومة الرقمية السعودية، ولم تصدرها الهيئة أو تعتمدها ولا تتولى صيانتها.
+const escapeInline = (value) =>
+    String(value ?? '')
+        .replaceAll('\n', ' ')
+        .replaceAll('`', '\\`')
 
-[Complete guide for all 70 components · دليل المكونات السبعين](components.md) · [Safari and VoiceOver checks · فحص قارئ الشاشة](safari.md)
+const inlineCode = (value) => '`' + escapeInline(value) + '`'
 
-The [hub](https://github.com/DevDhaif/dev-dga-hub/tree/5d598dc8ef3e77cbca5cf2326d6a96646943de66) documents 65 families. The npm distribution adds Field, Footer, Header, SecondNavHeader and LogoPlaceholder. We count 70 families. The 282 capitalized exports include compound parts (for example TableCell), chart types and the HelpIcon tooltip convenience control. We group these by source directory, including both date controls in the date-picker entry point. Calendar is internal. DataTable is a Storybook recipe. No extra family is counted for an alias, function or icon.
+const sourceMapping = (slug, component, inputs) => (part, prop) => {
+    if (part === component.name || (slug === 'charts' && part.endsWith('Chart'))) rootProps++
 
-This is the **source** contract. See [migration matrix](component-migration-matrix.md) for implementation evidence. The table rows list component-specific and inherited widget props. Generic HTML, React refs and DOM events follow each element. An empty default means unspecified, inherited, or computed. DOM event mappings describe callbacks. The boolean onColor input configures styling. Content can come from children or named properties. State props indicate loading, disabled, read-only, validation, error and empty affordances where present. No independent state is implied for display components. Consult [machine-readable data](../resources/catalog.json) for Arabic notes and [per-component token lists and hashes](upstream.json) for the complete CSS dependencies.
+    if (focused[slug]?.[prop] && (part === component.name || part === 'CommandDialog')) {
+        return (
+            '[' +
+            focused[slug][prop] +
+            '](' +
+            (guides[prop] ?? 'commands-and-sliders') +
+            '.md) · ' +
+            inlineCode(prop + '()')
+        )
+    }
 
-The last column is a name-based migration aid. “Blade prop” means the root view declares that input. It does not certify equivalent types, defaults or behavior in native Filament. Use the [PHP method list](php-api.md), [examples](examples.md) and [changes in the Laravel API](migration-progress.md) to choose a binding. Compound parts generally use arrays, slots or nested schemas. A callback requires an event or server handler. The inventory build fails on an unclassified root property. The [focused behavior tests](migration-progress.md#property-verification) exercise the ten properties added during parity review.
+    if (prop === 'children') return 'Slot or schema'
+    if (prop === 'asChild' || prop === 'ref' || prop === 'viewportRef') {
+        return 'React composition or ref. Use a slot or template reference.'
+    }
+    if (part !== component.name && !(slug === 'charts' && part.endsWith('Chart'))) {
+        return 'Compound child. See its parent configuration or slot.'
+    }
+    if (inputs.has(prop)) return 'Blade prop'
+    if (events[prop]) {
+        const event = slug === 'command' && prop === 'onValueChange' ? 'dga-value-change' : events[prop]
+        return 'DOM event ' + inlineCode(event)
+    }
+    if (['style', 'dir', 'className', 'aria-label', 'aria-labelledby'].includes(prop)) {
+        return 'HTML attribute. Check target element.'
+    }
+    unmapped.push(slug + '.' + part + '.' + prop)
+    return 'Review'
+}
 
-Direction, color scheme and typography inherit through DgaProvider. Physical layout depends on available container width. Each entry lists explicit media queries, motion declarations and component-specific accessibility expectations. Source documentation describes React behavior, including Radix, cmdk and React Aria. It does not establish parity for Laravel.
+const propertyLine = (property, mapping) => {
+    const name = inlineCode(property.name + (property.required ? ' *' : ''))
+    const type = inlineCode(property.type)
+    const defaultValue = property.defaultValue ? inlineCode(property.defaultValue) : 'unspecified'
+    const behavior = property.description || 'No additional behavior is documented in the upstream declaration.'
+
+    return `- ${name} · ${type} · default ${defaultValue}\n  ${behavior}\n  Laravel mapping · ${mapping}`
+}
+
+const sourceList = (label, values, fallback) => {
+    const list = values.length ? values : [fallback]
+    return `- ${label}\n${list.map((value) => '  - ' + inlineCode(value)).join('\n')}`
+}
+
+let body = `# Component inventory · جرد المكوّنات
+
+[Documentation hub](README.md) · [English component guide](components.en.md) · [الدليل العربي](components.ar.md) · [Migration matrix](component-migration-matrix.md)
+
+> **Unofficial community project · مشروع مستقل غير رسمي**
+>
+> This inventory is an implementation aid for an independent package. Saudi Arabia’s Digital Government Authority (DGA) has not issued, maintained, endorsed or certified it. لم تصدر هيئة الحكومة الرقمية السعودية هذه الحزمة ولم تعتمدها.
+
+## How to use this inventory
+
+The inventory describes the reviewed upstream source contract for all 70 families. It records component-specific and inherited properties, defaults, accessibility expectations, media rules, motion, design tokens and the Laravel mapping used by this package. An unspecified default is inherited, computed or absent from the upstream declaration.
+
+Use the [component guide](components.en.md) for copy-ready PHP and Blade examples. Use the [PHP API reference](php-api.md) for fluent methods. Use the [migration matrix](component-migration-matrix.md) for test and visual evidence. The [machine-readable catalog](https://github.com/JoDeveloper/filament-dga-components/blob/main/resources/catalog.json) and [upstream snapshot](upstream.json) preserve the complete source data.
+
+The [source hub](https://github.com/DevDhaif/dev-dga-hub/tree/5d598dc8ef3e77cbca5cf2326d6a96646943de66) documents 65 families. The npm distribution adds Field, Footer, Header, SecondNavHeader and LogoPlaceholder, which brings this package inventory to 70. Compound exports such as TableCell, chart types and HelpIcon remain properties or convenience controls inside their family. Calendar is internal and DataTable is a Storybook recipe, so neither creates another family.
+
+The final mapping line on each property is a migration aid. Blade prop means the root Blade view declares that input. It does not certify equivalent React types, defaults or behavior in native Filament. Compound children use arrays, slots or nested schemas. A callback needs a DOM event or a server handler. Display components do not create an independent Livewire instance.
+
+## Browse by category
 
 `
-const esc = (x) =>
-    String(x ?? '')
-        .replaceAll('|', '&#124;')
-        .replaceAll('\n', ' ')
-        .replaceAll('<', '&lt;')
-for (const [slug, c] of Object.entries(catalog)) {
-    const i = inventory[slug]
-    const php = c.name === 'DgaProvider' ? c.name : 'Dga' + c.name
+
+for (const category of categories) {
+    body += `### ${category}\n\n`
+    for (const [slug, component] of Object.entries(catalog)) {
+        if (component.category === category) body += `- [${component.name} · ${component.ar}](#${slug})\n`
+    }
+    body += '\n'
+}
+
+for (const [slug, component] of Object.entries(catalog)) {
+    const source = inventory[slug]
+    const php = component.name === 'DgaProvider' ? component.name : 'Dga' + component.name
     const file = 'src/Components/' + php + '.php'
-    const impl = existsSync(file) ? readFileSync(file, 'utf8') : ''
-    const base = impl.match(/extends ([\w\\]+)/)?.[1] ?? 'Component'
-    const strategy = [
-        'Component',
-        'DgaComponent',
-        'DgaControl',
-        'DgaModal',
-        'DgaTable',
-        'Field',
-        'SchemaComponent',
-    ].includes(base)
+    const implementation = existsSync(file) ? readFileSync(file, 'utf8') : ''
+    const base = implementation.match(/extends ([\w\\]+)/)?.[1] ?? 'Component'
+    const strategy = ['Component', 'DgaComponent', 'DgaControl', 'DgaModal', 'DgaTable', 'Field', 'SchemaComponent'].includes(base)
         ? 'Custom'
         : 'Extension'
-    body +=
-        '\n<a id="' +
-        slug +
-        '"></a>\n\n## ' +
-        c.name +
-        ' · ' +
-        c.ar +
-        '\n\n' +
-        c.category +
-        ' · ' +
-        php +
-        ' · ' +
-        base +
-        ' (' +
-        strategy +
-        ')\n\n' +
-        c.description +
-        '\n\n' +
-        c.descriptionAr +
-        '\n\n' +
-        (c.accessibility ||
-            'Use meaningful landmarks, a visible accessible name and native keyboard semantics.') +
-        '\n\n'
-    body +=
-        'Dependencies ' +
-        (i.dependencies.join(', ') || '—') +
-        '\n\nMedia ' +
-        (i.media.join(', ') || 'inherited') +
-        '\n\nMotion ' +
-        (i.motion.join(', ') || 'none declared') +
-        '\n\nTokens ' +
-        (i.tokens.join(', ') || 'inherited') +
-        '\n\n'
     const view = 'resources/views/components/' + slug + '.blade.php'
     const declaration = readFileSync(view, 'utf8').match(/@props\(\[([\s\S]*?)\]\)/)?.[1] ?? ''
-    const inputs = new Set([...declaration.matchAll(/['"]([A-Za-z]+)['"]\s*=>/g)].map((m) => m[1]))
+    const inputs = new Set([...declaration.matchAll(/["']([A-Za-z]+)["']\s*=>/g)].map((match) => match[1]))
+
     for (const prop of Object.keys(focused[slug] || {})) {
-        if (!c.props[c.name].some((p) => p.name === prop) || !inputs.has(prop))
-            throw new Error(slug + '.' + prop + ' is absent from the source contract or the Blade view')
-    }
-    const integration = (part, prop) => {
-        if (part === c.name || (slug === 'charts' && part.endsWith('Chart'))) rootProps++
-        if (focused[slug]?.[prop] && (part === c.name || part === 'CommandDialog'))
-            return (
-                '[' +
-                focused[slug][prop] +
-                '](' +
-                (guides[prop] ?? 'commands-and-sliders') +
-                '.md) · ' +
-                prop +
-                '()'
-            )
-        if (prop === 'children') return 'Slot or schema'
-        if (prop === 'asChild' || prop === 'ref' || prop === 'viewportRef')
-            return 'React composition or ref. Use a slot or template reference.'
-        if (part !== c.name && !(slug === 'charts' && part.endsWith('Chart')))
-            return 'Compound child. See its parent configuration or slot.'
-        if (inputs.has(prop)) return 'Blade prop'
-        if (events[prop]) {
-            const event = slug === 'command' && prop === 'onValueChange' ? 'dga-value-change' : events[prop]
-            return 'DOM event `' + event + '`'
+        if (!component.props[component.name]?.some((item) => item.name === prop) || !inputs.has(prop)) {
+            throw new Error(slug + '.' + prop + ' is absent from the source contract or Blade view')
         }
-        if (['style', 'dir', 'className', 'aria-label', 'aria-labelledby'].includes(prop))
-            return 'HTML attribute. Check target element.'
-        unmapped.push(slug + '.' + part + '.' + prop)
-        return 'Review'
     }
-    body +=
-        '[PHP and Blade examples](examples.md#' +
-        slug +
-        ') · [View](../' +
-        view +
-        ') · [Class](../' +
-        file +
-        ')\n\n'
-    body += 'Declared Blade inputs ' + ([...inputs].join(', ') || 'See component view') + '\n\n'
-    for (const [part, props] of Object.entries(c.props)) {
-        body += '### ' + part + '\n\n'
-        body += props.length
-            ? '| Property | Type | Default | Behavior | Laravel mapping |\n|---|---|---|---|---|\n' +
-              props
-                  .map(
-                      (p) =>
-                          '| ' +
-                          [
-                              p.name + (p.required ? ' *' : ''),
-                              p.type,
-                              p.defaultValue,
-                              p.description,
-                              integration(part, p.name),
-                          ]
-                              .map(esc)
-                              .join(' | ') +
-                          ' |',
-                  )
-                  .join('\n') +
-              '\n\n'
-            : 'Element attributes and children.\n\n'
+
+    const mapping = sourceMapping(slug, component, inputs)
+    const declaredInputs = [...inputs].map(inlineCode).join(', ') || 'See the component view.'
+    const props = Object.entries(component.props)
+    const properties = props.flatMap(([part, partProperties]) =>
+        partProperties.map((property) => ({ part, property, mapping: mapping(part, property.name) })),
+    )
+    const nativeApi = '[PHP and Blade examples](examples.md#' + slug + ') · [View](../' + view + ') · [Class](../' + file + ')'
+
+    body += `\n<a id="${slug}"></a>\n\n## ${component.name} · ${component.ar}\n\n`
+    body += `**${component.category}** · ${inlineCode(php)} · base ${inlineCode(base)} · ${strategy} API\n\n`
+    body += `${component.description}\n\n${component.descriptionAr}\n\n`
+    body += `### Accessibility and behavior\n\n${component.accessibility || 'Use meaningful landmarks, a visible accessible name and native keyboard semantics.'}\n\n`
+    body += `${nativeApi}\n\n`
+    body += `**Declared Blade inputs** · ${declaredInputs}\n\n`
+    body += `<details>\n<summary>Source details and API properties (${properties.length})</summary>\n\n`
+    body += sourceList('Dependencies', source.dependencies, 'none declared') + '\n'
+    body += sourceList('Media rules', source.media, 'inherited') + '\n'
+    body += sourceList('Motion', source.motion, 'none declared') + '\n'
+    body += sourceList('Design tokens', source.tokens, 'inherited') + '\n\n'
+
+    for (const [part, partProperties] of props) {
+        body += `#### ${part}\n\n`
+        if (!partProperties.length) {
+            body += 'Element attributes and children.\n\n'
+            continue
+        }
+        body += properties
+            .filter((record) => record.part === part)
+            .map((record) => propertyLine(record.property, record.mapping))
+            .join('\n\n') + '\n\n'
     }
+    body += '</details>\n'
 }
+
 if (unmapped.length) throw new Error('Unmapped public properties: ' + unmapped.join(', '))
 console.log(rootProps, 'root property occurrences,', unmapped.length, 'unmapped')
 writeFileSync('docs/component-inventory.md', body.trimEnd() + '\n')

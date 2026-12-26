@@ -1,9 +1,16 @@
 {
     "name": "filament-dga/filament-dga-components",
-    "description": "Unofficial Arabic-first Dev-DGA components for Filament 5, Livewire and Laravel Blade.",
+    "description": "Unofficial Arabic-first library of 70 Dev-DGA components for Filament 5, Laravel Blade and Livewire, with RTL and dark mode support.",
     "type": "library",
     "license": "MIT",
-    "keywords": ["filament", "laravel", "livewire", "blade", "dga", "rtl"],
+    "keywords": ["filament", "filament-plugin", "laravel", "livewire", "blade", "dga", "arabic", "rtl", "accessibility"],
+    "homepage": "https://github.com/JoDeveloper/filament-dga-components",
+    "support": {
+        "issues": "https://github.com/JoDeveloper/filament-dga-components/issues",
+        "source": "https://github.com/JoDeveloper/filament-dga-components",
+        "docs": "https://github.com/JoDeveloper/filament-dga-components/blob/main/docs/components.md",
+        "security": "https://github.com/JoDeveloper/filament-dga-components/blob/main/SECURITY.md"
+    },
     "require": {
         "php": "^8.4",
         "filament/filament": "^5.12.7",
@@ -36,12 +43,22 @@
         }
     },
     "scripts": {
+        "dga:guides": "php scripts/component-guide.php --check && php scripts/check-docs.php",
+        "dga:package": "php scripts/check-archive.php",
         "dga:audit": "node scripts/audit.mjs",
         "dga:compare": "node scripts/audit.mjs --compare",
         "dga:visual": "npm run visual",
         "dga:test": "phpunit",
         "analyse": "phpstan analyse",
         "lint": "pint --test src config tests/Feature tests/Fixtures tests/Unit tests/TestCase.php"
+    },
+    "archive": {
+        "exclude": [
+            "/.*", "/auth.json", "/vendor", "/node_modules", "/test-results", "/playwright-report",
+            "/tests", "/workbench", "/scripts", "/resources/css", "/resources/js", "/resources/catalog.json",
+            "/composer.lock", "/package*.json", "/eslint.config.js", "/phpstan.neon.dist", "/phpunit.xml.dist",
+            "*.key", "*.pem", "*.log", "*.sqlite", "*.sqlite3", ".DS_Store"
+        ]
     },
     "config": {
         "sort-packages": true

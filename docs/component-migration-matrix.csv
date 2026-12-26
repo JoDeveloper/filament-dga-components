@@ -1,0 +1,71 @@
+"Source Component","Filament Equivalent",Strategy,"API Parity","Visual Parity",RTL,Dark,Tests,Status
+Accordion,DgaAccordion,"Custom (Component)",Adapted,"20/20 original, 20/20 adjusted","2 of 2","2 of 2",docs/examples.md#accordion,Passed
+AspectRatio,DgaAspectRatio,"Custom (Component)",Adapted,"20/20 original, 20/20 adjusted","2 of 2","2 of 2",docs/examples.md#aspect-ratio,Passed
+Avatar,DgaAvatar,"Custom (Component)",Adapted,"20/20 original, 20/20 adjusted","2 of 2","2 of 2",docs/examples.md#avatar,Passed
+Breadcrumb,DgaBreadcrumb,"Custom (Component)",Adapted,"20/20 original, 20/20 adjusted","2 of 2","2 of 2",docs/examples.md#breadcrumb,Passed
+Button,DgaButton,"Extension (Action)",Adapted,"20/20 original, 20/20 adjusted","2 of 2","2 of 2",docs/examples.md#button,Passed
+Card,DgaCard,"Extension (Section)",Adapted,"20/20 original, 20/20 adjusted","2 of 2","2 of 2",docs/examples.md#card,Passed
+Carousel,DgaCarousel,"Custom (Component)",Adapted,"20/20 original, 20/20 adjusted","2 of 2","2 of 2",docs/examples.md#carousel,Passed
+Charts,DgaCharts,"Custom (Component)",Adapted,"20/20 original, 20/20 adjusted","2 of 2","2 of 2",docs/examples.md#charts,Passed
+Checkbox,DgaCheckbox,"Extension (Checkbox)",Adapted,"20/20 original, 20/20 adjusted","2 of 2","2 of 2",docs/examples.md#checkbox,Passed
+Chip,DgaChip,"Custom (Component)",Adapted,"20/20 original, 20/20 adjusted","2 of 2","2 of 2",docs/examples.md#chip,Passed
+CodeSnippet,DgaCodeSnippet,"Custom (Component)",Adapted,"20/20 original, 20/20 adjusted","2 of 2","2 of 2",docs/examples.md#code-snippet,Passed
+Collapsible,DgaCollapsible,"Custom (Component)",Adapted,"20/20 original, 20/20 adjusted","2 of 2","2 of 2",docs/examples.md#collapsible,Passed
+Command,DgaCommand,"Custom (Component)","Client and PHP scorers","10/20 original, 20/20 adjusted","2 of 2","2 of 2",docs/examples.md#command,Adjusted
+ContentSwitcher,DgaContentSwitcher,"Extension (ToggleButtons)",Adapted,"20/20 original, 20/20 adjusted","2 of 2","2 of 2",docs/examples.md#content-switcher,Passed
+DatePicker,DgaDatePicker,"Extension (DatePicker)","ISO values, native date editing","20/20 original, 20/20 adjusted","2 of 2","2 of 2",docs/examples.md#date-picker,Passed
+DateRangePicker,DgaDateRangePicker,"Custom (Field)","ISO values, native date editing","20/20 original, 20/20 adjusted","2 of 2","2 of 2",docs/examples.md#date-range-picker,Passed
+DescriptionList,DgaDescriptionList,"Custom (Component)",Adapted,"20/20 original, 20/20 adjusted","2 of 2","2 of 2",docs/examples.md#description-list,Passed
+DgaProvider,DgaProvider,"Custom (Component)",Adapted,"20/20 original, 20/20 adjusted","2 of 2","2 of 2",docs/examples.md#dga-provider,Passed
+DigitalStamp,DgaDigitalStamp,"Custom (Component)",Adapted,"20/20 original, 20/20 adjusted","2 of 2","2 of 2",docs/examples.md#digital-stamp,Passed
+Divider,DgaDivider,"Custom (Component)",Adapted,"20/20 original, 20/20 adjusted","2 of 2","2 of 2",docs/examples.md#divider,Passed
+Drawer,DgaDrawer,"Custom (Component)","Modal and nonmodal","20/20 original, 20/20 adjusted","2 of 2","2 of 2",docs/examples.md#drawer,Passed
+Dropdown,DgaDropdown,"Extension (Select)","Native select + Blade combobox","20/20 original, 20/20 adjusted","2 of 2","2 of 2",docs/examples.md#dropdown,Passed
+DropdownMenu,DgaDropdownMenu,"Custom (Component)","Modal and nonmodal","20/20 original, 20/20 adjusted","2 of 2","2 of 2",docs/examples.md#dropdown-menu,Passed
+EmptyState,DgaEmptyState,"Extension (EmptyState)",Adapted,"20/20 original, 20/20 adjusted","2 of 2","2 of 2",docs/examples.md#empty-state,Passed
+Field,DgaField,"Custom (Component)",Adapted,"20/20 original, 20/20 adjusted","2 of 2","2 of 2",docs/examples.md#field,Passed
+FileUpload,DgaFileUpload,"Extension (FileUpload)",Adapted,"20/20 original, 20/20 adjusted","2 of 2","2 of 2",docs/examples.md#file-upload,Passed
+Filtration,DgaFiltration,"Custom (Component)",Adapted,"20/20 original, 20/20 adjusted","2 of 2","2 of 2",docs/examples.md#filtration,Passed
+FloatingButton,DgaFloatingButton,"Extension (Action)",Adapted,"20/20 original, 20/20 adjusted","2 of 2","2 of 2",docs/examples.md#floating-button,Passed
+Footer,DgaFooter,"Custom (Component)",Adapted,"20/20 original, 20/20 adjusted","2 of 2","2 of 2",docs/examples.md#footer,Passed
+Header,DgaHeader,"Custom (Component)",Adapted,"20/20 original, 20/20 adjusted","2 of 2","2 of 2",docs/examples.md#header,Passed
+InlineAlert,DgaInlineAlert,"Extension (Callout)",Adapted,"20/20 original, 20/20 adjusted","2 of 2","2 of 2",docs/examples.md#inline-alert,Passed
+InputOTP,DgaInputOTP,"Extension (OneTimeCodeInput)",Adapted,"20/20 original, 20/20 adjusted","2 of 2","2 of 2",docs/examples.md#input-otp,Passed
+Link,DgaLink,"Extension (Action)",Adapted,"20/20 original, 20/20 adjusted","2 of 2","2 of 2",docs/examples.md#link,Passed
+List,DgaList,"Custom (Component)",Adapted,"20/20 original, 20/20 adjusted","2 of 2","2 of 2",docs/examples.md#list,Passed
+LogoPlaceholder,DgaLogoPlaceholder,"Custom (Component)",Adapted,"20/20 original, 20/20 adjusted","2 of 2","2 of 2",docs/examples.md#logo-placeholder,Passed
+Menubar,DgaMenubar,"Custom (Component)",Adapted,"20/20 original, 20/20 adjusted","2 of 2","2 of 2",docs/examples.md#menubar,Passed
+Metric,DgaMetric,"Custom (Component)",Adapted,"20/20 original, 20/20 adjusted","2 of 2","2 of 2",docs/examples.md#metric,Passed
+Modal,DgaModal,"Custom (Component)","Modal and nonmodal","20/20 original, 20/20 adjusted","2 of 2","2 of 2",docs/examples.md#modal,Passed
+Notification,DgaNotification,"Custom (Component)",Adapted,"20/20 original, 20/20 adjusted","2 of 2","2 of 2",docs/examples.md#notification,Passed
+NotificationToast,DgaNotificationToast,"Extension (Notification)","Scoped and Filament stores","20/20 original, 20/20 adjusted","2 of 2","2 of 2",docs/examples.md#notification-toast,Passed
+NumberInput,DgaNumberInput,"Extension (TextInput)",Adapted,"20/20 original, 20/20 adjusted","2 of 2","2 of 2",docs/examples.md#number-input,Passed
+Pagination,DgaPagination,"Custom (Component)",Adapted,"20/20 original, 20/20 adjusted","2 of 2","2 of 2",docs/examples.md#pagination,Passed
+Popover,DgaPopover,"Custom (Component)","Modal and nonmodal","20/20 original, 20/20 adjusted","2 of 2","2 of 2",docs/examples.md#popover,Passed
+Progress,DgaProgress,"Custom (Component)",Adapted,"20/20 original, 20/20 adjusted","2 of 2","2 of 2",docs/examples.md#progress,Passed
+ProgressIndicator,DgaProgressIndicator,"Custom (Component)",Adapted,"20/20 original, 20/20 adjusted","2 of 2","2 of 2",docs/examples.md#progress-indicator,Passed
+Quote,DgaQuote,"Custom (Component)",Adapted,"20/20 original, 20/20 adjusted","2 of 2","2 of 2",docs/examples.md#quote,Passed
+Radio,DgaRadio,"Extension (Radio)",Adapted,"20/20 original, 20/20 adjusted","2 of 2","2 of 2",docs/examples.md#radio,Passed
+Rating,DgaRating,"Custom (Field)",Adapted,"20/20 original, 20/20 adjusted","2 of 2","2 of 2",docs/examples.md#rating,Passed
+SaudiRiyal,DgaSaudiRiyal,"Custom (Component)",Adapted,"20/20 original, 20/20 adjusted","2 of 2","2 of 2",docs/examples.md#saudi-riyal,Passed
+ScrollArea,DgaScrollArea,"Custom (Component)",Adapted,"20/20 original, 20/20 adjusted","2 of 2","2 of 2",docs/examples.md#scroll-area,Passed
+SearchBox,DgaSearchBox,"Extension (TextInput)",Adapted,"20/20 original, 20/20 adjusted","2 of 2","2 of 2",docs/examples.md#search-box,Passed
+SecondNavHeader,DgaSecondNavHeader,"Custom (Component)",Adapted,"20/20 original, 20/20 adjusted","2 of 2","2 of 2",docs/examples.md#second-nav-header,Passed
+Select,DgaSelect,"Extension (Select)","Native select + Blade combobox","20/20 original, 20/20 adjusted","2 of 2","2 of 2",docs/examples.md#select,Passed
+Sidebar,DgaSidebar,"Custom (Component)",Adapted,"20/20 original, 20/20 adjusted","2 of 2","2 of 2",docs/examples.md#sidebar,Passed
+Skeleton,DgaSkeleton,"Custom (Component)",Adapted,"20/20 original, 20/20 adjusted","2 of 2","2 of 2",docs/examples.md#skeleton,Passed
+SlideoutMenu,DgaSlideoutMenu,"Custom (Component)","Modal and nonmodal","20/20 original, 20/20 adjusted","2 of 2","2 of 2",docs/examples.md#slideout-menu,Passed
+Slider,DgaSlider,"Extension (Slider)","Alignment, order and spacing","10/20 original, 20/20 adjusted","2 of 2","2 of 2",docs/examples.md#slider,Adjusted
+Spinner,DgaSpinner,"Custom (Component)",Adapted,"20/20 original, 20/20 adjusted","2 of 2","2 of 2",docs/examples.md#spinner,Passed
+StatusTag,DgaStatusTag,"Custom (Component)",Adapted,"20/20 original, 20/20 adjusted","2 of 2","2 of 2",docs/examples.md#status-tag,Passed
+StructuredList,DgaStructuredList,"Custom (Component)","Row arrays and templates","20/20 original, 20/20 adjusted","2 of 2","2 of 2",docs/examples.md#structured-list,Passed
+Switch,DgaSwitch,"Extension (Toggle)",Adapted,"20/20 original, 20/20 adjusted","2 of 2","2 of 2",docs/examples.md#switch,Passed
+Table,DgaTable,"Custom (Component)","Row arrays and templates","20/20 original, 20/20 adjusted","2 of 2","2 of 2",docs/examples.md#table,Passed
+Tabs,DgaTabs,"Extension (Tabs)",Adapted,"20/20 original, 20/20 adjusted","2 of 2","2 of 2",docs/examples.md#tabs,Passed
+Tag,DgaTag,"Custom (Component)",Adapted,"20/20 original, 20/20 adjusted","2 of 2","2 of 2",docs/examples.md#tag,Passed
+TagInput,DgaTagInput,"Extension (TagsInput)","Candidate and submit validation","20/20 original, 20/20 adjusted","2 of 2","2 of 2",docs/examples.md#tag-input,Passed
+TextInput,DgaTextInput,"Extension (TextInput)",Adapted,"20/20 original, 20/20 adjusted","2 of 2","2 of 2",docs/examples.md#text-input,Passed
+Textarea,DgaTextarea,"Extension (Textarea)",Adapted,"20/20 original, 20/20 adjusted","2 of 2","2 of 2",docs/examples.md#textarea,Passed
+Timeline,DgaTimeline,"Custom (Component)",Adapted,"20/20 original, 20/20 adjusted","2 of 2","2 of 2",docs/examples.md#timeline,Passed
+Toggle,DgaToggle,"Extension (Toggle)",Adapted,"20/20 original, 20/20 adjusted","2 of 2","2 of 2",docs/examples.md#toggle,Passed
+Tooltip,DgaTooltip,"Custom (Component)",Adapted,"20/20 original, 20/20 adjusted","2 of 2","2 of 2",docs/examples.md#tooltip,Passed

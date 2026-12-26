@@ -1,8 +1,12 @@
-# Development and maintenance
+# Development guide
 
-Use a source checkout with PHP 8.4+, Composer 2, SQLite, Node.js supported by Vite 8 and npm. The reference run used Node 26.15.0. Do not put the workbench on a public network. It uses development routes, local storage, an automatically generated local key, an in-memory database and simulated data.
+This repository contains the Composer package, its local workbench, the upstream comparison project and the browser test suite. The package is an unofficial community project and has no affiliation with Saudi Arabia's Digital Government Authority.
 
-## Set up the package
+Use PHP 8.4, Composer 2, SQLite and the Node.js version supported by Vite 8. The reference run used Node 26.15.0. Keep the workbench on loopback. It uses development routes, simulated data, local storage and an automatically generated application key.
+
+## Set up the workbench
+
+Run these commands from the repository root.
 
 ```sh
 composer install
@@ -14,11 +18,11 @@ php workbench/artisan filament:assets
 php -S 127.0.0.1:8731 -t workbench/public
 ```
 
-In another terminal open the [gallery](http://127.0.0.1:8731/dga/gallery) or [services](http://127.0.0.1:8731/dga/services?screen=wizard). Set `DGA_URL` to the origin if using another port. Rebuild and publish assets after browser code changes. Finish both steps before starting the browser suite so cached scripts match the templates.
+In another terminal open the [component gallery](http://127.0.0.1:8731/dga/gallery) or the [Arabic service scenarios](http://127.0.0.1:8731/dga/services?screen=wizard). Set `DGA_URL` when using another port. Rebuild and publish assets after browser or template changes before starting a browser suite.
 
 ## Test a local checkout
 
-For an unreleased change, run these commands in a separate Laravel application's root. Substitute the absolute path of the source checkout.
+Use a separate Laravel application and replace the path below with the absolute path to this checkout.
 
 ```sh
 composer config repositories.filament-dga path /absolute/path/to/filament-dga
@@ -26,16 +30,51 @@ composer require 'filament-dga/filament-dga-components:@dev' --update-no-dev
 php artisan filament:assets
 ```
 
-Use the [private tagged installation](README.md#install-in-an-existing-filament-application) to test distribution from GitHub. In a consumer application use one repository definition for the package at a time. Production assets in `dist/` are committed because consumer applications load them directly. Keep the generated workbench storage, local credentials, dependency directories and raw test captures out of Git.
+Use one repository definition at a time. The [tagged installation](README.md#install-in-an-existing-filament-application) checks the GitHub distribution. Production assets in `dist/` are committed because consumer applications load them directly. Keep workbench storage, credentials, dependency directories and raw captures out of Git.
+
+## Edit components and guides
+
+Every catalog entry needs a dedicated PHP class, a Blade view, English and Arabic examples, and automated coverage. Add a regression test for behavior that changes. Use synthetic content in examples and screenshots. Keep labels, events and accessibility notes in [component-usage.json](https://github.com/JoDeveloper/filament-dga-components/blob/main/scripts/component-usage.json) in catalog order. The file stores each component's usage note, method list, binding and bilingual accessibility check.
+
+Run the guide generator after changing the catalog, usage data or examples.
+
+```sh
+php scripts/component-guide.php
+php scripts/component-guide.php --check
+```
+
+The generator maintains the [combined](docs/components.md), [English](docs/components.en.md) and [Arabic](docs/components.ar.md) manuals. `composer dga:guides` checks both generated guides and internal documentation links. `npm run docs` regenerates the upstream inventory, migration matrix and component guides. The PHP API, Safari checklist and examples page contain generated indexes between `catalog` markers. Edit the surrounding guidance directly.
+
+The preview uses the real Blade fixtures from the local workbench.
+
+```sh
+node scripts/preview.mjs
+```
+
+It writes [docs/preview.png](docs/preview.png) after the workbench is running. Review the Arabic light and English dark panels before updating the README images.
 
 ## Screen reader review
 
-Use the [bilingual checklist](docs/safari.md) and [local reader](http://127.0.0.1:8731/screen-reader?lang=en) for manual review. The reader is a development route. Its focus walk only starts on request. Run <code>node tests/Browser/screen-reader.mjs</code> for automated checks. Keep the checklist rows and the Arabic and English usage notes in [component-usage.json](scripts/component-usage.json) in catalog order. Run <code>php scripts/component-guide.php</code> to regenerate the [combined](docs/components.md), [Arabic](docs/components.ar.md) and [English](docs/components.en.md) guides or append <code>--check</code> to detect stale output. Use <code>DGA_GALLERY_PARALLEL=1 npm run browser</code> to test the gallery in four independent contexts concurrently.
+Use the [bilingual Safari checklist](docs/safari.md) and the [local reader page](http://127.0.0.1:8731/screen-reader?lang=en) for manual review. The reader is a development route and its focus walk starts only when requested. Run the automated checks with the following command.
+
+```sh
+node tests/Browser/screen-reader.mjs
+```
+
+The automated result covers names, roles, focus and state in Chromium, Firefox and WebKit where those engines are installed. It cannot establish VoiceOver speech, pronunciation, rotor order or timing. Record those observations separately and keep the limitation visible in the documentation.
 
 ## Verify changes
 
+The GitHub workflow checks PHP on Laravel 12 and 13. It also verifies the archive, asset build and selected Chromium fixtures. Run the full visual and [accessibility checks](docs/accessibility.md) locally before a release.
+
+Run the focused checks while iterating, then run the full sequence before review.
+
 ```sh
 composer validate --strict
+composer audit --locked
+npm audit
+npm --prefix tests/Visual audit
+composer dga:guides
 composer lint
 composer analyse -- --debug
 composer dga:test
@@ -51,22 +90,45 @@ node scripts/performance.mjs
 npm run docs
 ```
 
-- `browser` checks the vertical slice, service pages, Livewire actions, keyboard operation, narrow layout and the full bilingual gallery. `ITEMS=button,modal GALLERY_OUTPUT=test-results/selected npm test` is useful during development. A partial run cannot regenerate the coverage matrix.
-- `npm run accessibility` checks narrow layouts, increased text, ARIA references, accessible names, target size or spacing, and forward and reverse tab order. To isolate keyboard and pointer regressions, use `node tests/Browser/semantics.mjs`. It supports the same `DGA_BROWSER` selection as the focused interaction tests.
-- `browser` includes `npm run parity`. It checks nested themes, field events, commands, sliders, overlay focus, notification stores and tag validation in Chromium. After installing the matching Playwright engines, repeat this subset with `DGA_BROWSER=firefox npm run parity` and `DGA_BROWSER=webkit npm run parity`.
-- `composer dga:visual` compares 380 states with unmodified React output. `regression` repeats the states with increased contrast requested and requires at least 7:1 on the Select prompt. It also compares 28 slider interactions and their commit values with React.
-- `catalog` compares all families at five widths in each language and theme. Once all checks pass it writes the gallery scores to `workbench/resources/verification.json`. Run it before the gallery suite for a new baseline. It records the original reference first. On the reference page alone it then adjusts text measured below 4.5:1 in the six [documented roles](docs/migration-progress.md#visual-comparison). The test fails for any other difference, any shift in height or any remaining difference after that correction. Keep both comparisons.
-- Run the benchmark on an idle server, then generate the performance report. Finally, `docs` checks public property mappings and regenerates the inventory, examples and matrix. It expects complete gallery, accessibility, resize, semantics, slider, state and catalog reports. It verifies the gallery scores against the image reports and copies the six unaltered [screenshot pairs](docs/migration-progress.md#paired-screenshots) from the catalog capture to `docs/visual-evidence/`. The local `test-results/catalog` directory holds all 140 bilingual pairs. Archived PNGs from earlier versions do not contribute to the counts. Inspect output before committing. Reports and screenshots are local under `test-results/`.
-- For installation checks, create fresh Laravel 12 and 13 applications outside the package. Install a local checkout or private tag with `--update-no-dev`, publish assets, run `php artisan config:cache` and `php artisan view:cache`, then execute `php /absolute/path/to/filament-dga/tests/Installation/check.php` from each application root. Run this script from the source checkout of the same revision as the installed package. The check expects unmodified default settings. It verifies the CSS, JS and font hashes, the ten focused properties, all 140 localized Blade examples, the corresponding 138 Livewire schema mounts and the two native notifications.
-- Use [the manual accessibility checklist](docs/accessibility.md) for each affected interaction. Keep untrusted strings escaped and include both translations. Do not introduce remote assets or add React to the production build.
+`browser` covers the vertical slice, service pages, Livewire actions, keyboard operation, narrow layouts and the bilingual gallery. A focused development run can use `ITEMS=button,modal GALLERY_OUTPUT=test-results/selected npm test`. A partial run cannot regenerate the coverage matrix.
+
+`npm run accessibility` checks narrow layouts, increased text, ARIA references, accessible names, target size and forward and reverse tab order. Use `node tests/Browser/semantics.mjs` to isolate keyboard and pointer checks. Set `DGA_BROWSER=firefox` or `DGA_BROWSER=webkit` when repeating a browser subset.
+
+`composer dga:visual` compares 380 states with the unmodified React reference. `npm run regression` repeats the states with the approved contrast corrections and compares 28 slider interactions and their committed values. `npm run catalog` compares every family at five widths in both languages and themes. It records the original reference, checks equal heights and accepts only the six documented text contrast adjustments.
+
+The benchmark must run on an idle server before `node scripts/performance.mjs`. `npm run docs` expects complete gallery, accessibility, resize, semantics, slider, state and catalog reports. It checks property mappings, regenerates inventory and matrix files, and copies six screenshot pairs to `docs/visual-evidence/`. The 140 catalog captures remain local under `test-results/`.
+
+## Consumer checks
+
+Create fresh Laravel 12 and Laravel 13 applications outside this repository. Install the same local checkout or Git tag with `--update-no-dev`, publish assets and cache configuration and views.
+
+```sh
+php artisan package:discover
+php artisan filament:assets
+php artisan config:cache
+php artisan view:cache
+php /absolute/path/to/filament-dga/tests/Installation/check.php
+```
+
+Run the script from the source checkout that matches the installed revision. It verifies provider discovery, compiled CSS and JavaScript hashes, all distributed fonts, the ten focused property bindings, 140 localized Blade examples, 138 Livewire schema mounts and two native notifications. The application must not expose the workbench or development classes.
+
+For a committed release, follow the [release checklist](docs/release.md) and run `composer dga:package` from the clean checkout. The archive check compares the ZIP against the current `HEAD`, so it belongs after the release commit and before the tag is pushed. It verifies the runtime classes, views, configuration, assets, documentation and license notices, and rejects development files.
+
+## Contribute safely
+
+Work on a branch from `main`. Keep the public package notice in English and Arabic. Describe accessibility impact in the pull request and include a regression test. Do not add remote assets or React to the production build. Keep sensitive reports in the [security process](SECURITY.md).
 
 ## Review a new Dev-DGA version
 
-1. Use a review branch. Pin candidate CSS and token versions at the root and React and CSS in `tests/Visual`. Update their lockfiles. Check their licenses and peer dependencies. Download the matching public [documentation hub](https://github.com/DevDhaif/dev-dga-hub) into `.reference/hub` for updated metadata. Without a checkout, the audit reuses the reviewed text for known components.
-2. Run `composer dga:audit` and `composer dga:compare`. Review `test-results/upstream-diff.json` for new and removed families, unassigned exports, public declaration, component source, style, token and dependency changes. A changed baseline causes the comparison to exit nonzero. Inspect the actual declarations and CSS behind changed hashes. Compare global styles across all families.
-3. Update translations, PHP APIs, views, examples, assets and tests explicitly. Recheck upstream documentation, stories, official DGA guidance and attribution. The audit never updates implementation code.
-4. After reviewing the candidate run `node scripts/audit.mjs --snapshot` to replace the catalog and hashes intentionally. Check the resulting diff, run the complete verification sequence, and update the baseline version and commit in the documentation. Recheck fresh installs and review every changed screenshot before release.
+1. Create a review branch. Pin candidate CSS, token and React versions in the root and `tests/Visual`, then update both lockfiles. Check licenses and peer dependencies. Download the matching public [documentation hub](https://github.com/DevDhaif/dev-dga-hub) into `.reference/hub` when new metadata is needed.
+2. Run `composer dga:audit` and `composer dga:compare`. Review `test-results/upstream-diff.json` for new or removed families, unassigned exports, source changes, token changes, dependency changes and public declaration changes. A changed baseline fails until it is reviewed.
+3. Update translations, PHP APIs, views, examples, assets and tests explicitly. Recheck official DGA guidance and attribution. The audit never updates implementation code.
+4. After approval, run `node scripts/audit.mjs --snapshot` to replace the catalog and hashes intentionally. Run the complete verification sequence, update the baseline version and commit in the documentation, then repeat consumer checks and review every changed screenshot.
 
-## المساهمة
+## المساهمة بالعربية
 
-ثبّت اعتماديات PHP وNode وأدوات المقارنة في المجلد المنفصل ثم ابنِ الأصول وانشرها وشغّل الخادم المحلي بالأوامر السابقة. أضف لكل مكوّن مثالاً عربياً وإنجليزياً واختبارات للوحة وBlade. راجع لوحة المفاتيح والاتجاه والتباين والحالات التفاعلية. عند تحديث المصدر افحص تقرير الفروق قبل اعتماد النسخة الجديدة، ولا تنشر بيانات حقيقية أو ملفات من بيئة التجربة.
+ثبّت اعتماديات PHP وNode في المجلد المنفصل، ثم ابنِ الأصول وانشرها وشغّل الخادم المحلي. لكل مكوّن أضف صنف PHP ووسم Blade ومثالين بالعربية والإنجليزية واختبارات للحالة والتفاعل. راجع لوحة المفاتيح والاتجاه والتباين والحالات التفاعلية. استخدم بيانات تجريبية فقط، ولا تضع بيانات حقيقية أو أذونات في المستودع.
+
+شغّل `php scripts/component-guide.php` بعد تحديث الجرد أو أمثلة الاستخدام. يتحقق `composer dga:guides` من الملفات المولّدة والروابط الداخلية. يعيد `npm run docs` بناء الجرد ومصفوفة الترحيل والأدلة. وللتوزيع شغّل `composer dga:package` على نسخة ملتزم بها بعد مراجعة الأرشيف.
+
+استخدم [قائمة سفاري العربية والإنجليزية](docs/safari.md) لفحص قارئ الشاشة يدويًا. لا يثبت الفحص الآلي نطق VoiceOver أو ترتيب Rotor. احتفظ بهذه الحدود في التقرير.

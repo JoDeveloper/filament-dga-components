@@ -8,6 +8,13 @@ auth.json
 .npmrc
 *.pem
 *.key
+*.p12
+*.pfx
+*.log
+*.sqlite
+*.sqlite3
+.envrc
+/.cache/
 .idea/
 .vscode/
 .DS_Store

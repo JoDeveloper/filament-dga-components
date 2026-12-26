@@ -1,282 +1,1310 @@
 {
     "accordion": {
         "en": "Group related answers in `items`. Give each item a stable `value` and use `type=\"multiple\"` to keep several sections open.",
-        "ar": "اجمع الإجابات المترابطة في `items`. أعطِ كل عنصر قيمة `value` ثابتة، واضبط `type=\"multiple\"` للسماح بفتح عدة أقسام معًا."
+        "ar": "اجمع الإجابات المترابطة في `items`. أعطِ كل عنصر قيمة `value` ثابتة، واضبط `type=\"multiple\"` للسماح بفتح عدة أقسام معًا.",
+        "check": {
+            "en": "Expand New request with Space. Move between section headers with arrows and verify the open state.",
+            "ar": "افتح طلبًا جديدًا بالمسافة وتنقّل بين العناوين بالأسهم وتحقق من حالة التوسيع."
+        },
+        "binding": "`dga-change`",
+        "methods": [
+            "multiple",
+            "collapsible",
+            "defaultValue",
+            "flush",
+            "iconAlign",
+            "label",
+            "size",
+            "items",
+            "orientation"
+        ]
     },
     "aspect-ratio": {
         "en": "Reserve space for an image or video before it loads. Pass width divided by height as `ratio` and put the media in the slot.",
-        "ar": "احجز مساحة للصورة أو الفيديو قبل التحميل. مرّر حاصل قسمة العرض على الارتفاع إلى `ratio` وضع الوسائط داخل المكوّن."
+        "ar": "احجز مساحة للصورة أو الفيديو قبل التحميل. مرّر حاصل قسمة العرض على الارتفاع إلى `ratio` وضع الوسائط داخل المكوّن.",
+        "check": {
+            "en": "Keep the license description in reading order when the container changes width. Supply alternatives for media.",
+            "ar": "تحقّق من ترتيب وصف الخدمة عند تغيير العرض وأضف بديلًا للوسائط."
+        },
+        "binding": "Slot",
+        "methods": [
+            "ratio"
+        ]
     },
     "avatar": {
         "en": "Identify a person with `src` and `alt`. Use `fallback` for initials and `statusLabel` to describe availability.",
-        "ar": "عرّف بالشخص عبر `src` و`alt`، واستخدم `fallback` للأحرف الأولى و`statusLabel` لوصف حالة الاتصال."
+        "ar": "عرّف بالشخص عبر `src` و`alt`، واستخدم `fallback` للأحرف الأولى و`statusLabel` لوصف حالة الاتصال.",
+        "check": {
+            "en": "Read the initials SM and the Online image label. Supply alt text for a meaningful portrait.",
+            "ar": "تحقّق من الحرفين س م وحالة متصل وأضف وصفًا للصورة ذات المعنى."
+        },
+        "binding": "Image and fallback",
+        "methods": [
+            "src",
+            "alt",
+            "fallback",
+            "shape",
+            "status",
+            "statusLabel",
+            "border",
+            "colorScheme",
+            "label",
+            "size"
+        ]
     },
     "breadcrumb": {
         "en": "Order `items` from the parent section to the current page. Supply real URLs for ancestors.",
-        "ar": "رتّب عناصر `items` من القسم الأعلى إلى الصفحة الحالية، وأضف روابط صالحة للصفحات السابقة."
+        "ar": "رتّب عناصر `items` من القسم الأعلى إلى الصفحة الحالية، وأضف روابط صالحة للصفحات السابقة.",
+        "check": {
+            "en": "Follow License applications. New request identifies the current page.",
+            "ar": "اتبع رابط طلبات التراخيص وتحقّق من تمييز الصفحة الحالية طلب جديد."
+        },
+        "binding": "`href`",
+        "methods": [
+            "breadcrumbSeparator",
+            "label",
+            "size",
+            "items"
+        ]
     },
     "button": {
         "en": "Use a named Filament action for a server operation. In a standalone form, set `type=\"submit\"` to submit it.",
-        "ar": "استخدم إجراءً مسمى في Filament لتنفيذ عملية على الخادم. عيّن `type=\"submit\"` لإرسال نموذج مستقل."
+        "ar": "استخدم إجراءً مسمى في Filament لتنفيذ عملية على الخادم. عيّن `type=\"submit\"` لإرسال نموذج مستقل.",
+        "check": {
+            "en": "Activate Submit request once with Enter or Space. Loading must prevent a second submission.",
+            "ar": "فعّل إرسال الطلب مرة واحدة وتحقق من منع الإرسال المتكرر أثناء التحميل."
+        },
+        "binding": "`wire:click`",
+        "methods": [
+            "label",
+            "icon",
+            "action",
+            "requiresConfirmation",
+            "authorize",
+            "href",
+            "loading",
+            "fullWidth",
+            "variant"
+        ]
     },
     "card": {
         "en": "Group a heading, description and related actions. Use the body slot for content and `footer` for secondary actions.",
-        "ar": "اجمع العنوان والوصف والإجراءات المرتبطة في بطاقة. ضع المحتوى داخلها والإجراءات الثانوية في `footer`."
+        "ar": "اجمع العنوان والوصف والإجراءات المرتبطة في بطاقة. ضع المحتوى داخلها والإجراءات الثانوية في `footer`.",
+        "check": {
+            "en": "Read the License applications heading before its body. Keep actions independently focusable.",
+            "ar": "اقرأ عنوان طلبات التراخيص قبل المحتوى وأبقِ الإجراءات قابلة للتركيز."
+        },
+        "binding": "Heading and slot",
+        "methods": [
+            "heading",
+            "description",
+            "collapsible",
+            "footerActions",
+            "title",
+            "content",
+            "size",
+            "variant"
+        ]
     },
     "carousel": {
         "en": "Present a sequence of slides. `defaultIndex` starts at zero. Leave autoplay off unless the user can pause it.",
-        "ar": "اعرض شرائح متتابعة. تبدأ قيمة `defaultIndex` من الصفر. اترك التشغيل التلقائي معطلًا إن لم يتوفر زر للإيقاف."
+        "ar": "اعرض شرائح متتابعة. تبدأ قيمة `defaultIndex` من الصفر. اترك التشغيل التلقائي معطلًا إن لم يتوفر زر للإيقاف.",
+        "check": {
+            "en": "Move from slide 1 of 3 to the next slide. Verify that hidden slides are skipped and autoplay can pause.",
+            "ar": "انتقل من الشريحة الأولى إلى التالية وتحقق من تخطي الشرائح المخفية وإمكانية الإيقاف."
+        },
+        "binding": "`dga-index-change`",
+        "methods": [
+            "index",
+            "loop",
+            "autoplay",
+            "autoplayInterval",
+            "controls",
+            "swipe",
+            "slideGap",
+            "slideSize",
+            "arrowPlacement",
+            "label",
+            "items",
+            "announce"
+        ]
     },
     "charts": {
         "en": "Choose bar, line or pie with `type`. Supply labeled `data` points or use `series` and `categories` for comparisons.",
-        "ar": "اختر رسمًا عموديًا أو خطيًا أو دائريًا عبر `type`. مرّر القيم وتسمياتها إلى `data` أو قارن سلاسل متعددة عبر `series` و`categories`."
+        "ar": "اختر رسمًا عموديًا أو خطيًا أو دائريًا عبر `type`. مرّر القيم وتسمياتها إلى `data` أو قارن سلاسل متعددة عبر `series` و`categories`.",
+        "check": {
+            "en": "Reach the License applications data table and compare 12, 8 and 18 with the plotted values.",
+            "ar": "راجع جدول طلبات التراخيص وقارن القيم 12 و8 و18 بالرسم."
+        },
+        "binding": "`data` or `series`",
+        "methods": [
+            "data",
+            "chartType",
+            "palette",
+            "title",
+            "legend",
+            "stacked",
+            "series",
+            "categories",
+            "donut",
+            "area",
+            "yMax",
+            "width",
+            "height",
+            "xAxisLabel",
+            "yAxisLabel",
+            "size"
+        ]
     },
     "checkbox": {
         "en": "Record an independent yes or no choice. Use `indeterminate` to represent a partially selected group.",
-        "ar": "سجّل اختيارًا مستقلًا بنعم أو لا. استخدم `indeterminate` لتمثيل التحديد الجزئي لمجموعة."
+        "ar": "سجّل اختيارًا مستقلًا بنعم أو لا. استخدم `indeterminate` لتمثيل التحديد الجزئي لمجموعة.",
+        "check": {
+            "en": "Toggle Receive notifications with Space. Test checked and mixed states.",
+            "ar": "بدّل استلام الإشعارات بالمسافة واختبر التحديد الجزئي والكامل."
+        },
+        "binding": "`wire:model`, `dga-change`",
+        "methods": [
+            "label",
+            "required",
+            "accepted",
+            "default",
+            "size",
+            "variant"
+        ]
     },
     "chip": {
         "en": "Offer a compact toggle for a filter or preference. Use `defaultSelected` for the initial state.",
-        "ar": "اعرض خيارًا موجزًا للتصفية أو التفضيلات وحدّد حالته الأولية عبر `defaultSelected`."
+        "ar": "اعرض خيارًا موجزًا للتصفية أو التفضيلات وحدّد حالته الأولية عبر `defaultSelected`.",
+        "check": {
+            "en": "Press Under review and verify the pressed state changes without replacing its name.",
+            "ar": "اضغط قيد المراجعة وتأكد من تبدّل حالة الضغط وثبات الاسم."
+        },
+        "binding": "`dga-change`",
+        "methods": [
+            "selected",
+            "rounded",
+            "onColor",
+            "leadingIcon",
+            "trailingIcon",
+            "label",
+            "variant",
+            "size"
+        ]
     },
     "code-snippet": {
         "en": "Pass the source as `code`. Limit long examples with `maxLines` and give the copy action a clear label.",
-        "ar": "مرّر الشيفرة إلى `code`. حدّد عدد الأسطر عبر `maxLines` وامنح إجراء النسخ تسمية واضحة."
+        "ar": "مرّر الشيفرة إلى `code`. حدّد عدد الأسطر عبر `maxLines` وامنح إجراء النسخ تسمية واضحة.",
+        "check": {
+            "en": "Read code in its source order. Activate Copy code and verify feedback.",
+            "ar": "اقرأ الشيفرة بترتيبها وفعّل نسخ الشيفرة وتحقق من النتيجة."
+        },
+        "binding": "`dga-copy`",
+        "methods": [
+            "languages",
+            "code",
+            "value",
+            "lineNumbers",
+            "maxLines",
+            "copyLabel",
+            "inline",
+            "showMoreLabel",
+            "showLessLabel",
+            "label",
+            "renderCode"
+        ]
     },
     "collapsible": {
         "en": "Reveal one block of optional detail from its trigger. Use `defaultOpen` when the details should start visible.",
-        "ar": "أظهر مجموعة واحدة من التفاصيل الاختيارية بزر. استخدم `defaultOpen` لإظهارها منذ البداية."
+        "ar": "أظهر مجموعة واحدة من التفاصيل الاختيارية بزر. استخدم `defaultOpen` لإظهارها منذ البداية.",
+        "check": {
+            "en": "Expand Review request and collapse it again. Hidden content must leave the tab order.",
+            "ar": "افتح مراجعة الطلب ثم اطوها وتحقق من تخطي المحتوى المخفي."
+        },
+        "binding": "`dga-open-change`",
+        "methods": [
+            "trigger",
+            "open",
+            "defaultOpen",
+            "label"
+        ]
     },
     "command": {
         "en": "Search a list of commands by label and keywords. Use the selection event to execute an action after authorization.",
-        "ar": "ابحث في الأوامر بالتسمية والكلمات المفتاحية. نفّذ الإجراء عند تأكيد الاختيار بعد التحقق من الصلاحيات."
+        "ar": "ابحث في الأوامر بالتسمية والكلمات المفتاحية. نفّذ الإجراء عند تأكيد الاختيار بعد التحقق من الصلاحيات.",
+        "check": {
+            "en": "Type in Search, move among results with arrows and commit with Enter. Check the active option.",
+            "ar": "اكتب في بحث وتنقل بالأسهم ثم أكد الاختيار بمفتاح الإدخال."
+        },
+        "binding": "`dga-value-change`, `dga-select`",
+        "methods": [
+            "trigger",
+            "placeholder",
+            "loop",
+            "dialog",
+            "shortcut",
+            "shouldFilter",
+            "emptyMessage",
+            "label",
+            "items",
+            "defaultValue",
+            "filter",
+            "value",
+            "disablePointerSelection",
+            "vimBindings",
+            "open",
+            "defaultOpen",
+            "description"
+        ]
     },
     "content-switcher": {
         "en": "Choose one view of the same data. Keep option values stable across languages and translate only the labels.",
-        "ar": "اختر طريقة واحدة لعرض البيانات نفسها. ثبّت قيم الخيارات بين اللغات وترجم التسميات وحدها."
+        "ar": "اختر طريقة واحدة لعرض البيانات نفسها. ثبّت قيم الخيارات بين اللغات وترجم التسميات وحدها.",
+        "check": {
+            "en": "Change City from Riyadh to Jeddah with the directional arrow. Only the selected choice is pressed.",
+            "ar": "غيّر المدينة من الرياض إلى جدة بالسهم الأيسر وتحقق من تحديد خيار واحد."
+        },
+        "binding": "`dga-change`",
+        "methods": [
+            "label",
+            "options",
+            "grouped",
+            "multiple",
+            "items"
+        ]
     },
     "date-picker": {
         "en": "Store a civil date in `YYYY-MM-DD` form. Set `calendar` to lock the display to Gregorian or Hijri.",
-        "ar": "احفظ التاريخ بصيغة `YYYY-MM-DD`. استخدم `calendar` لتثبيت العرض على التقويم الميلادي أو الهجري."
+        "ar": "احفظ التاريخ بصيغة `YYYY-MM-DD`. استخدم `calendar` لتثبيت العرض على التقويم الميلادي أو الهجري.",
+        "check": {
+            "en": "Inspect Application date and the selected calendar. Open with Alt+Down, change the calendar, then Escape back to the trigger.",
+            "ar": "راجع تاريخ التقديم والتقويم المحدد وبدّل التقويم ثم عُد إلى زر الفتح بمفتاح الهروب."
+        },
+        "binding": "`dga-change`, `dga-calendar-change`",
+        "methods": [
+            "label",
+            "minDate",
+            "maxDate",
+            "native",
+            "calendar",
+            "size",
+            "variant"
+        ]
     },
     "date-range-picker": {
         "en": "Store both endpoints in an array with `from` and `to`. Validate their order and allowed range on submission.",
-        "ar": "احفظ طرفي الفترة في مصفوفة بالمفتاحين `from` و`to`. تحقّق من الترتيب والحدود عند الإرسال."
+        "ar": "احفظ طرفي الفترة في مصفوفة بالمفتاحين `from` و`to`. تحقّق من الترتيب والحدود عند الإرسال.",
+        "check": {
+            "en": "Distinguish Start date from End date for Application period. Verify each full date separately.",
+            "ar": "ميّز تاريخ البداية عن تاريخ النهاية لفترة التقديم وراجع وصف كل تاريخ."
+        },
+        "binding": "`wire:model` with `from` and `to`",
+        "methods": [
+            "minDate",
+            "maxDate",
+            "readOnly",
+            "readOnlyOn",
+            "size",
+            "extraInputAttributes",
+            "variant",
+            "calendar"
+        ]
     },
     "description-list": {
         "en": "Pair each term with its value for a read-only summary. A keyed array works for simple values.",
-        "ar": "اربط كل مصطلح بقيمته في ملخص للقراءة. استخدم مصفوفة ترابطية للقيم البسيطة."
+        "ar": "اربط كل مصطلح بقيمته في ملخص للقراءة. استخدم مصفوفة ترابطية للقيم البسيطة.",
+        "check": {
+            "en": "Read each term with its value, including City and Riyadh.",
+            "ar": "اقرأ كل مصطلح مع قيمته مثل المدينة والرياض."
+        },
+        "binding": "`items`",
+        "methods": [
+            "orientation",
+            "divided",
+            "items"
+        ]
     },
     "dga-provider": {
         "en": "Scope language, direction, theme and palette to a subtree. Set the Laravel locale separately for translated messages.",
-        "ar": "حدّد اللغة والاتجاه والمظهر والألوان لمنطقة من الصفحة. اضبط لغة Laravel أيضًا لترجمة الرسائل."
+        "ar": "حدّد اللغة والاتجاه والمظهر والألوان لمنطقة من الصفحة. اضبط لغة Laravel أيضًا لترجمة الرسائل.",
+        "check": {
+            "en": "Check that the license description inherits the chosen language, direction and theme.",
+            "ar": "تأكد من وراثة وصف الخدمة للغة والاتجاه والوضع المحدد."
+        },
+        "binding": "`locale`, `dir`, `mode`",
+        "methods": [
+            "dir",
+            "locale",
+            "mode",
+            "theme"
+        ]
     },
     "digital-stamp": {
         "en": "Explain how to verify a government domain and secure connection. Only the issuing authority can supply valid registration details.",
-        "ar": "اشرح طريقة التحقق من النطاق الحكومي والاتصال الآمن. استخدم بيانات التسجيل التي تصدرها الجهة المختصة فقط."
+        "ar": "اشرح طريقة التحقق من النطاق الحكومي والاتصال الآمن. استخدم بيانات التسجيل التي تصدرها الجهة المختصة فقط.",
+        "check": {
+            "en": "Expand the government website verification guidance. Replace demonstration content only with valid issuer details.",
+            "ar": "وسّع إرشادات التحقق من الموقع واحرص على استخدام بيانات تسجيل صحيحة عند النشر."
+        },
+        "binding": "`dga-open-change`",
+        "methods": [
+            "extension",
+            "registrationNumber",
+            "registrationHref",
+            "statement",
+            "triggerLabel",
+            "open"
+        ]
     },
     "divider": {
         "en": "Separate related sections with an optional horizontal label. Set `decorative` for a purely visual line.",
-        "ar": "افصل الأقسام بتسمية أفقية اختيارية. فعّل `decorative` إذا كان الخط للزينة فقط."
+        "ar": "افصل الأقسام بتسمية أفقية اختيارية. فعّل `decorative` إذا كان الخط للزينة فقط.",
+        "check": {
+            "en": "Read License applications as the separator name. Omit names for decorative lines.",
+            "ar": "تحقّق من اسم الفاصل طلبات التراخيص وتجاهل الخطوط الزخرفية."
+        },
+        "binding": "Label or slot",
+        "methods": [
+            "orientation",
+            "tone",
+            "decorative",
+            "labelPosition",
+            "label",
+            "variant"
+        ]
     },
     "drawer": {
         "en": "Display a secondary task beside the main content. Give the drawer a title and choose the opening side with `side`.",
-        "ar": "اعرض مهمة فرعية بجوار المحتوى الأساسي. أضف عنوانًا وحدّد جهة الفتح عبر `side`."
+        "ar": "اعرض مهمة فرعية بجوار المحتوى الأساسي. أضف عنوانًا وحدّد جهة الفتح عبر `side`.",
+        "check": {
+            "en": "Open Review request. Check the drawer title, focus containment in modal mode and return on Escape.",
+            "ar": "افتح مراجعة الطلب وتحقق من عنوان اللوحة واحتواء التركيز ثم عودته عند الإغلاق."
+        },
+        "binding": "`dga-open-change`",
+        "methods": [
+            "side",
+            "trigger",
+            "footer",
+            "open",
+            "dismissible",
+            "showCloseButton",
+            "icon",
+            "size",
+            "title",
+            "description",
+            "modal",
+            "defaultOpen"
+        ]
     },
     "dropdown": {
         "en": "Offer a compact list of choices. Use `options` for keyed labels and `searchable` for longer lists.",
-        "ar": "اعرض قائمة خيارات مختصرة. اربط القيم بالتسميات في `options` وفعّل `searchable` للقوائم الطويلة."
+        "ar": "اعرض قائمة خيارات مختصرة. اربط القيم بالتسميات في `options` وفعّل `searchable` للقوائم الطويلة.",
+        "check": {
+            "en": "Open the City combobox, select a city by keyboard and confirm its value.",
+            "ar": "افتح قائمة المدينة واختر مدينة بلوحة المفاتيح وراجع القيمة."
+        },
+        "binding": "`wire:model`, `dga-change`",
+        "methods": [
+            "label",
+            "options",
+            "multiple",
+            "searchable",
+            "preload",
+            "relationship",
+            "items",
+            "variant",
+            "size"
+        ]
     },
     "dropdown-menu": {
         "en": "Group actions under one trigger. Nested `items` create submenus. Use stable values to distinguish actions.",
-        "ar": "اجمع الإجراءات تحت زر واحد. أنشئ القوائم الفرعية عبر `items` المتداخلة واستخدم قيمًا ثابتة لتمييز الإجراءات."
+        "ar": "اجمع الإجراءات تحت زر واحد. أنشئ القوائم الفرعية عبر `items` المتداخلة واستخدم قيمًا ثابتة لتمييز الإجراءات.",
+        "check": {
+            "en": "Open Review request and use arrows to reach a submenu. Escape should return to the parent.",
+            "ar": "افتح مراجعة الطلب وادخل القائمة الفرعية بالأسهم وعُد إلى الأصل بمفتاح الهروب."
+        },
+        "binding": "`dga-select`, `dga-open-change`",
+        "methods": [
+            "trigger",
+            "open",
+            "align",
+            "side",
+            "sideOffset",
+            "loop",
+            "label",
+            "items",
+            "modal",
+            "defaultOpen"
+        ]
     },
     "empty-state": {
         "en": "Explain why a collection is empty and offer a relevant next step. Use a separate message for a failed request.",
-        "ar": "وضّح سبب خلو القائمة واقترح خطوة تالية مناسبة. خصّص رسالة أخرى لفشل الطلب."
+        "ar": "وضّح سبب خلو القائمة واقترح خطوة تالية مناسبة. خصّص رسالة أخرى لفشل الطلب.",
+        "check": {
+            "en": "Read No requests and the next action in order. Keep the empty message visible.",
+            "ar": "اقرأ لا توجد طلبات ثم الخطوة التالية وأبق الرسالة ظاهرة."
+        },
+        "binding": "Title and description",
+        "methods": [
+            "heading",
+            "description",
+            "footer",
+            "title",
+            "content",
+            "size",
+            "variant"
+        ]
     },
     "field": {
         "en": "Wrap one custom input so the label, hint and validation message share its identifier. Supply the control in the slot.",
-        "ar": "أحط حقلًا مخصصًا واحدًا بهذا المكوّن لربط التسمية والإرشادات ورسالة الخطأ بمعرّفه. ضع الحقل داخله."
+        "ar": "أحط حقلًا مخصصًا واحدًا بهذا المكوّن لربط التسمية والإرشادات ورسالة الخطأ بمعرّفه. ضع الحقل داخله.",
+        "check": {
+            "en": "Focus Applicant name. Check that its label, required state and ID guidance belong to the supplied control.",
+            "ar": "ركّز على اسم المستفيد وتأكد من ارتباط التسمية والإلزام وتوجيهات الهوية بالحقل."
+        },
+        "binding": "Bind the slotted control",
+        "methods": [
+            "required",
+            "helperText",
+            "errorMessage",
+            "error",
+            "helperIcon",
+            "label"
+        ]
     },
     "file-upload": {
         "en": "Choose a drop zone or button. Blade `maxSize` is in bytes. In PHP use `maxBytes()` and enforce file limits on the server.",
-        "ar": "اختر منطقة إسقاط أو زرًا. تقاس `maxSize` في Blade بالبايت. استخدم `maxBytes()` في PHP وطبّق القيود على الخادم."
+        "ar": "اختر منطقة إسقاط أو زرًا. تقاس `maxSize` في Blade بالبايت. استخدم `maxBytes()` في PHP وطبّق القيود على الخادم.",
+        "check": {
+            "en": "Activate Browse files for Attachments. Check rejection and removal feedback and focus after the last removal.",
+            "ar": "فعّل تصفح الملفات للمرفقات وراجع رسائل الرفض والإزالة وموضع التركيز بعد حذف آخر ملف."
+        },
+        "binding": "`wire:model`, `dga-files-added`, `dga-files-rejected`, `dga-file-remove`",
+        "methods": [
+            "label",
+            "multiple",
+            "acceptedFileTypes",
+            "maxSize",
+            "maxFiles",
+            "accept",
+            "maxBytes",
+            "variant"
+        ]
     },
     "filtration": {
         "en": "Collect one or several filter values. Apply the selection to your query in the host and reset pagination after changes.",
-        "ar": "اجمع قيمة تصفية واحدة أو عدة قيم. طبّقها في استعلام المكوّن الأب وأعِد الترقيم إلى الصفحة الأولى بعد التغيير."
+        "ar": "اجمع قيمة تصفية واحدة أو عدة قيم. طبّقها في استعلام المكوّن الأب وأعِد الترقيم إلى الصفحة الأولى بعد التغيير.",
+        "check": {
+            "en": "Open Filter, select a status, apply it and verify focus returns. Test clearing separately.",
+            "ar": "افتح تصفية وحدد حالة ثم طبّق التصفية وراجع عودة التركيز واختبر المسح."
+        },
+        "binding": "`dga-apply`, `dga-clear`",
+        "methods": [
+            "trigger",
+            "overlay",
+            "open",
+            "options",
+            "multiple",
+            "searchable",
+            "closeOnApply",
+            "label",
+            "size",
+            "items"
+        ]
     },
     "floating-button": {
         "en": "Keep the most frequent page action within reach. Give an icon-only trigger an accessible name.",
-        "ar": "ضع الإجراء الأكثر استخدامًا في متناول المستخدم، وسمِّ الزر الذي يقتصر على أيقونة تسميةً يمكن لقارئ الشاشة قراءتها."
+        "ar": "ضع الإجراء الأكثر استخدامًا في متناول المستخدم، وسمِّ الزر الذي يقتصر على أيقونة تسميةً يمكن لقارئ الشاشة قراءتها.",
+        "check": {
+            "en": "Reach New request by keyboard. Check that the floating control does not obscure focused content.",
+            "ar": "انتقل إلى طلب جديد بلوحة المفاتيح وتأكد من عدم حجب موضع التركيز."
+        },
+        "binding": "`wire:click`",
+        "methods": [
+            "label",
+            "icon",
+            "action",
+            "requiresConfirmation",
+            "authorize",
+            "href",
+            "loading",
+            "fullWidth",
+            "variant"
+        ]
     },
     "footer": {
         "en": "Group destination links under descriptive headings and add the service caption beneath them.",
-        "ar": "اجمع روابط الوجهات تحت عناوين واضحة وأضف وصف الخدمة أسفلها."
+        "ar": "اجمع روابط الوجهات تحت عناوين واضحة وأضف وصف الخدمة أسفلها.",
+        "check": {
+            "en": "Navigate to Footer links and follow the links under License applications.",
+            "ar": "انتقل إلى روابط التذييل وراجع روابط مجموعة طلبات التراخيص."
+        },
+        "binding": "Grouped links",
+        "methods": [
+            "caption",
+            "background",
+            "items"
+        ]
     },
     "header": {
         "en": "Provide a brand link and primary navigation. Mark the active item and keep mobile destinations consistent.",
-        "ar": "أضف رابط الهوية والتنقل الرئيسي. ميّز العنصر النشط وحافظ على الروابط نفسها في عرض الجوال."
+        "ar": "أضف رابط الهوية والتنقل الرئيسي. ميّز العنصر النشط وحافظ على الروابط نفسها في عرض الجوال.",
+        "check": {
+            "en": "Locate Main navigation and the current item. Repeat with the compact menu at narrow widths.",
+            "ar": "حدّد التنقل الرئيسي والصفحة الحالية ثم اختبر القائمة المدمجة في العرض الضيق."
+        },
+        "binding": "Links and mobile menu",
+        "methods": [
+            "title",
+            "fullWidth",
+            "brand",
+            "href",
+            "background",
+            "label",
+            "items"
+        ]
     },
     "inline-alert": {
         "en": "Place feedback beside the relevant task. Use a descriptive title and specify `live` for dynamic updates.",
-        "ar": "ضع التنبيه قرب المهمة المعنية بعنوان واضح وحدّد `live` للإعلانات المتغيرة."
+        "ar": "ضع التنبيه قرب المهمة المعنية بعنوان واضح وحدّد `live` للإعلانات المتغيرة.",
+        "check": {
+            "en": "Read Application saved and its description. Choose live behavior for messages inserted after an action.",
+            "ar": "اقرأ حُفظ الطلب بنجاح ووصفه واضبط الإعلان عند ظهور رسالة بعد إجراء."
+        },
+        "binding": "`live`, optional `dga-dismiss`",
+        "methods": [
+            "success",
+            "warning",
+            "danger",
+            "actions",
+            "type",
+            "title",
+            "content"
+        ]
     },
     "input-otp": {
         "en": "Collect one code as a string to preserve leading zeros. Match `length` to the server challenge and allow paste.",
-        "ar": "استقبل الرمز كنص للحفاظ على الأصفار الأولى. طابق `length` مع طول الرمز في الخادم واسمح باللصق."
+        "ar": "استقبل الرمز كنص للحفاظ على الأصفار الأولى. طابق `length` مع طول الرمز في الخادم واسمح باللصق.",
+        "check": {
+            "en": "Paste a complete Verification code into the single field. Check the completion event once.",
+            "ar": "الصق رمز التحقق كاملًا في حقل واحد وتأكد من إطلاق حدث الاكتمال مرة واحدة."
+        },
+        "binding": "`wire:model`, `dga-complete`",
+        "methods": [
+            "label",
+            "length",
+            "submitOnCompletion",
+            "size"
+        ]
     },
     "link": {
         "en": "Navigate to a real destination with `href`. Choose link text that identifies the destination without surrounding context.",
-        "ar": "انتقل إلى وجهة صالحة عبر `href`، واختر نصًا يوضح الوجهة حتى عند قراءته منفردًا."
+        "ar": "انتقل إلى وجهة صالحة عبر `href`، واختر نصًا يوضح الوجهة حتى عند قراءته منفردًا.",
+        "check": {
+            "en": "Follow License applications with Enter. Keep the destination clear in the link text.",
+            "ar": "افتح طلبات التراخيص بمفتاح الإدخال واستخدم نصًا يوضح الوجهة."
+        },
+        "binding": "`href`",
+        "methods": [
+            "label",
+            "icon",
+            "action",
+            "requiresConfirmation",
+            "authorize",
+            "tone",
+            "inline",
+            "href",
+            "loading",
+            "fullWidth"
+        ]
     },
     "list": {
         "en": "Use `ordered` for a sequence and `unordered` for a collection. Include the meaning of any icon in the item text.",
-        "ar": "استخدم `ordered` للتسلسل و`unordered` للمجموعات. عبّر عن معنى الأيقونة في نص العنصر."
+        "ar": "استخدم `ordered` للتسلسل و`unordered` للمجموعات. عبّر عن معنى الأيقونة في نص العنصر.",
+        "check": {
+            "en": "Navigate the list of three request states and verify item boundaries.",
+            "ar": "تنقل بين حالات الطلب الثلاث وتحقّق من حدود كل عنصر."
+        },
+        "binding": "`items`",
+        "methods": [
+            "tone",
+            "variant",
+            "items"
+        ]
     },
     "logo-placeholder": {
         "en": "Reserve the brand area while prototyping. Set `label` to the name users should encounter.",
-        "ar": "احجز مكان الهوية أثناء إعداد النموذج الأولي. عيّن `label` إلى الاسم الذي ينبغي للمستخدم قراءته."
+        "ar": "احجز مكان الهوية أثناء إعداد النموذج الأولي. عيّن `label` إلى الاسم الذي ينبغي للمستخدم قراءته.",
+        "check": {
+            "en": "Confirm the temporary brand label. Replace it with an authorized logo and suitable alternative.",
+            "ar": "تحقق من اسم الهوية المؤقتة واستبدلها بشعار مصرح به ووصف مناسب."
+        },
+        "binding": "`label`",
+        "methods": [
+            "layout",
+            "mark",
+            "label",
+            "size"
+        ]
     },
     "menubar": {
         "en": "Organize several command menus in a horizontal bar. Each top-level item owns its own list of actions.",
-        "ar": "نظّم عدة قوائم أوامر في شريط أفقي. خصّص لكل عنصر رئيسي قائمة إجراءات مستقلة."
+        "ar": "نظّم عدة قوائم أوامر في شريط أفقي. خصّص لكل عنصر رئيسي قائمة إجراءات مستقلة.",
+        "check": {
+            "en": "Move between License applications and New request with arrows. Check submenu dismissal.",
+            "ar": "انتقل بين طلبات التراخيص وطلب جديد بالأسهم وراجع إغلاق القائمة الفرعية."
+        },
+        "binding": "`dga-change`, `dga-select`",
+        "methods": [
+            "loop",
+            "label",
+            "variant",
+            "size",
+            "items"
+        ]
     },
     "metric": {
         "en": "Show a value and its change. Use `trend` for direction and `changeLabel` for the comparison period.",
-        "ar": "اعرض القيمة ومقدار تغيّرها. حدّد الاتجاه عبر `trend` وفترة المقارنة عبر `changeLabel`."
+        "ar": "اعرض القيمة ومقدار تغيّرها. حدّد الاتجاه عبر `trend` وفترة المقارنة عبر `changeLabel`.",
+        "check": {
+            "en": "Read 1,280 and Increase 12%. Direction must remain clear without the arrow.",
+            "ar": "اقرأ القيمة 1,280 وارتفاع 12% وتأكد من وضوح الاتجاه دون السهم."
+        },
+        "binding": "`value`, `trend`, `data`",
+        "methods": [
+            "value",
+            "change",
+            "trend",
+            "layout",
+            "changeLabel",
+            "footer",
+            "data",
+            "changeType",
+            "icon",
+            "label"
+        ]
     },
     "modal": {
         "en": "Present a focused task with a clear title, an explicit way to close and a deliberate confirmation action when needed.",
-        "ar": "اعرض مهمة محددة بعنوان واضح ووسيلة إغلاق صريحة وإجراء تأكيد عند الحاجة."
+        "ar": "اعرض مهمة محددة بعنوان واضح ووسيلة إغلاق صريحة وإجراء تأكيد عند الحاجة.",
+        "check": {
+            "en": "Open Review request and confirm the dialog title. Escape should close it and return to the opener.",
+            "ar": "افتح مراجعة الطلب وراجع عنوان الحوار ثم أغلقه وتحقّق من عودة التركيز."
+        },
+        "binding": "`dga-open-change`",
+        "methods": [
+            "trigger",
+            "footer",
+            "open",
+            "dismissible",
+            "showCloseButton",
+            "icon",
+            "size",
+            "title",
+            "description",
+            "modal",
+            "defaultOpen"
+        ]
     },
     "notification": {
         "en": "Show a message in the page. Supply `lead` or `title` and include recovery instructions when something fails.",
-        "ar": "اعرض رسالة داخل الصفحة. أضف مقدمة عبر `lead` أو عنوانًا عبر `title` ووضّح طريقة معالجة الخطأ."
+        "ar": "اعرض رسالة داخل الصفحة. أضف مقدمة عبر `lead` أو عنوانًا عبر `title` ووضّح طريقة معالجة الخطأ.",
+        "check": {
+            "en": "Read Application saved with the message. Reserve interruptive announcements for urgent changes.",
+            "ar": "اقرأ حُفظ الطلب بنجاح مع الرسالة واستخدم الإعلان الفوري للأحداث العاجلة فقط."
+        },
+        "binding": "`live`, optional `dga-dismiss`",
+        "methods": [
+            "type",
+            "lead",
+            "icon",
+            "open",
+            "success",
+            "dismissible",
+            "title",
+            "description"
+        ]
     },
     "notification-toast": {
         "en": "Send short feedback after an action. Use a named store for independent queues and keep important instructions available elsewhere.",
-        "ar": "أرسل إشعارًا موجزًا بعد الإجراء. استخدم مخزنًا مسمى لفصل قوائم الانتظار وأبقِ التعليمات المهمة متاحة في الصفحة."
+        "ar": "أرسل إشعارًا موجزًا بعد الإجراء. استخدم مخزنًا مسمى لفصل قوائم الانتظار وأبقِ التعليمات المهمة متاحة في الصفحة.",
+        "check": {
+            "en": "Find the saved message and Close button. Check timing with focus inside the toast.",
+            "ar": "راجع رسالة الحفظ وزر الإغلاق واختبر المؤقت عند انتقال التركيز إلى الإشعار."
+        },
+        "binding": "`send()` or `dispatchTo()`",
+        "methods": [
+            "title",
+            "body",
+            "success",
+            "danger",
+            "duration",
+            "send",
+            "variant",
+            "store",
+            "toastAction",
+            "secondaryToastAction",
+            "dispatchTo",
+            "dismissFrom",
+            "toToast"
+        ]
     },
     "number-input": {
         "en": "Collect a quantity with a lower bound, upper bound and step. Use a text field for identifiers containing leading zeros.",
-        "ar": "أدخل كمية بحدين وخطوة تغيير. استخدم حقلًا نصيًا للمعرّفات التي تبدأ بأصفار."
+        "ar": "أدخل كمية بحدين وخطوة تغيير. استخدم حقلًا نصيًا للمعرّفات التي تبدأ بأصفار.",
+        "check": {
+            "en": "Start at 3 branches, use arrows and both step buttons, then test the minimum.",
+            "ar": "ابدأ بثلاثة فروع وجرّب الأسهم وزري الزيادة والنقصان وحد القيمة الأدنى."
+        },
+        "binding": "`wire:model`, `dga-change`",
+        "methods": [
+            "label",
+            "placeholder",
+            "required",
+            "maxLength",
+            "readOnly",
+            "prefix",
+            "suffix",
+            "size",
+            "variant"
+        ]
     },
     "pagination": {
         "en": "Set `page` and `totalPages`. An optional `href` template can contain `{page}` for the destination number.",
-        "ar": "حدّد `page` و`totalPages`. يمكن تضمين `{page}` في قالب `href` لإدراج رقم الصفحة المقصودة."
+        "ar": "حدّد `page` و`totalPages`. يمكن تضمين `{page}` في قالب `href` لإدراج رقم الصفحة المقصودة.",
+        "check": {
+            "en": "Find page 3 and use Previous and Next. Confirm the new current page after navigation.",
+            "ar": "حدّد الصفحة الثالثة واستخدم السابق والتالي ثم تأكد من تمييز الصفحة الجديدة."
+        },
+        "binding": "`page` and `href`",
+        "methods": [
+            "page",
+            "totalPages",
+            "siblings",
+            "href",
+            "label",
+            "size"
+        ]
     },
     "popover": {
         "en": "Show a small panel anchored to a trigger. Choose its side and alignment and keep important actions reachable.",
-        "ar": "اعرض لوحة صغيرة مرتبطة بزر وحدّد جهتها ومحاذاتها وأبقِ إجراءاتها المهمة قابلة للوصول."
+        "ar": "اعرض لوحة صغيرة مرتبطة بزر وحدّد جهتها ومحاذاتها وأبقِ إجراءاتها المهمة قابلة للوصول.",
+        "check": {
+            "en": "Open Review request. Check that Escape dismisses the panel and returns to the trigger.",
+            "ar": "افتح مراجعة الطلب وتأكد من إغلاق اللوحة وعودة التركيز إلى الزر."
+        },
+        "binding": "`dga-open-change`",
+        "methods": [
+            "trigger",
+            "open",
+            "side",
+            "text",
+            "title",
+            "align",
+            "arrow",
+            "label",
+            "size",
+            "modal",
+            "defaultOpen"
+        ]
     },
     "progress": {
         "en": "Represent work completed against `max`. Pass a null value for indeterminate progress and supply a label.",
-        "ar": "اعرض مقدار العمل المنجز بالنسبة إلى `max`. مرّر قيمة فارغة عند عدم معرفة النسبة وأضف تسمية."
+        "ar": "اعرض مقدار العمل المنجز بالنسبة إلى `max`. مرّر قيمة فارغة عند عدم معرفة النسبة وأضف تسمية.",
+        "check": {
+            "en": "Check that License applications has a progress value of 65 out of 100. Omit the value for unknown progress.",
+            "ar": "راجع تقدم طلبات التراخيص بقيمة 65 من 100 واترك القيمة فارغة عند جهل النسبة."
+        },
+        "binding": "`value`, `max`",
+        "methods": [
+            "value",
+            "max",
+            "progressState",
+            "helperText",
+            "showValue",
+            "description",
+            "segments",
+            "circular",
+            "label",
+            "variant",
+            "size",
+            "valueLabel"
+        ]
     },
     "progress-indicator": {
         "en": "Describe the stages of a process. Number `current` from one or supply the state of each item explicitly.",
-        "ar": "اعرض مراحل العملية. ابدأ ترقيم `current` من واحد أو حدّد حالة كل عنصر صراحة."
+        "ar": "اعرض مراحل العملية. ابدأ ترقيم `current` من واحد أو حدّد حالة كل عنصر صراحة.",
+        "check": {
+            "en": "Read all three steps. Distinguish completed, current and upcoming steps independently of color.",
+            "ar": "راجع الخطوات الثلاث وميّز المكتملة والحالية والقادمة دون الاعتماد على اللون."
+        },
+        "binding": "One-based `current`",
+        "methods": [
+            "current",
+            "appearance",
+            "orientation",
+            "items"
+        ]
     },
     "quote": {
         "en": "Use the slot for quoted text and `author` for attribution. Include an accurate source reference.",
-        "ar": "ضع نص الاقتباس داخل المكوّن واسم صاحبه في `author` وأضف مرجعًا دقيقًا."
+        "ar": "ضع نص الاقتباس داخل المكوّن واسم صاحبه في `author` وأضف مرجعًا دقيقًا.",
+        "check": {
+            "en": "Read the quotation before the attribution. Include the source when available.",
+            "ar": "اقرأ الاقتباس قبل اسم صاحبه وأضف المصدر عند توفره."
+        },
+        "binding": "Slot and `author`",
+        "methods": [
+            "quoteTitle",
+            "author",
+            "authorTitle",
+            "cite",
+            "whiteBackground",
+            "size"
+        ]
     },
     "radio": {
         "en": "Offer mutually exclusive choices with visible labels. Use one shared group name and distinct values.",
-        "ar": "اعرض خيارات لا يمكن الجمع بينها بتسميات ظاهرة. استخدم اسم مجموعة واحدًا وقيمًا مختلفة."
+        "ar": "اعرض خيارات لا يمكن الجمع بينها بتسميات ظاهرة. استخدم اسم مجموعة واحدًا وقيمًا مختلفة.",
+        "check": {
+            "en": "Move from Riyadh to Jeddah in the City group using arrows. Only one choice can be checked.",
+            "ar": "انتقل من الرياض إلى جدة داخل مجموعة المدينة بالأسهم وتحقق من تحديد خيار واحد."
+        },
+        "binding": "`wire:model`",
+        "methods": [
+            "label",
+            "options",
+            "inline",
+            "items",
+            "variant"
+        ]
     },
     "rating": {
         "en": "Collect a score out of `max`. Enable `allowHalf` for half steps or use `readOnly` to display an existing score.",
-        "ar": "استقبل تقييمًا من `max`. فعّل `allowHalf` لأنصاف الدرجات أو `readOnly` لعرض تقييم سابق."
+        "ar": "استقبل تقييمًا من `max`. فعّل `allowHalf` لأنصاف الدرجات أو `readOnly` لعرض تقييم سابق.",
+        "check": {
+            "en": "Check Rate the service at 3.5 of 5 stars. Use arrows to change by half a star.",
+            "ar": "راجع تقييم الخدمة بثلاث نجوم ونصف من خمس وغيّره بنصف نجمة بالأسهم."
+        },
+        "binding": "`wire:model`, `dga-change`",
+        "methods": [
+            "max",
+            "allowHalf",
+            "tone",
+            "readOnly",
+            "readOnlyOn",
+            "size",
+            "extraInputAttributes",
+            "formatValueText"
+        ]
     },
     "saudi-riyal": {
         "en": "Pass a numeric amount and set `decimals` for display precision. Use `currencyLabel` for the accessible currency name.",
-        "ar": "مرّر مبلغًا رقميًا وحدّد منازل العرض عبر `decimals`. استخدم `currencyLabel` لاسم العملة المقروء."
+        "ar": "مرّر مبلغًا رقميًا وحدّد منازل العرض عبر `decimals`. استخدم `currencyLabel` لاسم العملة المقروء.",
+        "check": {
+            "en": "Read 1,250.50 with the Saudi Riyal currency name, including decimals in both directions.",
+            "ar": "راجع نطق المبلغ 1,250.50 مع اسم الريال السعودي والكسور في الاتجاهين."
+        },
+        "binding": "`value` and `decimals`",
+        "methods": [
+            "value",
+            "decimals",
+            "numerals",
+            "tone",
+            "currencyLabel",
+            "symbolOnly",
+            "appearance",
+            "locale",
+            "size"
+        ]
     },
     "scroll-area": {
         "en": "Constrain a long region with `height`. Name the viewport and keep all its contents keyboard reachable.",
-        "ar": "اضبط ارتفاع المنطقة الطويلة عبر `height`. سمِّ منطقة التمرير وأتح الوصول إلى محتواها بلوحة المفاتيح."
+        "ar": "اضبط ارتفاع المنطقة الطويلة عبر `height`. سمِّ منطقة التمرير وأتح الوصول إلى محتواها بلوحة المفاتيح.",
+        "check": {
+            "en": "Focus the License applications region and scroll it by keyboard. Tab must leave the region.",
+            "ar": "ركّز على منطقة طلبات التراخيص ومررها بلوحة المفاتيح ثم اخرج منها بمفتاح الجدولة."
+        },
+        "binding": "Viewport content",
+        "methods": [
+            "orientation",
+            "height",
+            "type",
+            "scrollHideDelay",
+            "label",
+            "viewportProps"
+        ]
     },
     "search-box": {
         "en": "Collect a search term. Use the search event for explicit submission or debounce live updates in the host.",
-        "ar": "استقبل عبارة البحث واستخدم حدث البحث للإرسال الصريح أو أخّر التحديثات المتتابعة في المكوّن الأب."
+        "ar": "استقبل عبارة البحث واستخدم حدث البحث للإرسال الصريح أو أخّر التحديثات المتتابعة في المكوّن الأب.",
+        "check": {
+            "en": "Enter a query in License applications. Test search and clearing with the keyboard.",
+            "ar": "أدخل عبارة في بحث طلبات التراخيص واختبر البحث والمسح بلوحة المفاتيح."
+        },
+        "binding": "`wire:model`, `dga-search`, `dga-clear`",
+        "methods": [
+            "label",
+            "placeholder",
+            "required",
+            "maxLength",
+            "readOnly",
+            "prefix",
+            "suffix",
+            "size",
+            "variant"
+        ]
     },
     "second-nav-header": {
         "en": "Offer a second level of navigation within the active service section. Preserve a distinct landmark name.",
-        "ar": "وفّر مستوى تنقل ثانيًا داخل قسم الخدمة الحالي وامنحه اسمًا مميزًا."
+        "ar": "وفّر مستوى تنقل ثانيًا داخل قسم الخدمة الحالي وامنحه اسمًا مميزًا.",
+        "check": {
+            "en": "Find Secondary navigation separately from the main header and check its links.",
+            "ar": "ميّز شريط التنقل الثانوي عن الرئيسي وراجع الروابط."
+        },
+        "binding": "`items`",
+        "methods": [
+            "fullWidth",
+            "background",
+            "divider",
+            "items"
+        ]
     },
     "select": {
         "en": "Map stored option keys to translated labels. Use Filament relationships when the options come from a model.",
-        "ar": "اربط مفاتيح الخيارات المحفوظة بتسميات مترجمة. استخدم علاقات Filament للخيارات المأخوذة من نموذج بيانات."
+        "ar": "اربط مفاتيح الخيارات المحفوظة بتسميات مترجمة. استخدم علاقات Filament للخيارات المأخوذة من نموذج بيانات.",
+        "check": {
+            "en": "Expand City and confirm Choose an option gives way to the selected value.",
+            "ar": "وسّع قائمة المدينة وتأكد من استبدال اختر خيارًا بالقيمة المحددة."
+        },
+        "binding": "`wire:model`, `dga-change`",
+        "methods": [
+            "label",
+            "options",
+            "multiple",
+            "searchable",
+            "preload",
+            "relationship",
+            "items",
+            "variant",
+            "size"
+        ]
     },
     "sidebar": {
         "en": "Organize section links and actions alongside the content. Set `mobileBreakpoint` to fit the surrounding layout.",
-        "ar": "نظّم روابط الأقسام وإجراءاتها بجانب المحتوى واضبط `mobileBreakpoint` ليتناسب مع تخطيط الصفحة."
+        "ar": "نظّم روابط الأقسام وإجراءاتها بجانب المحتوى واضبط `mobileBreakpoint` ليتناسب مع تخطيط الصفحة.",
+        "check": {
+            "en": "Locate the License applications navigation and verify its selected destination in the compact view.",
+            "ar": "حدّد قائمة طلبات التراخيص وتحقق من الوجهة الحالية في العرض المدمج."
+        },
+        "binding": "`items` and `open`",
+        "methods": [
+            "title",
+            "side",
+            "collapsible",
+            "footer",
+            "open",
+            "mobileBreakpoint",
+            "variant",
+            "size",
+            "items"
+        ]
     },
     "skeleton": {
         "en": "Reserve the final content's dimensions during loading. Remove the placeholder when the real content arrives.",
-        "ar": "احجز أبعاد المحتوى النهائي أثناء التحميل وأزِل الهيكل عند وصول البيانات."
+        "ar": "احجز أبعاد المحتوى النهائي أثناء التحميل وأزِل الهيكل عند وصول البيانات.",
+        "check": {
+            "en": "The placeholder is hidden from assistive technology. Put a loading status in the surrounding region when needed.",
+            "ar": "يتجاهل القارئ الهيكل الزخرفي. أضف حالة تحميل في المنطقة المحيطة عند الحاجة."
+        },
+        "binding": "Conditional rendering",
+        "methods": [
+            "shape",
+            "animation",
+            "width",
+            "height"
+        ]
     },
     "slideout-menu": {
         "en": "Move navigation into a side panel on small screens. Preserve group headings and the current destination.",
-        "ar": "انقل التنقل إلى لوحة جانبية في الشاشات الصغيرة وحافظ على عناوين المجموعات والوجهة الحالية."
+        "ar": "انقل التنقل إلى لوحة جانبية في الشاشات الصغيرة وحافظ على عناوين المجموعات والوجهة الحالية.",
+        "check": {
+            "en": "Activate Menu and follow a link. Verify dismissal and focus return with Escape.",
+            "ar": "افتح القائمة وراجع الروابط ثم تحقق من الإغلاق وعودة التركيز."
+        },
+        "binding": "`dga-open-change`",
+        "methods": [
+            "trigger",
+            "open",
+            "footer",
+            "side",
+            "background",
+            "title",
+            "description",
+            "items",
+            "modal",
+            "defaultOpen"
+        ]
     },
     "slider": {
         "en": "Use a scalar or ordered values for a range. Label each thumb and configure bounds, step and minimum spacing.",
-        "ar": "استخدم قيمة واحدة أو عدة قيم للنطاق. سمِّ كل مقبض وحدّد الحدود والخطوة وأقل مسافة بينها."
+        "ar": "استخدم قيمة واحدة أو عدة قيم للنطاق. سمِّ كل مقبض وحدّد الحدود والخطوة وأقل مسافة بينها.",
+        "check": {
+            "en": "Adjust the value 40 with arrows. Check the minimum and maximum with Home and End.",
+            "ar": "عدّل القيمة 40 بالأسهم واختبر الحدين بمفتاحي البداية والنهاية."
+        },
+        "binding": "`dga-change`, `dga-commit`",
+        "methods": [
+            "range",
+            "step",
+            "tooltips",
+            "size",
+            "orientation",
+            "inverted",
+            "minStepsBetweenThumbs",
+            "thumbAlignment",
+            "preserveThumbOrder",
+            "thumbLabels",
+            "formatValue",
+            "showValue",
+            "readOnly"
+        ]
     },
     "spinner": {
         "en": "Indicate a short wait with an accurate status label. Use a progress bar when a percentage is known.",
-        "ar": "وضّح الانتظار القصير بتسمية تصف الحالة واستخدم شريط تقدم عند معرفة النسبة."
+        "ar": "وضّح الانتظار القصير بتسمية تصف الحالة واستخدم شريط تقدم عند معرفة النسبة.",
+        "check": {
+            "en": "Confirm a single Under review status. Hide a redundant spinner inside an already labeled busy button.",
+            "ar": "تحقق من حالة قيد المراجعة مرة واحدة وأخفِ المؤشر المكرر داخل زر مسمى."
+        },
+        "binding": "`label`",
+        "methods": [
+            "tone",
+            "accessibleLabel",
+            "label",
+            "size"
+        ]
     },
     "status-tag": {
         "en": "Pair a short status with an appropriate tone. Keep the status word meaningful without surrounding text.",
-        "ar": "اربط الحالة المختصرة بلون مناسب واختر نصًا واضحًا عند قراءته منفردًا."
+        "ar": "اربط الحالة المختصرة بلون مناسب واختر نصًا واضحًا عند قراءته منفردًا.",
+        "check": {
+            "en": "Read Approved without depending on the green background.",
+            "ar": "تأكد من ظهور معتمد نصيًا دون الاعتماد على اللون الأخضر."
+        },
+        "binding": "Tone and slot",
+        "methods": [
+            "tone",
+            "status",
+            "success",
+            "label",
+            "size"
+        ]
     },
     "structured-list": {
         "en": "Present consistent rows under named columns. Use `compact` to reduce spacing and provide an empty message.",
-        "ar": "اعرض صفوفًا متناسقة تحت أعمدة مسماة. فعّل `compact` لتقليل التباعد وأضف رسالة لحالة الفراغ."
+        "ar": "اعرض صفوفًا متناسقة تحت أعمدة مسماة. فعّل `compact` لتقليل التباعد وأضف رسالة لحالة الفراغ.",
+        "check": {
+            "en": "Inspect the caption, row values and column associations for License applications.",
+            "ar": "راجع عنوان جدول طلبات التراخيص وربط قيم الصفوف بالأعمدة."
+        },
+        "binding": "`rows` and `columns`",
+        "methods": [
+            "compact",
+            "rowDivider",
+            "colDivider",
+            "tableColumns",
+            "rows",
+            "caption",
+            "contained",
+            "selectable",
+            "selected",
+            "emptyMessage"
+        ]
     },
     "switch": {
         "en": "Offer an on or off preference. Bind it to a boolean and explain when the change takes effect.",
-        "ar": "اعرض تفضيلًا قابلًا للتشغيل والإيقاف واربطه بقيمة منطقية ووضّح متى يسري التغيير."
+        "ar": "اعرض تفضيلًا قابلًا للتشغيل والإيقاف واربطه بقيمة منطقية ووضّح متى يسري التغيير.",
+        "check": {
+            "en": "Toggle Receive notifications with Space and verify its on or off state.",
+            "ar": "بدّل استلام الإشعارات بالمسافة وتحقّق من التشغيل والإيقاف."
+        },
+        "binding": "`wire:model`, `dga-change`",
+        "methods": [
+            "label",
+            "default",
+            "onColor",
+            "offColor"
+        ]
     },
     "table": {
         "en": "Map `columns` to row keys. Use `tableColumns()` for data columns in PHP and `columns()` for the schema layout.",
-        "ar": "طابق `columns` مع مفاتيح الصفوف. استخدم `tableColumns()` لأعمدة البيانات في PHP و`columns()` لتخطيط المخطط."
+        "ar": "طابق `columns` مع مفاتيح الصفوف. استخدم `tableColumns()` لأعمدة البيانات في PHP و`columns()` لتخطيط المخطط.",
+        "check": {
+            "en": "Navigate License applications by column. Test sort direction and selection using the keyboard.",
+            "ar": "تنقّل عبر أعمدة طلبات التراخيص واختبر اتجاه الفرز والتحديد بلوحة المفاتيح."
+        },
+        "binding": "`dga-sort`, `dga-select`",
+        "methods": [
+            "tableColumns",
+            "rows",
+            "caption",
+            "striped",
+            "contained",
+            "stickyHeader",
+            "selectable",
+            "selected",
+            "maxHeight",
+            "emptyMessage",
+            "size"
+        ]
     },
     "tabs": {
         "en": "Switch between related panels. Each item needs a stable value, a short label and panel content.",
-        "ar": "تنقّل بين لوحات مترابطة. امنح كل عنصر قيمة ثابتة وتسمية قصيرة ومحتوى للوحة."
+        "ar": "تنقّل بين لوحات مترابطة. امنح كل عنصر قيمة ثابتة وتسمية قصيرة ومحتوى للوحة.",
+        "check": {
+            "en": "Start on New request. Switch to Review request with arrows and verify the associated panel.",
+            "ar": "ابدأ بطلب جديد وانتقل إلى مراجعة الطلب بالأسهم وتحقق من اللوحة المرتبطة."
+        },
+        "binding": "`dga-change`",
+        "methods": [
+            "tabs",
+            "activeTab",
+            "vertical",
+            "items",
+            "size"
+        ]
     },
     "tag": {
         "en": "Label an item with a category or selection. Enable dismissal only when removal has a clear effect.",
-        "ar": "أضف وسمًا للفئة أو الاختيار. فعّل الإزالة عندما يكون أثرها واضحًا."
+        "ar": "أضف وسمًا للفئة أو الاختيار. فعّل الإزالة عندما يكون أثرها واضحًا.",
+        "check": {
+            "en": "Read Under review. For a dismissible tag, name the close button for the specific tag.",
+            "ar": "اقرأ قيد المراجعة وخصّص اسم زر الإزالة عندما يكون الوسم قابلًا للحذف."
+        },
+        "binding": "Optional `dga-dismiss`",
+        "methods": [
+            "success",
+            "shape",
+            "outlined",
+            "dismissible",
+            "color",
+            "startIcon",
+            "endIcon",
+            "label",
+            "variant",
+            "size"
+        ]
     },
     "tag-input": {
         "en": "Collect an array of tags. Define delimiters, duplicate handling and maximum count, and validate submitted tags.",
-        "ar": "اجمع الوسوم في مصفوفة. حدّد الفواصل وسياسة التكرار والحد الأقصى وتحقق من الوسوم عند الإرسال."
+        "ar": "اجمع الوسوم في مصفوفة. حدّد الفواصل وسياسة التكرار والحد الأقصى وتحقق من الوسوم عند الإرسال.",
+        "check": {
+            "en": "Inspect Riyadh and Jeddah. Add and remove a city, then check feedback and focus.",
+            "ar": "راجع الرياض وجدة وأضف مدينة ثم احذفها واختبر الرسالة والتركيز."
+        },
+        "binding": "`wire:model`, `dga-change`",
+        "methods": [
+            "label",
+            "splitKeys",
+            "suggestions",
+            "maxTags",
+            "size",
+            "validate",
+            "clientValidator",
+            "allowDuplicates",
+            "caseSensitive",
+            "readOnly"
+        ]
     },
     "text-input": {
         "en": "Collect a single line of text with a visible label. Keep formatting instructions in helper text.",
-        "ar": "استقبل سطرًا واحدًا بتسمية ظاهرة. ضع تعليمات التنسيق في النص الإرشادي."
+        "ar": "استقبل سطرًا واحدًا بتسمية ظاهرة. ضع تعليمات التنسيق في النص الإرشادي.",
+        "check": {
+            "en": "Confirm Applicant name, required state and national ID guidance. Check a server validation message.",
+            "ar": "تحقق من اسم المستفيد والإلزام وتعليمات الهوية ثم راجع رسالة التحقق من الخادم."
+        },
+        "binding": "`wire:model`",
+        "methods": [
+            "label",
+            "placeholder",
+            "required",
+            "maxLength",
+            "readOnly",
+            "prefix",
+            "suffix",
+            "size",
+            "variant"
+        ]
     },
     "textarea": {
         "en": "Collect a longer response and set an appropriate number of rows. Explain length limits before entry.",
-        "ar": "استقبل إجابة مطوّلة وحدّد عددًا مناسبًا من الأسطر ووضّح حد الطول قبل الكتابة."
+        "ar": "استقبل إجابة مطوّلة وحدّد عددًا مناسبًا من الأسطر ووضّح حد الطول قبل الكتابة.",
+        "check": {
+            "en": "Verify Request details is a required multiline control and accepts line breaks.",
+            "ar": "تحقق من أن وصف الطلب حقل إلزامي متعدد الأسطر يقبل فواصل الأسطر."
+        },
+        "binding": "`wire:model`",
+        "methods": [
+            "label",
+            "placeholder",
+            "rows",
+            "maxLength",
+            "required",
+            "readOnly",
+            "variant"
+        ]
     },
     "timeline": {
         "en": "Order events by time. Supply `time` for display and `dateTime` for the machine-readable value.",
-        "ar": "رتّب الأحداث زمنيًا. مرّر النص الظاهر إلى `time` والقيمة القابلة للمعالجة إلى `dateTime`."
+        "ar": "رتّب الأحداث زمنيًا. مرّر النص الظاهر إلى `time` والقيمة القابلة للمعالجة إلى `dateTime`.",
+        "check": {
+            "en": "Read each time with its event and status, including success at 09:15.",
+            "ar": "اقرأ كل وقت مع الحدث وحالته بما في ذلك النجاح في 09:15."
+        },
+        "binding": "`items`, optional `statusLabel`",
+        "methods": [
+            "orientation",
+            "size",
+            "items"
+        ]
     },
     "toggle": {
         "en": "Toggle a persistent pressed state on a button. Use `pressed` or `defaultPressed` for the initial state in Blade.",
-        "ar": "استخدم زرًا يحتفظ بحالة الضغط. حدّد الحالة الأولية في Blade عبر `pressed` أو `defaultPressed`."
+        "ar": "استخدم زرًا يحتفظ بحالة الضغط. حدّد الحالة الأولية في Blade عبر `pressed` أو `defaultPressed`.",
+        "check": {
+            "en": "Press Receive notifications and verify the new pressed state. Keep the label stable.",
+            "ar": "اضغط استلام الإشعارات وتحقق من حالة الضغط الجديدة مع ثبات الاسم."
+        },
+        "binding": "`dga-change`",
+        "methods": [
+            "label",
+            "default",
+            "onColor",
+            "offColor",
+            "size",
+            "variant"
+        ]
     },
     "tooltip": {
         "en": "Provide brief supporting text for a focusable control. Use a popover if the content requires interaction.",
-        "ar": "أضف شرحًا مختصرًا لعنصر يقبل التركيز. استخدم لوحة منبثقة إذا كان المحتوى يتطلب تفاعلًا."
+        "ar": "أضف شرحًا مختصرًا لعنصر يقبل التركيز. استخدم لوحة منبثقة إذا كان المحتوى يتطلب تفاعلًا.",
+        "check": {
+            "en": "Focus Review request, check the description and dismiss it with Escape. Keep essential information visible.",
+            "ar": "ركّز على مراجعة الطلب وتحقق من وصف التلميح وأغلقه بمفتاح الهروب. أبقِ المعلومات الأساسية ظاهرة."
+        },
+        "binding": "Trigger and slot",
+        "methods": [
+            "trigger",
+            "text",
+            "side",
+            "open",
+            "delayDuration",
+            "title",
+            "align",
+            "arrow",
+            "label",
+            "disableHoverableContent"
+        ]
     }
 }

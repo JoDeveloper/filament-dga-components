@@ -134,17 +134,30 @@ final class Examples
         return $props;
     }
 
-    private static function literal(mixed $value): string
+    private static function literal(mixed $value, int $indent = 4, int $prefix = 0): string
     {
         if (! is_array($value)) {
+            if (is_string($value) && strlen($value) > 500 && preg_match('/^(.+ )\1{17}$/u', $value, $repeat)) {
+                return "str_repeat(\n".str_repeat(' ', $indent + 4).var_export($repeat[1], true).", 18\n".str_repeat(' ', $indent).')';
+            }
+
             return var_export($value, true);
         }
+
         $parts = [];
         foreach ($value as $key => $entry) {
-            $parts[] = (is_int($key) ? '' : self::literal($key).' => ').self::literal($entry);
+            $label = is_int($key) ? '' : var_export($key, true).' => ';
+            $parts[] = $label.self::literal($entry, $indent + 4, mb_strlen($label));
+        }
+        $inline = '['.implode(', ', $parts).']';
+        if (! str_contains($inline, "\n") && $indent + $prefix + mb_strlen($inline) <= 74) {
+            return $inline;
         }
 
-        return '['.implode(', ', $parts).']';
+        $padding = str_repeat(' ', $indent);
+        $break = "\n".$padding.'    ';
+
+        return '['.$break.implode(','.$break, $parts).",\n".$padding.']';
     }
 
     public static function snippets(string $slug, array $props): array
@@ -152,29 +165,49 @@ final class Examples
         $class = self::component($slug);
         $name = class_basename($class);
         $make = $slug === 'notification-toast' ? '' : "'example'";
-        $php = 'use '.$class.";\n\n".$name.'::make('.$make.")\n    ->dga(".self::literal($props).')';
+        $php = 'use '.$class.";\n\n".$name.'::make('.$make.")\n    ->dga(".self::literal($props, 4, 6).')';
         if ($slug === 'notification-toast') {
             $php .= "\n    ->send()";
         }
         if ($slug === 'field') {
-            $php .= "\n    ->content(new \\Illuminate\\Support\\HtmlString('<input type=\"text\" name=\"applicant\">'))";
-        }
-        if ($slug === 'button') {
-            $php .= "\n    ->action(fn () => \$this->save())";
+            $php .= <<<'PHP'
+
+                ->content(new \Illuminate\Support\HtmlString(
+                    '<input type="text" name="applicant">'
+                ))
+            PHP;
         }
         $slot = $props['slot'] ?? '';
         unset($props['slot']);
-        $blade = '<x-dga::'.$slug;
+        $attributes = [];
         foreach ($props as $key => $value) {
-            $blade .= ' :'.Str::kebab($key).'="'.self::literal($value).'"';
+            $key = Str::kebab($key);
+            $attributes[] = match (true) {
+                $value === true => $key,
+                is_string($value) && $key !== 'code' => $key.'="'.e($value, false).'"',
+                default => ':'.$key.'="'.self::literal($value, 4, strlen($key) + 3).'"',
+            };
         }
         if ($slug === 'field') {
             $slot = '<input type="text" name="applicant">';
+        } elseif ($slug === 'scroll-area') {
+            $slot = '{{ '.self::literal($slot).' }}';
         }
-        if ($slug === 'button') {
-            $blade .= ' wire:click="save"';
+        if (in_array($slug, ['button', 'floating-button'], true)) {
+            $php .= "\n    ->action(fn () => \$this->save())";
+            $attributes[] = 'wire:click="save"';
         }
-        $blade .= $slot !== '' ? '>'.$slot.'</x-dga::'.$slug.'>' : ' />';
+
+        $tag = 'x-dga::'.$slug;
+        $inline = '<'.$tag.($attributes ? ' '.implode(' ', $attributes) : '');
+        $blade = $inline.($slot === '' ? ' />' : '>'.$slot.'</'.$tag.'>');
+        if (str_contains($blade, "\n") || mb_strlen($blade) > 78) {
+            $blade = '<'.$tag;
+            if ($attributes) {
+                $blade .= "\n    ".implode("\n    ", $attributes)."\n";
+            }
+            $blade .= $slot === '' ? '/>' : ">\n    ".$slot."\n</".$tag.'>';
+        }
 
         return [$php.';', $blade];
     }

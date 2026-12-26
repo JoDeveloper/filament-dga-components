@@ -110,35 +110,18 @@ if ($visual['errors'] || $access['errors'] || $access['findings'] || $resizing['
 $intro = <<<'MD'
 # Component migration matrix · مصفوفة الترحيل
 
-**Unofficial community project.** This package is not issued, maintained, endorsed or certified by Saudi Arabia’s Digital Government Authority (DGA).
+[Documentation](README.md) / [Component guide](components.md) / [Verification report](migration-progress.md)
 
-**مشروع مستقل غير رسمي.** لا تتبع الحزمة هيئة الحكومة الرقمية السعودية، ولم تصدرها الهيئة أو تعتمدها ولا تتولى صيانتها.
+Expand a category to find the PHP class, native Filament base, tested examples and visual results for each component. For filtering and sorting, download the [complete nine-column matrix](component-migration-matrix.csv).
 
-[Complete guide for all 70 components · دليل المكونات السبعين](components.md) · [Safari and VoiceOver checks · فحص قارئ الشاشة](safari.md)
-
-Each family links to its source inventory, PHP implementation example and Blade example. **Adapted** means a dedicated PHP API exists with Filament state or configuration. It does not assert equivalence for every React prop, compound child, callback or combination. [PHP methods](php-api.md) and [integration differences](migration-progress.md) describe the available interface.
-
-The two visual columns compare **Blade** defaults at five widths in Arabic and English, light and dark. The first uses the original React output. The second substitutes only foregrounds measured below 4.5:1 on the reference page. Both require equal height and zero differing pixels at pixelmatch threshold 0.1. The [contrast check](../tests/Browser/contrast.mjs) also verifies the corrected foreground and unchanged background. RTL and dark count gallery cases including both PHP and Blade previews. The tests column links to the examples exercised by the [catalog tests](../tests/Feature/GalleryExampleTest.php). Each row also passed twelve narrow-layout checks and twelve resize and ARIA checks. See the [DGA and WCAG review](accessibility.md) for manual checks.
-
-يعرض الجدول عدد الحالات المتطابقة بصرياً من أصل عشرين لكل مكوّن قبل تصحيح تباين النص في المرجع وبعده. يشمل اختبار المعرض واجهتَي PHP وBlade. لا تثبت هذه العينات اكتمال جميع الخصائص أو المطابقة الرسمية.
-
-| Source Component | Filament Equivalent | Strategy | PHP mapping | Upstream | DGA AA | RTL | Dark | Tests | Status |
-|---|---|---|---|---|---|---|---|---|---|
-MD;
-$examples = <<<'MD'
-# Component examples · أمثلة المكونات
-
-**Unofficial community project.** This package is not issued, maintained, endorsed or certified by Saudi Arabia’s Digital Government Authority (DGA).
-
-**مشروع مستقل غير رسمي.** لا تتبع الحزمة هيئة الحكومة الرقمية السعودية، ولم تصدرها الهيئة أو تعتمدها ولا تتولى صيانتها.
-
-[Complete guide for all 70 components · دليل المكونات السبعين](components.md) · [Safari and VoiceOver checks · فحص قارئ الشاشة](safari.md)
-
-Use the PHP expression in a Filament schema or the appropriate action list. Move the import to the top of the file. Give each field and action a unique name. Send a toast from a handler. The submit button expects a Livewire save method. The field example uses trusted static HTML. Standalone views require the [layout assets](architecture.md#standalone-layout). These snippets come from the same fixtures as the interactive gallery. The introductory descriptions are from the upstream catalog. Check the migration matrix for differences in PHP.
-
-ضع عبارة PHP ضمن المخطط أو قائمة الإجراءات، وانقل سطر الاستيراد إلى بداية الملف. استخدم أسماء فريدة للحقول والإجراءات. أرسِل الإشعارات داخل معالج الحدث. يفترض مثال الزر وجود دالة حفظ في مكون Livewire. أضف ملفات التنسيق والبرمجة مرة واحدة عند استخدام Blade خارج اللوحة. تصف الفقرات التعريفية المكوّن الأصلي. راجع مصفوفة الترحيل لمعرفة الفروق.
+> **Unofficial community project · مشروع مستقل غير رسمي**
+>
+> These results describe the tested fixtures. The Saudi Digital Government Authority has not certified this package.
 
 MD;
+$implementation = [];
+$csv = fopen('php://temp', 'w+');
+fputcsv($csv, ['Source Component', 'Filament Equivalent', 'Strategy', 'API Parity', 'Visual Parity', 'RTL', 'Dark', 'Tests', 'Status'], escape: '');
 $native = $matched = $comparisons = $accessibleComparisons = 0;
 $verification = json_decode(file_get_contents('workbench/resources/verification.json'), true, flags: JSON_THROW_ON_ERROR);
 foreach (Examples::catalog() as $slug => $meta) {
@@ -192,7 +175,7 @@ foreach (Examples::catalog() as $slug => $meta) {
         || $record['total'] !== count($shots) || $record['original'] !== $passed || $record['accessible'] !== $accessible) {
         throw new RuntimeException("Stale or incomplete gallery comparison for $slug. Run npm run catalog first.");
     }
-    $result = $passed === 20 ? 'Passed' : 'Passed with [AA correction](migration-progress.md#visual-comparison)';
+    $result = $passed === 20 ? 'Passed' : '[Adjusted](migration-progress.md#visual-comparison)';
     $api = match ($slug) {
         'command' => '[Client and PHP scorers](commands-and-sliders.md)',
         'drawer', 'modal', 'slideout-menu', 'dropdown-menu', 'popover' => '[Modal and nonmodal](overlays.md)',
@@ -206,32 +189,83 @@ foreach (Examples::catalog() as $slug => $meta) {
     };
     $name = $meta['name'];
     $phpClass = $class->getShortName();
-    $intro .= "\n| [$name](component-inventory.md#$slug) | [$type](../src/Components/$phpClass.php) | $strategy | $api | $passed/20 | $accessible/20 | 2/2 | 2/2 | [PHP + Blade](examples.md#$slug) | $result |";
-    $examples .= "\n<a id=\"$slug\"></a>\n\n## $name · ".$meta['ar']."\n\n".$meta['description']."\n\n".$meta['descriptionAr']."\n\n";
-    foreach ([true, false] as $ar) {
-        [$php, $blade] = Examples::snippets($slug, Examples::props($slug, $ar));
-        $examples .= ($ar ? '### العربية' : '### English')."\n\n```php\n$php\n```\n\n```blade\n$blade\n```\n\n";
-    }
+    $group = $meta['category'];
+    $mapping = "[$name](component-inventory.md#$slug) · [`$phpClass`](../src/Components/$phpClass.php)";
+    $implementation[$group][] = "**$mapping**\n\n$strategy · `$type` · $api\n\n".
+        "Visual $passed → $accessible · RTL 2/2 · Dark 2/2 · $result · [Examples](examples.md#$slug)";
+    $plain = static fn (string $link) => preg_replace('/\[(.*?)\]\(.*?\)/', '$1', $link);
+    fputcsv($csv, [
+        $name, $phpClass, "$strategy ($type)", $plain($api), "$passed/20 original, $accessible/20 adjusted",
+        '2 of 2', '2 of 2', "docs/examples.md#$slug", $plain($result),
+    ], escape: '');
 }
 $total = count(Examples::catalog());
 $custom = $total - $native;
-$intro .= "\n\n$total dedicated APIs and Blade views. $native native extensions and $custom custom families. $matched families matched every raw screenshot. $comparisons of ".($total * 20)." raw catalog comparisons matched. $accessibleComparisons of ".($total * 20)." passed with DGA text contrast requirements.\n\n";
+$shots = $total * 20;
+$intro .= <<<MD
+
+## Results at a glance
+
+| Measurement | Passed |
+| --- | ---: |
+| Dedicated PHP classes and Blade views | $total / $total |
+| Components with every original screenshot matched | $matched / $total |
+| Screenshots against original React | $comparisons / $shots |
+| Screenshots after contrast adjustment | $accessibleComparisons / $shots |
+
+The package includes **$native native extensions** and **$custom custom components**. Each entry passed 12 narrow-layout checks and 12 resize and ARIA checks. The [catalog tests](https://github.com/JoDeveloper/filament-dga-components/blob/main/tests/Feature/GalleryExampleTest.php) exercise both languages.
+
+## How to read a result
+
+- **Strategy** names the Filament base. An extension specializes a native control. A custom component uses a schema component or field as its base.
+- **API parity** describes the Laravel adaptation. Review [property mappings](component-inventory.md) for callbacks, slots and configuration. Native Filament methods can differ from the Blade API.
+- **Visual parity** shows original matches → contrast-adjusted matches out of 20. The [comparison method](migration-progress.md#visual-comparison) uses five widths, both languages and both modes. It checks equal heights and pixel differences at threshold 0.1.
+- **RTL and dark** count gallery previews for both rendering paths. **Adjusted** identifies a measured contrast change. See the [manual accessibility checks](accessibility.md) for the remaining review.
+
+**بالعربية** — افتح الفئة للاطّلاع على صنف PHP وأساسه في Filament. يوضّح كل سجل عدد الصور المتطابقة من عشرين قبل تحسين التباين وبعده، ونتائج فحص الاتجاه والوضع الداكن، ورابط المثال. لا تثبت هذه النتائج مطابقة رسمية.
+
+MD;
+foreach ($implementation as $group => $rows) {
+    $intro .= "\n<details>\n<summary>$group (".count($rows).")</summary>\n\n";
+    $intro .= implode("\n\n---\n\n", $rows)."\n\n</details>\n";
+}
 $intro .= <<<'MD'
+
 ## Additional Filament coverage
 
-These panel features are separate from the source denominator. See the [native field styles](../resources/css/fields.css) and [panel selectors](../resources/css/panel.css).
+These panel features fall outside the 70-component count. See the [native field styles](https://github.com/JoDeveloper/filament-dga-components/blob/main/resources/css/fields.css) and [panel selectors](https://github.com/JoDeveloper/filament-dga-components/blob/main/resources/css/panel.css).
 
-| Surface | Scope | Evidence and limits |
-|---|---|---|
-| Shell | Full mode adds sidebar, active links, groups, topbar, page headings, menu triggers, breadcrumbs and footer styling. | Panel scoping tests. Tenant switching, collapsed navigation and every mobile path need host checks. |
-| Forms | Native field wrappers, focus, labels, controls, validation, upload, rich text and nested containers. | State, conditional fields, repeaters and validation tested. Builder plugins and editor toolbars need application fixtures. |
-| Tables | Table containers, headers, rows, native selection and filters, status column and filter. | Query and interaction tests. Bulk actions, summaries and grouping inherit Filament behavior. |
-| Layout | Sections, tabs, nested schemas, dialogs and dropdowns. | Modal keyboard and Livewire wizard exercises. Native slide-overs and custom grids need host review. |
-| Feedback | Native notification bridge and dedicated Blade status, toast and progress views. | Gallery samples. Check live announcements with assistive technology. |
-| Authentication | Shared simple page, form and button rules. | Demo login uses sample data. Check real registration, reset and verification in the host. |
-| Dashboards | Widget surfaces, metrics, SVG charts and fields. | Arabic dashboard fixture. Native chart plugins and application dashboard filters need review. |
+**Shell** — Full mode adds sidebar, active links, groups, topbar, page headings, menu triggers, breadcrumbs and footer styling.
+
+Panel scoping tests. Tenant switching, collapsed navigation and every mobile path need host checks.
+
+**Forms** — Native field wrappers, focus, labels, controls, validation, upload, rich text and nested containers.
+
+State, conditional fields, repeaters and validation tested. Builder plugins and editor toolbars need application fixtures.
+
+**Tables** — Table containers, headers, rows, native selection and filters, status column and filter.
+
+Query and interaction tests. Bulk actions, summaries and grouping inherit Filament behavior.
+
+**Layout** — Sections, tabs, nested schemas, dialogs and dropdowns.
+
+Modal keyboard and Livewire wizard exercises. Native slide-overs and custom grids need host review.
+
+**Feedback** — Native notification bridge and dedicated Blade status, toast and progress views.
+
+Gallery samples. Check live announcements with assistive technology.
+
+**Authentication** — Shared simple page, form and button rules.
+
+Demo login uses sample data. Check real registration, reset and verification in the host.
+
+**Dashboards** — Widget surfaces, metrics, SVG charts and fields.
+
+Arabic dashboard fixture. Native chart plugins and application dashboard filters need review.
 MD;
 publishContrastPairs($visual['contrast']);
+rewind($csv);
+file_put_contents('docs/component-migration-matrix.csv', stream_get_contents($csv));
+fclose($csv);
 file_put_contents('docs/component-migration-matrix.md', $intro."\n");
-file_put_contents('docs/examples.md', rtrim($examples)."\n");
 echo "$native native, $custom custom, $matched full original matches, $comparisons original and $accessibleComparisons AA screenshot matches.\n";

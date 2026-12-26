@@ -1,11 +1,28 @@
 # Changelog
 
+[Documentation](docs/README.md) · [Upgrade instructions](README.md#updates-and-support)
+
+This independent community package has no affiliation with Saudi Arabia’s Digital Government Authority.
+
+## [0.1.2](https://github.com/JoDeveloper/filament-dga-components/tree/v0.1.2) · 2026-12-26
+
+This patch changes documentation and distribution. Applications can keep their current component code.
+
+- Added concise English and Arabic installation guides, a documentation home page, a real bilingual preview and a task-based guide to all 70 components with readable Filament and Blade examples.
+- Added per-component method, default, binding and accessibility references. The API index and Safari checklist group related controls.
+- Added read-only CI checks for Laravel 12 and 13, a Chromium smoke test and a [sortable migration matrix](docs/component-migration-matrix.csv).
+- Added `composer dga:guides`, `composer dga:package` and the release checklist. The archive check validates runtime files, compiled assets, documentation and third-party notices against the committed revision.
+- Added security reporting guidance, package metadata, Composer support links and release notes. The guides explain the project’s independent status.
+- Kept the workbench, upstream comparison project, tests and frontend build sources out of Composer distribution archives. Included all three component manuals and required license notices.
+- Updated the Composer lockfile to Carbon 3.17.0 for its date and interval parsing fixes.
+- Updated the private development build to esbuild 0.28.2. Distributed CSS and JavaScript remain byte-for-byte unchanged from 0.1.1.
+
 ## [0.1.1](https://github.com/JoDeveloper/filament-dga-components/tree/v0.1.1) · 2026-12-26
 
-- Added an [unofficial, bilingual manual](docs/components.md) for all 70 components and a [Safari review checklist](docs/safari.md).
+- Added an [unofficial bilingual manual](docs/components.md) for all 70 components and a [Safari review checklist](docs/safari.md).
 - Improved navigation names, lists, timelines, step status, metrics, separators and loading indicators. Exposed pressed and expanded states before JavaScript starts.
 - Added localized date descriptions, retained calendar focus on WebKit and deferred resize writes to the next frame.
-- Added a single accessible file chooser action with localized feedback, error associations and keyboard focus recovery.
+- Added one accessible file chooser action with localized feedback, error associations and keyboard focus recovery.
 - Added a development-only focus walk, cross-browser checks and coverage for the published examples.
 
 ## [0.1.0](https://github.com/JoDeveloper/filament-dga-components/tree/v0.1.0) · 2026-12-26
@@ -18,4 +35,4 @@
 - Fixed event delivery on Livewire updates and kept nested light and dark providers independent. Added measured contrast checks for six families, increased-contrast screenshots and comparisons of slider interactions with React.
 - Kept tooltips out of the tab order, fixed nested Escape behavior and paused inline toast timeouts during focus, hover and hidden tabs. Enforced the DGA slider's default step on submission.
 - Added Arabic and English visual comparisons to the development gallery and checks for named controls, target spacing and keyboard traversal.
-- See [migration progress](docs/migration-progress.md) for verification limits, accessibility review and differences from the source.
+- See the [migration progress report](docs/migration-progress.md) for verification limits, accessibility review and differences from the source.

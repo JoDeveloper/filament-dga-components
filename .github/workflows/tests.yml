@@ -1,0 +1,76 @@
+name: Package checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        laravel: [12, 13]
+    name: Laravel ${{ matrix.laravel }} · PHP 8.4
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # v2
+        with:
+          php-version: '8.4'
+          extensions: dom, intl, mbstring, sqlite3, pdo_sqlite, zip
+          coverage: none
+          tools: composer:v2
+      - run: composer validate --strict
+      - name: Install locked dependencies
+        if: matrix.laravel == 13
+        run: composer install --no-interaction --prefer-dist --no-progress
+      - name: Resolve Laravel 12 with Testbench 10
+        if: matrix.laravel == 12
+        run: |
+          composer update --no-interaction --prefer-dist --no-progress \
+            --with 'laravel/framework:^12.0' --with 'orchestra/testbench:^10.0' \
+            --with 'phpunit/phpunit:^12.0'
+      - run: composer audit --locked
+      - run: composer dga:test
+      - run: composer dga:guides
+      - name: Check PHP and the distribution
+        if: matrix.laravel == 13
+        run: |
+          composer lint
+          composer analyse -- --no-progress
+          composer dga:package
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        if: matrix.laravel == 13
+        with:
+          node-version: 26
+          package-manager-cache: false
+      - name: Check the upstream inventory and compiled assets
+        if: matrix.laravel == 13
+        run: |
+          npm ci
+          npm ci --prefix tests/Visual
+          npm audit
+          npm --prefix tests/Visual audit
+          npm run lint
+          npm run build
+          composer dga:compare
+          node scripts/inventory.mjs
+          git diff --exit-code -- dist licenses docs/component-inventory.md
+      - name: Check the bilingual browser fixtures
+        if: matrix.laravel == 13
+        run: |
+          node_modules/.bin/playwright install --with-deps chromium --only-shell
+          php workbench/artisan filament:assets
+          php -S 127.0.0.1:8731 -t workbench/public > "$RUNNER_TEMP/workbench.log" 2>&1 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          curl -fsS --retry 5 --retry-connrefused http://127.0.0.1:8731/specimens -o /dev/null
+          node tests/Browser/slice.mjs
+          node tests/Browser/screen-reader.mjs
