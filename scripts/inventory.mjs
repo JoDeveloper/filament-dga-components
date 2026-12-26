@@ -178,4 +178,4 @@ for (const [slug, c] of Object.entries(catalog)) {
 }
 if (unmapped.length) throw new Error('Unmapped public properties: ' + unmapped.join(', '))
 console.log(rootProps, 'root property occurrences,', unmapped.length, 'unmapped')
-writeFileSync('docs/component-inventory.md', body)
+writeFileSync('docs/component-inventory.md', body.trimEnd() + '\n')

@@ -209,5 +209,5 @@ These panel features are separate from the source denominator. See the [native f
 MD;
 publishContrastPairs($visual['contrast']);
 file_put_contents('docs/component-migration-matrix.md', $intro."\n");
-file_put_contents('docs/examples.md', $examples);
+file_put_contents('docs/examples.md', rtrim($examples)."\n");
 echo "$native native, $custom custom, $matched full original matches, $comparisons original and $accessibleComparisons AA screenshot matches.\n";
