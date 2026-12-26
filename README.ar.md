@@ -16,7 +16,7 @@
 composer config repositories.filament-dga vcs \
   https://github.com/JoDeveloper/filament-dga-components.git
 
-composer require 'filament-dga/filament-dga-components:^0.1.2'
+composer require 'filament-dga/filament-dga-components:^0.1.3'
 php artisan filament:assets
 ```
 
@@ -24,10 +24,12 @@ php artisan filament:assets
 
 | الاعتمادية | الإصدارات المدعومة | الإصدارات المختبرة |
 | --- | --- | --- |
-| PHP | من 8.4 ضمن السلسلة 8 | 8.4.29 |
+| PHP | من 8.3 ضمن السلسلة 8 | 8.3.38 و8.4.29 |
 | Laravel | 12 أو 13 | 12.78.0 و13.49.0 |
 | Filament | من 5.12.7 ضمن السلسلة 5 | 5.12.7 |
 | Livewire | من 4.4.9 ضمن السلسلة 4 | 4.4.13 |
+
+عند النشر على PHP 8.3، أنشئ ملف `composer.lock` للتطبيق باستخدام PHP 8.3 أو اضبط `config.platform.php` ليطابق نسخة الخادم. نفّذ `composer check-platform-reqs` في بيئة النشر.
 
 ## تسجيل الإضافة في اللوحة
 

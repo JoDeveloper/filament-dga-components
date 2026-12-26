@@ -10,7 +10,7 @@
 > ولم تصدرها الهيئة أو تعتمدها ولا تتولى صيانتها.
 
 This package exposes 70 source families as dedicated Filament PHP factories and
-standalone `x-dga::` Blade components. It requires PHP 8.4+, Laravel 12 or 13,
+standalone `x-dga::` Blade components. It requires PHP 8.3+, Laravel 12 or 13,
 Filament 5.12.7+ in the 5.x series, Livewire 4.4.9+ in the 4.x series and
 Symfony Mime for extension-based upload restrictions.
 

@@ -12,7 +12,7 @@
         "security": "https://github.com/JoDeveloper/filament-dga-components/blob/main/SECURITY.md"
     },
     "require": {
-        "php": "^8.4",
+        "php": "^8.3",
         "filament/filament": "^5.12.7",
         "illuminate/support": "^12.0 || ^13.0",
         "livewire/livewire": "^4.4.9",
@@ -49,7 +49,7 @@
         "dga:compare": "node scripts/audit.mjs --compare",
         "dga:visual": "npm run visual",
         "dga:test": "phpunit",
-        "analyse": "phpstan analyse",
+        "analyse": "phpstan analyse --memory-limit=512M",
         "lint": "pint --test src config tests/Feature tests/Fixtures tests/Unit tests/TestCase.php"
     },
     "archive": {

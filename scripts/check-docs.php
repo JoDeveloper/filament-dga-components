@@ -2,7 +2,6 @@
 
 declare(strict_types=1);
 
-use Dom\HTMLDocument;
 use League\CommonMark\GithubFlavoredMarkdownConverter;
 
 require dirname(__DIR__).'/vendor/autoload.php';
@@ -16,15 +15,20 @@ foreach ($files as $path) {
     $page = basename($path);
     $source = file_get_contents($path);
     $html = $renderer->convert($source)->getContent();
-    $doc = HTMLDocument::createFromString('<!DOCTYPE html><html><body>'.$html.'</body></html>', LIBXML_NOERROR, 'UTF-8');
-    if ($doc->querySelectorAll('h1')->length !== 1) {
+    $doc = new DOMDocument;
+    $document = '<!DOCTYPE html><html><head><meta charset="utf-8"></head><body>'.$html.'</body></html>';
+    if (! $doc->loadHTML($document, LIBXML_NONET | LIBXML_NOERROR | LIBXML_NOWARNING)) {
+        throw new RuntimeException("Failed to parse $page.");
+    }
+    $xpath = new DOMXPath($doc);
+    if ($doc->getElementsByTagName('h1')->length !== 1) {
         $issues[] = "$page needs one title.";
     }
     if (substr_count($source, '<details>') !== substr_count($source, '</details>')
-        || $doc->querySelectorAll('details > summary')->length !== substr_count($source, '<details>')) {
+        || $xpath->query('//details/summary')->length !== substr_count($source, '<details>')) {
         $issues[] = "$page has an invalid disclosure.";
     }
-    $code = $doc->querySelectorAll('pre > code');
+    $code = $xpath->query('//pre/code');
     $blocks += $code->length;
     if (preg_match_all('/^```/m', $source) !== 2 * $code->length) {
         $issues[] = "$page has a broken or unrendered code block.";
@@ -34,18 +38,18 @@ foreach ($files as $path) {
             $issues[] = "$page needs code and a language for each example.";
         }
     }
-    foreach ($doc->querySelectorAll('[id]') as $node) {
-        $id = $node->id;
+    foreach ($xpath->query('//*[@id]') as $node) {
+        $id = $node->getAttribute('id');
         if (isset($anchors[$path][$id])) {
             $issues[] = "$page has a duplicate anchor #$id.";
         }
         $anchors[$path][$id] = true;
     }
-    foreach ($doc->querySelectorAll('h1,h2,h3,h4,h5,h6') as $heading) {
+    foreach ($xpath->query('//h1 | //h2 | //h3 | //h4 | //h5 | //h6') as $heading) {
         $slug = preg_replace('/[^\p{L}\p{N}\p{M} _-]/u', '', mb_strtolower(trim($heading->textContent)));
         $anchors[$path][str_replace(' ', '-', $slug)] = true;
     }
-    foreach ($doc->querySelectorAll('a[href],img[src]') as $node) {
+    foreach ($xpath->query('//a[@href] | //img[@src]') as $node) {
         $image = $node->localName === 'img';
         $url = $node->getAttribute($image ? 'src' : 'href');
         if ($image && trim((string) $node->getAttribute('alt')) === '') {

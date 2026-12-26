@@ -16,7 +16,7 @@ Run these commands in your application directory. The first command tells Compos
 composer config repositories.filament-dga vcs \
   https://github.com/JoDeveloper/filament-dga-components.git
 
-composer require 'filament-dga/filament-dga-components:^0.1.2'
+composer require 'filament-dga/filament-dga-components:^0.1.3'
 php artisan filament:assets
 ```
 
@@ -24,10 +24,12 @@ Laravel discovers the service provider. The package ships compiled assets, so yo
 
 | Dependency | Supported | Tested |
 | --- | --- | --- |
-| PHP | 8.4+ in 8.x | 8.4.29 |
+| PHP | 8.3+ in 8.x | 8.3.38 and 8.4.29 |
 | Laravel | 12 or 13 | 12.78.0 and 13.49.0 |
 | Filament | 5.12.7+ in 5.x | 5.12.7 |
 | Livewire | 4.4.9+ in 4.x | 4.4.13 |
+
+Deploying on PHP 8.3? Resolve your app’s `composer.lock` on PHP 8.3 or set `config.platform.php` to your deployment version. Run `composer check-platform-reqs` on the target host.
 
 ## Register the panel plugin
 

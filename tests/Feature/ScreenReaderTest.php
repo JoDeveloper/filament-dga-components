@@ -4,16 +4,16 @@ declare(strict_types=1);
 
 namespace FilamentDga\Tests\Feature;
 
-use Dom\HTMLDocument;
+use DOMXPath;
 use FilamentDga\Tests\TestCase;
 use Illuminate\Support\Facades\Blade;
 use Workbench\Examples;
 
 final class ScreenReaderTest extends TestCase
 {
-    private function html(string $blade): HTMLDocument
+    private function html(string $blade): DOMXPath
     {
-        return HTMLDocument::createFromString('<!doctype html><html><head><meta charset="utf-8"></head><body>'.Blade::render($blade).'</body></html>', LIBXML_NOERROR);
+        return $this->parseHtml(Blade::render($blade));
     }
 
     public function test_disclosures_and_buttons_expose_state_before_alpine_loads(): void
@@ -25,11 +25,11 @@ final class ScreenReaderTest extends TestCase
             <x-dga::chip label="Active" />
             <x-dga::content-switcher :options="['r'=>'Riyadh','j'=>'Jeddah']" value="j" />
             BLADE);
-        self::assertSame(1, $doc->querySelectorAll('button[aria-expanded="false"]')->length);
-        self::assertSame(2, $doc->querySelectorAll('button[aria-expanded="true"]')->length);
-        self::assertSame(2, $doc->querySelectorAll('button[aria-pressed="true"]')->length);
-        self::assertSame(2, $doc->querySelectorAll('button[aria-pressed="false"]')->length);
-        self::assertSame('Jeddah', trim($doc->querySelector('[data-slot="content-switcher"] [aria-pressed="true"]')->textContent));
+        self::assertSame(1, $doc->query('//button[@aria-expanded="false"]')->length);
+        self::assertSame(2, $doc->query('//button[@aria-expanded="true"]')->length);
+        self::assertSame(2, $doc->query('//button[@aria-pressed="true"]')->length);
+        self::assertSame(2, $doc->query('//button[@aria-pressed="false"]')->length);
+        self::assertSame('Jeddah', trim($doc->query('//*[@data-slot="content-switcher"]//*[@aria-pressed="true"]')->item(0)->textContent));
     }
 
     public function test_upload_has_one_action_and_preserves_labeled_form_state(): void
@@ -38,17 +38,17 @@ final class ScreenReaderTest extends TestCase
             app()->setLocale($locale);
             foreach (['button', 'dropzone'] as $variant) {
                 $doc = $this->html('<x-dga::file-upload id="proof" label="PDF" variant="'.$variant.'" wire:model="proof" required error-message="Try again" />');
-                $button = $doc->getElementById('proof-browse');
+                $button = $doc->document->getElementById('proof-browse');
                 self::assertSame('button', $button->localName);
                 self::assertSame(__('dga::ui.browse'), trim($button->textContent));
                 self::assertSame('proof-browse proof-label proof-required', $button->getAttribute('aria-labelledby'));
-                self::assertSame(__('dga::ui.required'), $doc->getElementById('proof-required')->textContent);
+                self::assertSame(__('dga::ui.required'), $doc->document->getElementById('proof-required')->textContent);
                 self::assertSame('true', $button->getAttribute('aria-invalid'));
                 self::assertSame('proof-error proof-rejections', $button->getAttribute('aria-describedby'));
-                self::assertSame('Try again', trim($doc->getElementById('proof-error')->textContent));
-                self::assertSame('alert', $doc->getElementById('proof-rejections')->getAttribute('role'));
-                self::assertSame('proof', $doc->querySelector('input[hidden][required][type="file"]')->getAttribute('wire:model'));
-                self::assertSame(__('dga::ui.file_removed'), $doc->querySelector('[role="status"][data-removed]')->getAttribute('data-removed'));
+                self::assertSame('Try again', trim($doc->document->getElementById('proof-error')->textContent));
+                self::assertSame('alert', $doc->document->getElementById('proof-rejections')->getAttribute('role'));
+                self::assertSame('proof', $doc->query('//input[@hidden and @required and @type="file"]')->item(0)->getAttribute('wire:model'));
+                self::assertSame(__('dga::ui.file_removed'), $doc->query('//*[@role="status" and @data-removed]')->item(0)->getAttribute('data-removed'));
             }
         }
     }
@@ -57,10 +57,10 @@ final class ScreenReaderTest extends TestCase
     {
         $doc = $this->html('<x-dga::date-range-picker id="period" label="Period" aria-describedby="external" error-message="Check dates" />');
         foreach (['period', 'period-end'] as $id) {
-            self::assertSame('external period-error '.$id.'-spoken', $doc->getElementById($id)->getAttribute('aria-describedby'));
-            self::assertTrue($doc->getElementById($id.'-spoken')->hasAttribute('hidden'));
+            self::assertSame('external period-error '.$id.'-spoken', $doc->document->getElementById($id)->getAttribute('aria-describedby'));
+            self::assertTrue($doc->document->getElementById($id.'-spoken')->hasAttribute('hidden'));
         }
-        self::assertNotSame($doc->getElementById('period')->getAttribute('aria-label'), $doc->getElementById('period-end')->getAttribute('aria-label'));
+        self::assertNotSame($doc->document->getElementById('period')->getAttribute('aria-label'), $doc->document->getElementById('period-end')->getAttribute('aria-label'));
     }
 
     public function test_landmarks_lists_and_nonvisual_statuses_are_localized(): void
@@ -77,17 +77,17 @@ final class ScreenReaderTest extends TestCase
                 <x-dga::spinner /><x-dga::skeleton /><x-dga::divider>Orders</x-dga::divider>
                 BLADE);
             foreach (['header', 'breadcrumb', 'secondary', 'footer'] as $name) {
-                self::assertSame(1, $doc->querySelectorAll('nav[aria-label="'.__('dga::nav.'.$name).'"]')->length);
+                self::assertSame(1, $doc->query('//nav[@aria-label="'.__('dga::nav.'.$name).'"]')->length);
             }
-            self::assertSame(3, $doc->querySelectorAll('ol[role="list"], ul[role="list"]')->length);
-            self::assertSame(1, $doc->querySelectorAll('[aria-current="step"]')->length);
+            self::assertSame(3, $doc->query('//ol[@role="list"] | //ul[@role="list"]')->length);
+            self::assertSame(1, $doc->query('//*[@aria-current="step"]')->length);
             foreach (['nav.completed', 'nav.upcoming', 'nav.success', 'ui.trend_down', 'ui.series'] as $key) {
-                self::assertStringContainsString(__('dga::'.$key), $doc->body->textContent);
+                self::assertStringContainsString(__('dga::'.$key), $doc->document->getElementsByTagName('body')->item(0)->textContent);
             }
-            self::assertStringContainsString('Custom', $doc->body->textContent);
-            self::assertSame(2, $doc->querySelectorAll('[data-slot="spinner"] circle[aria-hidden="true"]')->length);
-            self::assertSame('true', $doc->querySelector('[data-slot="skeleton"]')->getAttribute('aria-hidden'));
-            self::assertSame('Orders', $doc->querySelector('[role="separator"]')->getAttribute('aria-label'));
+            self::assertStringContainsString('Custom', $doc->document->getElementsByTagName('body')->item(0)->textContent);
+            self::assertSame(2, $doc->query('//*[@data-slot="spinner"]//circle[@aria-hidden="true"]')->length);
+            self::assertSame('true', $doc->query('//*[@data-slot="skeleton"]')->item(0)->getAttribute('aria-hidden'));
+            self::assertSame('Orders', $doc->query('//*[@role="separator"]')->item(0)->getAttribute('aria-label'));
         }
     }
 

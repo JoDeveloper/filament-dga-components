@@ -2,7 +2,7 @@
 
 This repository contains the Composer package, its local workbench, the upstream comparison project and the browser test suite. The package is an unofficial community project and has no affiliation with Saudi Arabia's Digital Government Authority.
 
-Use PHP 8.4, Composer 2, SQLite and the Node.js version supported by Vite 8. The reference run used Node 26.15.0. Keep the workbench on loopback. It uses development routes, simulated data, local storage and an automatically generated application key.
+Use PHP 8.3 or 8.4, Composer 2, SQLite and the Node.js version supported by Vite 8. The reference run used Node 26.15.0. Keep the workbench on loopback. It uses development routes, simulated data, local storage and an automatically generated application key.
 
 ## Set up the workbench
 
@@ -65,7 +65,7 @@ The automated result covers names, roles, focus and state in Chromium, Firefox a
 
 ## Verify changes
 
-The GitHub workflow checks PHP on Laravel 12 and 13. It also verifies the archive, asset build and selected Chromium fixtures. Run the full visual and [accessibility checks](docs/accessibility.md) locally before a release.
+The GitHub workflow tests PHP 8.3 and 8.4 with both Laravel 12 and 13. The lockfile targets PHP 8.3 and Laravel 13. Regenerate it on PHP 8.3 so contributors can run `composer install` on either runtime. It also verifies the archive, asset build and selected Chromium fixtures. Run the full visual and [accessibility checks](docs/accessibility.md) locally before a release.
 
 Run the focused checks while iterating, then run the full sequence before review.
 

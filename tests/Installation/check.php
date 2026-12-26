@@ -2,7 +2,6 @@
 
 declare(strict_types=1);
 use Composer\InstalledVersions;
-use Dom\HTMLDocument;
 use Filament\Notifications\NotificationMailbox;
 use Filament\Support\Facades\FilamentAsset;
 use FilamentDga\Components\DgaNotificationToast;
@@ -75,7 +74,12 @@ foreach (['data-scorer="services"', 'data-store="license-renewals"', 'data-align
         throw new Exception("Missing configured option $attribute");
     }
 }
-$controls = HTMLDocument::createFromString('<!doctype html><html><body>'.$focused.'</body></html>', LIBXML_NOERROR, 'UTF-8');
+$document = new DOMDocument;
+$markup = '<!doctype html><html><head><meta charset="utf-8"></head><body>'.$focused.'</body></html>';
+if (! $document->loadHTML($markup, LIBXML_NONET | LIBXML_NOERROR | LIBXML_NOWARNING)) {
+    throw new Exception('Failed to parse the rendered controls.');
+}
+$controls = new DOMXPath($document);
 foreach ([
     'modal-overlay' => 'false',
     'drawer-overlay' => 'false',
@@ -83,7 +87,7 @@ foreach ([
     'dropdown-menu-content' => 'false',
     'popover-content' => 'true',
 ] as $slot => $expected) {
-    $surface = $controls->querySelector("[data-slot=\"{$slot}\"]");
+    $surface = $controls->query("//*[@data-slot='{$slot}']")->item(0);
     if ($surface?->getAttribute('data-dga-modal') !== $expected) {
         throw new Exception("The $slot surface did not receive modal=$expected");
     }

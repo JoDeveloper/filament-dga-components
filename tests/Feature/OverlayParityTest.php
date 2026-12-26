@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace FilamentDga\Tests\Feature;
 
-use Dom\HTMLDocument;
 use Filament\Schemas\Schema;
 use FilamentDga\Components\DgaDrawer;
 use FilamentDga\Components\DgaDropdownMenu;
@@ -77,13 +76,13 @@ class OverlayParityTest extends TestCase
 
     private function assertOverlay(string $html, bool $modal): void
     {
-        $document = HTMLDocument::createFromString($html, LIBXML_NOERROR);
-        $layer = $document->querySelector('[data-dga-modal]');
-        $trigger = $document->querySelector('[aria-haspopup]');
+        $document = $this->parseHtml($html);
+        $layer = $document->query('//*[@data-dga-modal]')->item(0);
+        $trigger = $document->query('//*[@aria-haspopup]')->item(0);
         self::assertNotNull($layer);
         self::assertNotNull($trigger);
-        self::assertSame($layer->id, $trigger->getAttribute('aria-controls'));
-        self::assertNotEmpty($layer->id);
+        self::assertSame($layer->getAttribute('id'), $trigger->getAttribute('aria-controls'));
+        self::assertNotEmpty($layer->getAttribute('id'));
         self::assertSame($modal ? 'true' : 'false', $layer->getAttribute('data-dga-modal'));
         if ($layer->getAttribute('role') === 'menu') {
             self::assertFalse($layer->hasAttribute('aria-modal'));

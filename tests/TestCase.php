@@ -6,6 +6,8 @@ namespace FilamentDga\Tests;
 
 use BladeUI\Heroicons\BladeHeroiconsServiceProvider;
 use BladeUI\Icons\BladeIconsServiceProvider;
+use DOMDocument;
+use DOMXPath;
 use Filament\Actions\ActionsServiceProvider;
 use Filament\FilamentServiceProvider;
 use Filament\Forms\FormsServiceProvider;
@@ -20,6 +22,17 @@ use Livewire\LivewireServiceProvider;
 
 abstract class TestCase extends \Orchestra\Testbench\TestCase
 {
+    protected function parseHtml(string $fragment): DOMXPath
+    {
+        $document = new DOMDocument;
+        $html = '<!doctype html><html><head><meta charset="utf-8"></head><body>'.$fragment.'</body></html>';
+        if (! $document->loadHTML($html, LIBXML_NONET | LIBXML_NOERROR | LIBXML_NOWARNING)) {
+            self::fail('Failed to parse the rendered component.');
+        }
+
+        return new DOMXPath($document);
+    }
+
     protected function getPackageProviders($app): array
     {
         return [
