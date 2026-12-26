@@ -93,22 +93,6 @@ function replaceIndex(string $file, string $index): void
     saveGuide($file, $updated);
 }
 
-$intro = [
-    'en' => <<<'MD'
-Choose a component to see when to use it, copy a Filament or Blade example, and check its keyboard behavior. Expand **API and defaults** for class names, methods and default values.
-
-> **Unofficial community project.** Saudi Arabia’s Digital Government Authority (DGA) has not issued or endorsed this package.
-
-[Install](../README.md#install-in-an-existing-filament-application) · [Livewire recipes](examples.md) · [Standalone layout](architecture.md#standalone-layout) · [Accessibility](accessibility.md)
-MD,
-    'ar' => <<<'MD'
-اختر المكوّن لتعرف متى تستخدمه وكيف تجرّبه بلوحة المفاتيح. انسخ مثال Filament أو Blade، وافتح **الطرق والقيم الافتراضية** للاطّلاع على اسم الصنف وإعداداته.
-
-> **مشروع مستقل غير رسمي.** لم تصدر هيئة الحكومة الرقمية السعودية هذه الحزمة ولم تعتمدها.
-
-[التثبيت](../README.ar.md) · [أمثلة Livewire](examples.md) · [قالب مستقل](architecture.md#standalone-layout) · [إتاحة الوصول](accessibility.md)
-MD,
-];
 $categories = [
     'Form inputs' => 'حقول النماذج',
     'Actions & buttons' => 'الأزرار والإجراءات',
@@ -120,7 +104,7 @@ $categories = [
     'App shell' => 'هيكل الصفحة',
     'Provider & utilities' => 'اللغة والمظهر',
 ];
-$editions = ['components.md' => ['ar', 'en'], 'components.ar.md' => ['ar'], 'components.en.md' => ['en']];
+$editions = ['components.md' => ['en', 'ar'], 'components.ar.md' => ['ar'], 'components.en.md' => ['en']];
 $sections = $index = $methods = $checks = $recipes = [];
 foreach ($catalog as $slug => $meta) {
     $row = $usage[$slug];
@@ -134,15 +118,25 @@ foreach ($catalog as $slug => $meta) {
     $defaults = bladeDefaults(file_get_contents($root.'/'.$view));
     $shortcuts = methodList($class, $row['methods']);
     $sources = "[`$name`](../src/Components/$name.php) · [`x-dga::$slug`](../$view)";
+    $titleEn = match ($slug) {
+        'input-otp' => 'One-time password (OTP)',
+        'dga-provider' => 'DGA provider',
+        'second-nav-header' => 'Secondary navigation',
+        'saudi-riyal' => 'Saudi riyal',
+        'textarea' => 'Text area',
+        default => ucfirst(str_replace('-', ' ', $slug)),
+    };
     $category = $meta['category'];
     if (! isset($categories[$category])) {
         throw new RuntimeException("Translate category $category.");
     }
-    $recipes[$category][] = "<a id=\"$slug\"></a> [{$meta['name']}](components.en.md#$slug) · [{$meta['ar']}](components.ar.md#$slug)";
-    $methods[$category][] = "**[{$meta['name']}](components.en.md#$slug) · [{$meta['ar']}](components.ar.md#$slug)**\n\n$sources · `{$base->getShortName()}`\n\n$shortcuts";
-    $checks[] = "<details>\n<summary>{$meta['name']} · {$meta['ar']}</summary>\n\n{$row['check']['en']}\n\n{$row['check']['ar']}\n\n[English example](components.en.md#$slug) · [المثال العربي](components.ar.md#$slug) · {$row['binding']}\n\n</details>";
+    $recipes[$category][] = "<a id=\"$slug\"></a>[$titleEn](components.md#$slug)";
+    $methods[$category][] = "**[$titleEn](components.md#$slug)** · `{$base->getShortName()}`\n\n$sources\n\n$shortcuts";
+    $checks[] = "**[$titleEn](components.md#$slug)** — {$row['check']['en']}\n\n".
+        "<details>\n<summary>Binding and Arabic check</summary>\n\n{$row['binding']}\n\n".
+        "{$row['check']['ar']}\n\n[المثال العربي](components.ar.md#$slug)\n\n</details>";
     $examples = [];
-    foreach (['ar', 'en'] as $lang) {
+    foreach (['en', 'ar'] as $lang) {
         $ar = $lang === 'ar';
         [$php, $blade] = Examples::snippets($slug, Examples::props($slug, $ar));
         $check = $ar ? 'فحص الوصول' : 'Accessibility check';
@@ -154,18 +148,11 @@ foreach ($catalog as $slug => $meta) {
 
     foreach ($editions as $file => $languages) {
         $both = count($languages) === 2;
-        $label = fn ($ar, $en) => $both ? "$ar · $en" : ($languages[0] === 'ar' ? $ar : $en);
-        $title = $label($meta['ar'], $meta['name']);
-        $index[$file][$category][] = $both
-            ? "| [{$meta['name']}](#$slug) | [{$meta['ar']}](#$slug) |"
-            : "[$title](#$slug)";
-        $section = "<a id=\"$slug\"></a>\n\n## $title\n\n";
-        foreach ($languages as $lang) {
-            if ($both) {
-                $section .= $lang === 'ar' ? "### العربية\n\n" : "### English\n\n";
-            }
-            $section .= $examples[$lang]."\n\n";
-        }
+        $lang = $languages[0];
+        $label = fn ($ar, $en) => $lang === 'ar' ? $ar : $en;
+        $title = $label($meta['ar'], $titleEn);
+        $index[$file][$category][] = "[$title](#$slug)";
+        $section = "<a id=\"$slug\"></a>\n\n## $title\n\n{$examples[$lang]}\n\n";
         $summary = $label('الطرق والقيم الافتراضية', 'API and defaults');
         $baseLabel = $label('الصنف الأساسي', 'Filament base');
         $propertyLabel = $label('قيم Blade الافتراضية', 'Blade defaults by value');
@@ -173,69 +160,96 @@ foreach ($catalog as $slug => $meta) {
         $section .= "<details>\n<summary>$summary</summary>\n\n$sources\n\n";
         $section .= "**$baseLabel** · `{$base->getName()}`\n\n**$methodsLabel**\n\n`make()`, `dga()`, $shortcuts\n\n";
         $section .= "**$propertyLabel**\n\n$defaults\n\n</details>\n\n";
-        $section .= '['.$label('الفهرس', 'Index')."](#index) · [العربية](components.ar.md#$slug) · [English](components.en.md#$slug) · [".$label('خصائص المصدر', 'Upstream properties')."](component-inventory.md#$slug)";
+        if ($both) {
+            $section .= "<details>\n<summary>Arabic example</summary>\n\n**{$meta['ar']}**\n\n{$examples['ar']}\n\n</details>\n\n";
+        }
+        $section .= '['.$label('الفهرس', 'Back to index').'](#index) · ['.$label('خصائص المصدر', 'Properties')."](component-inventory.md#$slug)";
+        $section .= $lang === 'ar'
+            ? " · [المثال](components.ar.md#$slug) · [English](components.en.md#$slug)"
+            : " · [English](components.en.md#$slug) · [Arabic](components.ar.md#$slug)";
         $sections[$file][$category][] = $section;
     }
 }
 foreach ($editions as $file => $languages) {
-    $both = count($languages) === 2;
-    $label = fn ($ar, $en) => $both ? "$ar · $en" : ($languages[0] === 'ar' ? $ar : $en);
-    $document = '# '.($both ? 'المكوّنات · Components' : $label('دليل المكوّنات', 'Component guide'))."\n\n";
-    $document .= match ($file) {
-        'components.en.md' => '[Index](#index) · [Documentation](README.md) · [العربية](components.ar.md) · [Both languages](components.md)',
-        'components.ar.md' => '[الفهرس](#index) · [التوثيق](README.md) · [اللغتان](components.md) · [English](components.en.md)',
-        default => '[الفهرس](#index) · [العربية](components.ar.md) · [English](components.en.md) · [Index](#index)',
-    }."\n\n";
-    foreach ($languages as $lang) {
-        $document .= $intro[$lang]."\n\n";
-    }
-    $document .= "<a id=\"index\"></a>\n\n## ".($both ? 'الفهرس · Index' : $label('المكوّنات حسب الاستخدام', 'Browse by task'))."\n\n";
-    foreach ($categories as $en => $ar) {
-        if ($both) {
-            $document .= "<details>\n<summary>$ar · $en</summary>\n\n| English | العربية |\n| --- | ---: |\n";
-            $document .= implode("\n", $index[$file][$en])."\n\n</details>\n\n";
-        } else {
-            $document .= '**'.$label($ar, $en)."**\n\n".implode(" ·\n", $index[$file][$en])."\n\n";
-        }
-    }
-    if (in_array('ar', $languages, true)) {
-        $document .= <<<'MD'
-### أين تضع المثال؟
+    $ar = $languages[0] === 'ar';
+    $document = $ar ? <<<'MD'
+# دليل المكوّنات
 
-- **الحقول والعرض** — ضع سطر `use` في بداية الملف، ثم أدرج المكوّن في `$schema->components([...])`. استبدل `example` باسم فريد.
-- **الإجراءات** — أضف الزر إلى قائمة الإجراءات وعرّف `save()` في المكوّن الأب. أرسل الإشعارات من داخل دالة التنفيذ.
-- **الربط** — استخدم `wire:model` للحقول المتوافقة أو استمع إلى الحدث المذكور بجانب Blade. في نموذج HTML عادي، استخدم `name` وحدد وجهة الإرسال.
-- **الإعدادات** — استخدم `camelCase` في PHP و`kebab-case` في Blade. قد تُستبدل `null` بترجمة أو معرّف عند العرض. احتفظ بأساليب Filament للتحقق من القيم والصلاحيات.
+[التوثيق](README.ar.md) · [التثبيت](../README.ar.md) · [English](components.md)
 
-MD;
-    }
-    if (in_array('en', $languages, true)) {
-        $document .= <<<'MD'
+اختر مكوّنًا للاطّلاع على مثالَي Filament وBlade. افتح «الطرق والقيم الافتراضية» لمعرفة الإعدادات المتاحة.
 
-### Where does the example go?
+**مشروع مستقل غير رسمي.** لم تصدر هيئة الحكومة الرقمية السعودية هذه الحزمة ولم تعتمدها.
 
-- **Fields and display components** — move `use` to the file header. Put the expression in `$schema->components([...])` and replace `example` with a unique name.
-- **Actions** — add buttons to an action list and implement `save()` on the host. Send a toast from an action handler.
-- **Binding** — use `wire:model` on compatible fields or listen for the event beside the Blade example. For a plain HTML form, set `name` and a submit handler.
-- **Options** — use camelCase in PHP and kebab-case in Blade. A `null` default may resolve to a translation or generated ID. Keep validation and authorization on the server.
+<a id="index"></a>
+
+## الفهرس
+
+MD
+        : <<<'MD'
+# Component guide
+
+[Documentation](README.md) · [Installation](installation.md) · [Examples](examples.md) · [العربية](components.ar.md)
+
+Choose a component to see its Filament and Blade examples. Open **API and defaults** for methods and configuration.
+
+**Unofficial community project.** Independent of the Saudi Digital Government Authority.
+
+<a id="index"></a>
+
+## Find a component
 
 MD;
+    foreach ($categories as $en => $arabic) {
+        $links = $index[$file][$en];
+        $title = $ar ? $arabic : $en;
+        $document .= "\n**$title**\n\n".implode(" ·\n", $links)."\n";
+    }
+    $document .= $ar ? <<<'MD'
+
+<details>
+<summary>أين أضع المثال؟</summary>
+
+- انقل سطر `use` إلى بداية الملف وأضف الحقل أو مكوّن العرض إلى `$schema->components([...])`. استبدل `example` باسم فريد.
+- ضع الأزرار في قائمة الإجراءات وعرّف `save()` في المكوّن الأب. أرسل الإشعارات من دالة التنفيذ.
+- استخدم `wire:model` عند ربط الحقول المتوافقة، أو `name` في نموذج HTML عادي.
+- استخدم `camelCase` للخصائص في PHP و`kebab-case` للسمات في Blade. قد تتحوّل `null` إلى تسمية مترجمة أو معرّف عند العرض.
+
+</details>
+MD
+        : <<<'MD'
+
+<details>
+<summary>Where do I put the code?</summary>
+
+- Move `use` to the file header. Put fields and display components in `$schema->components([...])`. Give each a unique name in place of `example`.
+- Add buttons to an action list and implement `save()` on the host. Send toasts from an action handler.
+- Bind compatible fields with `wire:model` or use `name` for plain HTML forms. Verify the value and permissions on the server.
+- Use camelCase in PHP and kebab-case in Blade. A `null` default may resolve to a translation or generated ID.
+
+</details>
+MD;
+    if (count($languages) === 2) {
+        $document .= "\n\n<details>\n<summary>About the Arabic examples</summary>\n\n".
+            "**مشروع مستقل غير رسمي.** لم تصدر هيئة الحكومة الرقمية السعودية هذه الحزمة ولم تعتمدها.\n\n".
+            "[دليل المكوّنات بالعربية](components.ar.md)\n\n</details>";
     }
     foreach (array_keys($categories) as $group) {
-        $document .= "\n".implode("\n\n", $sections[$file][$group])."\n";
+        $document .= "\n\n".implode("\n\n", $sections[$file][$group]);
     }
     saveGuide($file, $document);
 }
 $api = $examples = '';
-foreach ($categories as $en => $ar) {
-    $examples .= "### $en · $ar\n\n- ".implode("\n- ", $recipes[$en])."\n\n";
-    $api .= "### $en · $ar\n\n".implode("\n\n", $methods[$en])."\n\n";
+foreach (array_keys($categories) as $group) {
+    $examples .= "**$group**\n\n".implode(" ·\n", $recipes[$group])."\n\n";
+    $api .= "<details>\n<summary>$group (".count($methods[$group]).")</summary>\n\n".
+        implode("\n\n---\n\n", $methods[$group])."\n\n</details>\n\n";
 }
 replaceIndex('php-api.md', $api);
 replaceIndex('examples.md', $examples);
 $safari = '';
 foreach (array_chunk($checks, 10) as $i => $group) {
     $number = $i + 1;
-    $safari .= "### Group $number · المجموعة $number\n\n".implode("\n\n", $group)."\n\n";
+    $safari .= "### Group $number\n\n".implode("\n\n", $group)."\n\n";
 }
 replaceIndex('safari.md', $safari);

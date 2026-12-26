@@ -1,4 +1,4 @@
-# Release checklist · قائمة إصدار الحزمة
+# Release checklist
 
 [Documentation](README.md) / [Contributing](../CONTRIBUTING.md) / [Changelog](../CHANGELOG.md)
 
@@ -41,8 +41,11 @@ Keep the version out of `composer.json`. Composer reads it from [version control
 
 Restore the consuming application’s last working `composer.lock`, run `composer install` and republish assets. Refresh the application’s configuration and view caches. Publish a new patch for the fix and leave previous tags unchanged.
 
-## ملخص الإصدار
+<details>
+<summary>العربية</summary>
 
 تحقّق من ملفات التوزيع والتراخيص، ثم اختبر الوسم في تطبيقين نظيفين على Laravel 12 و13. راجع بيانات المؤلفين وسجل المستودع قبل إتاحته للعامة. تسجيل الحزمة في Packagist خطوة مستقلة تتطلب موافقة المالك.
 
 عند حدوث خلل، استعد ملف `composer.lock` السليم وأعد تثبيت الاعتماديات ونشر الأصول. أصدر التصحيح بوسم جديد.
+
+</details>

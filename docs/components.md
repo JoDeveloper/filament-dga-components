@@ -1,205 +1,134 @@
-# المكوّنات · Components
+# Component guide
 
-[الفهرس](#index) · [العربية](components.ar.md) · [English](components.en.md) · [Index](#index)
+[Documentation](README.md) · [Installation](installation.md) · [Examples](examples.md) · [العربية](components.ar.md)
 
-اختر المكوّن لتعرف متى تستخدمه وكيف تجرّبه بلوحة المفاتيح. انسخ مثال Filament أو Blade، وافتح **الطرق والقيم الافتراضية** للاطّلاع على اسم الصنف وإعداداته.
+Choose a component to see its Filament and Blade examples. Open **API and defaults** for methods and configuration.
 
-> **مشروع مستقل غير رسمي.** لم تصدر هيئة الحكومة الرقمية السعودية هذه الحزمة ولم تعتمدها.
-
-[التثبيت](../README.ar.md) · [أمثلة Livewire](examples.md) · [قالب مستقل](architecture.md#standalone-layout) · [إتاحة الوصول](accessibility.md)
-
-Choose a component to see when to use it, copy a Filament or Blade example, and check its keyboard behavior. Expand **API and defaults** for class names, methods and default values.
-
-> **Unofficial community project.** Saudi Arabia’s Digital Government Authority (DGA) has not issued or endorsed this package.
-
-[Install](../README.md#install-in-an-existing-filament-application) · [Livewire recipes](examples.md) · [Standalone layout](architecture.md#standalone-layout) · [Accessibility](accessibility.md)
+**Unofficial community project.** Independent of the Saudi Digital Government Authority.
 
 <a id="index"></a>
 
-## الفهرس · Index
+## Find a component
+
+**Form inputs**
+
+[Checkbox](#checkbox) ·
+[Chip](#chip) ·
+[Date picker](#date-picker) ·
+[Date range picker](#date-range-picker) ·
+[Dropdown](#dropdown) ·
+[Field](#field) ·
+[File upload](#file-upload) ·
+[One-time password (OTP)](#input-otp) ·
+[Number input](#number-input) ·
+[Radio](#radio) ·
+[Rating](#rating) ·
+[Search box](#search-box) ·
+[Select](#select) ·
+[Slider](#slider) ·
+[Switch](#switch) ·
+[Tag input](#tag-input) ·
+[Text input](#text-input) ·
+[Text area](#textarea)
+
+**Actions & buttons**
+
+[Button](#button) ·
+[Content switcher](#content-switcher) ·
+[Floating button](#floating-button) ·
+[Link](#link) ·
+[Toggle](#toggle)
+
+**Navigation**
+
+[Accordion](#accordion) ·
+[Breadcrumb](#breadcrumb) ·
+[Carousel](#carousel) ·
+[Collapsible](#collapsible) ·
+[Pagination](#pagination) ·
+[Progress indicator](#progress-indicator) ·
+[Scroll area](#scroll-area) ·
+[Tabs](#tabs)
+
+**Overlays**
+
+[Command](#command) ·
+[Drawer](#drawer) ·
+[Dropdown menu](#dropdown-menu) ·
+[Filtration](#filtration) ·
+[Menubar](#menubar) ·
+[Modal](#modal) ·
+[Popover](#popover) ·
+[Slideout menu](#slideout-menu)
+
+**Feedback**
+
+[Empty state](#empty-state) ·
+[Inline alert](#inline-alert) ·
+[Notification](#notification) ·
+[Notification toast](#notification-toast) ·
+[Progress](#progress) ·
+[Skeleton](#skeleton) ·
+[Spinner](#spinner) ·
+[Tooltip](#tooltip)
+
+**Data display**
+
+[Aspect ratio](#aspect-ratio) ·
+[Avatar](#avatar) ·
+[Card](#card) ·
+[Code snippet](#code-snippet) ·
+[Description list](#description-list) ·
+[Digital stamp](#digital-stamp) ·
+[Divider](#divider) ·
+[List](#list) ·
+[Metric](#metric) ·
+[Quote](#quote) ·
+[Saudi riyal](#saudi-riyal) ·
+[Status tag](#status-tag) ·
+[Structured list](#structured-list) ·
+[Table](#table) ·
+[Tag](#tag) ·
+[Timeline](#timeline)
+
+**Data visualization**
+
+[Charts](#charts)
+
+**App shell**
+
+[Footer](#footer) ·
+[Header](#header) ·
+[Logo placeholder](#logo-placeholder) ·
+[Secondary navigation](#second-nav-header) ·
+[Sidebar](#sidebar)
+
+**Provider & utilities**
+
+[DGA provider](#dga-provider)
 
 <details>
-<summary>حقول النماذج · Form inputs</summary>
+<summary>Where do I put the code?</summary>
 
-| English | العربية |
-| --- | ---: |
-| [Checkbox](#checkbox) | [مربع اختيار](#checkbox) |
-| [Chip](#chip) | [شريحة](#chip) |
-| [DatePicker](#date-picker) | [منتقي التاريخ](#date-picker) |
-| [DateRangePicker](#date-range-picker) | [منتقي نطاق التاريخ](#date-range-picker) |
-| [Dropdown](#dropdown) | [قائمة منسدلة](#dropdown) |
-| [Field](#field) | [مجموعة الحقل](#field) |
-| [FileUpload](#file-upload) | [رفع الملفات](#file-upload) |
-| [InputOTP](#input-otp) | [رمز تحقق](#input-otp) |
-| [NumberInput](#number-input) | [حقل رقمي](#number-input) |
-| [Radio](#radio) | [زر اختيار](#radio) |
-| [Rating](#rating) | [تقييم](#rating) |
-| [SearchBox](#search-box) | [مربع بحث](#search-box) |
-| [Select](#select) | [قائمة اختيار](#select) |
-| [Slider](#slider) | [شريط تمرير](#slider) |
-| [Switch](#switch) | [مفتاح تبديل](#switch) |
-| [TagInput](#tag-input) | [حقل الوسوم](#tag-input) |
-| [TextInput](#text-input) | [حقل نصي](#text-input) |
-| [Textarea](#textarea) | [منطقة نصية](#textarea) |
+- Move `use` to the file header. Put fields and display components in `$schema->components([...])`. Give each a unique name in place of `example`.
+- Add buttons to an action list and implement `save()` on the host. Send toasts from an action handler.
+- Bind compatible fields with `wire:model` or use `name` for plain HTML forms. Verify the value and permissions on the server.
+- Use camelCase in PHP and kebab-case in Blade. A `null` default may resolve to a translation or generated ID.
 
 </details>
 
 <details>
-<summary>الأزرار والإجراءات · Actions & buttons</summary>
+<summary>About the Arabic examples</summary>
 
-| English | العربية |
-| --- | ---: |
-| [Button](#button) | [زر](#button) |
-| [ContentSwitcher](#content-switcher) | [مبدل المحتوى](#content-switcher) |
-| [FloatingButton](#floating-button) | [زر عائم](#floating-button) |
-| [Link](#link) | [رابط](#link) |
-| [Toggle](#toggle) | [زر تبديل](#toggle) |
+**مشروع مستقل غير رسمي.** لم تصدر هيئة الحكومة الرقمية السعودية هذه الحزمة ولم تعتمدها.
+
+[دليل المكوّنات بالعربية](components.ar.md)
 
 </details>
-
-<details>
-<summary>التنقّل · Navigation</summary>
-
-| English | العربية |
-| --- | ---: |
-| [Accordion](#accordion) | [أكورديون](#accordion) |
-| [Breadcrumb](#breadcrumb) | [مسار تنقل](#breadcrumb) |
-| [Carousel](#carousel) | [معرض متحرك](#carousel) |
-| [Collapsible](#collapsible) | [عنصر قابل للطي](#collapsible) |
-| [Pagination](#pagination) | [ترقيم صفحات](#pagination) |
-| [ProgressIndicator](#progress-indicator) | [مؤشر خطوات](#progress-indicator) |
-| [ScrollArea](#scroll-area) | [منطقة تمرير](#scroll-area) |
-| [Tabs](#tabs) | [تبويبات](#tabs) |
-
-</details>
-
-<details>
-<summary>النوافذ والقوائم · Overlays</summary>
-
-| English | العربية |
-| --- | ---: |
-| [Command](#command) | [لوحة أوامر](#command) |
-| [Drawer](#drawer) | [لوح جانبي](#drawer) |
-| [DropdownMenu](#dropdown-menu) | [قائمة إجراءات](#dropdown-menu) |
-| [Filtration](#filtration) | [لوح تصفية](#filtration) |
-| [Menubar](#menubar) | [شريط قوائم](#menubar) |
-| [Modal](#modal) | [نافذة حوار](#modal) |
-| [Popover](#popover) | [لوح منبثق](#popover) |
-| [SlideoutMenu](#slideout-menu) | [قائمة منزلقة](#slideout-menu) |
-
-</details>
-
-<details>
-<summary>التنبيهات وحالات الانتظار · Feedback</summary>
-
-| English | العربية |
-| --- | ---: |
-| [EmptyState](#empty-state) | [حالة فارغة](#empty-state) |
-| [InlineAlert](#inline-alert) | [تنبيه مضمن](#inline-alert) |
-| [Notification](#notification) | [إشعار](#notification) |
-| [NotificationToast](#notification-toast) | [إشعار منبثق](#notification-toast) |
-| [Progress](#progress) | [مؤشر تقدم](#progress) |
-| [Skeleton](#skeleton) | [هيكل تحميل](#skeleton) |
-| [Spinner](#spinner) | [مؤشر تحميل](#spinner) |
-| [Tooltip](#tooltip) | [تلميح](#tooltip) |
-
-</details>
-
-<details>
-<summary>عرض البيانات · Data display</summary>
-
-| English | العربية |
-| --- | ---: |
-| [AspectRatio](#aspect-ratio) | [نسبة الأبعاد](#aspect-ratio) |
-| [Avatar](#avatar) | [صورة رمزية](#avatar) |
-| [Card](#card) | [بطاقة](#card) |
-| [CodeSnippet](#code-snippet) | [مقتطف كود](#code-snippet) |
-| [DescriptionList](#description-list) | [قائمة وصف](#description-list) |
-| [DigitalStamp](#digital-stamp) | [ختم رقمي](#digital-stamp) |
-| [Divider](#divider) | [فاصل](#divider) |
-| [List](#list) | [قائمة](#list) |
-| [Metric](#metric) | [مؤشر أداء](#metric) |
-| [Quote](#quote) | [اقتباس](#quote) |
-| [SaudiRiyal](#saudi-riyal) | [الريال السعودي](#saudi-riyal) |
-| [StatusTag](#status-tag) | [وسم الحالة](#status-tag) |
-| [StructuredList](#structured-list) | [قائمة منظمة](#structured-list) |
-| [Table](#table) | [جدول](#table) |
-| [Tag](#tag) | [وسم](#tag) |
-| [Timeline](#timeline) | [مخطط زمني](#timeline) |
-
-</details>
-
-<details>
-<summary>الرسوم البيانية · Data visualization</summary>
-
-| English | العربية |
-| --- | ---: |
-| [Charts](#charts) | [مخططات](#charts) |
-
-</details>
-
-<details>
-<summary>هيكل الصفحة · App shell</summary>
-
-| English | العربية |
-| --- | ---: |
-| [Footer](#footer) | [التذييل](#footer) |
-| [Header](#header) | [الترويسة](#header) |
-| [LogoPlaceholder](#logo-placeholder) | [موضع الشعار](#logo-placeholder) |
-| [SecondNavHeader](#second-nav-header) | [شريط التنقل الثانوي](#second-nav-header) |
-| [Sidebar](#sidebar) | [شريط جانبي](#sidebar) |
-
-</details>
-
-<details>
-<summary>اللغة والمظهر · Provider & utilities</summary>
-
-| English | العربية |
-| --- | ---: |
-| [DgaProvider](#dga-provider) | [المزود](#dga-provider) |
-
-</details>
-
-### أين تضع المثال؟
-
-- **الحقول والعرض** — ضع سطر `use` في بداية الملف، ثم أدرج المكوّن في `$schema->components([...])`. استبدل `example` باسم فريد.
-- **الإجراءات** — أضف الزر إلى قائمة الإجراءات وعرّف `save()` في المكوّن الأب. أرسل الإشعارات من داخل دالة التنفيذ.
-- **الربط** — استخدم `wire:model` للحقول المتوافقة أو استمع إلى الحدث المذكور بجانب Blade. في نموذج HTML عادي، استخدم `name` وحدد وجهة الإرسال.
-- **الإعدادات** — استخدم `camelCase` في PHP و`kebab-case` في Blade. قد تُستبدل `null` بترجمة أو معرّف عند العرض. احتفظ بأساليب Filament للتحقق من القيم والصلاحيات.
-
-### Where does the example go?
-
-- **Fields and display components** — move `use` to the file header. Put the expression in `$schema->components([...])` and replace `example` with a unique name.
-- **Actions** — add buttons to an action list and implement `save()` on the host. Send a toast from an action handler.
-- **Binding** — use `wire:model` on compatible fields or listen for the event beside the Blade example. For a plain HTML form, set `name` and a submit handler.
-- **Options** — use camelCase in PHP and kebab-case in Blade. A `null` default may resolve to a translation or generated ID. Keep validation and authorization on the server.
 
 <a id="checkbox"></a>
 
-## مربع اختيار · Checkbox
-
-### العربية
-
-سجّل اختيارًا مستقلًا بنعم أو لا. استخدم `indeterminate` لتمثيل التحديد الجزئي لمجموعة.
-
-**Filament**
-
-```php
-use FilamentDga\Components\DgaCheckbox;
-
-DgaCheckbox::make('example')
-    ->dga(['label' => 'استلام الإشعارات']);
-```
-
-**Blade** · `wire:model`، `dga-change`
-
-```blade
-<x-dga::checkbox label="استلام الإشعارات" />
-```
-
-> **فحص الوصول** · بدّل استلام الإشعارات بالمسافة واختبر التحديد الجزئي والكامل.
-
-### English
+## Checkbox
 
 Record an independent yes or no choice. Use `indeterminate` to represent a partially selected group.
 
@@ -221,17 +150,17 @@ DgaCheckbox::make('example')
 > **Accessibility check** · Toggle Receive notifications with Space. Test checked and mixed states.
 
 <details>
-<summary>الطرق والقيم الافتراضية · API and defaults</summary>
+<summary>API and defaults</summary>
 
 [`DgaCheckbox`](../src/Components/DgaCheckbox.php) · [`x-dga::checkbox`](../resources/views/components/checkbox.blade.php)
 
-**الصنف الأساسي · Filament base** · `Filament\Forms\Components\Checkbox`
+**Filament base** · `Filament\Forms\Components\Checkbox`
 
-**طرق PHP · PHP methods**
+**PHP methods**
 
 `make()`, `dga()`, `label()`, `required()`, `accepted()`, `default()`, `size()`, `variant()`
 
-**قيم Blade الافتراضية · Blade defaults by value**
+**Blade defaults by value**
 
 - `null` → `id`, `name`, `label`, `helperText`, `errorMessage`, `value`, `checked`
 - `false` → `error`, `disabled`, `required`, `readOnly`, `defaultChecked`, `indeterminate`
@@ -240,34 +169,37 @@ DgaCheckbox::make('example')
 
 </details>
 
-[الفهرس · Index](#index) · [العربية](components.ar.md#checkbox) · [English](components.en.md#checkbox) · [خصائص المصدر · Upstream properties](component-inventory.md#checkbox)
+<details>
+<summary>Arabic example</summary>
 
-<a id="chip"></a>
+**مربع اختيار**
 
-## شريحة · Chip
-
-### العربية
-
-اعرض خيارًا موجزًا للتصفية أو التفضيلات وحدّد حالته الأولية عبر `defaultSelected`.
+سجّل اختيارًا مستقلًا بنعم أو لا. استخدم `indeterminate` لتمثيل التحديد الجزئي لمجموعة.
 
 **Filament**
 
 ```php
-use FilamentDga\Components\DgaChip;
+use FilamentDga\Components\DgaCheckbox;
 
-DgaChip::make('example')
-    ->dga(['label' => 'قيد المراجعة']);
+DgaCheckbox::make('example')
+    ->dga(['label' => 'استلام الإشعارات']);
 ```
 
-**Blade** · `dga-change`
+**Blade** · `wire:model`، `dga-change`
 
 ```blade
-<x-dga::chip label="قيد المراجعة" />
+<x-dga::checkbox label="استلام الإشعارات" />
 ```
 
-> **فحص الوصول** · اضغط قيد المراجعة وتأكد من تبدّل حالة الضغط وثبات الاسم.
+> **فحص الوصول** · بدّل استلام الإشعارات بالمسافة واختبر التحديد الجزئي والكامل.
 
-### English
+</details>
+
+[Back to index](#index) · [Properties](component-inventory.md#checkbox) · [English](components.en.md#checkbox) · [Arabic](components.ar.md#checkbox)
+
+<a id="chip"></a>
+
+## Chip
 
 Offer a compact toggle for a filter or preference. Use `defaultSelected` for the initial state.
 
@@ -289,17 +221,17 @@ DgaChip::make('example')
 > **Accessibility check** · Press Under review and verify the pressed state changes without replacing its name.
 
 <details>
-<summary>الطرق والقيم الافتراضية · API and defaults</summary>
+<summary>API and defaults</summary>
 
 [`DgaChip`](../src/Components/DgaChip.php) · [`x-dga::chip`](../resources/views/components/chip.blade.php)
 
-**الصنف الأساسي · Filament base** · `Filament\Schemas\Components\Component`
+**Filament base** · `Filament\Schemas\Components\Component`
 
-**طرق PHP · PHP methods**
+**PHP methods**
 
 `make()`, `dga()`, `selected()`, `rounded()`, `onColor()`, `leadingIcon()`, `trailingIcon()`, `label()`, `variant()`, `size()`
 
-**قيم Blade الافتراضية · Blade defaults by value**
+**Blade defaults by value**
 
 - `'primary'` → `variant`
 - `'md'` → `size`
@@ -309,34 +241,37 @@ DgaChip::make('example')
 
 </details>
 
-[الفهرس · Index](#index) · [العربية](components.ar.md#chip) · [English](components.en.md#chip) · [خصائص المصدر · Upstream properties](component-inventory.md#chip)
+<details>
+<summary>Arabic example</summary>
 
-<a id="date-picker"></a>
+**شريحة**
 
-## منتقي التاريخ · DatePicker
-
-### العربية
-
-احفظ التاريخ بصيغة `YYYY-MM-DD`. استخدم `calendar` لتثبيت العرض على التقويم الميلادي أو الهجري.
+اعرض خيارًا موجزًا للتصفية أو التفضيلات وحدّد حالته الأولية عبر `defaultSelected`.
 
 **Filament**
 
 ```php
-use FilamentDga\Components\DgaDatePicker;
+use FilamentDga\Components\DgaChip;
 
-DgaDatePicker::make('example')
-    ->dga(['label' => 'تاريخ التقديم', 'value' => '2026-12-20']);
+DgaChip::make('example')
+    ->dga(['label' => 'قيد المراجعة']);
 ```
 
-**Blade** · `dga-change`، `dga-calendar-change`
+**Blade** · `dga-change`
 
 ```blade
-<x-dga::date-picker label="تاريخ التقديم" value="2026-12-20" />
+<x-dga::chip label="قيد المراجعة" />
 ```
 
-> **فحص الوصول** · راجع تاريخ التقديم والتقويم المحدد وبدّل التقويم ثم عُد إلى زر الفتح بمفتاح الهروب.
+> **فحص الوصول** · اضغط قيد المراجعة وتأكد من تبدّل حالة الضغط وثبات الاسم.
 
-### English
+</details>
+
+[Back to index](#index) · [Properties](component-inventory.md#chip) · [English](components.en.md#chip) · [Arabic](components.ar.md#chip)
+
+<a id="date-picker"></a>
+
+## Date picker
 
 Store a civil date in `YYYY-MM-DD` form. Set `calendar` to lock the display to Gregorian or Hijri.
 
@@ -358,17 +293,17 @@ DgaDatePicker::make('example')
 > **Accessibility check** · Inspect Application date and the selected calendar. Open with Alt+Down, change the calendar, then Escape back to the trigger.
 
 <details>
-<summary>الطرق والقيم الافتراضية · API and defaults</summary>
+<summary>API and defaults</summary>
 
 [`DgaDatePicker`](../src/Components/DgaDatePicker.php) · [`x-dga::date-picker`](../resources/views/components/date-picker.blade.php)
 
-**الصنف الأساسي · Filament base** · `Filament\Forms\Components\DatePicker`
+**Filament base** · `Filament\Forms\Components\DatePicker`
 
-**طرق PHP · PHP methods**
+**PHP methods**
 
 `make()`, `dga()`, `label()`, `minDate()`, `maxDate()`, `native()`, `calendar()`, `size()`, `variant()`
 
-**قيم Blade الافتراضية · Blade defaults by value**
+**Blade defaults by value**
 
 - `null` → `id`, `name`, `value`, `defaultValue`, `label`, `helperText`, `errorMessage`, `form`, `calendar`, `minValue`, `maxValue`
 - `false` → `error`, `disabled`, `required`, `readOnly`, `showSecondaryCalendar`
@@ -380,40 +315,37 @@ DgaDatePicker::make('example')
 
 </details>
 
-[الفهرس · Index](#index) · [العربية](components.ar.md#date-picker) · [English](components.en.md#date-picker) · [خصائص المصدر · Upstream properties](component-inventory.md#date-picker)
+<details>
+<summary>Arabic example</summary>
 
-<a id="date-range-picker"></a>
+**منتقي التاريخ**
 
-## منتقي نطاق التاريخ · DateRangePicker
-
-### العربية
-
-احفظ طرفي الفترة في مصفوفة بالمفتاحين `from` و`to`. تحقّق من الترتيب والحدود عند الإرسال.
+احفظ التاريخ بصيغة `YYYY-MM-DD`. استخدم `calendar` لتثبيت العرض على التقويم الميلادي أو الهجري.
 
 **Filament**
 
 ```php
-use FilamentDga\Components\DgaDateRangePicker;
+use FilamentDga\Components\DgaDatePicker;
 
-DgaDateRangePicker::make('example')
-    ->dga([
-        'label' => 'فترة التقديم',
-        'value' => ['from' => '2026-12-01', 'to' => '2026-12-20'],
-    ]);
+DgaDatePicker::make('example')
+    ->dga(['label' => 'تاريخ التقديم', 'value' => '2026-12-20']);
 ```
 
-**Blade** · `wire:model` مع `from` و`to`
+**Blade** · `dga-change`، `dga-calendar-change`
 
 ```blade
-<x-dga::date-range-picker
-    label="فترة التقديم"
-    :value="['from' => '2026-12-01', 'to' => '2026-12-20']"
-/>
+<x-dga::date-picker label="تاريخ التقديم" value="2026-12-20" />
 ```
 
-> **فحص الوصول** · ميّز تاريخ البداية عن تاريخ النهاية لفترة التقديم وراجع وصف كل تاريخ.
+> **فحص الوصول** · راجع تاريخ التقديم والتقويم المحدد وبدّل التقويم ثم عُد إلى زر الفتح بمفتاح الهروب.
 
-### English
+</details>
+
+[Back to index](#index) · [Properties](component-inventory.md#date-picker) · [English](components.en.md#date-picker) · [Arabic](components.ar.md#date-picker)
+
+<a id="date-range-picker"></a>
+
+## Date range picker
 
 Store both endpoints in an array with `from` and `to`. Validate their order and allowed range on submission.
 
@@ -441,17 +373,17 @@ DgaDateRangePicker::make('example')
 > **Accessibility check** · Distinguish Start date from End date for Application period. Verify each full date separately.
 
 <details>
-<summary>الطرق والقيم الافتراضية · API and defaults</summary>
+<summary>API and defaults</summary>
 
 [`DgaDateRangePicker`](../src/Components/DgaDateRangePicker.php) · [`x-dga::date-range-picker`](../resources/views/components/date-range-picker.blade.php)
 
-**الصنف الأساسي · Filament base** · `Filament\Forms\Components\Field`
+**Filament base** · `Filament\Forms\Components\Field`
 
-**طرق PHP · PHP methods**
+**PHP methods**
 
 `make()`, `dga()`, `minDate()`, `maxDate()`, `readOnly()`, `readOnlyOn()`, `size()`, `extraInputAttributes()`, `variant()`, `calendar()`
 
-**قيم Blade الافتراضية · Blade defaults by value**
+**Blade defaults by value**
 
 - `null` → `id`, `name`, `value`, `defaultValue`, `label`, `helperText`, `errorMessage`, `form`, `calendar`, `minValue`, `maxValue`, `startName`, `endName`
 - `false` → `error`, `disabled`, `required`, `readOnly`, `showSecondaryCalendar`
@@ -463,42 +395,43 @@ DgaDateRangePicker::make('example')
 
 </details>
 
-[الفهرس · Index](#index) · [العربية](components.ar.md#date-range-picker) · [English](components.en.md#date-range-picker) · [خصائص المصدر · Upstream properties](component-inventory.md#date-range-picker)
+<details>
+<summary>Arabic example</summary>
 
-<a id="dropdown"></a>
+**منتقي نطاق التاريخ**
 
-## قائمة منسدلة · Dropdown
-
-### العربية
-
-اعرض قائمة خيارات مختصرة. اربط القيم بالتسميات في `options` وفعّل `searchable` للقوائم الطويلة.
+احفظ طرفي الفترة في مصفوفة بالمفتاحين `from` و`to`. تحقّق من الترتيب والحدود عند الإرسال.
 
 **Filament**
 
 ```php
-use FilamentDga\Components\DgaDropdown;
+use FilamentDga\Components\DgaDateRangePicker;
 
-DgaDropdown::make('example')
+DgaDateRangePicker::make('example')
     ->dga([
-        'label' => 'المدينة',
-        'options' => ['riyadh' => 'الرياض', 'jeddah' => 'جدة'],
-        'required' => true,
+        'label' => 'فترة التقديم',
+        'value' => ['from' => '2026-12-01', 'to' => '2026-12-20'],
     ]);
 ```
 
-**Blade** · `wire:model`، `dga-change`
+**Blade** · `wire:model` مع `from` و`to`
 
 ```blade
-<x-dga::dropdown
-    label="المدينة"
-    :options="['riyadh' => 'الرياض', 'jeddah' => 'جدة']"
-    required
+<x-dga::date-range-picker
+    label="فترة التقديم"
+    :value="['from' => '2026-12-01', 'to' => '2026-12-20']"
 />
 ```
 
-> **فحص الوصول** · افتح قائمة المدينة واختر مدينة بلوحة المفاتيح وراجع القيمة.
+> **فحص الوصول** · ميّز تاريخ البداية عن تاريخ النهاية لفترة التقديم وراجع وصف كل تاريخ.
 
-### English
+</details>
+
+[Back to index](#index) · [Properties](component-inventory.md#date-range-picker) · [English](components.en.md#date-range-picker) · [Arabic](components.ar.md#date-range-picker)
+
+<a id="dropdown"></a>
+
+## Dropdown
 
 Offer a compact list of choices. Use `options` for keyed labels and `searchable` for longer lists.
 
@@ -528,17 +461,17 @@ DgaDropdown::make('example')
 > **Accessibility check** · Open the City combobox, select a city by keyboard and confirm its value.
 
 <details>
-<summary>الطرق والقيم الافتراضية · API and defaults</summary>
+<summary>API and defaults</summary>
 
 [`DgaDropdown`](../src/Components/DgaDropdown.php) · [`x-dga::dropdown`](../resources/views/components/dropdown.blade.php)
 
-**الصنف الأساسي · Filament base** · `Filament\Forms\Components\Select`
+**Filament base** · `Filament\Forms\Components\Select`
 
-**طرق PHP · PHP methods**
+**PHP methods**
 
 `make()`, `dga()`, `label()`, `options()`, `multiple()`, `searchable()`, `preload()`, `relationship()`, `items()`, `variant()`, `size()`
 
-**قيم Blade الافتراضية · Blade defaults by value**
+**Blade defaults by value**
 
 - `null` → `id`, `name`, `label`, `helperText`, `helperIcon`, `leadingIcon`, `errorMessage`, `value`, `defaultValue`, `open`, `emptyOption`, `placeholder`, `emptyMessage`, `searchPlaceholder`, `form`, `autoComplete`, `getLabel`
 - `false` → `error`, `required`, `disabled`, `readOnly`, `multiple`, `defaultOpen`, `searchable`
@@ -548,47 +481,45 @@ DgaDropdown::make('example')
 
 </details>
 
-[الفهرس · Index](#index) · [العربية](components.ar.md#dropdown) · [English](components.en.md#dropdown) · [خصائص المصدر · Upstream properties](component-inventory.md#dropdown)
+<details>
+<summary>Arabic example</summary>
 
-<a id="field"></a>
+**قائمة منسدلة**
 
-## مجموعة الحقل · Field
-
-### العربية
-
-أحط حقلًا مخصصًا واحدًا بهذا المكوّن لربط التسمية والإرشادات ورسالة الخطأ بمعرّفه. ضع الحقل داخله.
+اعرض قائمة خيارات مختصرة. اربط القيم بالتسميات في `options` وفعّل `searchable` للقوائم الطويلة.
 
 **Filament**
 
 ```php
-use FilamentDga\Components\DgaField;
+use FilamentDga\Components\DgaDropdown;
 
-DgaField::make('example')
+DgaDropdown::make('example')
     ->dga([
-        'label' => 'اسم المستفيد',
-        'helperText' => 'كما يظهر في الهوية الوطنية',
+        'label' => 'المدينة',
+        'options' => ['riyadh' => 'الرياض', 'jeddah' => 'جدة'],
         'required' => true,
-    ])
-    ->content(new \Illuminate\Support\HtmlString(
-        '<input type="text" name="applicant">'
-    ));
+    ]);
 ```
 
-**Blade** · اربط الحقل الموجود داخل المكوّن
+**Blade** · `wire:model`، `dga-change`
 
 ```blade
-<x-dga::field
-    label="اسم المستفيد"
-    helper-text="كما يظهر في الهوية الوطنية"
+<x-dga::dropdown
+    label="المدينة"
+    :options="['riyadh' => 'الرياض', 'jeddah' => 'جدة']"
     required
->
-    <input type="text" name="applicant">
-</x-dga::field>
+/>
 ```
 
-> **فحص الوصول** · ركّز على اسم المستفيد وتأكد من ارتباط التسمية والإلزام وتوجيهات الهوية بالحقل.
+> **فحص الوصول** · افتح قائمة المدينة واختر مدينة بلوحة المفاتيح وراجع القيمة.
 
-### English
+</details>
+
+[Back to index](#index) · [Properties](component-inventory.md#dropdown) · [English](components.en.md#dropdown) · [Arabic](components.ar.md#dropdown)
+
+<a id="field"></a>
+
+## Field
 
 Wrap one custom input so the label, hint and validation message share its identifier. Supply the control in the slot.
 
@@ -623,51 +554,67 @@ DgaField::make('example')
 > **Accessibility check** · Focus Applicant name. Check that its label, required state and ID guidance belong to the supplied control.
 
 <details>
-<summary>الطرق والقيم الافتراضية · API and defaults</summary>
+<summary>API and defaults</summary>
 
 [`DgaField`](../src/Components/DgaField.php) · [`x-dga::field`](../resources/views/components/field.blade.php)
 
-**الصنف الأساسي · Filament base** · `Filament\Schemas\Components\Component`
+**Filament base** · `Filament\Schemas\Components\Component`
 
-**طرق PHP · PHP methods**
+**PHP methods**
 
 `make()`, `dga()`, `required()`, `helperText()`, `errorMessage()`, `error()`, `helperIcon()`, `label()`
 
-**قيم Blade الافتراضية · Blade defaults by value**
+**Blade defaults by value**
 
 - `null` → `id`, `name`, `label`, `helperText`, `helperIcon`, `errorMessage`
 - `false` → `error`, `required`
 
 </details>
 
-[الفهرس · Index](#index) · [العربية](components.ar.md#field) · [English](components.en.md#field) · [خصائص المصدر · Upstream properties](component-inventory.md#field)
+<details>
+<summary>Arabic example</summary>
 
-<a id="file-upload"></a>
+**مجموعة الحقل**
 
-## رفع الملفات · FileUpload
-
-### العربية
-
-اختر منطقة إسقاط أو زرًا. تقاس `maxSize` في Blade بالبايت. استخدم `maxBytes()` في PHP وطبّق القيود على الخادم.
+أحط حقلًا مخصصًا واحدًا بهذا المكوّن لربط التسمية والإرشادات ورسالة الخطأ بمعرّفه. ضع الحقل داخله.
 
 **Filament**
 
 ```php
-use FilamentDga\Components\DgaFileUpload;
+use FilamentDga\Components\DgaField;
 
-DgaFileUpload::make('example')
-    ->dga(['label' => 'المرفقات', 'multiple' => true]);
+DgaField::make('example')
+    ->dga([
+        'label' => 'اسم المستفيد',
+        'helperText' => 'كما يظهر في الهوية الوطنية',
+        'required' => true,
+    ])
+    ->content(new \Illuminate\Support\HtmlString(
+        '<input type="text" name="applicant">'
+    ));
 ```
 
-**Blade** · `wire:model`، `dga-files-added`، `dga-files-rejected`، `dga-file-remove`
+**Blade** · اربط الحقل الموجود داخل المكوّن
 
 ```blade
-<x-dga::file-upload label="المرفقات" multiple />
+<x-dga::field
+    label="اسم المستفيد"
+    helper-text="كما يظهر في الهوية الوطنية"
+    required
+>
+    <input type="text" name="applicant">
+</x-dga::field>
 ```
 
-> **فحص الوصول** · فعّل تصفح الملفات للمرفقات وراجع رسائل الرفض والإزالة وموضع التركيز بعد حذف آخر ملف.
+> **فحص الوصول** · ركّز على اسم المستفيد وتأكد من ارتباط التسمية والإلزام وتوجيهات الهوية بالحقل.
 
-### English
+</details>
+
+[Back to index](#index) · [Properties](component-inventory.md#field) · [English](components.en.md#field) · [Arabic](components.ar.md#field)
+
+<a id="file-upload"></a>
+
+## File upload
 
 Choose a drop zone or button. Blade `maxSize` is in bytes. In PHP use `maxBytes()` and enforce file limits on the server.
 
@@ -689,17 +636,17 @@ DgaFileUpload::make('example')
 > **Accessibility check** · Activate Browse files for Attachments. Check rejection and removal feedback and focus after the last removal.
 
 <details>
-<summary>الطرق والقيم الافتراضية · API and defaults</summary>
+<summary>API and defaults</summary>
 
 [`DgaFileUpload`](../src/Components/DgaFileUpload.php) · [`x-dga::file-upload`](../resources/views/components/file-upload.blade.php)
 
-**الصنف الأساسي · Filament base** · `Filament\Forms\Components\FileUpload`
+**Filament base** · `Filament\Forms\Components\FileUpload`
 
-**طرق PHP · PHP methods**
+**PHP methods**
 
 `make()`, `dga()`, `label()`, `multiple()`, `acceptedFileTypes()`, `maxSize()`, `maxFiles()`, `accept()`, `maxBytes()`, `variant()`
 
-**قيم Blade الافتراضية · Blade defaults by value**
+**Blade defaults by value**
 
 - `null` → `id`, `name`, `accept`, `maxSize`, `maxFiles`, `label`, `title`, `description`, `buttonLabel`, `errorMessage`, `removeLabel`
 - `'dropzone'` → `variant`
@@ -709,34 +656,37 @@ DgaFileUpload::make('example')
 
 </details>
 
-[الفهرس · Index](#index) · [العربية](components.ar.md#file-upload) · [English](components.en.md#file-upload) · [خصائص المصدر · Upstream properties](component-inventory.md#file-upload)
+<details>
+<summary>Arabic example</summary>
 
-<a id="input-otp"></a>
+**رفع الملفات**
 
-## رمز تحقق · InputOTP
-
-### العربية
-
-استقبل الرمز كنص للحفاظ على الأصفار الأولى. طابق `length` مع طول الرمز في الخادم واسمح باللصق.
+اختر منطقة إسقاط أو زرًا. تقاس `maxSize` في Blade بالبايت. استخدم `maxBytes()` في PHP وطبّق القيود على الخادم.
 
 **Filament**
 
 ```php
-use FilamentDga\Components\DgaInputOTP;
+use FilamentDga\Components\DgaFileUpload;
 
-DgaInputOTP::make('example')
-    ->dga(['label' => 'رمز التحقق', 'length' => 6]);
+DgaFileUpload::make('example')
+    ->dga(['label' => 'المرفقات', 'multiple' => true]);
 ```
 
-**Blade** · `wire:model`، `dga-complete`
+**Blade** · `wire:model`، `dga-files-added`، `dga-files-rejected`، `dga-file-remove`
 
 ```blade
-<x-dga::input-otp label="رمز التحقق" :length="6" />
+<x-dga::file-upload label="المرفقات" multiple />
 ```
 
-> **فحص الوصول** · الصق رمز التحقق كاملًا في حقل واحد وتأكد من إطلاق حدث الاكتمال مرة واحدة.
+> **فحص الوصول** · فعّل تصفح الملفات للمرفقات وراجع رسائل الرفض والإزالة وموضع التركيز بعد حذف آخر ملف.
 
-### English
+</details>
+
+[Back to index](#index) · [Properties](component-inventory.md#file-upload) · [English](components.en.md#file-upload) · [Arabic](components.ar.md#file-upload)
+
+<a id="input-otp"></a>
+
+## One-time password (OTP)
 
 Collect one code as a string to preserve leading zeros. Match `length` to the server challenge and allow paste.
 
@@ -758,17 +708,17 @@ DgaInputOTP::make('example')
 > **Accessibility check** · Paste a complete Verification code into the single field. Check the completion event once.
 
 <details>
-<summary>الطرق والقيم الافتراضية · API and defaults</summary>
+<summary>API and defaults</summary>
 
 [`DgaInputOTP`](../src/Components/DgaInputOTP.php) · [`x-dga::input-otp`](../resources/views/components/input-otp.blade.php)
 
-**الصنف الأساسي · Filament base** · `Filament\Forms\Components\OneTimeCodeInput`
+**Filament base** · `Filament\Forms\Components\OneTimeCodeInput`
 
-**طرق PHP · PHP methods**
+**PHP methods**
 
 `make()`, `dga()`, `label()`, `length()`, `submitOnCompletion()`, `size()`
 
-**قيم Blade الافتراضية · Blade defaults by value**
+**Blade defaults by value**
 
 - `null` → `id`, `name`, `label`, `helperText`, `errorMessage`, `separator`, `value`, `form`
 - `false` → `error`, `mask`, `disabled`, `readOnly`, `autoFocus`, `required`
@@ -780,34 +730,37 @@ DgaInputOTP::make('example')
 
 </details>
 
-[الفهرس · Index](#index) · [العربية](components.ar.md#input-otp) · [English](components.en.md#input-otp) · [خصائص المصدر · Upstream properties](component-inventory.md#input-otp)
+<details>
+<summary>Arabic example</summary>
 
-<a id="number-input"></a>
+**رمز تحقق**
 
-## حقل رقمي · NumberInput
-
-### العربية
-
-أدخل كمية بحدين وخطوة تغيير. استخدم حقلًا نصيًا للمعرّفات التي تبدأ بأصفار.
+استقبل الرمز كنص للحفاظ على الأصفار الأولى. طابق `length` مع طول الرمز في الخادم واسمح باللصق.
 
 **Filament**
 
 ```php
-use FilamentDga\Components\DgaNumberInput;
+use FilamentDga\Components\DgaInputOTP;
 
-DgaNumberInput::make('example')
-    ->dga(['label' => 'عدد الفروع', 'min' => 1, 'value' => 3]);
+DgaInputOTP::make('example')
+    ->dga(['label' => 'رمز التحقق', 'length' => 6]);
 ```
 
-**Blade** · `wire:model`، `dga-change`
+**Blade** · `wire:model`، `dga-complete`
 
 ```blade
-<x-dga::number-input label="عدد الفروع" :min="1" :value="3" />
+<x-dga::input-otp label="رمز التحقق" :length="6" />
 ```
 
-> **فحص الوصول** · ابدأ بثلاثة فروع وجرّب الأسهم وزري الزيادة والنقصان وحد القيمة الأدنى.
+> **فحص الوصول** · الصق رمز التحقق كاملًا في حقل واحد وتأكد من إطلاق حدث الاكتمال مرة واحدة.
 
-### English
+</details>
+
+[Back to index](#index) · [Properties](component-inventory.md#input-otp) · [English](components.en.md#input-otp) · [Arabic](components.ar.md#input-otp)
+
+<a id="number-input"></a>
+
+## Number input
 
 Collect a quantity with a lower bound, upper bound and step. Use a text field for identifiers containing leading zeros.
 
@@ -829,17 +782,17 @@ DgaNumberInput::make('example')
 > **Accessibility check** · Start at 3 branches, use arrows and both step buttons, then test the minimum.
 
 <details>
-<summary>الطرق والقيم الافتراضية · API and defaults</summary>
+<summary>API and defaults</summary>
 
 [`DgaNumberInput`](../src/Components/DgaNumberInput.php) · [`x-dga::number-input`](../resources/views/components/number-input.blade.php)
 
-**الصنف الأساسي · Filament base** · `Filament\Forms\Components\TextInput`
+**Filament base** · `Filament\Forms\Components\TextInput`
 
-**طرق PHP · PHP methods**
+**PHP methods**
 
 `make()`, `dga()`, `label()`, `placeholder()`, `required()`, `maxLength()`, `readOnly()`, `prefix()`, `suffix()`, `size()`, `variant()`
 
-**قيم Blade الافتراضية · Blade defaults by value**
+**Blade defaults by value**
 
 - `null` → `id`, `name`, `label`, `helperText`, `helperIcon`, `placeholder`, `errorMessage`, `min`, `max`, `value`, `defaultValue`, `incrementLabel`, `decrementLabel`
 - `false` → `error`, `hideControls`, `required`, `disabled`, `readOnly`
@@ -850,42 +803,37 @@ DgaNumberInput::make('example')
 
 </details>
 
-[الفهرس · Index](#index) · [العربية](components.ar.md#number-input) · [English](components.en.md#number-input) · [خصائص المصدر · Upstream properties](component-inventory.md#number-input)
+<details>
+<summary>Arabic example</summary>
 
-<a id="radio"></a>
+**حقل رقمي**
 
-## زر اختيار · Radio
-
-### العربية
-
-اعرض خيارات لا يمكن الجمع بينها بتسميات ظاهرة. استخدم اسم مجموعة واحدًا وقيمًا مختلفة.
+أدخل كمية بحدين وخطوة تغيير. استخدم حقلًا نصيًا للمعرّفات التي تبدأ بأصفار.
 
 **Filament**
 
 ```php
-use FilamentDga\Components\DgaRadio;
+use FilamentDga\Components\DgaNumberInput;
 
-DgaRadio::make('example')
-    ->dga([
-        'label' => 'المدينة',
-        'options' => ['riyadh' => 'الرياض', 'jeddah' => 'جدة'],
-        'required' => true,
-    ]);
+DgaNumberInput::make('example')
+    ->dga(['label' => 'عدد الفروع', 'min' => 1, 'value' => 3]);
 ```
 
-**Blade** · `wire:model`
+**Blade** · `wire:model`، `dga-change`
 
 ```blade
-<x-dga::radio
-    label="المدينة"
-    :options="['riyadh' => 'الرياض', 'jeddah' => 'جدة']"
-    required
-/>
+<x-dga::number-input label="عدد الفروع" :min="1" :value="3" />
 ```
 
-> **فحص الوصول** · انتقل من الرياض إلى جدة داخل مجموعة المدينة بالأسهم وتحقق من تحديد خيار واحد.
+> **فحص الوصول** · ابدأ بثلاثة فروع وجرّب الأسهم وزري الزيادة والنقصان وحد القيمة الأدنى.
 
-### English
+</details>
+
+[Back to index](#index) · [Properties](component-inventory.md#number-input) · [English](components.en.md#number-input) · [Arabic](components.ar.md#number-input)
+
+<a id="radio"></a>
+
+## Radio
 
 Offer mutually exclusive choices with visible labels. Use one shared group name and distinct values.
 
@@ -915,17 +863,17 @@ DgaRadio::make('example')
 > **Accessibility check** · Move from Riyadh to Jeddah in the City group using arrows. Only one choice can be checked.
 
 <details>
-<summary>الطرق والقيم الافتراضية · API and defaults</summary>
+<summary>API and defaults</summary>
 
 [`DgaRadio`](../src/Components/DgaRadio.php) · [`x-dga::radio`](../resources/views/components/radio.blade.php)
 
-**الصنف الأساسي · Filament base** · `Filament\Forms\Components\Radio`
+**Filament base** · `Filament\Forms\Components\Radio`
 
-**طرق PHP · PHP methods**
+**PHP methods**
 
 `make()`, `dga()`, `label()`, `options()`, `inline()`, `items()`, `variant()`
 
-**قيم Blade الافتراضية · Blade defaults by value**
+**Blade defaults by value**
 
 - `null` → `id`, `name`, `label`, `helperText`, `errorMessage`, `value`, `checked`, `defaultValue`
 - `false` → `error`, `disabled`, `required`, `readOnly`
@@ -935,34 +883,45 @@ DgaRadio::make('example')
 
 </details>
 
-[الفهرس · Index](#index) · [العربية](components.ar.md#radio) · [English](components.en.md#radio) · [خصائص المصدر · Upstream properties](component-inventory.md#radio)
+<details>
+<summary>Arabic example</summary>
 
-<a id="rating"></a>
+**زر اختيار**
 
-## تقييم · Rating
-
-### العربية
-
-استقبل تقييمًا من `max`. فعّل `allowHalf` لأنصاف الدرجات أو `readOnly` لعرض تقييم سابق.
+اعرض خيارات لا يمكن الجمع بينها بتسميات ظاهرة. استخدم اسم مجموعة واحدًا وقيمًا مختلفة.
 
 **Filament**
 
 ```php
-use FilamentDga\Components\DgaRating;
+use FilamentDga\Components\DgaRadio;
 
-DgaRating::make('example')
-    ->dga(['label' => 'تقييم الخدمة', 'value' => 3.5, 'allowHalf' => true]);
+DgaRadio::make('example')
+    ->dga([
+        'label' => 'المدينة',
+        'options' => ['riyadh' => 'الرياض', 'jeddah' => 'جدة'],
+        'required' => true,
+    ]);
 ```
 
-**Blade** · `wire:model`، `dga-change`
+**Blade** · `wire:model`
 
 ```blade
-<x-dga::rating label="تقييم الخدمة" :value="3.5" allow-half />
+<x-dga::radio
+    label="المدينة"
+    :options="['riyadh' => 'الرياض', 'jeddah' => 'جدة']"
+    required
+/>
 ```
 
-> **فحص الوصول** · راجع تقييم الخدمة بثلاث نجوم ونصف من خمس وغيّره بنصف نجمة بالأسهم.
+> **فحص الوصول** · انتقل من الرياض إلى جدة داخل مجموعة المدينة بالأسهم وتحقق من تحديد خيار واحد.
 
-### English
+</details>
+
+[Back to index](#index) · [Properties](component-inventory.md#radio) · [English](components.en.md#radio) · [Arabic](components.ar.md#radio)
+
+<a id="rating"></a>
+
+## Rating
 
 Collect a score out of `max`. Enable `allowHalf` for half steps or use `readOnly` to display an existing score.
 
@@ -988,17 +947,17 @@ DgaRating::make('example')
 > **Accessibility check** · Check Rate the service at 3.5 of 5 stars. Use arrows to change by half a star.
 
 <details>
-<summary>الطرق والقيم الافتراضية · API and defaults</summary>
+<summary>API and defaults</summary>
 
 [`DgaRating`](../src/Components/DgaRating.php) · [`x-dga::rating`](../resources/views/components/rating.blade.php)
 
-**الصنف الأساسي · Filament base** · `Filament\Forms\Components\Field`
+**Filament base** · `Filament\Forms\Components\Field`
 
-**طرق PHP · PHP methods**
+**PHP methods**
 
 `make()`, `dga()`, `max()`, `allowHalf()`, `tone()`, `readOnly()`, `readOnlyOn()`, `size()`, `extraInputAttributes()`, `formatValueText()`
 
-**قيم Blade الافتراضية · Blade defaults by value**
+**Blade defaults by value**
 
 - `null` → `id`, `name`, `label`, `helperText`, `errorMessage`, `value`, `form`, `icon`, `formatValueText`
 - `false` → `error`, `allowHalf`, `disabled`, `readOnly`, `required`
@@ -1009,34 +968,37 @@ DgaRating::make('example')
 
 </details>
 
-[الفهرس · Index](#index) · [العربية](components.ar.md#rating) · [English](components.en.md#rating) · [خصائص المصدر · Upstream properties](component-inventory.md#rating)
+<details>
+<summary>Arabic example</summary>
 
-<a id="search-box"></a>
+**تقييم**
 
-## مربع بحث · SearchBox
-
-### العربية
-
-استقبل عبارة البحث واستخدم حدث البحث للإرسال الصريح أو أخّر التحديثات المتتابعة في المكوّن الأب.
+استقبل تقييمًا من `max`. فعّل `allowHalf` لأنصاف الدرجات أو `readOnly` لعرض تقييم سابق.
 
 **Filament**
 
 ```php
-use FilamentDga\Components\DgaSearchBox;
+use FilamentDga\Components\DgaRating;
 
-DgaSearchBox::make('example')
-    ->dga(['label' => 'طلبات التراخيص', 'placeholder' => 'مراجعة الطلب']);
+DgaRating::make('example')
+    ->dga(['label' => 'تقييم الخدمة', 'value' => 3.5, 'allowHalf' => true]);
 ```
 
-**Blade** · `wire:model`، `dga-search`، `dga-clear`
+**Blade** · `wire:model`، `dga-change`
 
 ```blade
-<x-dga::search-box label="طلبات التراخيص" placeholder="مراجعة الطلب" />
+<x-dga::rating label="تقييم الخدمة" :value="3.5" allow-half />
 ```
 
-> **فحص الوصول** · أدخل عبارة في بحث طلبات التراخيص واختبر البحث والمسح بلوحة المفاتيح.
+> **فحص الوصول** · راجع تقييم الخدمة بثلاث نجوم ونصف من خمس وغيّره بنصف نجمة بالأسهم.
 
-### English
+</details>
+
+[Back to index](#index) · [Properties](component-inventory.md#rating) · [English](components.en.md#rating) · [Arabic](components.ar.md#rating)
+
+<a id="search-box"></a>
+
+## Search box
 
 Collect a search term. Use the search event for explicit submission or debounce live updates in the host.
 
@@ -1064,17 +1026,17 @@ DgaSearchBox::make('example')
 > **Accessibility check** · Enter a query in License applications. Test search and clearing with the keyboard.
 
 <details>
-<summary>الطرق والقيم الافتراضية · API and defaults</summary>
+<summary>API and defaults</summary>
 
 [`DgaSearchBox`](../src/Components/DgaSearchBox.php) · [`x-dga::search-box`](../resources/views/components/search-box.blade.php)
 
-**الصنف الأساسي · Filament base** · `Filament\Forms\Components\TextInput`
+**Filament base** · `Filament\Forms\Components\TextInput`
 
-**طرق PHP · PHP methods**
+**PHP methods**
 
 `make()`, `dga()`, `label()`, `placeholder()`, `required()`, `maxLength()`, `readOnly()`, `prefix()`, `suffix()`, `size()`, `variant()`
 
-**قيم Blade الافتراضية · Blade defaults by value**
+**Blade defaults by value**
 
 - `null` → `id`, `name`, `label`, `helperText`, `helperIcon`, `placeholder`, `value`, `defaultValue`, `errorMessage`, `clearLabel`, `voiceLabel`
 - `false` → `error`, `required`, `disabled`, `readOnly`, `voiceSearch`
@@ -1084,42 +1046,37 @@ DgaSearchBox::make('example')
 
 </details>
 
-[الفهرس · Index](#index) · [العربية](components.ar.md#search-box) · [English](components.en.md#search-box) · [خصائص المصدر · Upstream properties](component-inventory.md#search-box)
+<details>
+<summary>Arabic example</summary>
 
-<a id="select"></a>
+**مربع بحث**
 
-## قائمة اختيار · Select
-
-### العربية
-
-اربط مفاتيح الخيارات المحفوظة بتسميات مترجمة. استخدم علاقات Filament للخيارات المأخوذة من نموذج بيانات.
+استقبل عبارة البحث واستخدم حدث البحث للإرسال الصريح أو أخّر التحديثات المتتابعة في المكوّن الأب.
 
 **Filament**
 
 ```php
-use FilamentDga\Components\DgaSelect;
+use FilamentDga\Components\DgaSearchBox;
 
-DgaSelect::make('example')
-    ->dga([
-        'label' => 'المدينة',
-        'options' => ['riyadh' => 'الرياض', 'jeddah' => 'جدة'],
-        'required' => true,
-    ]);
+DgaSearchBox::make('example')
+    ->dga(['label' => 'طلبات التراخيص', 'placeholder' => 'مراجعة الطلب']);
 ```
 
-**Blade** · `wire:model`، `dga-change`
+**Blade** · `wire:model`، `dga-search`، `dga-clear`
 
 ```blade
-<x-dga::select
-    label="المدينة"
-    :options="['riyadh' => 'الرياض', 'jeddah' => 'جدة']"
-    required
-/>
+<x-dga::search-box label="طلبات التراخيص" placeholder="مراجعة الطلب" />
 ```
 
-> **فحص الوصول** · وسّع قائمة المدينة وتأكد من استبدال اختر خيارًا بالقيمة المحددة.
+> **فحص الوصول** · أدخل عبارة في بحث طلبات التراخيص واختبر البحث والمسح بلوحة المفاتيح.
 
-### English
+</details>
+
+[Back to index](#index) · [Properties](component-inventory.md#search-box) · [English](components.en.md#search-box) · [Arabic](components.ar.md#search-box)
+
+<a id="select"></a>
+
+## Select
 
 Map stored option keys to translated labels. Use Filament relationships when the options come from a model.
 
@@ -1149,17 +1106,17 @@ DgaSelect::make('example')
 > **Accessibility check** · Expand City and confirm Choose an option gives way to the selected value.
 
 <details>
-<summary>الطرق والقيم الافتراضية · API and defaults</summary>
+<summary>API and defaults</summary>
 
 [`DgaSelect`](../src/Components/DgaSelect.php) · [`x-dga::select`](../resources/views/components/select.blade.php)
 
-**الصنف الأساسي · Filament base** · `Filament\Forms\Components\Select`
+**Filament base** · `Filament\Forms\Components\Select`
 
-**طرق PHP · PHP methods**
+**PHP methods**
 
 `make()`, `dga()`, `label()`, `options()`, `multiple()`, `searchable()`, `preload()`, `relationship()`, `items()`, `variant()`, `size()`
 
-**قيم Blade الافتراضية · Blade defaults by value**
+**Blade defaults by value**
 
 - `null` → `id`, `name`, `label`, `helperText`, `helperIcon`, `leadingIcon`, `errorMessage`, `value`, `defaultValue`, `open`, `emptyOption`, `placeholder`, `emptyMessage`, `searchPlaceholder`, `form`, `autoComplete`
 - `false` → `error`, `required`, `disabled`, `readOnly`, `multiple`, `defaultOpen`, `searchable`
@@ -1169,38 +1126,45 @@ DgaSelect::make('example')
 
 </details>
 
-[الفهرس · Index](#index) · [العربية](components.ar.md#select) · [English](components.en.md#select) · [خصائص المصدر · Upstream properties](component-inventory.md#select)
+<details>
+<summary>Arabic example</summary>
 
-<a id="slider"></a>
+**قائمة اختيار**
 
-## شريط تمرير · Slider
-
-### العربية
-
-استخدم قيمة واحدة أو عدة قيم للنطاق. سمِّ كل مقبض وحدّد الحدود والخطوة وأقل مسافة بينها.
+اربط مفاتيح الخيارات المحفوظة بتسميات مترجمة. استخدم علاقات Filament للخيارات المأخوذة من نموذج بيانات.
 
 **Filament**
 
 ```php
-use FilamentDga\Components\DgaSlider;
+use FilamentDga\Components\DgaSelect;
 
-DgaSlider::make('example')
+DgaSelect::make('example')
     ->dga([
-        'label' => 'طلبات التراخيص',
-        'value' => 40,
-        'showValue' => true,
+        'label' => 'المدينة',
+        'options' => ['riyadh' => 'الرياض', 'jeddah' => 'جدة'],
+        'required' => true,
     ]);
 ```
 
-**Blade** · `dga-change`، `dga-commit`
+**Blade** · `wire:model`، `dga-change`
 
 ```blade
-<x-dga::slider label="طلبات التراخيص" :value="40" show-value />
+<x-dga::select
+    label="المدينة"
+    :options="['riyadh' => 'الرياض', 'jeddah' => 'جدة']"
+    required
+/>
 ```
 
-> **فحص الوصول** · عدّل القيمة 40 بالأسهم واختبر الحدين بمفتاحي البداية والنهاية.
+> **فحص الوصول** · وسّع قائمة المدينة وتأكد من استبدال اختر خيارًا بالقيمة المحددة.
 
-### English
+</details>
+
+[Back to index](#index) · [Properties](component-inventory.md#select) · [English](components.en.md#select) · [Arabic](components.ar.md#select)
+
+<a id="slider"></a>
+
+## Slider
 
 Use a scalar or ordered values for a range. Label each thumb and configure bounds, step and minimum spacing.
 
@@ -1226,17 +1190,17 @@ DgaSlider::make('example')
 > **Accessibility check** · Adjust the value 40 with arrows. Check the minimum and maximum with Home and End.
 
 <details>
-<summary>الطرق والقيم الافتراضية · API and defaults</summary>
+<summary>API and defaults</summary>
 
 [`DgaSlider`](../src/Components/DgaSlider.php) · [`x-dga::slider`](../resources/views/components/slider.blade.php)
 
-**الصنف الأساسي · Filament base** · `Filament\Forms\Components\Slider`
+**Filament base** · `Filament\Forms\Components\Slider`
 
-**طرق PHP · PHP methods**
+**PHP methods**
 
 `make()`, `dga()`, `range()`, `step()`, `tooltips()`, `size()`, `orientation()`, `inverted()`, `minStepsBetweenThumbs()`, `thumbAlignment()`, `preserveThumbOrder()`, `thumbLabels()`, `formatValue()`, `showValue()`, `readOnly()`
 
-**قيم Blade الافتراضية · Blade defaults by value**
+**Blade defaults by value**
 
 - `null` → `id`, `name`, `label`, `helperText`, `errorMessage`, `value`, `defaultValue`, `form`, `labelledBy`, `minDifference`, `maxDifference`, `formatValue`, `dir`
 - `false` → `error`, `disabled`, `required`, `readOnly`, `showValue`, `preserveThumbOrder`, `inverted`
@@ -1250,34 +1214,41 @@ DgaSlider::make('example')
 
 </details>
 
-[الفهرس · Index](#index) · [العربية](components.ar.md#slider) · [English](components.en.md#slider) · [خصائص المصدر · Upstream properties](component-inventory.md#slider)
+<details>
+<summary>Arabic example</summary>
 
-<a id="switch"></a>
+**شريط تمرير**
 
-## مفتاح تبديل · Switch
-
-### العربية
-
-اعرض تفضيلًا قابلًا للتشغيل والإيقاف واربطه بقيمة منطقية ووضّح متى يسري التغيير.
+استخدم قيمة واحدة أو عدة قيم للنطاق. سمِّ كل مقبض وحدّد الحدود والخطوة وأقل مسافة بينها.
 
 **Filament**
 
 ```php
-use FilamentDga\Components\DgaSwitch;
+use FilamentDga\Components\DgaSlider;
 
-DgaSwitch::make('example')
-    ->dga(['label' => 'استلام الإشعارات']);
+DgaSlider::make('example')
+    ->dga([
+        'label' => 'طلبات التراخيص',
+        'value' => 40,
+        'showValue' => true,
+    ]);
 ```
 
-**Blade** · `wire:model`، `dga-change`
+**Blade** · `dga-change`، `dga-commit`
 
 ```blade
-<x-dga::switch label="استلام الإشعارات" />
+<x-dga::slider label="طلبات التراخيص" :value="40" show-value />
 ```
 
-> **فحص الوصول** · بدّل استلام الإشعارات بالمسافة وتحقّق من التشغيل والإيقاف.
+> **فحص الوصول** · عدّل القيمة 40 بالأسهم واختبر الحدين بمفتاحي البداية والنهاية.
 
-### English
+</details>
+
+[Back to index](#index) · [Properties](component-inventory.md#slider) · [English](components.en.md#slider) · [Arabic](components.ar.md#slider)
+
+<a id="switch"></a>
+
+## Switch
 
 Offer an on or off preference. Bind it to a boolean and explain when the change takes effect.
 
@@ -1299,17 +1270,17 @@ DgaSwitch::make('example')
 > **Accessibility check** · Toggle Receive notifications with Space and verify its on or off state.
 
 <details>
-<summary>الطرق والقيم الافتراضية · API and defaults</summary>
+<summary>API and defaults</summary>
 
 [`DgaSwitch`](../src/Components/DgaSwitch.php) · [`x-dga::switch`](../resources/views/components/switch.blade.php)
 
-**الصنف الأساسي · Filament base** · `Filament\Forms\Components\Toggle`
+**Filament base** · `Filament\Forms\Components\Toggle`
 
-**طرق PHP · PHP methods**
+**PHP methods**
 
 `make()`, `dga()`, `label()`, `default()`, `onColor()`, `offColor()`
 
-**قيم Blade الافتراضية · Blade defaults by value**
+**Blade defaults by value**
 
 - `null` → `id`, `name`, `label`, `helperText`, `errorMessage`, `value`, `checked`
 - `false` → `error`, `disabled`, `required`, `readOnly`, `defaultChecked`, `checkIcon`
@@ -1317,34 +1288,37 @@ DgaSwitch::make('example')
 
 </details>
 
-[الفهرس · Index](#index) · [العربية](components.ar.md#switch) · [English](components.en.md#switch) · [خصائص المصدر · Upstream properties](component-inventory.md#switch)
+<details>
+<summary>Arabic example</summary>
 
-<a id="tag-input"></a>
+**مفتاح تبديل**
 
-## حقل الوسوم · TagInput
-
-### العربية
-
-اجمع الوسوم في مصفوفة. حدّد الفواصل وسياسة التكرار والحد الأقصى وتحقق من الوسوم عند الإرسال.
+اعرض تفضيلًا قابلًا للتشغيل والإيقاف واربطه بقيمة منطقية ووضّح متى يسري التغيير.
 
 **Filament**
 
 ```php
-use FilamentDga\Components\DgaTagInput;
+use FilamentDga\Components\DgaSwitch;
 
-DgaTagInput::make('example')
-    ->dga(['label' => 'المدينة', 'value' => ['الرياض', 'جدة']]);
+DgaSwitch::make('example')
+    ->dga(['label' => 'استلام الإشعارات']);
 ```
 
 **Blade** · `wire:model`، `dga-change`
 
 ```blade
-<x-dga::tag-input label="المدينة" :value="['الرياض', 'جدة']" />
+<x-dga::switch label="استلام الإشعارات" />
 ```
 
-> **فحص الوصول** · راجع الرياض وجدة وأضف مدينة ثم احذفها واختبر الرسالة والتركيز.
+> **فحص الوصول** · بدّل استلام الإشعارات بالمسافة وتحقّق من التشغيل والإيقاف.
 
-### English
+</details>
+
+[Back to index](#index) · [Properties](component-inventory.md#switch) · [English](components.en.md#switch) · [Arabic](components.ar.md#switch)
+
+<a id="tag-input"></a>
+
+## Tag input
 
 Collect an array of tags. Define delimiters, duplicate handling and maximum count, and validate submitted tags.
 
@@ -1366,17 +1340,17 @@ DgaTagInput::make('example')
 > **Accessibility check** · Inspect Riyadh and Jeddah. Add and remove a city, then check feedback and focus.
 
 <details>
-<summary>الطرق والقيم الافتراضية · API and defaults</summary>
+<summary>API and defaults</summary>
 
 [`DgaTagInput`](../src/Components/DgaTagInput.php) · [`x-dga::tag-input`](../resources/views/components/tag-input.blade.php)
 
-**الصنف الأساسي · Filament base** · `Filament\Forms\Components\TagsInput`
+**Filament base** · `Filament\Forms\Components\TagsInput`
 
-**طرق PHP · PHP methods**
+**PHP methods**
 
 `make()`, `dga()`, `label()`, `splitKeys()`, `suggestions()`, `maxTags()`, `size()`, `validate()`, `clientValidator()`, `allowDuplicates()`, `caseSensitive()`, `readOnly()`
 
-**قيم Blade الافتراضية · Blade defaults by value**
+**Blade defaults by value**
 
 - `null` → `id`, `name`, `label`, `helperText`, `errorMessage`, `value`, `max`, `validate`, `validationKey`, `placeholder`, `removeLabel`
 - `false` → `error`, `disabled`, `required`, `readOnly`, `allowDuplicates`, `caseSensitive`
@@ -1387,42 +1361,37 @@ DgaTagInput::make('example')
 
 </details>
 
-[الفهرس · Index](#index) · [العربية](components.ar.md#tag-input) · [English](components.en.md#tag-input) · [خصائص المصدر · Upstream properties](component-inventory.md#tag-input)
+<details>
+<summary>Arabic example</summary>
 
-<a id="text-input"></a>
+**حقل الوسوم**
 
-## حقل نصي · TextInput
-
-### العربية
-
-استقبل سطرًا واحدًا بتسمية ظاهرة. ضع تعليمات التنسيق في النص الإرشادي.
+اجمع الوسوم في مصفوفة. حدّد الفواصل وسياسة التكرار والحد الأقصى وتحقق من الوسوم عند الإرسال.
 
 **Filament**
 
 ```php
-use FilamentDga\Components\DgaTextInput;
+use FilamentDga\Components\DgaTagInput;
 
-DgaTextInput::make('example')
-    ->dga([
-        'label' => 'اسم المستفيد',
-        'helperText' => 'كما يظهر في الهوية الوطنية',
-        'required' => true,
-    ]);
+DgaTagInput::make('example')
+    ->dga(['label' => 'المدينة', 'value' => ['الرياض', 'جدة']]);
 ```
 
-**Blade** · `wire:model`
+**Blade** · `wire:model`، `dga-change`
 
 ```blade
-<x-dga::text-input
-    label="اسم المستفيد"
-    helper-text="كما يظهر في الهوية الوطنية"
-    required
-/>
+<x-dga::tag-input label="المدينة" :value="['الرياض', 'جدة']" />
 ```
 
-> **فحص الوصول** · تحقق من اسم المستفيد والإلزام وتعليمات الهوية ثم راجع رسالة التحقق من الخادم.
+> **فحص الوصول** · راجع الرياض وجدة وأضف مدينة ثم احذفها واختبر الرسالة والتركيز.
 
-### English
+</details>
+
+[Back to index](#index) · [Properties](component-inventory.md#tag-input) · [English](components.en.md#tag-input) · [Arabic](components.ar.md#tag-input)
+
+<a id="text-input"></a>
+
+## Text input
 
 Collect a single line of text with a visible label. Keep formatting instructions in helper text.
 
@@ -1452,17 +1421,17 @@ DgaTextInput::make('example')
 > **Accessibility check** · Confirm Applicant name, required state and national ID guidance. Check a server validation message.
 
 <details>
-<summary>الطرق والقيم الافتراضية · API and defaults</summary>
+<summary>API and defaults</summary>
 
 [`DgaTextInput`](../src/Components/DgaTextInput.php) · [`x-dga::text-input`](../resources/views/components/text-input.blade.php)
 
-**الصنف الأساسي · Filament base** · `Filament\Forms\Components\TextInput`
+**Filament base** · `Filament\Forms\Components\TextInput`
 
-**طرق PHP · PHP methods**
+**PHP methods**
 
 `make()`, `dga()`, `label()`, `placeholder()`, `required()`, `maxLength()`, `readOnly()`, `prefix()`, `suffix()`, `size()`, `variant()`
 
-**قيم Blade الافتراضية · Blade defaults by value**
+**Blade defaults by value**
 
 - `null` → `id`, `name`, `label`, `helperText`, `helperIcon`, `errorMessage`, `startAdornment`, `endAdornment`, `value`, `placeholder`
 - `false` → `error`, `required`, `disabled`, `readOnly`
@@ -1472,34 +1441,45 @@ DgaTextInput::make('example')
 
 </details>
 
-[الفهرس · Index](#index) · [العربية](components.ar.md#text-input) · [English](components.en.md#text-input) · [خصائص المصدر · Upstream properties](component-inventory.md#text-input)
+<details>
+<summary>Arabic example</summary>
 
-<a id="textarea"></a>
+**حقل نصي**
 
-## منطقة نصية · Textarea
-
-### العربية
-
-استقبل إجابة مطوّلة وحدّد عددًا مناسبًا من الأسطر ووضّح حد الطول قبل الكتابة.
+استقبل سطرًا واحدًا بتسمية ظاهرة. ضع تعليمات التنسيق في النص الإرشادي.
 
 **Filament**
 
 ```php
-use FilamentDga\Components\DgaTextarea;
+use FilamentDga\Components\DgaTextInput;
 
-DgaTextarea::make('example')
-    ->dga(['label' => 'وصف الطلب', 'required' => true]);
+DgaTextInput::make('example')
+    ->dga([
+        'label' => 'اسم المستفيد',
+        'helperText' => 'كما يظهر في الهوية الوطنية',
+        'required' => true,
+    ]);
 ```
 
 **Blade** · `wire:model`
 
 ```blade
-<x-dga::textarea label="وصف الطلب" required />
+<x-dga::text-input
+    label="اسم المستفيد"
+    helper-text="كما يظهر في الهوية الوطنية"
+    required
+/>
 ```
 
-> **فحص الوصول** · تحقق من أن وصف الطلب حقل إلزامي متعدد الأسطر يقبل فواصل الأسطر.
+> **فحص الوصول** · تحقق من اسم المستفيد والإلزام وتعليمات الهوية ثم راجع رسالة التحقق من الخادم.
 
-### English
+</details>
+
+[Back to index](#index) · [Properties](component-inventory.md#text-input) · [English](components.en.md#text-input) · [Arabic](components.ar.md#text-input)
+
+<a id="textarea"></a>
+
+## Text area
 
 Collect a longer response and set an appropriate number of rows. Explain length limits before entry.
 
@@ -1521,17 +1501,17 @@ DgaTextarea::make('example')
 > **Accessibility check** · Verify Request details is a required multiline control and accepts line breaks.
 
 <details>
-<summary>الطرق والقيم الافتراضية · API and defaults</summary>
+<summary>API and defaults</summary>
 
 [`DgaTextarea`](../src/Components/DgaTextarea.php) · [`x-dga::textarea`](../resources/views/components/textarea.blade.php)
 
-**الصنف الأساسي · Filament base** · `Filament\Forms\Components\Textarea`
+**Filament base** · `Filament\Forms\Components\Textarea`
 
-**طرق PHP · PHP methods**
+**PHP methods**
 
 `make()`, `dga()`, `label()`, `placeholder()`, `rows()`, `maxLength()`, `required()`, `readOnly()`, `variant()`
 
-**قيم Blade الافتراضية · Blade defaults by value**
+**Blade defaults by value**
 
 - `null` → `id`, `name`, `label`, `helperText`, `helperIcon`, `placeholder`, `errorMessage`, `value`
 - `false` → `error`, `required`, `disabled`, `readOnly`
@@ -1541,35 +1521,37 @@ DgaTextarea::make('example')
 
 </details>
 
-[الفهرس · Index](#index) · [العربية](components.ar.md#textarea) · [English](components.en.md#textarea) · [خصائص المصدر · Upstream properties](component-inventory.md#textarea)
+<details>
+<summary>Arabic example</summary>
 
-<a id="button"></a>
+**منطقة نصية**
 
-## زر · Button
-
-### العربية
-
-استخدم إجراءً مسمى في Filament لتنفيذ عملية على الخادم. عيّن `type="submit"` لإرسال نموذج مستقل.
+استقبل إجابة مطوّلة وحدّد عددًا مناسبًا من الأسطر ووضّح حد الطول قبل الكتابة.
 
 **Filament**
 
 ```php
-use FilamentDga\Components\DgaButton;
+use FilamentDga\Components\DgaTextarea;
 
-DgaButton::make('example')
-    ->dga(['label' => 'إرسال الطلب', 'variant' => 'primary'])
-    ->action(fn () => $this->save());
+DgaTextarea::make('example')
+    ->dga(['label' => 'وصف الطلب', 'required' => true]);
 ```
 
-**Blade** · `wire:click`
+**Blade** · `wire:model`
 
 ```blade
-<x-dga::button label="إرسال الطلب" variant="primary" wire:click="save" />
+<x-dga::textarea label="وصف الطلب" required />
 ```
 
-> **فحص الوصول** · فعّل إرسال الطلب مرة واحدة وتحقق من منع الإرسال المتكرر أثناء التحميل.
+> **فحص الوصول** · تحقق من أن وصف الطلب حقل إلزامي متعدد الأسطر يقبل فواصل الأسطر.
 
-### English
+</details>
+
+[Back to index](#index) · [Properties](component-inventory.md#textarea) · [English](components.en.md#textarea) · [Arabic](components.ar.md#textarea)
+
+<a id="button"></a>
+
+## Button
 
 Use a named Filament action for a server operation. In a standalone form, set `type="submit"` to submit it.
 
@@ -1592,17 +1574,17 @@ DgaButton::make('example')
 > **Accessibility check** · Activate Submit request once with Enter or Space. Loading must prevent a second submission.
 
 <details>
-<summary>الطرق والقيم الافتراضية · API and defaults</summary>
+<summary>API and defaults</summary>
 
 [`DgaButton`](../src/Components/DgaButton.php) · [`x-dga::button`](../resources/views/components/button.blade.php)
 
-**الصنف الأساسي · Filament base** · `Filament\Actions\Action`
+**Filament base** · `Filament\Actions\Action`
 
-**طرق PHP · PHP methods**
+**PHP methods**
 
 `make()`, `dga()`, `label()`, `icon()`, `action()`, `requiresConfirmation()`, `authorize()`, `href()`, `loading()`, `fullWidth()`, `variant()`
 
-**قيم Blade الافتراضية · Blade defaults by value**
+**Blade defaults by value**
 
 - `'primary'` → `variant`
 - `'md'` → `size`
@@ -1612,50 +1594,38 @@ DgaButton::make('example')
 
 </details>
 
-[الفهرس · Index](#index) · [العربية](components.ar.md#button) · [English](components.en.md#button) · [خصائص المصدر · Upstream properties](component-inventory.md#button)
+<details>
+<summary>Arabic example</summary>
 
-<a id="content-switcher"></a>
+**زر**
 
-## مبدل المحتوى · ContentSwitcher
-
-### العربية
-
-اختر طريقة واحدة لعرض البيانات نفسها. ثبّت قيم الخيارات بين اللغات وترجم التسميات وحدها.
+استخدم إجراءً مسمى في Filament لتنفيذ عملية على الخادم. عيّن `type="submit"` لإرسال نموذج مستقل.
 
 **Filament**
 
 ```php
-use FilamentDga\Components\DgaContentSwitcher;
+use FilamentDga\Components\DgaButton;
 
-DgaContentSwitcher::make('example')
-    ->dga([
-        'label' => 'المدينة',
-        'options' => ['riyadh' => 'الرياض', 'jeddah' => 'جدة'],
-        'items' => [
-            ['value' => 'riyadh', 'label' => 'الرياض'],
-            ['value' => 'jeddah', 'label' => 'جدة'],
-        ],
-        'defaultValue' => 'riyadh',
-    ]);
+DgaButton::make('example')
+    ->dga(['label' => 'إرسال الطلب', 'variant' => 'primary'])
+    ->action(fn () => $this->save());
 ```
 
-**Blade** · `dga-change`
+**Blade** · `wire:click`
 
 ```blade
-<x-dga::content-switcher
-    label="المدينة"
-    :options="['riyadh' => 'الرياض', 'jeddah' => 'جدة']"
-    :items="[
-        ['value' => 'riyadh', 'label' => 'الرياض'],
-        ['value' => 'jeddah', 'label' => 'جدة'],
-    ]"
-    default-value="riyadh"
-/>
+<x-dga::button label="إرسال الطلب" variant="primary" wire:click="save" />
 ```
 
-> **فحص الوصول** · غيّر المدينة من الرياض إلى جدة بالسهم الأيسر وتحقق من تحديد خيار واحد.
+> **فحص الوصول** · فعّل إرسال الطلب مرة واحدة وتحقق من منع الإرسال المتكرر أثناء التحميل.
 
-### English
+</details>
+
+[Back to index](#index) · [Properties](component-inventory.md#button) · [English](components.en.md#button) · [Arabic](components.ar.md#button)
+
+<a id="content-switcher"></a>
+
+## Content switcher
 
 Choose one view of the same data. Keep option values stable across languages and translate only the labels.
 
@@ -1693,17 +1663,17 @@ DgaContentSwitcher::make('example')
 > **Accessibility check** · Change City from Riyadh to Jeddah with the directional arrow. Only the selected choice is pressed.
 
 <details>
-<summary>الطرق والقيم الافتراضية · API and defaults</summary>
+<summary>API and defaults</summary>
 
 [`DgaContentSwitcher`](../src/Components/DgaContentSwitcher.php) · [`x-dga::content-switcher`](../resources/views/components/content-switcher.blade.php)
 
-**الصنف الأساسي · Filament base** · `Filament\Forms\Components\ToggleButtons`
+**Filament base** · `Filament\Forms\Components\ToggleButtons`
 
-**طرق PHP · PHP methods**
+**PHP methods**
 
 `make()`, `dga()`, `label()`, `options()`, `grouped()`, `multiple()`, `items()`
 
-**قيم Blade الافتراضية · Blade defaults by value**
+**Blade defaults by value**
 
 - `[]` → `items`, `options`
 - `null` → `name`, `value`, `defaultValue`, `label`
@@ -1714,35 +1684,53 @@ DgaContentSwitcher::make('example')
 
 </details>
 
-[الفهرس · Index](#index) · [العربية](components.ar.md#content-switcher) · [English](components.en.md#content-switcher) · [خصائص المصدر · Upstream properties](component-inventory.md#content-switcher)
+<details>
+<summary>Arabic example</summary>
 
-<a id="floating-button"></a>
+**مبدل المحتوى**
 
-## زر عائم · FloatingButton
-
-### العربية
-
-ضع الإجراء الأكثر استخدامًا في متناول المستخدم، وسمِّ الزر الذي يقتصر على أيقونة تسميةً يمكن لقارئ الشاشة قراءتها.
+اختر طريقة واحدة لعرض البيانات نفسها. ثبّت قيم الخيارات بين اللغات وترجم التسميات وحدها.
 
 **Filament**
 
 ```php
-use FilamentDga\Components\DgaFloatingButton;
+use FilamentDga\Components\DgaContentSwitcher;
 
-DgaFloatingButton::make('example')
-    ->dga(['label' => 'طلب جديد'])
-    ->action(fn () => $this->save());
+DgaContentSwitcher::make('example')
+    ->dga([
+        'label' => 'المدينة',
+        'options' => ['riyadh' => 'الرياض', 'jeddah' => 'جدة'],
+        'items' => [
+            ['value' => 'riyadh', 'label' => 'الرياض'],
+            ['value' => 'jeddah', 'label' => 'جدة'],
+        ],
+        'defaultValue' => 'riyadh',
+    ]);
 ```
 
-**Blade** · `wire:click`
+**Blade** · `dga-change`
 
 ```blade
-<x-dga::floating-button label="طلب جديد" wire:click="save" />
+<x-dga::content-switcher
+    label="المدينة"
+    :options="['riyadh' => 'الرياض', 'jeddah' => 'جدة']"
+    :items="[
+        ['value' => 'riyadh', 'label' => 'الرياض'],
+        ['value' => 'jeddah', 'label' => 'جدة'],
+    ]"
+    default-value="riyadh"
+/>
 ```
 
-> **فحص الوصول** · انتقل إلى طلب جديد بلوحة المفاتيح وتأكد من عدم حجب موضع التركيز.
+> **فحص الوصول** · غيّر المدينة من الرياض إلى جدة بالسهم الأيسر وتحقق من تحديد خيار واحد.
 
-### English
+</details>
+
+[Back to index](#index) · [Properties](component-inventory.md#content-switcher) · [English](components.en.md#content-switcher) · [Arabic](components.ar.md#content-switcher)
+
+<a id="floating-button"></a>
+
+## Floating button
 
 Keep the most frequent page action within reach. Give an icon-only trigger an accessible name.
 
@@ -1765,17 +1753,17 @@ DgaFloatingButton::make('example')
 > **Accessibility check** · Reach New request by keyboard. Check that the floating control does not obscure focused content.
 
 <details>
-<summary>الطرق والقيم الافتراضية · API and defaults</summary>
+<summary>API and defaults</summary>
 
 [`DgaFloatingButton`](../src/Components/DgaFloatingButton.php) · [`x-dga::floating-button`](../resources/views/components/floating-button.blade.php)
 
-**الصنف الأساسي · Filament base** · `Filament\Actions\Action`
+**Filament base** · `Filament\Actions\Action`
 
-**طرق PHP · PHP methods**
+**PHP methods**
 
 `make()`, `dga()`, `label()`, `icon()`, `action()`, `requiresConfirmation()`, `authorize()`, `href()`, `loading()`, `fullWidth()`, `variant()`
 
-**قيم Blade الافتراضية · Blade defaults by value**
+**Blade defaults by value**
 
 - `'primary'` → `variant`
 - `'lg'` → `size`
@@ -1785,34 +1773,38 @@ DgaFloatingButton::make('example')
 
 </details>
 
-[الفهرس · Index](#index) · [العربية](components.ar.md#floating-button) · [English](components.en.md#floating-button) · [خصائص المصدر · Upstream properties](component-inventory.md#floating-button)
+<details>
+<summary>Arabic example</summary>
 
-<a id="link"></a>
+**زر عائم**
 
-## رابط · Link
-
-### العربية
-
-انتقل إلى وجهة صالحة عبر `href`، واختر نصًا يوضح الوجهة حتى عند قراءته منفردًا.
+ضع الإجراء الأكثر استخدامًا في متناول المستخدم، وسمِّ الزر الذي يقتصر على أيقونة تسميةً يمكن لقارئ الشاشة قراءتها.
 
 **Filament**
 
 ```php
-use FilamentDga\Components\DgaLink;
+use FilamentDga\Components\DgaFloatingButton;
 
-DgaLink::make('example')
-    ->dga(['href' => '#records', 'label' => 'طلبات التراخيص']);
+DgaFloatingButton::make('example')
+    ->dga(['label' => 'طلب جديد'])
+    ->action(fn () => $this->save());
 ```
 
-**Blade** · `href`
+**Blade** · `wire:click`
 
 ```blade
-<x-dga::link href="#records" label="طلبات التراخيص" />
+<x-dga::floating-button label="طلب جديد" wire:click="save" />
 ```
 
-> **فحص الوصول** · افتح طلبات التراخيص بمفتاح الإدخال واستخدم نصًا يوضح الوجهة.
+> **فحص الوصول** · انتقل إلى طلب جديد بلوحة المفاتيح وتأكد من عدم حجب موضع التركيز.
 
-### English
+</details>
+
+[Back to index](#index) · [Properties](component-inventory.md#floating-button) · [English](components.en.md#floating-button) · [Arabic](components.ar.md#floating-button)
+
+<a id="link"></a>
+
+## Link
 
 Navigate to a real destination with `href`. Choose link text that identifies the destination without surrounding context.
 
@@ -1834,17 +1826,17 @@ DgaLink::make('example')
 > **Accessibility check** · Follow License applications with Enter. Keep the destination clear in the link text.
 
 <details>
-<summary>الطرق والقيم الافتراضية · API and defaults</summary>
+<summary>API and defaults</summary>
 
 [`DgaLink`](../src/Components/DgaLink.php) · [`x-dga::link`](../resources/views/components/link.blade.php)
 
-**الصنف الأساسي · Filament base** · `Filament\Actions\Action`
+**Filament base** · `Filament\Actions\Action`
 
-**طرق PHP · PHP methods**
+**PHP methods**
 
 `make()`, `dga()`, `label()`, `icon()`, `action()`, `requiresConfirmation()`, `authorize()`, `tone()`, `inline()`, `href()`, `loading()`, `fullWidth()`
 
-**قيم Blade الافتراضية · Blade defaults by value**
+**Blade defaults by value**
 
 - `null` → `href`, `rel`, `startIcon`, `endIcon`, `label`
 - `'primary'` → `tone`
@@ -1854,34 +1846,37 @@ DgaLink::make('example')
 
 </details>
 
-[الفهرس · Index](#index) · [العربية](components.ar.md#link) · [English](components.en.md#link) · [خصائص المصدر · Upstream properties](component-inventory.md#link)
+<details>
+<summary>Arabic example</summary>
 
-<a id="toggle"></a>
+**رابط**
 
-## زر تبديل · Toggle
-
-### العربية
-
-استخدم زرًا يحتفظ بحالة الضغط. حدّد الحالة الأولية في Blade عبر `pressed` أو `defaultPressed`.
+انتقل إلى وجهة صالحة عبر `href`، واختر نصًا يوضح الوجهة حتى عند قراءته منفردًا.
 
 **Filament**
 
 ```php
-use FilamentDga\Components\DgaToggle;
+use FilamentDga\Components\DgaLink;
 
-DgaToggle::make('example')
-    ->dga(['label' => 'استلام الإشعارات']);
+DgaLink::make('example')
+    ->dga(['href' => '#records', 'label' => 'طلبات التراخيص']);
 ```
 
-**Blade** · `dga-change`
+**Blade** · `href`
 
 ```blade
-<x-dga::toggle label="استلام الإشعارات" />
+<x-dga::link href="#records" label="طلبات التراخيص" />
 ```
 
-> **فحص الوصول** · اضغط استلام الإشعارات وتحقق من حالة الضغط الجديدة مع ثبات الاسم.
+> **فحص الوصول** · افتح طلبات التراخيص بمفتاح الإدخال واستخدم نصًا يوضح الوجهة.
 
-### English
+</details>
+
+[Back to index](#index) · [Properties](component-inventory.md#link) · [English](components.en.md#link) · [Arabic](components.ar.md#link)
+
+<a id="toggle"></a>
+
+## Toggle
 
 Toggle a persistent pressed state on a button. Use `pressed` or `defaultPressed` for the initial state in Blade.
 
@@ -1903,17 +1898,17 @@ DgaToggle::make('example')
 > **Accessibility check** · Press Receive notifications and verify the new pressed state. Keep the label stable.
 
 <details>
-<summary>الطرق والقيم الافتراضية · API and defaults</summary>
+<summary>API and defaults</summary>
 
 [`DgaToggle`](../src/Components/DgaToggle.php) · [`x-dga::toggle`](../resources/views/components/toggle.blade.php)
 
-**الصنف الأساسي · Filament base** · `Filament\Forms\Components\Toggle`
+**Filament base** · `Filament\Forms\Components\Toggle`
 
-**طرق PHP · PHP methods**
+**PHP methods**
 
 `make()`, `dga()`, `label()`, `default()`, `onColor()`, `offColor()`, `size()`, `variant()`
 
-**قيم Blade الافتراضية · Blade defaults by value**
+**Blade defaults by value**
 
 - `'default'` → `variant`
 - `'md'` → `size`
@@ -1922,60 +1917,37 @@ DgaToggle::make('example')
 
 </details>
 
-[الفهرس · Index](#index) · [العربية](components.ar.md#toggle) · [English](components.en.md#toggle) · [خصائص المصدر · Upstream properties](component-inventory.md#toggle)
+<details>
+<summary>Arabic example</summary>
 
-<a id="accordion"></a>
+**زر تبديل**
 
-## أكورديون · Accordion
-
-### العربية
-
-اجمع الإجابات المترابطة في `items`. أعطِ كل عنصر قيمة `value` ثابتة، واضبط `type="multiple"` للسماح بفتح عدة أقسام معًا.
+استخدم زرًا يحتفظ بحالة الضغط. حدّد الحالة الأولية في Blade عبر `pressed` أو `defaultPressed`.
 
 **Filament**
 
 ```php
-use FilamentDga\Components\DgaAccordion;
+use FilamentDga\Components\DgaToggle;
 
-DgaAccordion::make('example')
-    ->dga([
-        'items' => [
-            [
-                'label' => 'طلب جديد',
-                'content' => 'تجديد رخصة مزاولة الأنشطة التجارية للمنشآت الصغيرة والمتوسطة',
-                'value' => 'new',
-            ],
-            [
-                'label' => 'مراجعة الطلب',
-                'content' => 'قيد المراجعة',
-                'value' => 'review',
-            ],
-        ],
-    ]);
+DgaToggle::make('example')
+    ->dga(['label' => 'استلام الإشعارات']);
 ```
 
 **Blade** · `dga-change`
 
 ```blade
-<x-dga::accordion
-    :items="[
-        [
-            'label' => 'طلب جديد',
-            'content' => 'تجديد رخصة مزاولة الأنشطة التجارية للمنشآت الصغيرة والمتوسطة',
-            'value' => 'new',
-        ],
-        [
-            'label' => 'مراجعة الطلب',
-            'content' => 'قيد المراجعة',
-            'value' => 'review',
-        ],
-    ]"
-/>
+<x-dga::toggle label="استلام الإشعارات" />
 ```
 
-> **فحص الوصول** · افتح طلبًا جديدًا بالمسافة وتنقّل بين العناوين بالأسهم وتحقق من حالة التوسيع.
+> **فحص الوصول** · اضغط استلام الإشعارات وتحقق من حالة الضغط الجديدة مع ثبات الاسم.
 
-### English
+</details>
+
+[Back to index](#index) · [Properties](component-inventory.md#toggle) · [English](components.en.md#toggle) · [Arabic](components.ar.md#toggle)
+
+<a id="accordion"></a>
+
+## Accordion
 
 Group related answers in `items`. Give each item a stable `value` and use `type="multiple"` to keep several sections open.
 
@@ -2023,17 +1995,17 @@ DgaAccordion::make('example')
 > **Accessibility check** · Expand New request with Space. Move between section headers with arrows and verify the open state.
 
 <details>
-<summary>الطرق والقيم الافتراضية · API and defaults</summary>
+<summary>API and defaults</summary>
 
 [`DgaAccordion`](../src/Components/DgaAccordion.php) · [`x-dga::accordion`](../resources/views/components/accordion.blade.php)
 
-**الصنف الأساسي · Filament base** · `Filament\Schemas\Components\Component`
+**Filament base** · `Filament\Schemas\Components\Component`
 
-**طرق PHP · PHP methods**
+**PHP methods**
 
 `make()`, `dga()`, `multiple()`, `collapsible()`, `defaultValue()`, `flush()`, `iconAlign()`, `label()`, `size()`, `items()`, `orientation()`
 
-**قيم Blade الافتراضية · Blade defaults by value**
+**Blade defaults by value**
 
 - `'vertical'` → `orientation`
 - `null` → `id`, `value`, `defaultValue`, `label`, `title`
@@ -2046,52 +2018,63 @@ DgaAccordion::make('example')
 
 </details>
 
-[الفهرس · Index](#index) · [العربية](components.ar.md#accordion) · [English](components.en.md#accordion) · [خصائص المصدر · Upstream properties](component-inventory.md#accordion)
+<details>
+<summary>Arabic example</summary>
 
-<a id="breadcrumb"></a>
+**أكورديون**
 
-## مسار تنقل · Breadcrumb
-
-### العربية
-
-رتّب عناصر `items` من القسم الأعلى إلى الصفحة الحالية، وأضف روابط صالحة للصفحات السابقة.
+اجمع الإجابات المترابطة في `items`. أعطِ كل عنصر قيمة `value` ثابتة، واضبط `type="multiple"` للسماح بفتح عدة أقسام معًا.
 
 **Filament**
 
 ```php
-use FilamentDga\Components\DgaBreadcrumb;
+use FilamentDga\Components\DgaAccordion;
 
-DgaBreadcrumb::make('example')
+DgaAccordion::make('example')
     ->dga([
         'items' => [
             [
-                'label' => 'طلبات التراخيص',
-                'href' => '#records',
-                'active' => true,
+                'label' => 'طلب جديد',
+                'content' => 'تجديد رخصة مزاولة الأنشطة التجارية للمنشآت الصغيرة والمتوسطة',
+                'value' => 'new',
             ],
-            ['label' => 'طلب جديد', 'href' => '#create'],
+            [
+                'label' => 'مراجعة الطلب',
+                'content' => 'قيد المراجعة',
+                'value' => 'review',
+            ],
         ],
     ]);
 ```
 
-**Blade** · `href`
+**Blade** · `dga-change`
 
 ```blade
-<x-dga::breadcrumb
+<x-dga::accordion
     :items="[
         [
-            'label' => 'طلبات التراخيص',
-            'href' => '#records',
-            'active' => true,
+            'label' => 'طلب جديد',
+            'content' => 'تجديد رخصة مزاولة الأنشطة التجارية للمنشآت الصغيرة والمتوسطة',
+            'value' => 'new',
         ],
-        ['label' => 'طلب جديد', 'href' => '#create'],
+        [
+            'label' => 'مراجعة الطلب',
+            'content' => 'قيد المراجعة',
+            'value' => 'review',
+        ],
     ]"
 />
 ```
 
-> **فحص الوصول** · اتبع رابط طلبات التراخيص وتحقّق من تمييز الصفحة الحالية طلب جديد.
+> **فحص الوصول** · افتح طلبًا جديدًا بالمسافة وتنقّل بين العناوين بالأسهم وتحقق من حالة التوسيع.
 
-### English
+</details>
+
+[Back to index](#index) · [Properties](component-inventory.md#accordion) · [English](components.en.md#accordion) · [Arabic](components.ar.md#accordion)
+
+<a id="breadcrumb"></a>
+
+## Breadcrumb
 
 Order `items` from the parent section to the current page. Supply real URLs for ancestors.
 
@@ -2131,17 +2114,17 @@ DgaBreadcrumb::make('example')
 > **Accessibility check** · Follow License applications. New request identifies the current page.
 
 <details>
-<summary>الطرق والقيم الافتراضية · API and defaults</summary>
+<summary>API and defaults</summary>
 
 [`DgaBreadcrumb`](../src/Components/DgaBreadcrumb.php) · [`x-dga::breadcrumb`](../resources/views/components/breadcrumb.blade.php)
 
-**الصنف الأساسي · Filament base** · `Filament\Schemas\Components\Component`
+**Filament base** · `Filament\Schemas\Components\Component`
 
-**طرق PHP · PHP methods**
+**PHP methods**
 
 `make()`, `dga()`, `breadcrumbSeparator()`, `label()`, `size()`, `items()`
 
-**قيم Blade الافتراضية · Blade defaults by value**
+**Blade defaults by value**
 
 - `[]` → `items`
 - `'md'` → `size`
@@ -2149,48 +2132,55 @@ DgaBreadcrumb::make('example')
 
 </details>
 
-[الفهرس · Index](#index) · [العربية](components.ar.md#breadcrumb) · [English](components.en.md#breadcrumb) · [خصائص المصدر · Upstream properties](component-inventory.md#breadcrumb)
+<details>
+<summary>Arabic example</summary>
 
-<a id="carousel"></a>
+**مسار تنقل**
 
-## معرض متحرك · Carousel
-
-### العربية
-
-اعرض شرائح متتابعة. تبدأ قيمة `defaultIndex` من الصفر. اترك التشغيل التلقائي معطلًا إن لم يتوفر زر للإيقاف.
+رتّب عناصر `items` من القسم الأعلى إلى الصفحة الحالية، وأضف روابط صالحة للصفحات السابقة.
 
 **Filament**
 
 ```php
-use FilamentDga\Components\DgaCarousel;
+use FilamentDga\Components\DgaBreadcrumb;
 
-DgaCarousel::make('example')
+DgaBreadcrumb::make('example')
     ->dga([
         'items' => [
-            'طلبات التراخيص',
-            'تجديد رخصة مزاولة الأنشطة التجارية للمنشآت الصغيرة والمتوسطة',
-            'مراجعة الطلب',
+            [
+                'label' => 'طلبات التراخيص',
+                'href' => '#records',
+                'active' => true,
+            ],
+            ['label' => 'طلب جديد', 'href' => '#create'],
         ],
-        'controls' => 'both',
     ]);
 ```
 
-**Blade** · `dga-index-change`
+**Blade** · `href`
 
 ```blade
-<x-dga::carousel
+<x-dga::breadcrumb
     :items="[
-        'طلبات التراخيص',
-        'تجديد رخصة مزاولة الأنشطة التجارية للمنشآت الصغيرة والمتوسطة',
-        'مراجعة الطلب',
+        [
+            'label' => 'طلبات التراخيص',
+            'href' => '#records',
+            'active' => true,
+        ],
+        ['label' => 'طلب جديد', 'href' => '#create'],
     ]"
-    controls="both"
 />
 ```
 
-> **فحص الوصول** · انتقل من الشريحة الأولى إلى التالية وتحقق من تخطي الشرائح المخفية وإمكانية الإيقاف.
+> **فحص الوصول** · اتبع رابط طلبات التراخيص وتحقّق من تمييز الصفحة الحالية طلب جديد.
 
-### English
+</details>
+
+[Back to index](#index) · [Properties](component-inventory.md#breadcrumb) · [English](components.en.md#breadcrumb) · [Arabic](components.ar.md#breadcrumb)
+
+<a id="carousel"></a>
+
+## Carousel
 
 Present a sequence of slides. `defaultIndex` starts at zero. Leave autoplay off unless the user can pause it.
 
@@ -2226,17 +2216,17 @@ DgaCarousel::make('example')
 > **Accessibility check** · Move from slide 1 of 3 to the next slide. Verify that hidden slides are skipped and autoplay can pause.
 
 <details>
-<summary>الطرق والقيم الافتراضية · API and defaults</summary>
+<summary>API and defaults</summary>
 
 [`DgaCarousel`](../src/Components/DgaCarousel.php) · [`x-dga::carousel`](../resources/views/components/carousel.blade.php)
 
-**الصنف الأساسي · Filament base** · `Filament\Schemas\Components\Component`
+**Filament base** · `Filament\Schemas\Components\Component`
 
-**طرق PHP · PHP methods**
+**PHP methods**
 
 `make()`, `dga()`, `index()`, `loop()`, `autoplay()`, `autoplayInterval()`, `controls()`, `swipe()`, `slideGap()`, `slideSize()`, `arrowPlacement()`, `label()`, `items()`, `announce()`
 
-**قيم Blade الافتراضية · Blade defaults by value**
+**Blade defaults by value**
 
 - `[]` → `items`
 - `null` → `announce`, `index`, `slideSize`, `gap`, `arrowGap`, `label`
@@ -2253,43 +2243,51 @@ DgaCarousel::make('example')
 
 </details>
 
-[الفهرس · Index](#index) · [العربية](components.ar.md#carousel) · [English](components.en.md#carousel) · [خصائص المصدر · Upstream properties](component-inventory.md#carousel)
+<details>
+<summary>Arabic example</summary>
 
-<a id="collapsible"></a>
+**معرض متحرك**
 
-## عنصر قابل للطي · Collapsible
-
-### العربية
-
-أظهر مجموعة واحدة من التفاصيل الاختيارية بزر. استخدم `defaultOpen` لإظهارها منذ البداية.
+اعرض شرائح متتابعة. تبدأ قيمة `defaultIndex` من الصفر. اترك التشغيل التلقائي معطلًا إن لم يتوفر زر للإيقاف.
 
 **Filament**
 
 ```php
-use FilamentDga\Components\DgaCollapsible;
+use FilamentDga\Components\DgaCarousel;
 
-DgaCollapsible::make('example')
+DgaCarousel::make('example')
     ->dga([
-        'trigger' => 'مراجعة الطلب',
-        'title' => 'طلبات التراخيص',
-        'slot' => 'تجديد رخصة مزاولة الأنشطة التجارية للمنشآت الصغيرة والمتوسطة',
+        'items' => [
+            'طلبات التراخيص',
+            'تجديد رخصة مزاولة الأنشطة التجارية للمنشآت الصغيرة والمتوسطة',
+            'مراجعة الطلب',
+        ],
+        'controls' => 'both',
     ]);
 ```
 
-**Blade** · `dga-open-change`
+**Blade** · `dga-index-change`
 
 ```blade
-<x-dga::collapsible
-    trigger="مراجعة الطلب"
-    title="طلبات التراخيص"
->
-    تجديد رخصة مزاولة الأنشطة التجارية للمنشآت الصغيرة والمتوسطة
-</x-dga::collapsible>
+<x-dga::carousel
+    :items="[
+        'طلبات التراخيص',
+        'تجديد رخصة مزاولة الأنشطة التجارية للمنشآت الصغيرة والمتوسطة',
+        'مراجعة الطلب',
+    ]"
+    controls="both"
+/>
 ```
 
-> **فحص الوصول** · افتح مراجعة الطلب ثم اطوها وتحقق من تخطي المحتوى المخفي.
+> **فحص الوصول** · انتقل من الشريحة الأولى إلى التالية وتحقق من تخطي الشرائح المخفية وإمكانية الإيقاف.
 
-### English
+</details>
+
+[Back to index](#index) · [Properties](component-inventory.md#carousel) · [English](components.en.md#carousel) · [Arabic](components.ar.md#carousel)
+
+<a id="collapsible"></a>
+
+## Collapsible
 
 Reveal one block of optional detail from its trigger. Use `defaultOpen` when the details should start visible.
 
@@ -2320,51 +2318,63 @@ DgaCollapsible::make('example')
 > **Accessibility check** · Expand Review request and collapse it again. Hidden content must leave the tab order.
 
 <details>
-<summary>الطرق والقيم الافتراضية · API and defaults</summary>
+<summary>API and defaults</summary>
 
 [`DgaCollapsible`](../src/Components/DgaCollapsible.php) · [`x-dga::collapsible`](../resources/views/components/collapsible.blade.php)
 
-**الصنف الأساسي · Filament base** · `Filament\Schemas\Components\Component`
+**Filament base** · `Filament\Schemas\Components\Component`
 
-**طرق PHP · PHP methods**
+**PHP methods**
 
 `make()`, `dga()`, `trigger()`, `open()`, `defaultOpen()`, `label()`
 
-**قيم Blade الافتراضية · Blade defaults by value**
+**Blade defaults by value**
 
 - `null` → `open`, `trigger`, `label`
 - `false` → `defaultOpen`, `disabled`
 
 </details>
 
-[الفهرس · Index](#index) · [العربية](components.ar.md#collapsible) · [English](components.en.md#collapsible) · [خصائص المصدر · Upstream properties](component-inventory.md#collapsible)
+<details>
+<summary>Arabic example</summary>
 
-<a id="pagination"></a>
+**عنصر قابل للطي**
 
-## ترقيم صفحات · Pagination
-
-### العربية
-
-حدّد `page` و`totalPages`. يمكن تضمين `{page}` في قالب `href` لإدراج رقم الصفحة المقصودة.
+أظهر مجموعة واحدة من التفاصيل الاختيارية بزر. استخدم `defaultOpen` لإظهارها منذ البداية.
 
 **Filament**
 
 ```php
-use FilamentDga\Components\DgaPagination;
+use FilamentDga\Components\DgaCollapsible;
 
-DgaPagination::make('example')
-    ->dga(['page' => 3, 'totalPages' => 8]);
+DgaCollapsible::make('example')
+    ->dga([
+        'trigger' => 'مراجعة الطلب',
+        'title' => 'طلبات التراخيص',
+        'slot' => 'تجديد رخصة مزاولة الأنشطة التجارية للمنشآت الصغيرة والمتوسطة',
+    ]);
 ```
 
-**Blade** · `page` و`href`
+**Blade** · `dga-open-change`
 
 ```blade
-<x-dga::pagination :page="3" :total-pages="8" />
+<x-dga::collapsible
+    trigger="مراجعة الطلب"
+    title="طلبات التراخيص"
+>
+    تجديد رخصة مزاولة الأنشطة التجارية للمنشآت الصغيرة والمتوسطة
+</x-dga::collapsible>
 ```
 
-> **فحص الوصول** · حدّد الصفحة الثالثة واستخدم السابق والتالي ثم تأكد من تمييز الصفحة الجديدة.
+> **فحص الوصول** · افتح مراجعة الطلب ثم اطوها وتحقق من تخطي المحتوى المخفي.
 
-### English
+</details>
+
+[Back to index](#index) · [Properties](component-inventory.md#collapsible) · [English](components.en.md#collapsible) · [Arabic](components.ar.md#collapsible)
+
+<a id="pagination"></a>
+
+## Pagination
 
 Set `page` and `totalPages`. An optional `href` template can contain `{page}` for the destination number.
 
@@ -2386,17 +2396,17 @@ DgaPagination::make('example')
 > **Accessibility check** · Find page 3 and use Previous and Next. Confirm the new current page after navigation.
 
 <details>
-<summary>الطرق والقيم الافتراضية · API and defaults</summary>
+<summary>API and defaults</summary>
 
 [`DgaPagination`](../src/Components/DgaPagination.php) · [`x-dga::pagination`](../resources/views/components/pagination.blade.php)
 
-**الصنف الأساسي · Filament base** · `Filament\Schemas\Components\Component`
+**Filament base** · `Filament\Schemas\Components\Component`
 
-**طرق PHP · PHP methods**
+**PHP methods**
 
 `make()`, `dga()`, `page()`, `totalPages()`, `siblings()`, `href()`, `label()`, `size()`
 
-**قيم Blade الافتراضية · Blade defaults by value**
+**Blade defaults by value**
 
 - `1` → `page`, `totalPages`, `siblings`
 - `'md'` → `size`
@@ -2405,40 +2415,37 @@ DgaPagination::make('example')
 
 </details>
 
-[الفهرس · Index](#index) · [العربية](components.ar.md#pagination) · [English](components.en.md#pagination) · [خصائص المصدر · Upstream properties](component-inventory.md#pagination)
+<details>
+<summary>Arabic example</summary>
 
-<a id="progress-indicator"></a>
+**ترقيم صفحات**
 
-## مؤشر خطوات · ProgressIndicator
-
-### العربية
-
-اعرض مراحل العملية. ابدأ ترقيم `current` من واحد أو حدّد حالة كل عنصر صراحة.
+حدّد `page` و`totalPages`. يمكن تضمين `{page}` في قالب `href` لإدراج رقم الصفحة المقصودة.
 
 **Filament**
 
 ```php
-use FilamentDga\Components\DgaProgressIndicator;
+use FilamentDga\Components\DgaPagination;
 
-DgaProgressIndicator::make('example')
-    ->dga([
-        'items' => ['طلب جديد', 'مراجعة الطلب', 'معتمد'],
-        'current' => 2,
-    ]);
+DgaPagination::make('example')
+    ->dga(['page' => 3, 'totalPages' => 8]);
 ```
 
-**Blade** · يبدأ `current` من واحد
+**Blade** · `page` و`href`
 
 ```blade
-<x-dga::progress-indicator
-    :items="['طلب جديد', 'مراجعة الطلب', 'معتمد']"
-    :current="2"
-/>
+<x-dga::pagination :page="3" :total-pages="8" />
 ```
 
-> **فحص الوصول** · راجع الخطوات الثلاث وميّز المكتملة والحالية والقادمة دون الاعتماد على اللون.
+> **فحص الوصول** · حدّد الصفحة الثالثة واستخدم السابق والتالي ثم تأكد من تمييز الصفحة الجديدة.
 
-### English
+</details>
+
+[Back to index](#index) · [Properties](component-inventory.md#pagination) · [English](components.en.md#pagination) · [Arabic](components.ar.md#pagination)
+
+<a id="progress-indicator"></a>
+
+## Progress indicator
 
 Describe the stages of a process. Number `current` from one or supply the state of each item explicitly.
 
@@ -2466,17 +2473,17 @@ DgaProgressIndicator::make('example')
 > **Accessibility check** · Read all three steps. Distinguish completed, current and upcoming steps independently of color.
 
 <details>
-<summary>الطرق والقيم الافتراضية · API and defaults</summary>
+<summary>API and defaults</summary>
 
 [`DgaProgressIndicator`](../src/Components/DgaProgressIndicator.php) · [`x-dga::progress-indicator`](../resources/views/components/progress-indicator.blade.php)
 
-**الصنف الأساسي · Filament base** · `Filament\Schemas\Components\Component`
+**Filament base** · `Filament\Schemas\Components\Component`
 
-**طرق PHP · PHP methods**
+**PHP methods**
 
 `make()`, `dga()`, `current()`, `appearance()`, `orientation()`, `items()`
 
-**قيم Blade الافتراضية · Blade defaults by value**
+**Blade defaults by value**
 
 - `[]` → `items`
 - `'horizontal'` → `orientation`
@@ -2485,47 +2492,43 @@ DgaProgressIndicator::make('example')
 
 </details>
 
-[الفهرس · Index](#index) · [العربية](components.ar.md#progress-indicator) · [English](components.en.md#progress-indicator) · [خصائص المصدر · Upstream properties](component-inventory.md#progress-indicator)
+<details>
+<summary>Arabic example</summary>
 
-<a id="scroll-area"></a>
+**مؤشر خطوات**
 
-## منطقة تمرير · ScrollArea
-
-### العربية
-
-اضبط ارتفاع المنطقة الطويلة عبر `height`. سمِّ منطقة التمرير وأتح الوصول إلى محتواها بلوحة المفاتيح.
+اعرض مراحل العملية. ابدأ ترقيم `current` من واحد أو حدّد حالة كل عنصر صراحة.
 
 **Filament**
 
 ```php
-use FilamentDga\Components\DgaScrollArea;
+use FilamentDga\Components\DgaProgressIndicator;
 
-DgaScrollArea::make('example')
+DgaProgressIndicator::make('example')
     ->dga([
-        'height' => 96,
-        'label' => 'طلبات التراخيص',
-        'slot' => str_repeat(
-            'تجديد رخصة مزاولة الأنشطة التجارية للمنشآت الصغيرة والمتوسطة ', 18
-        ),
+        'items' => ['طلب جديد', 'مراجعة الطلب', 'معتمد'],
+        'current' => 2,
     ]);
 ```
 
-**Blade** · محتوى منطقة التمرير
+**Blade** · يبدأ `current` من واحد
 
 ```blade
-<x-dga::scroll-area
-    :height="96"
-    label="طلبات التراخيص"
->
-    {{ str_repeat(
-        'تجديد رخصة مزاولة الأنشطة التجارية للمنشآت الصغيرة والمتوسطة ', 18
-    ) }}
-</x-dga::scroll-area>
+<x-dga::progress-indicator
+    :items="['طلب جديد', 'مراجعة الطلب', 'معتمد']"
+    :current="2"
+/>
 ```
 
-> **فحص الوصول** · ركّز على منطقة طلبات التراخيص ومررها بلوحة المفاتيح ثم اخرج منها بمفتاح الجدولة.
+> **فحص الوصول** · راجع الخطوات الثلاث وميّز المكتملة والحالية والقادمة دون الاعتماد على اللون.
 
-### English
+</details>
+
+[Back to index](#index) · [Properties](component-inventory.md#progress-indicator) · [English](components.en.md#progress-indicator) · [Arabic](components.ar.md#progress-indicator)
+
+<a id="scroll-area"></a>
+
+## Scroll area
 
 Constrain a long region with `height`. Name the viewport and keep all its contents keyboard reachable.
 
@@ -2560,17 +2563,17 @@ DgaScrollArea::make('example')
 > **Accessibility check** · Focus the License applications region and scroll it by keyboard. Tab must leave the region.
 
 <details>
-<summary>الطرق والقيم الافتراضية · API and defaults</summary>
+<summary>API and defaults</summary>
 
 [`DgaScrollArea`](../src/Components/DgaScrollArea.php) · [`x-dga::scroll-area`](../resources/views/components/scroll-area.blade.php)
 
-**الصنف الأساسي · Filament base** · `Filament\Schemas\Components\Component`
+**Filament base** · `Filament\Schemas\Components\Component`
 
-**طرق PHP · PHP methods**
+**PHP methods**
 
 `make()`, `dga()`, `orientation()`, `height()`, `type()`, `scrollHideDelay()`, `label()`, `viewportProps()`
 
-**قيم Blade الافتراضية · Blade defaults by value**
+**Blade defaults by value**
 
 - `'vertical'` → `orientation`
 - `null` → `label`, `height`
@@ -2580,60 +2583,50 @@ DgaScrollArea::make('example')
 
 </details>
 
-[الفهرس · Index](#index) · [العربية](components.ar.md#scroll-area) · [English](components.en.md#scroll-area) · [خصائص المصدر · Upstream properties](component-inventory.md#scroll-area)
+<details>
+<summary>Arabic example</summary>
 
-<a id="tabs"></a>
+**منطقة تمرير**
 
-## تبويبات · Tabs
-
-### العربية
-
-تنقّل بين لوحات مترابطة. امنح كل عنصر قيمة ثابتة وتسمية قصيرة ومحتوى للوحة.
+اضبط ارتفاع المنطقة الطويلة عبر `height`. سمِّ منطقة التمرير وأتح الوصول إلى محتواها بلوحة المفاتيح.
 
 **Filament**
 
 ```php
-use FilamentDga\Components\DgaTabs;
+use FilamentDga\Components\DgaScrollArea;
 
-DgaTabs::make('example')
+DgaScrollArea::make('example')
     ->dga([
-        'items' => [
-            [
-                'label' => 'طلب جديد',
-                'content' => 'تجديد رخصة مزاولة الأنشطة التجارية للمنشآت الصغيرة والمتوسطة',
-                'value' => 'new',
-            ],
-            [
-                'label' => 'مراجعة الطلب',
-                'content' => 'قيد المراجعة',
-                'value' => 'review',
-            ],
-        ],
+        'height' => 96,
+        'label' => 'طلبات التراخيص',
+        'slot' => str_repeat(
+            'تجديد رخصة مزاولة الأنشطة التجارية للمنشآت الصغيرة والمتوسطة ', 18
+        ),
     ]);
 ```
 
-**Blade** · `dga-change`
+**Blade** · محتوى منطقة التمرير
 
 ```blade
-<x-dga::tabs
-    :items="[
-        [
-            'label' => 'طلب جديد',
-            'content' => 'تجديد رخصة مزاولة الأنشطة التجارية للمنشآت الصغيرة والمتوسطة',
-            'value' => 'new',
-        ],
-        [
-            'label' => 'مراجعة الطلب',
-            'content' => 'قيد المراجعة',
-            'value' => 'review',
-        ],
-    ]"
-/>
+<x-dga::scroll-area
+    :height="96"
+    label="طلبات التراخيص"
+>
+    {{ str_repeat(
+        'تجديد رخصة مزاولة الأنشطة التجارية للمنشآت الصغيرة والمتوسطة ', 18
+    ) }}
+</x-dga::scroll-area>
 ```
 
-> **فحص الوصول** · ابدأ بطلب جديد وانتقل إلى مراجعة الطلب بالأسهم وتحقق من اللوحة المرتبطة.
+> **فحص الوصول** · ركّز على منطقة طلبات التراخيص ومررها بلوحة المفاتيح ثم اخرج منها بمفتاح الجدولة.
 
-### English
+</details>
+
+[Back to index](#index) · [Properties](component-inventory.md#scroll-area) · [English](components.en.md#scroll-area) · [Arabic](components.ar.md#scroll-area)
+
+<a id="tabs"></a>
+
+## Tabs
 
 Switch between related panels. Each item needs a stable value, a short label and panel content.
 
@@ -2681,17 +2674,17 @@ DgaTabs::make('example')
 > **Accessibility check** · Start on New request. Switch to Review request with arrows and verify the associated panel.
 
 <details>
-<summary>الطرق والقيم الافتراضية · API and defaults</summary>
+<summary>API and defaults</summary>
 
 [`DgaTabs`](../src/Components/DgaTabs.php) · [`x-dga::tabs`](../resources/views/components/tabs.blade.php)
 
-**الصنف الأساسي · Filament base** · `Filament\Schemas\Components\Tabs`
+**Filament base** · `Filament\Schemas\Components\Tabs`
 
-**طرق PHP · PHP methods**
+**PHP methods**
 
 `make()`, `dga()`, `tabs()`, `activeTab()`, `vertical()`, `items()`, `size()`
 
-**قيم Blade الافتراضية · Blade defaults by value**
+**Blade defaults by value**
 
 - `null` → `id`, `value`, `defaultValue`, `moreLabel`, `label`
 - `[]` → `items`
@@ -2702,54 +2695,63 @@ DgaTabs::make('example')
 
 </details>
 
-[الفهرس · Index](#index) · [العربية](components.ar.md#tabs) · [English](components.en.md#tabs) · [خصائص المصدر · Upstream properties](component-inventory.md#tabs)
+<details>
+<summary>Arabic example</summary>
 
-<a id="command"></a>
+**تبويبات**
 
-## لوحة أوامر · Command
-
-### العربية
-
-ابحث في الأوامر بالتسمية والكلمات المفتاحية. نفّذ الإجراء عند تأكيد الاختيار بعد التحقق من الصلاحيات.
+تنقّل بين لوحات مترابطة. امنح كل عنصر قيمة ثابتة وتسمية قصيرة ومحتوى للوحة.
 
 **Filament**
 
 ```php
-use FilamentDga\Components\DgaCommand;
+use FilamentDga\Components\DgaTabs;
 
-DgaCommand::make('example')
+DgaTabs::make('example')
     ->dga([
         'items' => [
-            ['label' => 'مراجعة الطلب', 'value' => 'review'],
-            ['label' => 'عرض المرفقات', 'value' => 'files'],
             [
-                'label' => 'المزيد',
-                'items' => [['label' => 'إرسال الطلب', 'value' => 'send']],
+                'label' => 'طلب جديد',
+                'content' => 'تجديد رخصة مزاولة الأنشطة التجارية للمنشآت الصغيرة والمتوسطة',
+                'value' => 'new',
+            ],
+            [
+                'label' => 'مراجعة الطلب',
+                'content' => 'قيد المراجعة',
+                'value' => 'review',
             ],
         ],
-        'trigger' => 'مراجعة الطلب',
     ]);
 ```
 
-**Blade** · `dga-value-change`، `dga-select`
+**Blade** · `dga-change`
 
 ```blade
-<x-dga::command
+<x-dga::tabs
     :items="[
-        ['label' => 'مراجعة الطلب', 'value' => 'review'],
-        ['label' => 'عرض المرفقات', 'value' => 'files'],
         [
-            'label' => 'المزيد',
-            'items' => [['label' => 'إرسال الطلب', 'value' => 'send']],
+            'label' => 'طلب جديد',
+            'content' => 'تجديد رخصة مزاولة الأنشطة التجارية للمنشآت الصغيرة والمتوسطة',
+            'value' => 'new',
+        ],
+        [
+            'label' => 'مراجعة الطلب',
+            'content' => 'قيد المراجعة',
+            'value' => 'review',
         ],
     ]"
-    trigger="مراجعة الطلب"
 />
 ```
 
-> **فحص الوصول** · اكتب في بحث وتنقل بالأسهم ثم أكد الاختيار بمفتاح الإدخال.
+> **فحص الوصول** · ابدأ بطلب جديد وانتقل إلى مراجعة الطلب بالأسهم وتحقق من اللوحة المرتبطة.
 
-### English
+</details>
+
+[Back to index](#index) · [Properties](component-inventory.md#tabs) · [English](components.en.md#tabs) · [Arabic](components.ar.md#tabs)
+
+<a id="command"></a>
+
+## Command
 
 Search a list of commands by label and keywords. Use the selection event to execute an action after authorization.
 
@@ -2793,17 +2795,17 @@ DgaCommand::make('example')
 > **Accessibility check** · Type in Search, move among results with arrows and commit with Enter. Check the active option.
 
 <details>
-<summary>الطرق والقيم الافتراضية · API and defaults</summary>
+<summary>API and defaults</summary>
 
 [`DgaCommand`](../src/Components/DgaCommand.php) · [`x-dga::command`](../resources/views/components/command.blade.php)
 
-**الصنف الأساسي · Filament base** · `Filament\Schemas\Components\Component`
+**Filament base** · `Filament\Schemas\Components\Component`
 
-**طرق PHP · PHP methods**
+**PHP methods**
 
 `make()`, `dga()`, `trigger()`, `placeholder()`, `loop()`, `dialog()`, `shortcut()`, `shouldFilter()`, `emptyMessage()`, `label()`, `items()`, `defaultValue()`, `filter()`, `value()`, `disablePointerSelection()`, `vimBindings()`, `open()`, `defaultOpen()`, `description()`
 
-**قيم Blade الافتراضية · Blade defaults by value**
+**Blade defaults by value**
 
 - `null` → `id`, `value`, `defaultValue`, `label`, `placeholder`, `emptyMessage`, `description`, `filter`, `filterComponentKey`, `shortcut`, `trigger`, `open`
 - `[]` → `items`
@@ -2812,43 +2814,57 @@ DgaCommand::make('example')
 
 </details>
 
-[الفهرس · Index](#index) · [العربية](components.ar.md#command) · [English](components.en.md#command) · [خصائص المصدر · Upstream properties](component-inventory.md#command)
+<details>
+<summary>Arabic example</summary>
 
-<a id="drawer"></a>
+**لوحة أوامر**
 
-## لوح جانبي · Drawer
-
-### العربية
-
-اعرض مهمة فرعية بجوار المحتوى الأساسي. أضف عنوانًا وحدّد جهة الفتح عبر `side`.
+ابحث في الأوامر بالتسمية والكلمات المفتاحية. نفّذ الإجراء عند تأكيد الاختيار بعد التحقق من الصلاحيات.
 
 **Filament**
 
 ```php
-use FilamentDga\Components\DgaDrawer;
+use FilamentDga\Components\DgaCommand;
 
-DgaDrawer::make('example')
+DgaCommand::make('example')
     ->dga([
+        'items' => [
+            ['label' => 'مراجعة الطلب', 'value' => 'review'],
+            ['label' => 'عرض المرفقات', 'value' => 'files'],
+            [
+                'label' => 'المزيد',
+                'items' => [['label' => 'إرسال الطلب', 'value' => 'send']],
+            ],
+        ],
         'trigger' => 'مراجعة الطلب',
-        'title' => 'طلبات التراخيص',
-        'slot' => 'تجديد رخصة مزاولة الأنشطة التجارية للمنشآت الصغيرة والمتوسطة',
     ]);
 ```
 
-**Blade** · `dga-open-change`
+**Blade** · `dga-value-change`، `dga-select`
 
 ```blade
-<x-dga::drawer
+<x-dga::command
+    :items="[
+        ['label' => 'مراجعة الطلب', 'value' => 'review'],
+        ['label' => 'عرض المرفقات', 'value' => 'files'],
+        [
+            'label' => 'المزيد',
+            'items' => [['label' => 'إرسال الطلب', 'value' => 'send']],
+        ],
+    ]"
     trigger="مراجعة الطلب"
-    title="طلبات التراخيص"
->
-    تجديد رخصة مزاولة الأنشطة التجارية للمنشآت الصغيرة والمتوسطة
-</x-dga::drawer>
+/>
 ```
 
-> **فحص الوصول** · افتح مراجعة الطلب وتحقق من عنوان اللوحة واحتواء التركيز ثم عودته عند الإغلاق.
+> **فحص الوصول** · اكتب في بحث وتنقل بالأسهم ثم أكد الاختيار بمفتاح الإدخال.
 
-### English
+</details>
+
+[Back to index](#index) · [Properties](component-inventory.md#command) · [English](components.en.md#command) · [Arabic](components.ar.md#command)
+
+<a id="drawer"></a>
+
+## Drawer
 
 Display a secondary task beside the main content. Give the drawer a title and choose the opening side with `side`.
 
@@ -2879,17 +2895,17 @@ DgaDrawer::make('example')
 > **Accessibility check** · Open Review request. Check the drawer title, focus containment in modal mode and return on Escape.
 
 <details>
-<summary>الطرق والقيم الافتراضية · API and defaults</summary>
+<summary>API and defaults</summary>
 
 [`DgaDrawer`](../src/Components/DgaDrawer.php) · [`x-dga::drawer`](../resources/views/components/drawer.blade.php)
 
-**الصنف الأساسي · Filament base** · `Filament\Schemas\Components\Component`
+**Filament base** · `Filament\Schemas\Components\Component`
 
-**طرق PHP · PHP methods**
+**PHP methods**
 
 `make()`, `dga()`, `side()`, `trigger()`, `footer()`, `open()`, `dismissible()`, `showCloseButton()`, `icon()`, `size()`, `title()`, `description()`, `modal()`, `defaultOpen()`
 
-**قيم Blade الافتراضية · Blade defaults by value**
+**Blade defaults by value**
 
 - `null` → `id`, `trigger`, `title`, `description`, `footer`, `icon`, `closeLabel`, `open`
 - `true` → `showCloseButton`, `dismissible`, `modal`
@@ -2899,54 +2915,46 @@ DgaDrawer::make('example')
 
 </details>
 
-[الفهرس · Index](#index) · [العربية](components.ar.md#drawer) · [English](components.en.md#drawer) · [خصائص المصدر · Upstream properties](component-inventory.md#drawer)
+<details>
+<summary>Arabic example</summary>
 
-<a id="dropdown-menu"></a>
+**لوح جانبي**
 
-## قائمة إجراءات · DropdownMenu
-
-### العربية
-
-اجمع الإجراءات تحت زر واحد. أنشئ القوائم الفرعية عبر `items` المتداخلة واستخدم قيمًا ثابتة لتمييز الإجراءات.
+اعرض مهمة فرعية بجوار المحتوى الأساسي. أضف عنوانًا وحدّد جهة الفتح عبر `side`.
 
 **Filament**
 
 ```php
-use FilamentDga\Components\DgaDropdownMenu;
+use FilamentDga\Components\DgaDrawer;
 
-DgaDropdownMenu::make('example')
+DgaDrawer::make('example')
     ->dga([
-        'items' => [
-            ['label' => 'مراجعة الطلب', 'value' => 'review'],
-            ['label' => 'عرض المرفقات', 'value' => 'files'],
-            [
-                'label' => 'المزيد',
-                'items' => [['label' => 'إرسال الطلب', 'value' => 'send']],
-            ],
-        ],
         'trigger' => 'مراجعة الطلب',
+        'title' => 'طلبات التراخيص',
+        'slot' => 'تجديد رخصة مزاولة الأنشطة التجارية للمنشآت الصغيرة والمتوسطة',
     ]);
 ```
 
-**Blade** · `dga-select`، `dga-open-change`
+**Blade** · `dga-open-change`
 
 ```blade
-<x-dga::dropdown-menu
-    :items="[
-        ['label' => 'مراجعة الطلب', 'value' => 'review'],
-        ['label' => 'عرض المرفقات', 'value' => 'files'],
-        [
-            'label' => 'المزيد',
-            'items' => [['label' => 'إرسال الطلب', 'value' => 'send']],
-        ],
-    ]"
+<x-dga::drawer
     trigger="مراجعة الطلب"
-/>
+    title="طلبات التراخيص"
+>
+    تجديد رخصة مزاولة الأنشطة التجارية للمنشآت الصغيرة والمتوسطة
+</x-dga::drawer>
 ```
 
-> **فحص الوصول** · افتح مراجعة الطلب وادخل القائمة الفرعية بالأسهم وعُد إلى الأصل بمفتاح الهروب.
+> **فحص الوصول** · افتح مراجعة الطلب وتحقق من عنوان اللوحة واحتواء التركيز ثم عودته عند الإغلاق.
 
-### English
+</details>
+
+[Back to index](#index) · [Properties](component-inventory.md#drawer) · [English](components.en.md#drawer) · [Arabic](components.ar.md#drawer)
+
+<a id="dropdown-menu"></a>
+
+## Dropdown menu
 
 Group actions under one trigger. Nested `items` create submenus. Use stable values to distinguish actions.
 
@@ -2990,17 +2998,17 @@ DgaDropdownMenu::make('example')
 > **Accessibility check** · Open Review request and use arrows to reach a submenu. Escape should return to the parent.
 
 <details>
-<summary>الطرق والقيم الافتراضية · API and defaults</summary>
+<summary>API and defaults</summary>
 
 [`DgaDropdownMenu`](../src/Components/DgaDropdownMenu.php) · [`x-dga::dropdown-menu`](../resources/views/components/dropdown-menu.blade.php)
 
-**الصنف الأساسي · Filament base** · `Filament\Schemas\Components\Component`
+**Filament base** · `Filament\Schemas\Components\Component`
 
-**طرق PHP · PHP methods**
+**PHP methods**
 
 `make()`, `dga()`, `trigger()`, `open()`, `align()`, `side()`, `sideOffset()`, `loop()`, `label()`, `items()`, `modal()`, `defaultOpen()`
 
-**قيم Blade الافتراضية · Blade defaults by value**
+**Blade defaults by value**
 
 - `[]` → `items`
 - `null` → `trigger`, `label`, `open`
@@ -3012,42 +3020,57 @@ DgaDropdownMenu::make('example')
 
 </details>
 
-[الفهرس · Index](#index) · [العربية](components.ar.md#dropdown-menu) · [English](components.en.md#dropdown-menu) · [خصائص المصدر · Upstream properties](component-inventory.md#dropdown-menu)
+<details>
+<summary>Arabic example</summary>
 
-<a id="filtration"></a>
+**قائمة إجراءات**
 
-## لوح تصفية · Filtration
-
-### العربية
-
-اجمع قيمة تصفية واحدة أو عدة قيم. طبّقها في استعلام المكوّن الأب وأعِد الترقيم إلى الصفحة الأولى بعد التغيير.
+اجمع الإجراءات تحت زر واحد. أنشئ القوائم الفرعية عبر `items` المتداخلة واستخدم قيمًا ثابتة لتمييز الإجراءات.
 
 **Filament**
 
 ```php
-use FilamentDga\Components\DgaFiltration;
+use FilamentDga\Components\DgaDropdownMenu;
 
-DgaFiltration::make('example')
+DgaDropdownMenu::make('example')
     ->dga([
-        'label' => 'المدينة',
-        'options' => ['riyadh' => 'الرياض', 'jeddah' => 'جدة'],
-        'searchable' => true,
+        'items' => [
+            ['label' => 'مراجعة الطلب', 'value' => 'review'],
+            ['label' => 'عرض المرفقات', 'value' => 'files'],
+            [
+                'label' => 'المزيد',
+                'items' => [['label' => 'إرسال الطلب', 'value' => 'send']],
+            ],
+        ],
+        'trigger' => 'مراجعة الطلب',
     ]);
 ```
 
-**Blade** · `dga-apply`، `dga-clear`
+**Blade** · `dga-select`، `dga-open-change`
 
 ```blade
-<x-dga::filtration
-    label="المدينة"
-    :options="['riyadh' => 'الرياض', 'jeddah' => 'جدة']"
-    searchable
+<x-dga::dropdown-menu
+    :items="[
+        ['label' => 'مراجعة الطلب', 'value' => 'review'],
+        ['label' => 'عرض المرفقات', 'value' => 'files'],
+        [
+            'label' => 'المزيد',
+            'items' => [['label' => 'إرسال الطلب', 'value' => 'send']],
+        ],
+    ]"
+    trigger="مراجعة الطلب"
 />
 ```
 
-> **فحص الوصول** · افتح تصفية وحدد حالة ثم طبّق التصفية وراجع عودة التركيز واختبر المسح.
+> **فحص الوصول** · افتح مراجعة الطلب وادخل القائمة الفرعية بالأسهم وعُد إلى الأصل بمفتاح الهروب.
 
-### English
+</details>
+
+[Back to index](#index) · [Properties](component-inventory.md#dropdown-menu) · [English](components.en.md#dropdown-menu) · [Arabic](components.ar.md#dropdown-menu)
+
+<a id="filtration"></a>
+
+## Filtration
 
 Collect one or several filter values. Apply the selection to your query in the host and reset pagination after changes.
 
@@ -3077,17 +3100,17 @@ DgaFiltration::make('example')
 > **Accessibility check** · Open Filter, select a status, apply it and verify focus returns. Test clearing separately.
 
 <details>
-<summary>الطرق والقيم الافتراضية · API and defaults</summary>
+<summary>API and defaults</summary>
 
 [`DgaFiltration`](../src/Components/DgaFiltration.php) · [`x-dga::filtration`](../resources/views/components/filtration.blade.php)
 
-**الصنف الأساسي · Filament base** · `Filament\Schemas\Components\Component`
+**Filament base** · `Filament\Schemas\Components\Component`
 
-**طرق PHP · PHP methods**
+**PHP methods**
 
 `make()`, `dga()`, `trigger()`, `overlay()`, `open()`, `options()`, `multiple()`, `searchable()`, `closeOnApply()`, `label()`, `size()`, `items()`
 
-**قيم Blade الافتراضية · Blade defaults by value**
+**Blade defaults by value**
 
 - `[]` → `items`, `options`, `defaultValue`
 - `null` → `trigger`, `label`, `name`, `open`, `value`, `searchPlaceholder`, `collapseAfter`, `applyLabel`, `clearLabel`
@@ -3100,71 +3123,45 @@ DgaFiltration::make('example')
 
 </details>
 
-[الفهرس · Index](#index) · [العربية](components.ar.md#filtration) · [English](components.en.md#filtration) · [خصائص المصدر · Upstream properties](component-inventory.md#filtration)
+<details>
+<summary>Arabic example</summary>
 
-<a id="menubar"></a>
+**لوح تصفية**
 
-## شريط قوائم · Menubar
-
-### العربية
-
-نظّم عدة قوائم أوامر في شريط أفقي. خصّص لكل عنصر رئيسي قائمة إجراءات مستقلة.
+اجمع قيمة تصفية واحدة أو عدة قيم. طبّقها في استعلام المكوّن الأب وأعِد الترقيم إلى الصفحة الأولى بعد التغيير.
 
 **Filament**
 
 ```php
-use FilamentDga\Components\DgaMenubar;
+use FilamentDga\Components\DgaFiltration;
 
-DgaMenubar::make('example')
+DgaFiltration::make('example')
     ->dga([
-        'items' => [
-            [
-                'label' => 'طلبات التراخيص',
-                'items' => [
-                    ['label' => 'مراجعة الطلب', 'value' => 'review'],
-                    ['label' => 'عرض المرفقات', 'value' => 'files'],
-                    [
-                        'label' => 'المزيد',
-                        'items' => [
-                            ['label' => 'إرسال الطلب', 'value' => 'send'],
-                        ],
-                    ],
-                ],
-            ],
-            [
-                'label' => 'طلب جديد',
-                'items' => [['label' => 'إرسال الطلب']],
-            ],
-        ],
+        'label' => 'المدينة',
+        'options' => ['riyadh' => 'الرياض', 'jeddah' => 'جدة'],
+        'searchable' => true,
     ]);
 ```
 
-**Blade** · `dga-change`، `dga-select`
+**Blade** · `dga-apply`، `dga-clear`
 
 ```blade
-<x-dga::menubar
-    :items="[
-        [
-            'label' => 'طلبات التراخيص',
-            'items' => [
-                ['label' => 'مراجعة الطلب', 'value' => 'review'],
-                ['label' => 'عرض المرفقات', 'value' => 'files'],
-                [
-                    'label' => 'المزيد',
-                    'items' => [
-                        ['label' => 'إرسال الطلب', 'value' => 'send'],
-                    ],
-                ],
-            ],
-        ],
-        ['label' => 'طلب جديد', 'items' => [['label' => 'إرسال الطلب']]],
-    ]"
+<x-dga::filtration
+    label="المدينة"
+    :options="['riyadh' => 'الرياض', 'jeddah' => 'جدة']"
+    searchable
 />
 ```
 
-> **فحص الوصول** · انتقل بين طلبات التراخيص وطلب جديد بالأسهم وراجع إغلاق القائمة الفرعية.
+> **فحص الوصول** · افتح تصفية وحدد حالة ثم طبّق التصفية وراجع عودة التركيز واختبر المسح.
 
-### English
+</details>
+
+[Back to index](#index) · [Properties](component-inventory.md#filtration) · [English](components.en.md#filtration) · [Arabic](components.ar.md#filtration)
+
+<a id="menubar"></a>
+
+## Menubar
 
 Organize several command menus in a horizontal bar. Each top-level item owns its own list of actions.
 
@@ -3229,17 +3226,17 @@ DgaMenubar::make('example')
 > **Accessibility check** · Move between License applications and New request with arrows. Check submenu dismissal.
 
 <details>
-<summary>الطرق والقيم الافتراضية · API and defaults</summary>
+<summary>API and defaults</summary>
 
 [`DgaMenubar`](../src/Components/DgaMenubar.php) · [`x-dga::menubar`](../resources/views/components/menubar.blade.php)
 
-**الصنف الأساسي · Filament base** · `Filament\Schemas\Components\Component`
+**Filament base** · `Filament\Schemas\Components\Component`
 
-**طرق PHP · PHP methods**
+**PHP methods**
 
 `make()`, `dga()`, `loop()`, `label()`, `variant()`, `size()`, `items()`
 
-**قيم Blade الافتراضية · Blade defaults by value**
+**Blade defaults by value**
 
 - `[]` → `items`
 - `null` → `label`, `value`, `defaultValue`
@@ -3250,43 +3247,74 @@ DgaMenubar::make('example')
 
 </details>
 
-[الفهرس · Index](#index) · [العربية](components.ar.md#menubar) · [English](components.en.md#menubar) · [خصائص المصدر · Upstream properties](component-inventory.md#menubar)
+<details>
+<summary>Arabic example</summary>
 
-<a id="modal"></a>
+**شريط قوائم**
 
-## نافذة حوار · Modal
-
-### العربية
-
-اعرض مهمة محددة بعنوان واضح ووسيلة إغلاق صريحة وإجراء تأكيد عند الحاجة.
+نظّم عدة قوائم أوامر في شريط أفقي. خصّص لكل عنصر رئيسي قائمة إجراءات مستقلة.
 
 **Filament**
 
 ```php
-use FilamentDga\Components\DgaModal;
+use FilamentDga\Components\DgaMenubar;
 
-DgaModal::make('example')
+DgaMenubar::make('example')
     ->dga([
-        'trigger' => 'مراجعة الطلب',
-        'title' => 'طلبات التراخيص',
-        'slot' => 'تجديد رخصة مزاولة الأنشطة التجارية للمنشآت الصغيرة والمتوسطة',
+        'items' => [
+            [
+                'label' => 'طلبات التراخيص',
+                'items' => [
+                    ['label' => 'مراجعة الطلب', 'value' => 'review'],
+                    ['label' => 'عرض المرفقات', 'value' => 'files'],
+                    [
+                        'label' => 'المزيد',
+                        'items' => [
+                            ['label' => 'إرسال الطلب', 'value' => 'send'],
+                        ],
+                    ],
+                ],
+            ],
+            [
+                'label' => 'طلب جديد',
+                'items' => [['label' => 'إرسال الطلب']],
+            ],
+        ],
     ]);
 ```
 
-**Blade** · `dga-open-change`
+**Blade** · `dga-change`، `dga-select`
 
 ```blade
-<x-dga::modal
-    trigger="مراجعة الطلب"
-    title="طلبات التراخيص"
->
-    تجديد رخصة مزاولة الأنشطة التجارية للمنشآت الصغيرة والمتوسطة
-</x-dga::modal>
+<x-dga::menubar
+    :items="[
+        [
+            'label' => 'طلبات التراخيص',
+            'items' => [
+                ['label' => 'مراجعة الطلب', 'value' => 'review'],
+                ['label' => 'عرض المرفقات', 'value' => 'files'],
+                [
+                    'label' => 'المزيد',
+                    'items' => [
+                        ['label' => 'إرسال الطلب', 'value' => 'send'],
+                    ],
+                ],
+            ],
+        ],
+        ['label' => 'طلب جديد', 'items' => [['label' => 'إرسال الطلب']]],
+    ]"
+/>
 ```
 
-> **فحص الوصول** · افتح مراجعة الطلب وراجع عنوان الحوار ثم أغلقه وتحقّق من عودة التركيز.
+> **فحص الوصول** · انتقل بين طلبات التراخيص وطلب جديد بالأسهم وراجع إغلاق القائمة الفرعية.
 
-### English
+</details>
+
+[Back to index](#index) · [Properties](component-inventory.md#menubar) · [English](components.en.md#menubar) · [Arabic](components.ar.md#menubar)
+
+<a id="modal"></a>
+
+## Modal
 
 Present a focused task with a clear title, an explicit way to close and a deliberate confirmation action when needed.
 
@@ -3317,17 +3345,17 @@ DgaModal::make('example')
 > **Accessibility check** · Open Review request and confirm the dialog title. Escape should close it and return to the opener.
 
 <details>
-<summary>الطرق والقيم الافتراضية · API and defaults</summary>
+<summary>API and defaults</summary>
 
 [`DgaModal`](../src/Components/DgaModal.php) · [`x-dga::modal`](../resources/views/components/modal.blade.php)
 
-**الصنف الأساسي · Filament base** · `Filament\Schemas\Components\Component`
+**Filament base** · `Filament\Schemas\Components\Component`
 
-**طرق PHP · PHP methods**
+**PHP methods**
 
 `make()`, `dga()`, `trigger()`, `footer()`, `open()`, `dismissible()`, `showCloseButton()`, `icon()`, `size()`, `title()`, `description()`, `modal()`, `defaultOpen()`
 
-**قيم Blade الافتراضية · Blade defaults by value**
+**Blade defaults by value**
 
 - `null` → `id`, `trigger`, `title`, `description`, `footer`, `icon`, `closeLabel`, `open`
 - `true` → `showCloseButton`, `dismissible`, `modal`
@@ -3336,22 +3364,19 @@ DgaModal::make('example')
 
 </details>
 
-[الفهرس · Index](#index) · [العربية](components.ar.md#modal) · [English](components.en.md#modal) · [خصائص المصدر · Upstream properties](component-inventory.md#modal)
+<details>
+<summary>Arabic example</summary>
 
-<a id="popover"></a>
+**نافذة حوار**
 
-## لوح منبثق · Popover
-
-### العربية
-
-اعرض لوحة صغيرة مرتبطة بزر وحدّد جهتها ومحاذاتها وأبقِ إجراءاتها المهمة قابلة للوصول.
+اعرض مهمة محددة بعنوان واضح ووسيلة إغلاق صريحة وإجراء تأكيد عند الحاجة.
 
 **Filament**
 
 ```php
-use FilamentDga\Components\DgaPopover;
+use FilamentDga\Components\DgaModal;
 
-DgaPopover::make('example')
+DgaModal::make('example')
     ->dga([
         'trigger' => 'مراجعة الطلب',
         'title' => 'طلبات التراخيص',
@@ -3362,17 +3387,23 @@ DgaPopover::make('example')
 **Blade** · `dga-open-change`
 
 ```blade
-<x-dga::popover
+<x-dga::modal
     trigger="مراجعة الطلب"
     title="طلبات التراخيص"
 >
     تجديد رخصة مزاولة الأنشطة التجارية للمنشآت الصغيرة والمتوسطة
-</x-dga::popover>
+</x-dga::modal>
 ```
 
-> **فحص الوصول** · افتح مراجعة الطلب وتأكد من إغلاق اللوحة وعودة التركيز إلى الزر.
+> **فحص الوصول** · افتح مراجعة الطلب وراجع عنوان الحوار ثم أغلقه وتحقّق من عودة التركيز.
 
-### English
+</details>
+
+[Back to index](#index) · [Properties](component-inventory.md#modal) · [English](components.en.md#modal) · [Arabic](components.ar.md#modal)
+
+<a id="popover"></a>
+
+## Popover
 
 Show a small panel anchored to a trigger. Choose its side and alignment and keep important actions reachable.
 
@@ -3403,17 +3434,17 @@ DgaPopover::make('example')
 > **Accessibility check** · Open Review request. Check that Escape dismisses the panel and returns to the trigger.
 
 <details>
-<summary>الطرق والقيم الافتراضية · API and defaults</summary>
+<summary>API and defaults</summary>
 
 [`DgaPopover`](../src/Components/DgaPopover.php) · [`x-dga::popover`](../resources/views/components/popover.blade.php)
 
-**الصنف الأساسي · Filament base** · `Filament\Schemas\Components\Component`
+**Filament base** · `Filament\Schemas\Components\Component`
 
-**طرق PHP · PHP methods**
+**PHP methods**
 
 `make()`, `dga()`, `trigger()`, `open()`, `side()`, `text()`, `title()`, `align()`, `arrow()`, `label()`, `size()`, `modal()`, `defaultOpen()`
 
-**قيم Blade الافتراضية · Blade defaults by value**
+**Blade defaults by value**
 
 - `null` → `id`, `trigger`, `label`, `title`, `text`, `open`, `closeLabel`
 - `'bottom'` → `side`
@@ -3426,52 +3457,46 @@ DgaPopover::make('example')
 
 </details>
 
-[الفهرس · Index](#index) · [العربية](components.ar.md#popover) · [English](components.en.md#popover) · [خصائص المصدر · Upstream properties](component-inventory.md#popover)
+<details>
+<summary>Arabic example</summary>
 
-<a id="slideout-menu"></a>
+**لوح منبثق**
 
-## قائمة منزلقة · SlideoutMenu
-
-### العربية
-
-انقل التنقل إلى لوحة جانبية في الشاشات الصغيرة وحافظ على عناوين المجموعات والوجهة الحالية.
+اعرض لوحة صغيرة مرتبطة بزر وحدّد جهتها ومحاذاتها وأبقِ إجراءاتها المهمة قابلة للوصول.
 
 **Filament**
 
 ```php
-use FilamentDga\Components\DgaSlideoutMenu;
+use FilamentDga\Components\DgaPopover;
 
-DgaSlideoutMenu::make('example')
+DgaPopover::make('example')
     ->dga([
-        'items' => [
-            [
-                'label' => 'طلبات التراخيص',
-                'href' => '#records',
-                'active' => true,
-            ],
-            ['label' => 'طلب جديد', 'href' => '#create'],
-        ],
+        'trigger' => 'مراجعة الطلب',
+        'title' => 'طلبات التراخيص',
+        'slot' => 'تجديد رخصة مزاولة الأنشطة التجارية للمنشآت الصغيرة والمتوسطة',
     ]);
 ```
 
 **Blade** · `dga-open-change`
 
 ```blade
-<x-dga::slideout-menu
-    :items="[
-        [
-            'label' => 'طلبات التراخيص',
-            'href' => '#records',
-            'active' => true,
-        ],
-        ['label' => 'طلب جديد', 'href' => '#create'],
-    ]"
-/>
+<x-dga::popover
+    trigger="مراجعة الطلب"
+    title="طلبات التراخيص"
+>
+    تجديد رخصة مزاولة الأنشطة التجارية للمنشآت الصغيرة والمتوسطة
+</x-dga::popover>
 ```
 
-> **فحص الوصول** · افتح القائمة وراجع الروابط ثم تحقق من الإغلاق وعودة التركيز.
+> **فحص الوصول** · افتح مراجعة الطلب وتأكد من إغلاق اللوحة وعودة التركيز إلى الزر.
 
-### English
+</details>
+
+[Back to index](#index) · [Properties](component-inventory.md#popover) · [English](components.en.md#popover) · [Arabic](components.ar.md#popover)
+
+<a id="slideout-menu"></a>
+
+## Slideout menu
 
 Move navigation into a side panel on small screens. Preserve group headings and the current destination.
 
@@ -3511,17 +3536,17 @@ DgaSlideoutMenu::make('example')
 > **Accessibility check** · Activate Menu and follow a link. Verify dismissal and focus return with Escape.
 
 <details>
-<summary>الطرق والقيم الافتراضية · API and defaults</summary>
+<summary>API and defaults</summary>
 
 [`DgaSlideoutMenu`](../src/Components/DgaSlideoutMenu.php) · [`x-dga::slideout-menu`](../resources/views/components/slideout-menu.blade.php)
 
-**الصنف الأساسي · Filament base** · `Filament\Schemas\Components\Component`
+**Filament base** · `Filament\Schemas\Components\Component`
 
-**طرق PHP · PHP methods**
+**PHP methods**
 
 `make()`, `dga()`, `trigger()`, `open()`, `footer()`, `side()`, `background()`, `title()`, `description()`, `items()`, `modal()`, `defaultOpen()`
 
-**قيم Blade الافتراضية · Blade defaults by value**
+**Blade defaults by value**
 
 - `[]` → `items`
 - `'start'` → `side`
@@ -3532,34 +3557,55 @@ DgaSlideoutMenu::make('example')
 
 </details>
 
-[الفهرس · Index](#index) · [العربية](components.ar.md#slideout-menu) · [English](components.en.md#slideout-menu) · [خصائص المصدر · Upstream properties](component-inventory.md#slideout-menu)
+<details>
+<summary>Arabic example</summary>
 
-<a id="empty-state"></a>
+**قائمة منزلقة**
 
-## حالة فارغة · EmptyState
-
-### العربية
-
-وضّح سبب خلو القائمة واقترح خطوة تالية مناسبة. خصّص رسالة أخرى لفشل الطلب.
+انقل التنقل إلى لوحة جانبية في الشاشات الصغيرة وحافظ على عناوين المجموعات والوجهة الحالية.
 
 **Filament**
 
 ```php
-use FilamentDga\Components\DgaEmptyState;
+use FilamentDga\Components\DgaSlideoutMenu;
 
-DgaEmptyState::make('example')
-    ->dga(['title' => 'لا توجد طلبات', 'description' => 'طلب جديد']);
+DgaSlideoutMenu::make('example')
+    ->dga([
+        'items' => [
+            [
+                'label' => 'طلبات التراخيص',
+                'href' => '#records',
+                'active' => true,
+            ],
+            ['label' => 'طلب جديد', 'href' => '#create'],
+        ],
+    ]);
 ```
 
-**Blade** · العنوان والوصف
+**Blade** · `dga-open-change`
 
 ```blade
-<x-dga::empty-state title="لا توجد طلبات" description="طلب جديد" />
+<x-dga::slideout-menu
+    :items="[
+        [
+            'label' => 'طلبات التراخيص',
+            'href' => '#records',
+            'active' => true,
+        ],
+        ['label' => 'طلب جديد', 'href' => '#create'],
+    ]"
+/>
 ```
 
-> **فحص الوصول** · اقرأ لا توجد طلبات ثم الخطوة التالية وأبق الرسالة ظاهرة.
+> **فحص الوصول** · افتح القائمة وراجع الروابط ثم تحقق من الإغلاق وعودة التركيز.
 
-### English
+</details>
+
+[Back to index](#index) · [Properties](component-inventory.md#slideout-menu) · [English](components.en.md#slideout-menu) · [Arabic](components.ar.md#slideout-menu)
+
+<a id="empty-state"></a>
+
+## Empty state
 
 Explain why a collection is empty and offer a relevant next step. Use a separate message for a failed request.
 
@@ -3581,17 +3627,17 @@ DgaEmptyState::make('example')
 > **Accessibility check** · Read No requests and the next action in order. Keep the empty message visible.
 
 <details>
-<summary>الطرق والقيم الافتراضية · API and defaults</summary>
+<summary>API and defaults</summary>
 
 [`DgaEmptyState`](../src/Components/DgaEmptyState.php) · [`x-dga::empty-state`](../resources/views/components/empty-state.blade.php)
 
-**الصنف الأساسي · Filament base** · `Filament\Schemas\Components\EmptyState`
+**Filament base** · `Filament\Schemas\Components\EmptyState`
 
-**طرق PHP · PHP methods**
+**PHP methods**
 
 `make()`, `dga()`, `heading()`, `description()`, `footer()`, `title()`, `content()`, `size()`, `variant()`
 
-**قيم Blade الافتراضية · Blade defaults by value**
+**Blade defaults by value**
 
 - `'default'` → `variant`
 - `'md'` → `size`
@@ -3599,43 +3645,37 @@ DgaEmptyState::make('example')
 
 </details>
 
-[الفهرس · Index](#index) · [العربية](components.ar.md#empty-state) · [English](components.en.md#empty-state) · [خصائص المصدر · Upstream properties](component-inventory.md#empty-state)
+<details>
+<summary>Arabic example</summary>
 
-<a id="inline-alert"></a>
+**حالة فارغة**
 
-## تنبيه مضمن · InlineAlert
-
-### العربية
-
-ضع التنبيه قرب المهمة المعنية بعنوان واضح وحدّد `live` للإعلانات المتغيرة.
+وضّح سبب خلو القائمة واقترح خطوة تالية مناسبة. خصّص رسالة أخرى لفشل الطلب.
 
 **Filament**
 
 ```php
-use FilamentDga\Components\DgaInlineAlert;
+use FilamentDga\Components\DgaEmptyState;
 
-DgaInlineAlert::make('example')
-    ->dga([
-        'title' => 'حُفظ الطلب بنجاح',
-        'type' => 'success',
-        'slot' => 'تجديد رخصة مزاولة الأنشطة التجارية للمنشآت الصغيرة والمتوسطة',
-    ]);
+DgaEmptyState::make('example')
+    ->dga(['title' => 'لا توجد طلبات', 'description' => 'طلب جديد']);
 ```
 
-**Blade** · `live`، واختياريًا `dga-dismiss`
+**Blade** · العنوان والوصف
 
 ```blade
-<x-dga::inline-alert
-    title="حُفظ الطلب بنجاح"
-    type="success"
->
-    تجديد رخصة مزاولة الأنشطة التجارية للمنشآت الصغيرة والمتوسطة
-</x-dga::inline-alert>
+<x-dga::empty-state title="لا توجد طلبات" description="طلب جديد" />
 ```
 
-> **فحص الوصول** · اقرأ حُفظ الطلب بنجاح ووصفه واضبط الإعلان عند ظهور رسالة بعد إجراء.
+> **فحص الوصول** · اقرأ لا توجد طلبات ثم الخطوة التالية وأبق الرسالة ظاهرة.
 
-### English
+</details>
+
+[Back to index](#index) · [Properties](component-inventory.md#empty-state) · [English](components.en.md#empty-state) · [Arabic](components.ar.md#empty-state)
+
+<a id="inline-alert"></a>
+
+## Inline alert
 
 Place feedback beside the relevant task. Use a descriptive title and specify `live` for dynamic updates.
 
@@ -3666,17 +3706,17 @@ DgaInlineAlert::make('example')
 > **Accessibility check** · Read Application saved and its description. Choose live behavior for messages inserted after an action.
 
 <details>
-<summary>الطرق والقيم الافتراضية · API and defaults</summary>
+<summary>API and defaults</summary>
 
 [`DgaInlineAlert`](../src/Components/DgaInlineAlert.php) · [`x-dga::inline-alert`](../resources/views/components/inline-alert.blade.php)
 
-**الصنف الأساسي · Filament base** · `Filament\Schemas\Components\Callout`
+**Filament base** · `Filament\Schemas\Components\Callout`
 
-**طرق PHP · PHP methods**
+**PHP methods**
 
 `make()`, `dga()`, `success()`, `warning()`, `danger()`, `actions()`, `type()`, `title()`, `content()`
 
-**قيم Blade الافتراضية · Blade defaults by value**
+**Blade defaults by value**
 
 - `null` → `title`, `description`, `icon`, `actions`, `closeLabel`, `live`
 - `false` → `dismissible`
@@ -3686,22 +3726,19 @@ DgaInlineAlert::make('example')
 
 </details>
 
-[الفهرس · Index](#index) · [العربية](components.ar.md#inline-alert) · [English](components.en.md#inline-alert) · [خصائص المصدر · Upstream properties](component-inventory.md#inline-alert)
+<details>
+<summary>Arabic example</summary>
 
-<a id="notification"></a>
+**تنبيه مضمن**
 
-## إشعار · Notification
-
-### العربية
-
-اعرض رسالة داخل الصفحة. أضف مقدمة عبر `lead` أو عنوانًا عبر `title` ووضّح طريقة معالجة الخطأ.
+ضع التنبيه قرب المهمة المعنية بعنوان واضح وحدّد `live` للإعلانات المتغيرة.
 
 **Filament**
 
 ```php
-use FilamentDga\Components\DgaNotification;
+use FilamentDga\Components\DgaInlineAlert;
 
-DgaNotification::make('example')
+DgaInlineAlert::make('example')
     ->dga([
         'title' => 'حُفظ الطلب بنجاح',
         'type' => 'success',
@@ -3712,17 +3749,23 @@ DgaNotification::make('example')
 **Blade** · `live`، واختياريًا `dga-dismiss`
 
 ```blade
-<x-dga::notification
+<x-dga::inline-alert
     title="حُفظ الطلب بنجاح"
     type="success"
 >
     تجديد رخصة مزاولة الأنشطة التجارية للمنشآت الصغيرة والمتوسطة
-</x-dga::notification>
+</x-dga::inline-alert>
 ```
 
-> **فحص الوصول** · اقرأ حُفظ الطلب بنجاح مع الرسالة واستخدم الإعلان الفوري للأحداث العاجلة فقط.
+> **فحص الوصول** · اقرأ حُفظ الطلب بنجاح ووصفه واضبط الإعلان عند ظهور رسالة بعد إجراء.
 
-### English
+</details>
+
+[Back to index](#index) · [Properties](component-inventory.md#inline-alert) · [English](components.en.md#inline-alert) · [Arabic](components.ar.md#inline-alert)
+
+<a id="notification"></a>
+
+## Notification
 
 Show a message in the page. Supply `lead` or `title` and include recovery instructions when something fails.
 
@@ -3753,17 +3796,17 @@ DgaNotification::make('example')
 > **Accessibility check** · Read Application saved with the message. Reserve interruptive announcements for urgent changes.
 
 <details>
-<summary>الطرق والقيم الافتراضية · API and defaults</summary>
+<summary>API and defaults</summary>
 
 [`DgaNotification`](../src/Components/DgaNotification.php) · [`x-dga::notification`](../resources/views/components/notification.blade.php)
 
-**الصنف الأساسي · Filament base** · `Filament\Schemas\Components\Component`
+**Filament base** · `Filament\Schemas\Components\Component`
 
-**طرق PHP · PHP methods**
+**PHP methods**
 
 `make()`, `dga()`, `type()`, `lead()`, `icon()`, `open()`, `success()`, `dismissible()`, `title()`, `description()`
 
-**قيم Blade الافتراضية · Blade defaults by value**
+**Blade defaults by value**
 
 - `null` → `title`, `description`, `icon`, `actions`, `closeLabel`, `live`, `lead`
 - `false` → `dismissible`
@@ -3772,44 +3815,46 @@ DgaNotification::make('example')
 
 </details>
 
-[الفهرس · Index](#index) · [العربية](components.ar.md#notification) · [English](components.en.md#notification) · [خصائص المصدر · Upstream properties](component-inventory.md#notification)
+<details>
+<summary>Arabic example</summary>
 
-<a id="notification-toast"></a>
+**إشعار**
 
-## إشعار منبثق · NotificationToast
-
-### العربية
-
-أرسل إشعارًا موجزًا بعد الإجراء. استخدم مخزنًا مسمى لفصل قوائم الانتظار وأبقِ التعليمات المهمة متاحة في الصفحة.
+اعرض رسالة داخل الصفحة. أضف مقدمة عبر `lead` أو عنوانًا عبر `title` ووضّح طريقة معالجة الخطأ.
 
 **Filament**
 
 ```php
-use FilamentDga\Components\DgaNotificationToast;
+use FilamentDga\Components\DgaNotification;
 
-DgaNotificationToast::make()
+DgaNotification::make('example')
     ->dga([
         'title' => 'حُفظ الطلب بنجاح',
-        'variant' => 'success',
+        'type' => 'success',
         'slot' => 'تجديد رخصة مزاولة الأنشطة التجارية للمنشآت الصغيرة والمتوسطة',
-    ])
-    ->send();
+    ]);
 ```
 
-**Blade** · `send()` أو `dispatchTo()`
+**Blade** · `live`، واختياريًا `dga-dismiss`
 
 ```blade
-<x-dga::notification-toast
+<x-dga::notification
     title="حُفظ الطلب بنجاح"
-    variant="success"
+    type="success"
 >
     تجديد رخصة مزاولة الأنشطة التجارية للمنشآت الصغيرة والمتوسطة
-</x-dga::notification-toast>
+</x-dga::notification>
 ```
 
-> **فحص الوصول** · راجع رسالة الحفظ وزر الإغلاق واختبر المؤقت عند انتقال التركيز إلى الإشعار.
+> **فحص الوصول** · اقرأ حُفظ الطلب بنجاح مع الرسالة واستخدم الإعلان الفوري للأحداث العاجلة فقط.
 
-### English
+</details>
+
+[Back to index](#index) · [Properties](component-inventory.md#notification) · [English](components.en.md#notification) · [Arabic](components.ar.md#notification)
+
+<a id="notification-toast"></a>
+
+## Notification toast
 
 Send short feedback after an action. Use a named store for independent queues and keep important instructions available elsewhere.
 
@@ -3841,17 +3886,17 @@ DgaNotificationToast::make()
 > **Accessibility check** · Find the saved message and Close button. Check timing with focus inside the toast.
 
 <details>
-<summary>الطرق والقيم الافتراضية · API and defaults</summary>
+<summary>API and defaults</summary>
 
 [`DgaNotificationToast`](../src/Components/DgaNotificationToast.php) · [`x-dga::notification-toast`](../resources/views/components/notification-toast.blade.php)
 
-**الصنف الأساسي · Filament base** · `Filament\Notifications\Notification`
+**Filament base** · `Filament\Notifications\Notification`
 
-**طرق PHP · PHP methods**
+**PHP methods**
 
 `make()`, `dga()`, `title()`, `body()`, `success()`, `danger()`, `duration()`, `send()`, `variant()`, `store()`, `toastAction()`, `secondaryToastAction()`, `dispatchTo()`, `dismissFrom()`, `toToast()`
 
-**قيم Blade الافتراضية · Blade defaults by value**
+**Blade defaults by value**
 
 - `null` → `title`, `description`, `icon`, `actions`, `closeLabel`, `live`, `swipeDirection`, `store`
 - `true` → `open`, `closeButton`
@@ -3863,34 +3908,47 @@ DgaNotificationToast::make()
 
 </details>
 
-[الفهرس · Index](#index) · [العربية](components.ar.md#notification-toast) · [English](components.en.md#notification-toast) · [خصائص المصدر · Upstream properties](component-inventory.md#notification-toast)
+<details>
+<summary>Arabic example</summary>
 
-<a id="progress"></a>
+**إشعار منبثق**
 
-## مؤشر تقدم · Progress
-
-### العربية
-
-اعرض مقدار العمل المنجز بالنسبة إلى `max`. مرّر قيمة فارغة عند عدم معرفة النسبة وأضف تسمية.
+أرسل إشعارًا موجزًا بعد الإجراء. استخدم مخزنًا مسمى لفصل قوائم الانتظار وأبقِ التعليمات المهمة متاحة في الصفحة.
 
 **Filament**
 
 ```php
-use FilamentDga\Components\DgaProgress;
+use FilamentDga\Components\DgaNotificationToast;
 
-DgaProgress::make('example')
-    ->dga(['label' => 'طلبات التراخيص', 'value' => 65]);
+DgaNotificationToast::make()
+    ->dga([
+        'title' => 'حُفظ الطلب بنجاح',
+        'variant' => 'success',
+        'slot' => 'تجديد رخصة مزاولة الأنشطة التجارية للمنشآت الصغيرة والمتوسطة',
+    ])
+    ->send();
 ```
 
-**Blade** · `value`، `max`
+**Blade** · `send()` أو `dispatchTo()`
 
 ```blade
-<x-dga::progress label="طلبات التراخيص" :value="65" />
+<x-dga::notification-toast
+    title="حُفظ الطلب بنجاح"
+    variant="success"
+>
+    تجديد رخصة مزاولة الأنشطة التجارية للمنشآت الصغيرة والمتوسطة
+</x-dga::notification-toast>
 ```
 
-> **فحص الوصول** · راجع تقدم طلبات التراخيص بقيمة 65 من 100 واترك القيمة فارغة عند جهل النسبة.
+> **فحص الوصول** · راجع رسالة الحفظ وزر الإغلاق واختبر المؤقت عند انتقال التركيز إلى الإشعار.
 
-### English
+</details>
+
+[Back to index](#index) · [Properties](component-inventory.md#notification-toast) · [English](components.en.md#notification-toast) · [Arabic](components.ar.md#notification-toast)
+
+<a id="progress"></a>
+
+## Progress
 
 Represent work completed against `max`. Pass a null value for indeterminate progress and supply a label.
 
@@ -3912,17 +3970,17 @@ DgaProgress::make('example')
 > **Accessibility check** · Check that License applications has a progress value of 65 out of 100. Omit the value for unknown progress.
 
 <details>
-<summary>الطرق والقيم الافتراضية · API and defaults</summary>
+<summary>API and defaults</summary>
 
 [`DgaProgress`](../src/Components/DgaProgress.php) · [`x-dga::progress`](../resources/views/components/progress.blade.php)
 
-**الصنف الأساسي · Filament base** · `Filament\Schemas\Components\Component`
+**Filament base** · `Filament\Schemas\Components\Component`
 
-**طرق PHP · PHP methods**
+**PHP methods**
 
 `make()`, `dga()`, `value()`, `max()`, `progressState()`, `helperText()`, `showValue()`, `description()`, `segments()`, `circular()`, `label()`, `variant()`, `size()`, `valueLabel()`
 
-**قيم Blade الافتراضية · Blade defaults by value**
+**Blade defaults by value**
 
 - `null` → `id`, `value`, `getValueLabel`, `label`, `helperText`, `segments`, `thickness`, `description`
 - `'md'` → `size`
@@ -3934,34 +3992,37 @@ DgaProgress::make('example')
 
 </details>
 
-[الفهرس · Index](#index) · [العربية](components.ar.md#progress) · [English](components.en.md#progress) · [خصائص المصدر · Upstream properties](component-inventory.md#progress)
+<details>
+<summary>Arabic example</summary>
 
-<a id="skeleton"></a>
+**مؤشر تقدم**
 
-## هيكل تحميل · Skeleton
-
-### العربية
-
-احجز أبعاد المحتوى النهائي أثناء التحميل وأزِل الهيكل عند وصول البيانات.
+اعرض مقدار العمل المنجز بالنسبة إلى `max`. مرّر قيمة فارغة عند عدم معرفة النسبة وأضف تسمية.
 
 **Filament**
 
 ```php
-use FilamentDga\Components\DgaSkeleton;
+use FilamentDga\Components\DgaProgress;
 
-DgaSkeleton::make('example')
-    ->dga(['shape' => 'text', 'width' => '75%']);
+DgaProgress::make('example')
+    ->dga(['label' => 'طلبات التراخيص', 'value' => 65]);
 ```
 
-**Blade** · عرض شرطي
+**Blade** · `value`، `max`
 
 ```blade
-<x-dga::skeleton shape="text" width="75%" />
+<x-dga::progress label="طلبات التراخيص" :value="65" />
 ```
 
-> **فحص الوصول** · يتجاهل القارئ الهيكل الزخرفي. أضف حالة تحميل في المنطقة المحيطة عند الحاجة.
+> **فحص الوصول** · راجع تقدم طلبات التراخيص بقيمة 65 من 100 واترك القيمة فارغة عند جهل النسبة.
 
-### English
+</details>
+
+[Back to index](#index) · [Properties](component-inventory.md#progress) · [English](components.en.md#progress) · [Arabic](components.ar.md#progress)
+
+<a id="skeleton"></a>
+
+## Skeleton
 
 Reserve the final content's dimensions during loading. Remove the placeholder when the real content arrives.
 
@@ -3983,17 +4044,17 @@ DgaSkeleton::make('example')
 > **Accessibility check** · The placeholder is hidden from assistive technology. Put a loading status in the surrounding region when needed.
 
 <details>
-<summary>الطرق والقيم الافتراضية · API and defaults</summary>
+<summary>API and defaults</summary>
 
 [`DgaSkeleton`](../src/Components/DgaSkeleton.php) · [`x-dga::skeleton`](../resources/views/components/skeleton.blade.php)
 
-**الصنف الأساسي · Filament base** · `Filament\Schemas\Components\Component`
+**Filament base** · `Filament\Schemas\Components\Component`
 
-**طرق PHP · PHP methods**
+**PHP methods**
 
 `make()`, `dga()`, `shape()`, `animation()`, `width()`, `height()`
 
-**قيم Blade الافتراضية · Blade defaults by value**
+**Blade defaults by value**
 
 - `'text'` → `shape`
 - `'shimmer'` → `animation`
@@ -4001,34 +4062,37 @@ DgaSkeleton::make('example')
 
 </details>
 
-[الفهرس · Index](#index) · [العربية](components.ar.md#skeleton) · [English](components.en.md#skeleton) · [خصائص المصدر · Upstream properties](component-inventory.md#skeleton)
+<details>
+<summary>Arabic example</summary>
 
-<a id="spinner"></a>
+**هيكل تحميل**
 
-## مؤشر تحميل · Spinner
-
-### العربية
-
-وضّح الانتظار القصير بتسمية تصف الحالة واستخدم شريط تقدم عند معرفة النسبة.
+احجز أبعاد المحتوى النهائي أثناء التحميل وأزِل الهيكل عند وصول البيانات.
 
 **Filament**
 
 ```php
-use FilamentDga\Components\DgaSpinner;
+use FilamentDga\Components\DgaSkeleton;
 
-DgaSpinner::make('example')
-    ->dga(['label' => 'قيد المراجعة', 'size' => 'md']);
+DgaSkeleton::make('example')
+    ->dga(['shape' => 'text', 'width' => '75%']);
 ```
 
-**Blade** · `label`
+**Blade** · عرض شرطي
 
 ```blade
-<x-dga::spinner label="قيد المراجعة" size="md" />
+<x-dga::skeleton shape="text" width="75%" />
 ```
 
-> **فحص الوصول** · تحقق من حالة قيد المراجعة مرة واحدة وأخفِ المؤشر المكرر داخل زر مسمى.
+> **فحص الوصول** · يتجاهل القارئ الهيكل الزخرفي. أضف حالة تحميل في المنطقة المحيطة عند الحاجة.
 
-### English
+</details>
+
+[Back to index](#index) · [Properties](component-inventory.md#skeleton) · [English](components.en.md#skeleton) · [Arabic](components.ar.md#skeleton)
+
+<a id="spinner"></a>
+
+## Spinner
 
 Indicate a short wait with an accurate status label. Use a progress bar when a percentage is known.
 
@@ -4050,59 +4114,53 @@ DgaSpinner::make('example')
 > **Accessibility check** · Confirm a single Under review status. Hide a redundant spinner inside an already labeled busy button.
 
 <details>
-<summary>الطرق والقيم الافتراضية · API and defaults</summary>
+<summary>API and defaults</summary>
 
 [`DgaSpinner`](../src/Components/DgaSpinner.php) · [`x-dga::spinner`](../resources/views/components/spinner.blade.php)
 
-**الصنف الأساسي · Filament base** · `Filament\Schemas\Components\Component`
+**Filament base** · `Filament\Schemas\Components\Component`
 
-**طرق PHP · PHP methods**
+**PHP methods**
 
 `make()`, `dga()`, `tone()`, `accessibleLabel()`, `label()`, `size()`
 
-**قيم Blade الافتراضية · Blade defaults by value**
+**Blade defaults by value**
 
 - `null` → `size`, `tone`, `label`
 
 </details>
 
-[الفهرس · Index](#index) · [العربية](components.ar.md#spinner) · [English](components.en.md#spinner) · [خصائص المصدر · Upstream properties](component-inventory.md#spinner)
+<details>
+<summary>Arabic example</summary>
 
-<a id="tooltip"></a>
+**مؤشر تحميل**
 
-## تلميح · Tooltip
-
-### العربية
-
-أضف شرحًا مختصرًا لعنصر يقبل التركيز. استخدم لوحة منبثقة إذا كان المحتوى يتطلب تفاعلًا.
+وضّح الانتظار القصير بتسمية تصف الحالة واستخدم شريط تقدم عند معرفة النسبة.
 
 **Filament**
 
 ```php
-use FilamentDga\Components\DgaTooltip;
+use FilamentDga\Components\DgaSpinner;
 
-DgaTooltip::make('example')
-    ->dga([
-        'trigger' => 'مراجعة الطلب',
-        'title' => 'طلبات التراخيص',
-        'slot' => 'تجديد رخصة مزاولة الأنشطة التجارية للمنشآت الصغيرة والمتوسطة',
-    ]);
+DgaSpinner::make('example')
+    ->dga(['label' => 'قيد المراجعة', 'size' => 'md']);
 ```
 
-**Blade** · زر الفتح والمحتوى الداخلي
+**Blade** · `label`
 
 ```blade
-<x-dga::tooltip
-    trigger="مراجعة الطلب"
-    title="طلبات التراخيص"
->
-    تجديد رخصة مزاولة الأنشطة التجارية للمنشآت الصغيرة والمتوسطة
-</x-dga::tooltip>
+<x-dga::spinner label="قيد المراجعة" size="md" />
 ```
 
-> **فحص الوصول** · ركّز على مراجعة الطلب وتحقق من وصف التلميح وأغلقه بمفتاح الهروب. أبقِ المعلومات الأساسية ظاهرة.
+> **فحص الوصول** · تحقق من حالة قيد المراجعة مرة واحدة وأخفِ المؤشر المكرر داخل زر مسمى.
 
-### English
+</details>
+
+[Back to index](#index) · [Properties](component-inventory.md#spinner) · [English](components.en.md#spinner) · [Arabic](components.ar.md#spinner)
+
+<a id="tooltip"></a>
+
+## Tooltip
 
 Provide brief supporting text for a focusable control. Use a popover if the content requires interaction.
 
@@ -4133,17 +4191,17 @@ DgaTooltip::make('example')
 > **Accessibility check** · Focus Review request, check the description and dismiss it with Escape. Keep essential information visible.
 
 <details>
-<summary>الطرق والقيم الافتراضية · API and defaults</summary>
+<summary>API and defaults</summary>
 
 [`DgaTooltip`](../src/Components/DgaTooltip.php) · [`x-dga::tooltip`](../resources/views/components/tooltip.blade.php)
 
-**الصنف الأساسي · Filament base** · `Filament\Schemas\Components\Component`
+**Filament base** · `Filament\Schemas\Components\Component`
 
-**طرق PHP · PHP methods**
+**PHP methods**
 
 `make()`, `dga()`, `trigger()`, `text()`, `side()`, `open()`, `delayDuration()`, `title()`, `align()`, `arrow()`, `label()`, `disableHoverableContent()`
 
-**قيم Blade الافتراضية · Blade defaults by value**
+**Blade defaults by value**
 
 - `null` → `id`, `trigger`, `label`, `title`, `text`, `open`
 - `'top'` → `side`
@@ -4155,41 +4213,46 @@ DgaTooltip::make('example')
 
 </details>
 
-[الفهرس · Index](#index) · [العربية](components.ar.md#tooltip) · [English](components.en.md#tooltip) · [خصائص المصدر · Upstream properties](component-inventory.md#tooltip)
+<details>
+<summary>Arabic example</summary>
 
-<a id="aspect-ratio"></a>
+**تلميح**
 
-## نسبة الأبعاد · AspectRatio
-
-### العربية
-
-احجز مساحة للصورة أو الفيديو قبل التحميل. مرّر حاصل قسمة العرض على الارتفاع إلى `ratio` وضع الوسائط داخل المكوّن.
+أضف شرحًا مختصرًا لعنصر يقبل التركيز. استخدم لوحة منبثقة إذا كان المحتوى يتطلب تفاعلًا.
 
 **Filament**
 
 ```php
-use FilamentDga\Components\DgaAspectRatio;
+use FilamentDga\Components\DgaTooltip;
 
-DgaAspectRatio::make('example')
+DgaTooltip::make('example')
     ->dga([
-        'ratio' => 1.7777777777777777,
+        'trigger' => 'مراجعة الطلب',
+        'title' => 'طلبات التراخيص',
         'slot' => 'تجديد رخصة مزاولة الأنشطة التجارية للمنشآت الصغيرة والمتوسطة',
     ]);
 ```
 
-**Blade** · المحتوى الداخلي
+**Blade** · زر الفتح والمحتوى الداخلي
 
 ```blade
-<x-dga::aspect-ratio
-    :ratio="1.7777777777777777"
+<x-dga::tooltip
+    trigger="مراجعة الطلب"
+    title="طلبات التراخيص"
 >
     تجديد رخصة مزاولة الأنشطة التجارية للمنشآت الصغيرة والمتوسطة
-</x-dga::aspect-ratio>
+</x-dga::tooltip>
 ```
 
-> **فحص الوصول** · تحقّق من ترتيب وصف الخدمة عند تغيير العرض وأضف بديلًا للوسائط.
+> **فحص الوصول** · ركّز على مراجعة الطلب وتحقق من وصف التلميح وأغلقه بمفتاح الهروب. أبقِ المعلومات الأساسية ظاهرة.
 
-### English
+</details>
+
+[Back to index](#index) · [Properties](component-inventory.md#tooltip) · [English](components.en.md#tooltip) · [Arabic](components.ar.md#tooltip)
+
+<a id="aspect-ratio"></a>
+
+## Aspect ratio
 
 Reserve space for an image or video before it loads. Pass width divided by height as `ratio` and put the media in the slot.
 
@@ -4218,54 +4281,60 @@ DgaAspectRatio::make('example')
 > **Accessibility check** · Keep the license description in reading order when the container changes width. Supply alternatives for media.
 
 <details>
-<summary>الطرق والقيم الافتراضية · API and defaults</summary>
+<summary>API and defaults</summary>
 
 [`DgaAspectRatio`](../src/Components/DgaAspectRatio.php) · [`x-dga::aspect-ratio`](../resources/views/components/aspect-ratio.blade.php)
 
-**الصنف الأساسي · Filament base** · `Filament\Schemas\Components\Component`
+**Filament base** · `Filament\Schemas\Components\Component`
 
-**طرق PHP · PHP methods**
+**PHP methods**
 
 `make()`, `dga()`, `ratio()`
 
-**قيم Blade الافتراضية · Blade defaults by value**
+**Blade defaults by value**
 
 - `1` → `ratio`
 
 </details>
 
-[الفهرس · Index](#index) · [العربية](components.ar.md#aspect-ratio) · [English](components.en.md#aspect-ratio) · [خصائص المصدر · Upstream properties](component-inventory.md#aspect-ratio)
+<details>
+<summary>Arabic example</summary>
 
-<a id="avatar"></a>
+**نسبة الأبعاد**
 
-## صورة رمزية · Avatar
-
-### العربية
-
-عرّف بالشخص عبر `src` و`alt`، واستخدم `fallback` للأحرف الأولى و`statusLabel` لوصف حالة الاتصال.
+احجز مساحة للصورة أو الفيديو قبل التحميل. مرّر حاصل قسمة العرض على الارتفاع إلى `ratio` وضع الوسائط داخل المكوّن.
 
 **Filament**
 
 ```php
-use FilamentDga\Components\DgaAvatar;
+use FilamentDga\Components\DgaAspectRatio;
 
-DgaAvatar::make('example')
+DgaAspectRatio::make('example')
     ->dga([
-        'fallback' => 'س م',
-        'status' => 'online',
-        'statusLabel' => 'متصل',
+        'ratio' => 1.7777777777777777,
+        'slot' => 'تجديد رخصة مزاولة الأنشطة التجارية للمنشآت الصغيرة والمتوسطة',
     ]);
 ```
 
-**Blade** · الصورة والبديل
+**Blade** · المحتوى الداخلي
 
 ```blade
-<x-dga::avatar fallback="س م" status="online" status-label="متصل" />
+<x-dga::aspect-ratio
+    :ratio="1.7777777777777777"
+>
+    تجديد رخصة مزاولة الأنشطة التجارية للمنشآت الصغيرة والمتوسطة
+</x-dga::aspect-ratio>
 ```
 
-> **فحص الوصول** · تحقّق من الحرفين س م وحالة متصل وأضف وصفًا للصورة ذات المعنى.
+> **فحص الوصول** · تحقّق من ترتيب وصف الخدمة عند تغيير العرض وأضف بديلًا للوسائط.
 
-### English
+</details>
+
+[Back to index](#index) · [Properties](component-inventory.md#aspect-ratio) · [English](components.en.md#aspect-ratio) · [Arabic](components.ar.md#aspect-ratio)
+
+<a id="avatar"></a>
+
+## Avatar
 
 Identify a person with `src` and `alt`. Use `fallback` for initials and `statusLabel` to describe availability.
 
@@ -4291,17 +4360,17 @@ DgaAvatar::make('example')
 > **Accessibility check** · Read the initials SM and the Online image label. Supply alt text for a meaningful portrait.
 
 <details>
-<summary>الطرق والقيم الافتراضية · API and defaults</summary>
+<summary>API and defaults</summary>
 
 [`DgaAvatar`](../src/Components/DgaAvatar.php) · [`x-dga::avatar`](../resources/views/components/avatar.blade.php)
 
-**الصنف الأساسي · Filament base** · `Filament\Schemas\Components\Component`
+**Filament base** · `Filament\Schemas\Components\Component`
 
-**طرق PHP · PHP methods**
+**PHP methods**
 
 `make()`, `dga()`, `src()`, `alt()`, `fallback()`, `shape()`, `status()`, `statusLabel()`, `border()`, `colorScheme()`, `label()`, `size()`
 
-**قيم Blade الافتراضية · Blade defaults by value**
+**Blade defaults by value**
 
 - `'md'` → `size`
 - `'circle'` → `shape`
@@ -4311,41 +4380,41 @@ DgaAvatar::make('example')
 
 </details>
 
-[الفهرس · Index](#index) · [العربية](components.ar.md#avatar) · [English](components.en.md#avatar) · [خصائص المصدر · Upstream properties](component-inventory.md#avatar)
+<details>
+<summary>Arabic example</summary>
 
-<a id="card"></a>
+**صورة رمزية**
 
-## بطاقة · Card
-
-### العربية
-
-اجمع العنوان والوصف والإجراءات المرتبطة في بطاقة. ضع المحتوى داخلها والإجراءات الثانوية في `footer`.
+عرّف بالشخص عبر `src` و`alt`، واستخدم `fallback` للأحرف الأولى و`statusLabel` لوصف حالة الاتصال.
 
 **Filament**
 
 ```php
-use FilamentDga\Components\DgaCard;
+use FilamentDga\Components\DgaAvatar;
 
-DgaCard::make('example')
+DgaAvatar::make('example')
     ->dga([
-        'heading' => 'طلبات التراخيص',
-        'slot' => 'تجديد رخصة مزاولة الأنشطة التجارية للمنشآت الصغيرة والمتوسطة',
+        'fallback' => 'س م',
+        'status' => 'online',
+        'statusLabel' => 'متصل',
     ]);
 ```
 
-**Blade** · العنوان والمحتوى الداخلي
+**Blade** · الصورة والبديل
 
 ```blade
-<x-dga::card
-    heading="طلبات التراخيص"
->
-    تجديد رخصة مزاولة الأنشطة التجارية للمنشآت الصغيرة والمتوسطة
-</x-dga::card>
+<x-dga::avatar fallback="س م" status="online" status-label="متصل" />
 ```
 
-> **فحص الوصول** · اقرأ عنوان طلبات التراخيص قبل المحتوى وأبقِ الإجراءات قابلة للتركيز.
+> **فحص الوصول** · تحقّق من الحرفين س م وحالة متصل وأضف وصفًا للصورة ذات المعنى.
 
-### English
+</details>
+
+[Back to index](#index) · [Properties](component-inventory.md#avatar) · [English](components.en.md#avatar) · [Arabic](components.ar.md#avatar)
+
+<a id="card"></a>
+
+## Card
 
 Group a heading, description and related actions. Use the body slot for content and `footer` for secondary actions.
 
@@ -4374,17 +4443,17 @@ DgaCard::make('example')
 > **Accessibility check** · Read the License applications heading before its body. Keep actions independently focusable.
 
 <details>
-<summary>الطرق والقيم الافتراضية · API and defaults</summary>
+<summary>API and defaults</summary>
 
 [`DgaCard`](../src/Components/DgaCard.php) · [`x-dga::card`](../resources/views/components/card.blade.php)
 
-**الصنف الأساسي · Filament base** · `Filament\Schemas\Components\Section`
+**Filament base** · `Filament\Schemas\Components\Section`
 
-**طرق PHP · PHP methods**
+**PHP methods**
 
 `make()`, `dga()`, `heading()`, `description()`, `collapsible()`, `footerActions()`, `title()`, `content()`, `size()`, `variant()`
 
-**قيم Blade الافتراضية · Blade defaults by value**
+**Blade defaults by value**
 
 - `'default'` → `variant`
 - `'md'` → `padding`, `size`
@@ -4395,38 +4464,44 @@ DgaCard::make('example')
 
 </details>
 
-[الفهرس · Index](#index) · [العربية](components.ar.md#card) · [English](components.en.md#card) · [خصائص المصدر · Upstream properties](component-inventory.md#card)
+<details>
+<summary>Arabic example</summary>
 
-<a id="code-snippet"></a>
+**بطاقة**
 
-## مقتطف كود · CodeSnippet
-
-### العربية
-
-مرّر الشيفرة إلى `code`. حدّد عدد الأسطر عبر `maxLines` وامنح إجراء النسخ تسمية واضحة.
+اجمع العنوان والوصف والإجراءات المرتبطة في بطاقة. ضع المحتوى داخلها والإجراءات الثانوية في `footer`.
 
 **Filament**
 
 ```php
-use FilamentDga\Components\DgaCodeSnippet;
+use FilamentDga\Components\DgaCard;
 
-DgaCodeSnippet::make('example')
+DgaCard::make('example')
     ->dga([
-        'code' => 'DgaButton::make(\'submit\')->label(\'إرسال الطلب\');',
+        'heading' => 'طلبات التراخيص',
+        'slot' => 'تجديد رخصة مزاولة الأنشطة التجارية للمنشآت الصغيرة والمتوسطة',
     ]);
 ```
 
-**Blade** · `dga-copy`
+**Blade** · العنوان والمحتوى الداخلي
 
 ```blade
-<x-dga::code-snippet
-    :code="'DgaButton::make(\'submit\')->label(\'إرسال الطلب\');'"
-/>
+<x-dga::card
+    heading="طلبات التراخيص"
+>
+    تجديد رخصة مزاولة الأنشطة التجارية للمنشآت الصغيرة والمتوسطة
+</x-dga::card>
 ```
 
-> **فحص الوصول** · اقرأ الشيفرة بترتيبها وفعّل نسخ الشيفرة وتحقق من النتيجة.
+> **فحص الوصول** · اقرأ عنوان طلبات التراخيص قبل المحتوى وأبقِ الإجراءات قابلة للتركيز.
 
-### English
+</details>
+
+[Back to index](#index) · [Properties](component-inventory.md#card) · [English](components.en.md#card) · [Arabic](components.ar.md#card)
+
+<a id="code-snippet"></a>
+
+## Code snippet
 
 Pass the source as `code`. Limit long examples with `maxLines` and give the copy action a clear label.
 
@@ -4452,17 +4527,17 @@ DgaCodeSnippet::make('example')
 > **Accessibility check** · Read code in its source order. Activate Copy code and verify feedback.
 
 <details>
-<summary>الطرق والقيم الافتراضية · API and defaults</summary>
+<summary>API and defaults</summary>
 
 [`DgaCodeSnippet`](../src/Components/DgaCodeSnippet.php) · [`x-dga::code-snippet`](../resources/views/components/code-snippet.blade.php)
 
-**الصنف الأساسي · Filament base** · `Filament\Schemas\Components\Component`
+**Filament base** · `Filament\Schemas\Components\Component`
 
-**طرق PHP · PHP methods**
+**PHP methods**
 
 `make()`, `dga()`, `languages()`, `code()`, `value()`, `lineNumbers()`, `maxLines()`, `copyLabel()`, `inline()`, `showMoreLabel()`, `showLessLabel()`, `label()`, `renderCode()`
 
-**قيم Blade الافتراضية · Blade defaults by value**
+**Blade defaults by value**
 
 - `null` → `code`, `renderCode`, `prefix`, `value`, `defaultValue`, `maxLines`, `copyLabel`, `copiedLabel`, `showMoreLabel`, `showLessLabel`, `label`
 - `[]` → `languages`
@@ -4471,38 +4546,41 @@ DgaCodeSnippet::make('example')
 
 </details>
 
-[الفهرس · Index](#index) · [العربية](components.ar.md#code-snippet) · [English](components.en.md#code-snippet) · [خصائص المصدر · Upstream properties](component-inventory.md#code-snippet)
+<details>
+<summary>Arabic example</summary>
 
-<a id="description-list"></a>
+**مقتطف كود**
 
-## قائمة وصف · DescriptionList
-
-### العربية
-
-اربط كل مصطلح بقيمته في ملخص للقراءة. استخدم مصفوفة ترابطية للقيم البسيطة.
+مرّر الشيفرة إلى `code`. حدّد عدد الأسطر عبر `maxLines` وامنح إجراء النسخ تسمية واضحة.
 
 **Filament**
 
 ```php
-use FilamentDga\Components\DgaDescriptionList;
+use FilamentDga\Components\DgaCodeSnippet;
 
-DgaDescriptionList::make('example')
+DgaCodeSnippet::make('example')
     ->dga([
-        'items' => ['طلبات التراخيص' => 'DGA-2048', 'المدينة' => 'الرياض'],
+        'code' => 'DgaButton::make(\'submit\')->label(\'إرسال الطلب\');',
     ]);
 ```
 
-**Blade** · `items`
+**Blade** · `dga-copy`
 
 ```blade
-<x-dga::description-list
-    :items="['طلبات التراخيص' => 'DGA-2048', 'المدينة' => 'الرياض']"
+<x-dga::code-snippet
+    :code="'DgaButton::make(\'submit\')->label(\'إرسال الطلب\');'"
 />
 ```
 
-> **فحص الوصول** · اقرأ كل مصطلح مع قيمته مثل المدينة والرياض.
+> **فحص الوصول** · اقرأ الشيفرة بترتيبها وفعّل نسخ الشيفرة وتحقق من النتيجة.
 
-### English
+</details>
+
+[Back to index](#index) · [Properties](component-inventory.md#code-snippet) · [English](components.en.md#code-snippet) · [Arabic](components.ar.md#code-snippet)
+
+<a id="description-list"></a>
+
+## Description list
 
 Pair each term with its value for a read-only summary. A keyed array works for simple values.
 
@@ -4531,17 +4609,17 @@ DgaDescriptionList::make('example')
 > **Accessibility check** · Read each term with its value, including City and Riyadh.
 
 <details>
-<summary>الطرق والقيم الافتراضية · API and defaults</summary>
+<summary>API and defaults</summary>
 
 [`DgaDescriptionList`](../src/Components/DgaDescriptionList.php) · [`x-dga::description-list`](../resources/views/components/description-list.blade.php)
 
-**الصنف الأساسي · Filament base** · `Filament\Schemas\Components\Component`
+**Filament base** · `Filament\Schemas\Components\Component`
 
-**طرق PHP · PHP methods**
+**PHP methods**
 
 `make()`, `dga()`, `orientation()`, `divided()`, `items()`
 
-**قيم Blade الافتراضية · Blade defaults by value**
+**Blade defaults by value**
 
 - `[]` → `items`
 - `'horizontal'` → `orientation`
@@ -4549,34 +4627,41 @@ DgaDescriptionList::make('example')
 
 </details>
 
-[الفهرس · Index](#index) · [العربية](components.ar.md#description-list) · [English](components.en.md#description-list) · [خصائص المصدر · Upstream properties](component-inventory.md#description-list)
+<details>
+<summary>Arabic example</summary>
 
-<a id="digital-stamp"></a>
+**قائمة وصف**
 
-## ختم رقمي · DigitalStamp
-
-### العربية
-
-اشرح طريقة التحقق من النطاق الحكومي والاتصال الآمن. استخدم بيانات التسجيل التي تصدرها الجهة المختصة فقط.
+اربط كل مصطلح بقيمته في ملخص للقراءة. استخدم مصفوفة ترابطية للقيم البسيطة.
 
 **Filament**
 
 ```php
-use FilamentDga\Components\DgaDigitalStamp;
+use FilamentDga\Components\DgaDescriptionList;
 
-DgaDigitalStamp::make('example')
-    ->dga(['statement' => 'بيئة تجريبية للخدمات الرقمية']);
+DgaDescriptionList::make('example')
+    ->dga([
+        'items' => ['طلبات التراخيص' => 'DGA-2048', 'المدينة' => 'الرياض'],
+    ]);
 ```
 
-**Blade** · `dga-open-change`
+**Blade** · `items`
 
 ```blade
-<x-dga::digital-stamp statement="بيئة تجريبية للخدمات الرقمية" />
+<x-dga::description-list
+    :items="['طلبات التراخيص' => 'DGA-2048', 'المدينة' => 'الرياض']"
+/>
 ```
 
-> **فحص الوصول** · وسّع إرشادات التحقق من الموقع واحرص على استخدام بيانات تسجيل صحيحة عند النشر.
+> **فحص الوصول** · اقرأ كل مصطلح مع قيمته مثل المدينة والرياض.
 
-### English
+</details>
+
+[Back to index](#index) · [Properties](component-inventory.md#description-list) · [English](components.en.md#description-list) · [Arabic](components.ar.md#description-list)
+
+<a id="digital-stamp"></a>
+
+## Digital stamp
 
 Explain how to verify a government domain and secure connection. Only the issuing authority can supply valid registration details.
 
@@ -4598,17 +4683,17 @@ DgaDigitalStamp::make('example')
 > **Accessibility check** · Expand the government website verification guidance. Replace demonstration content only with valid issuer details.
 
 <details>
-<summary>الطرق والقيم الافتراضية · API and defaults</summary>
+<summary>API and defaults</summary>
 
 [`DgaDigitalStamp`](../src/Components/DgaDigitalStamp.php) · [`x-dga::digital-stamp`](../resources/views/components/digital-stamp.blade.php)
 
-**الصنف الأساسي · Filament base** · `Filament\Schemas\Components\Component`
+**Filament base** · `Filament\Schemas\Components\Component`
 
-**طرق PHP · PHP methods**
+**PHP methods**
 
 `make()`, `dga()`, `extension()`, `registrationNumber()`, `registrationHref()`, `statement()`, `triggerLabel()`, `open()`
 
-**قيم Blade الافتراضية · Blade defaults by value**
+**Blade defaults by value**
 
 - `'gov.sa'` → `extension`
 - `null` → `statement`, `triggerLabel`, `domainTitle`, `domainDescription`, `securityTitle`, `securityDescription`, `registrationLabel`, `registrationNumber`, `registrationHref`, `logo`, `open`
@@ -4616,34 +4701,37 @@ DgaDigitalStamp::make('example')
 
 </details>
 
-[الفهرس · Index](#index) · [العربية](components.ar.md#digital-stamp) · [English](components.en.md#digital-stamp) · [خصائص المصدر · Upstream properties](component-inventory.md#digital-stamp)
+<details>
+<summary>Arabic example</summary>
 
-<a id="divider"></a>
+**ختم رقمي**
 
-## فاصل · Divider
-
-### العربية
-
-افصل الأقسام بتسمية أفقية اختيارية. فعّل `decorative` إذا كان الخط للزينة فقط.
+اشرح طريقة التحقق من النطاق الحكومي والاتصال الآمن. استخدم بيانات التسجيل التي تصدرها الجهة المختصة فقط.
 
 **Filament**
 
 ```php
-use FilamentDga\Components\DgaDivider;
+use FilamentDga\Components\DgaDigitalStamp;
 
-DgaDivider::make('example')
-    ->dga(['slot' => 'طلبات التراخيص']);
+DgaDigitalStamp::make('example')
+    ->dga(['statement' => 'بيئة تجريبية للخدمات الرقمية']);
 ```
 
-**Blade** · التسمية أو المحتوى الداخلي
+**Blade** · `dga-open-change`
 
 ```blade
-<x-dga::divider>طلبات التراخيص</x-dga::divider>
+<x-dga::digital-stamp statement="بيئة تجريبية للخدمات الرقمية" />
 ```
 
-> **فحص الوصول** · تحقّق من اسم الفاصل طلبات التراخيص وتجاهل الخطوط الزخرفية.
+> **فحص الوصول** · وسّع إرشادات التحقق من الموقع واحرص على استخدام بيانات تسجيل صحيحة عند النشر.
 
-### English
+</details>
+
+[Back to index](#index) · [Properties](component-inventory.md#digital-stamp) · [English](components.en.md#digital-stamp) · [Arabic](components.ar.md#digital-stamp)
+
+<a id="divider"></a>
+
+## Divider
 
 Separate related sections with an optional horizontal label. Set `decorative` for a purely visual line.
 
@@ -4665,17 +4753,17 @@ DgaDivider::make('example')
 > **Accessibility check** · Read License applications as the separator name. Omit names for decorative lines.
 
 <details>
-<summary>الطرق والقيم الافتراضية · API and defaults</summary>
+<summary>API and defaults</summary>
 
 [`DgaDivider`](../src/Components/DgaDivider.php) · [`x-dga::divider`](../resources/views/components/divider.blade.php)
 
-**الصنف الأساسي · Filament base** · `Filament\Schemas\Components\Component`
+**Filament base** · `Filament\Schemas\Components\Component`
 
-**طرق PHP · PHP methods**
+**PHP methods**
 
 `make()`, `dga()`, `orientation()`, `tone()`, `decorative()`, `labelPosition()`, `label()`, `variant()`
 
-**قيم Blade الافتراضية · Blade defaults by value**
+**Blade defaults by value**
 
 - `'horizontal'` → `orientation`
 - `'solid'` → `variant`
@@ -4686,34 +4774,37 @@ DgaDivider::make('example')
 
 </details>
 
-[الفهرس · Index](#index) · [العربية](components.ar.md#divider) · [English](components.en.md#divider) · [خصائص المصدر · Upstream properties](component-inventory.md#divider)
+<details>
+<summary>Arabic example</summary>
 
-<a id="list"></a>
+**فاصل**
 
-## قائمة · List
-
-### العربية
-
-استخدم `ordered` للتسلسل و`unordered` للمجموعات. عبّر عن معنى الأيقونة في نص العنصر.
+افصل الأقسام بتسمية أفقية اختيارية. فعّل `decorative` إذا كان الخط للزينة فقط.
 
 **Filament**
 
 ```php
-use FilamentDga\Components\DgaList;
+use FilamentDga\Components\DgaDivider;
 
-DgaList::make('example')
-    ->dga(['items' => ['طلب جديد', 'قيد المراجعة', 'معتمد']]);
+DgaDivider::make('example')
+    ->dga(['slot' => 'طلبات التراخيص']);
 ```
 
-**Blade** · `items`
+**Blade** · التسمية أو المحتوى الداخلي
 
 ```blade
-<x-dga::list :items="['طلب جديد', 'قيد المراجعة', 'معتمد']" />
+<x-dga::divider>طلبات التراخيص</x-dga::divider>
 ```
 
-> **فحص الوصول** · تنقل بين حالات الطلب الثلاث وتحقّق من حدود كل عنصر.
+> **فحص الوصول** · تحقّق من اسم الفاصل طلبات التراخيص وتجاهل الخطوط الزخرفية.
 
-### English
+</details>
+
+[Back to index](#index) · [Properties](component-inventory.md#divider) · [English](components.en.md#divider) · [Arabic](components.ar.md#divider)
+
+<a id="list"></a>
+
+## List
 
 Use `ordered` for a sequence and `unordered` for a collection. Include the meaning of any icon in the item text.
 
@@ -4735,17 +4826,17 @@ DgaList::make('example')
 > **Accessibility check** · Navigate the list of three request states and verify item boundaries.
 
 <details>
-<summary>الطرق والقيم الافتراضية · API and defaults</summary>
+<summary>API and defaults</summary>
 
 [`DgaList`](../src/Components/DgaList.php) · [`x-dga::list`](../resources/views/components/list.blade.php)
 
-**الصنف الأساسي · Filament base** · `Filament\Schemas\Components\Component`
+**Filament base** · `Filament\Schemas\Components\Component`
 
-**طرق PHP · PHP methods**
+**PHP methods**
 
 `make()`, `dga()`, `tone()`, `variant()`, `items()`
 
-**قيم Blade الافتراضية · Blade defaults by value**
+**Blade defaults by value**
 
 - `[]` → `items`
 - `'unordered'` → `variant`
@@ -4755,39 +4846,37 @@ DgaList::make('example')
 
 </details>
 
-[الفهرس · Index](#index) · [العربية](components.ar.md#list) · [English](components.en.md#list) · [خصائص المصدر · Upstream properties](component-inventory.md#list)
+<details>
+<summary>Arabic example</summary>
 
-<a id="metric"></a>
+**قائمة**
 
-## مؤشر أداء · Metric
-
-### العربية
-
-اعرض القيمة ومقدار تغيّرها. حدّد الاتجاه عبر `trend` وفترة المقارنة عبر `changeLabel`.
+استخدم `ordered` للتسلسل و`unordered` للمجموعات. عبّر عن معنى الأيقونة في نص العنصر.
 
 **Filament**
 
 ```php
-use FilamentDga\Components\DgaMetric;
+use FilamentDga\Components\DgaList;
 
-DgaMetric::make('example')
-    ->dga([
-        'label' => 'طلبات التراخيص',
-        'value' => '1,280',
-        'change' => '12%',
-        'trend' => 'up',
-    ]);
+DgaList::make('example')
+    ->dga(['items' => ['طلب جديد', 'قيد المراجعة', 'معتمد']]);
 ```
 
-**Blade** · `value`، `trend`، `data`
+**Blade** · `items`
 
 ```blade
-<x-dga::metric label="طلبات التراخيص" value="1,280" change="12%" trend="up" />
+<x-dga::list :items="['طلب جديد', 'قيد المراجعة', 'معتمد']" />
 ```
 
-> **فحص الوصول** · اقرأ القيمة 1,280 وارتفاع 12% وتأكد من وضوح الاتجاه دون السهم.
+> **فحص الوصول** · تنقل بين حالات الطلب الثلاث وتحقّق من حدود كل عنصر.
 
-### English
+</details>
+
+[Back to index](#index) · [Properties](component-inventory.md#list) · [English](components.en.md#list) · [Arabic](components.ar.md#list)
+
+<a id="metric"></a>
+
+## Metric
 
 Show a value and its change. Use `trend` for direction and `changeLabel` for the comparison period.
 
@@ -4819,17 +4908,17 @@ DgaMetric::make('example')
 > **Accessibility check** · Read 1,280 and Increase 12%. Direction must remain clear without the arrow.
 
 <details>
-<summary>الطرق والقيم الافتراضية · API and defaults</summary>
+<summary>API and defaults</summary>
 
 [`DgaMetric`](../src/Components/DgaMetric.php) · [`x-dga::metric`](../resources/views/components/metric.blade.php)
 
-**الصنف الأساسي · Filament base** · `Filament\Schemas\Components\Component`
+**Filament base** · `Filament\Schemas\Components\Component`
 
-**طرق PHP · PHP methods**
+**PHP methods**
 
 `make()`, `dga()`, `value()`, `change()`, `trend()`, `layout()`, `changeLabel()`, `footer()`, `data()`, `changeType()`, `icon()`, `label()`
 
-**قيم Blade الافتراضية · Blade defaults by value**
+**Blade defaults by value**
 
 - `'large'` → `layout`
 - `null` → `icon`, `label`, `action`, `value`, `change`, `trend`, `changeLabel`, `chart`, `markers`, `footer`
@@ -4838,41 +4927,42 @@ DgaMetric::make('example')
 
 </details>
 
-[الفهرس · Index](#index) · [العربية](components.ar.md#metric) · [English](components.en.md#metric) · [خصائص المصدر · Upstream properties](component-inventory.md#metric)
+<details>
+<summary>Arabic example</summary>
 
-<a id="quote"></a>
+**مؤشر أداء**
 
-## اقتباس · Quote
-
-### العربية
-
-ضع نص الاقتباس داخل المكوّن واسم صاحبه في `author` وأضف مرجعًا دقيقًا.
+اعرض القيمة ومقدار تغيّرها. حدّد الاتجاه عبر `trend` وفترة المقارنة عبر `changeLabel`.
 
 **Filament**
 
 ```php
-use FilamentDga\Components\DgaQuote;
+use FilamentDga\Components\DgaMetric;
 
-DgaQuote::make('example')
+DgaMetric::make('example')
     ->dga([
-        'slot' => 'تجديد رخصة مزاولة الأنشطة التجارية للمنشآت الصغيرة والمتوسطة',
-        'author' => 'طلبات التراخيص',
+        'label' => 'طلبات التراخيص',
+        'value' => '1,280',
+        'change' => '12%',
+        'trend' => 'up',
     ]);
 ```
 
-**Blade** · المحتوى الداخلي و`author`
+**Blade** · `value`، `trend`، `data`
 
 ```blade
-<x-dga::quote
-    author="طلبات التراخيص"
->
-    تجديد رخصة مزاولة الأنشطة التجارية للمنشآت الصغيرة والمتوسطة
-</x-dga::quote>
+<x-dga::metric label="طلبات التراخيص" value="1,280" change="12%" trend="up" />
 ```
 
-> **فحص الوصول** · اقرأ الاقتباس قبل اسم صاحبه وأضف المصدر عند توفره.
+> **فحص الوصول** · اقرأ القيمة 1,280 وارتفاع 12% وتأكد من وضوح الاتجاه دون السهم.
 
-### English
+</details>
+
+[Back to index](#index) · [Properties](component-inventory.md#metric) · [English](components.en.md#metric) · [Arabic](components.ar.md#metric)
+
+<a id="quote"></a>
+
+## Quote
 
 Use the slot for quoted text and `author` for attribution. Include an accurate source reference.
 
@@ -4901,17 +4991,17 @@ DgaQuote::make('example')
 > **Accessibility check** · Read the quotation before the attribution. Include the source when available.
 
 <details>
-<summary>الطرق والقيم الافتراضية · API and defaults</summary>
+<summary>API and defaults</summary>
 
 [`DgaQuote`](../src/Components/DgaQuote.php) · [`x-dga::quote`](../resources/views/components/quote.blade.php)
 
-**الصنف الأساسي · Filament base** · `Filament\Schemas\Components\Component`
+**Filament base** · `Filament\Schemas\Components\Component`
 
-**طرق PHP · PHP methods**
+**PHP methods**
 
 `make()`, `dga()`, `quoteTitle()`, `author()`, `authorTitle()`, `cite()`, `whiteBackground()`, `size()`
 
-**قيم Blade الافتراضية · Blade defaults by value**
+**Blade defaults by value**
 
 - `'lg'` → `size`
 - `true` → `whiteBackground`
@@ -4919,34 +5009,44 @@ DgaQuote::make('example')
 
 </details>
 
-[الفهرس · Index](#index) · [العربية](components.ar.md#quote) · [English](components.en.md#quote) · [خصائص المصدر · Upstream properties](component-inventory.md#quote)
+<details>
+<summary>Arabic example</summary>
 
-<a id="saudi-riyal"></a>
+**اقتباس**
 
-## الريال السعودي · SaudiRiyal
-
-### العربية
-
-مرّر مبلغًا رقميًا وحدّد منازل العرض عبر `decimals`. استخدم `currencyLabel` لاسم العملة المقروء.
+ضع نص الاقتباس داخل المكوّن واسم صاحبه في `author` وأضف مرجعًا دقيقًا.
 
 **Filament**
 
 ```php
-use FilamentDga\Components\DgaSaudiRiyal;
+use FilamentDga\Components\DgaQuote;
 
-DgaSaudiRiyal::make('example')
-    ->dga(['value' => 1250.5, 'decimals' => 2]);
+DgaQuote::make('example')
+    ->dga([
+        'slot' => 'تجديد رخصة مزاولة الأنشطة التجارية للمنشآت الصغيرة والمتوسطة',
+        'author' => 'طلبات التراخيص',
+    ]);
 ```
 
-**Blade** · `value` و`decimals`
+**Blade** · المحتوى الداخلي و`author`
 
 ```blade
-<x-dga::saudi-riyal :value="1250.5" :decimals="2" />
+<x-dga::quote
+    author="طلبات التراخيص"
+>
+    تجديد رخصة مزاولة الأنشطة التجارية للمنشآت الصغيرة والمتوسطة
+</x-dga::quote>
 ```
 
-> **فحص الوصول** · راجع نطق المبلغ 1,250.50 مع اسم الريال السعودي والكسور في الاتجاهين.
+> **فحص الوصول** · اقرأ الاقتباس قبل اسم صاحبه وأضف المصدر عند توفره.
 
-### English
+</details>
+
+[Back to index](#index) · [Properties](component-inventory.md#quote) · [English](components.en.md#quote) · [Arabic](components.ar.md#quote)
+
+<a id="saudi-riyal"></a>
+
+## Saudi riyal
 
 Pass a numeric amount and set `decimals` for display precision. Use `currencyLabel` for the accessible currency name.
 
@@ -4968,17 +5068,17 @@ DgaSaudiRiyal::make('example')
 > **Accessibility check** · Read 1,250.50 with the Saudi Riyal currency name, including decimals in both directions.
 
 <details>
-<summary>الطرق والقيم الافتراضية · API and defaults</summary>
+<summary>API and defaults</summary>
 
 [`DgaSaudiRiyal`](../src/Components/DgaSaudiRiyal.php) · [`x-dga::saudi-riyal`](../resources/views/components/saudi-riyal.blade.php)
 
-**الصنف الأساسي · Filament base** · `Filament\Schemas\Components\Component`
+**Filament base** · `Filament\Schemas\Components\Component`
 
-**طرق PHP · PHP methods**
+**PHP methods**
 
 `make()`, `dga()`, `value()`, `decimals()`, `numerals()`, `tone()`, `currencyLabel()`, `symbolOnly()`, `appearance()`, `locale()`, `size()`
 
-**قيم Blade الافتراضية · Blade defaults by value**
+**Blade defaults by value**
 
 - `null` → `value`, `size`, `decimals`, `currencyLabel`, `locale`
 - `'default'` → `tone`
@@ -4988,34 +5088,37 @@ DgaSaudiRiyal::make('example')
 
 </details>
 
-[الفهرس · Index](#index) · [العربية](components.ar.md#saudi-riyal) · [English](components.en.md#saudi-riyal) · [خصائص المصدر · Upstream properties](component-inventory.md#saudi-riyal)
+<details>
+<summary>Arabic example</summary>
 
-<a id="status-tag"></a>
+**الريال السعودي**
 
-## وسم الحالة · StatusTag
-
-### العربية
-
-اربط الحالة المختصرة بلون مناسب واختر نصًا واضحًا عند قراءته منفردًا.
+مرّر مبلغًا رقميًا وحدّد منازل العرض عبر `decimals`. استخدم `currencyLabel` لاسم العملة المقروء.
 
 **Filament**
 
 ```php
-use FilamentDga\Components\DgaStatusTag;
+use FilamentDga\Components\DgaSaudiRiyal;
 
-DgaStatusTag::make('example')
-    ->dga(['tone' => 'success', 'slot' => 'معتمد']);
+DgaSaudiRiyal::make('example')
+    ->dga(['value' => 1250.5, 'decimals' => 2]);
 ```
 
-**Blade** · اللون والمحتوى الداخلي
+**Blade** · `value` و`decimals`
 
 ```blade
-<x-dga::status-tag tone="success">معتمد</x-dga::status-tag>
+<x-dga::saudi-riyal :value="1250.5" :decimals="2" />
 ```
 
-> **فحص الوصول** · تأكد من ظهور معتمد نصيًا دون الاعتماد على اللون الأخضر.
+> **فحص الوصول** · راجع نطق المبلغ 1,250.50 مع اسم الريال السعودي والكسور في الاتجاهين.
 
-### English
+</details>
+
+[Back to index](#index) · [Properties](component-inventory.md#saudi-riyal) · [English](components.en.md#saudi-riyal) · [Arabic](components.ar.md#saudi-riyal)
+
+<a id="status-tag"></a>
+
+## Status tag
 
 Pair a short status with an appropriate tone. Keep the status word meaningful without surrounding text.
 
@@ -5037,17 +5140,17 @@ DgaStatusTag::make('example')
 > **Accessibility check** · Read Approved without depending on the green background.
 
 <details>
-<summary>الطرق والقيم الافتراضية · API and defaults</summary>
+<summary>API and defaults</summary>
 
 [`DgaStatusTag`](../src/Components/DgaStatusTag.php) · [`x-dga::status-tag`](../resources/views/components/status-tag.blade.php)
 
-**الصنف الأساسي · Filament base** · `Filament\Schemas\Components\Component`
+**Filament base** · `Filament\Schemas\Components\Component`
 
-**طرق PHP · PHP methods**
+**PHP methods**
 
 `make()`, `dga()`, `tone()`, `status()`, `success()`, `label()`, `size()`
 
-**قيم Blade الافتراضية · Blade defaults by value**
+**Blade defaults by value**
 
 - `'neutral'` → `tone`
 - `'subtle'` → `status`
@@ -5056,58 +5159,37 @@ DgaStatusTag::make('example')
 
 </details>
 
-[الفهرس · Index](#index) · [العربية](components.ar.md#status-tag) · [English](components.en.md#status-tag) · [خصائص المصدر · Upstream properties](component-inventory.md#status-tag)
+<details>
+<summary>Arabic example</summary>
 
-<a id="structured-list"></a>
+**وسم الحالة**
 
-## قائمة منظمة · StructuredList
-
-### العربية
-
-اعرض صفوفًا متناسقة تحت أعمدة مسماة. فعّل `compact` لتقليل التباعد وأضف رسالة لحالة الفراغ.
+اربط الحالة المختصرة بلون مناسب واختر نصًا واضحًا عند قراءته منفردًا.
 
 **Filament**
 
 ```php
-use FilamentDga\Components\DgaStructuredList;
+use FilamentDga\Components\DgaStatusTag;
 
-DgaStructuredList::make('example')
-    ->dga([
-        'caption' => 'طلبات التراخيص',
-        'columns' => [
-            'id' => ['label' => '#', 'sortable' => true],
-            'city' => 'المدينة',
-            'status' => 'الحالة',
-        ],
-        'rows' => [
-            ['id' => 2048, 'city' => 'الرياض', 'status' => 'قيد المراجعة'],
-            ['id' => 1024, 'city' => 'جدة', 'status' => 'معتمد'],
-        ],
-        'selectable' => true,
-    ]);
+DgaStatusTag::make('example')
+    ->dga(['tone' => 'success', 'slot' => 'معتمد']);
 ```
 
-**Blade** · `rows` و`columns`
+**Blade** · اللون والمحتوى الداخلي
 
 ```blade
-<x-dga::structured-list
-    caption="طلبات التراخيص"
-    :columns="[
-        'id' => ['label' => '#', 'sortable' => true],
-        'city' => 'المدينة',
-        'status' => 'الحالة',
-    ]"
-    :rows="[
-        ['id' => 2048, 'city' => 'الرياض', 'status' => 'قيد المراجعة'],
-        ['id' => 1024, 'city' => 'جدة', 'status' => 'معتمد'],
-    ]"
-    selectable
-/>
+<x-dga::status-tag tone="success">معتمد</x-dga::status-tag>
 ```
 
-> **فحص الوصول** · راجع عنوان جدول طلبات التراخيص وربط قيم الصفوف بالأعمدة.
+> **فحص الوصول** · تأكد من ظهور معتمد نصيًا دون الاعتماد على اللون الأخضر.
 
-### English
+</details>
+
+[Back to index](#index) · [Properties](component-inventory.md#status-tag) · [English](components.en.md#status-tag) · [Arabic](components.ar.md#status-tag)
+
+<a id="structured-list"></a>
+
+## Structured list
 
 Present consistent rows under named columns. Use `compact` to reduce spacing and provide an empty message.
 
@@ -5153,17 +5235,17 @@ DgaStructuredList::make('example')
 > **Accessibility check** · Inspect the caption, row values and column associations for License applications.
 
 <details>
-<summary>الطرق والقيم الافتراضية · API and defaults</summary>
+<summary>API and defaults</summary>
 
 [`DgaStructuredList`](../src/Components/DgaStructuredList.php) · [`x-dga::structured-list`](../resources/views/components/structured-list.blade.php)
 
-**الصنف الأساسي · Filament base** · `Filament\Schemas\Components\Component`
+**Filament base** · `Filament\Schemas\Components\Component`
 
-**طرق PHP · PHP methods**
+**PHP methods**
 
 `make()`, `dga()`, `compact()`, `rowDivider()`, `colDivider()`, `tableColumns()`, `rows()`, `caption()`, `contained()`, `selectable()`, `selected()`, `emptyMessage()`
 
-**قيم Blade الافتراضية · Blade defaults by value**
+**Blade defaults by value**
 
 - `[]` → `columns`, `rows`, `selected`
 - `null` → `caption`, `footer`, `emptyMessage`
@@ -5172,22 +5254,19 @@ DgaStructuredList::make('example')
 
 </details>
 
-[الفهرس · Index](#index) · [العربية](components.ar.md#structured-list) · [English](components.en.md#structured-list) · [خصائص المصدر · Upstream properties](component-inventory.md#structured-list)
+<details>
+<summary>Arabic example</summary>
 
-<a id="table"></a>
+**قائمة منظمة**
 
-## جدول · Table
-
-### العربية
-
-طابق `columns` مع مفاتيح الصفوف. استخدم `tableColumns()` لأعمدة البيانات في PHP و`columns()` لتخطيط المخطط.
+اعرض صفوفًا متناسقة تحت أعمدة مسماة. فعّل `compact` لتقليل التباعد وأضف رسالة لحالة الفراغ.
 
 **Filament**
 
 ```php
-use FilamentDga\Components\DgaTable;
+use FilamentDga\Components\DgaStructuredList;
 
-DgaTable::make('example')
+DgaStructuredList::make('example')
     ->dga([
         'caption' => 'طلبات التراخيص',
         'columns' => [
@@ -5203,10 +5282,10 @@ DgaTable::make('example')
     ]);
 ```
 
-**Blade** · `dga-sort`، `dga-select`
+**Blade** · `rows` و`columns`
 
 ```blade
-<x-dga::table
+<x-dga::structured-list
     caption="طلبات التراخيص"
     :columns="[
         'id' => ['label' => '#', 'sortable' => true],
@@ -5221,9 +5300,15 @@ DgaTable::make('example')
 />
 ```
 
-> **فحص الوصول** · تنقّل عبر أعمدة طلبات التراخيص واختبر اتجاه الفرز والتحديد بلوحة المفاتيح.
+> **فحص الوصول** · راجع عنوان جدول طلبات التراخيص وربط قيم الصفوف بالأعمدة.
 
-### English
+</details>
+
+[Back to index](#index) · [Properties](component-inventory.md#structured-list) · [English](components.en.md#structured-list) · [Arabic](components.ar.md#structured-list)
+
+<a id="table"></a>
+
+## Table
 
 Map `columns` to row keys. Use `tableColumns()` for data columns in PHP and `columns()` for the schema layout.
 
@@ -5269,17 +5354,17 @@ DgaTable::make('example')
 > **Accessibility check** · Navigate License applications by column. Test sort direction and selection using the keyboard.
 
 <details>
-<summary>الطرق والقيم الافتراضية · API and defaults</summary>
+<summary>API and defaults</summary>
 
 [`DgaTable`](../src/Components/DgaTable.php) · [`x-dga::table`](../resources/views/components/table.blade.php)
 
-**الصنف الأساسي · Filament base** · `Filament\Schemas\Components\Component`
+**Filament base** · `Filament\Schemas\Components\Component`
 
-**طرق PHP · PHP methods**
+**PHP methods**
 
 `make()`, `dga()`, `tableColumns()`, `rows()`, `caption()`, `striped()`, `contained()`, `stickyHeader()`, `selectable()`, `selected()`, `maxHeight()`, `emptyMessage()`, `size()`
 
-**قيم Blade الافتراضية · Blade defaults by value**
+**Blade defaults by value**
 
 - `[]` → `columns`, `rows`, `selected`
 - `null` → `caption`, `maxHeight`, `footer`, `emptyMessage`
@@ -5289,34 +5374,61 @@ DgaTable::make('example')
 
 </details>
 
-[الفهرس · Index](#index) · [العربية](components.ar.md#table) · [English](components.en.md#table) · [خصائص المصدر · Upstream properties](component-inventory.md#table)
+<details>
+<summary>Arabic example</summary>
 
-<a id="tag"></a>
+**جدول**
 
-## وسم · Tag
-
-### العربية
-
-أضف وسمًا للفئة أو الاختيار. فعّل الإزالة عندما يكون أثرها واضحًا.
+طابق `columns` مع مفاتيح الصفوف. استخدم `tableColumns()` لأعمدة البيانات في PHP و`columns()` لتخطيط المخطط.
 
 **Filament**
 
 ```php
-use FilamentDga\Components\DgaTag;
+use FilamentDga\Components\DgaTable;
 
-DgaTag::make('example')
-    ->dga(['label' => 'قيد المراجعة']);
+DgaTable::make('example')
+    ->dga([
+        'caption' => 'طلبات التراخيص',
+        'columns' => [
+            'id' => ['label' => '#', 'sortable' => true],
+            'city' => 'المدينة',
+            'status' => 'الحالة',
+        ],
+        'rows' => [
+            ['id' => 2048, 'city' => 'الرياض', 'status' => 'قيد المراجعة'],
+            ['id' => 1024, 'city' => 'جدة', 'status' => 'معتمد'],
+        ],
+        'selectable' => true,
+    ]);
 ```
 
-**Blade** · حدث اختياري `dga-dismiss`
+**Blade** · `dga-sort`، `dga-select`
 
 ```blade
-<x-dga::tag label="قيد المراجعة" />
+<x-dga::table
+    caption="طلبات التراخيص"
+    :columns="[
+        'id' => ['label' => '#', 'sortable' => true],
+        'city' => 'المدينة',
+        'status' => 'الحالة',
+    ]"
+    :rows="[
+        ['id' => 2048, 'city' => 'الرياض', 'status' => 'قيد المراجعة'],
+        ['id' => 1024, 'city' => 'جدة', 'status' => 'معتمد'],
+    ]"
+    selectable
+/>
 ```
 
-> **فحص الوصول** · اقرأ قيد المراجعة وخصّص اسم زر الإزالة عندما يكون الوسم قابلًا للحذف.
+> **فحص الوصول** · تنقّل عبر أعمدة طلبات التراخيص واختبر اتجاه الفرز والتحديد بلوحة المفاتيح.
 
-### English
+</details>
+
+[Back to index](#index) · [Properties](component-inventory.md#table) · [English](components.en.md#table) · [Arabic](components.ar.md#table)
+
+<a id="tag"></a>
+
+## Tag
 
 Label an item with a category or selection. Enable dismissal only when removal has a clear effect.
 
@@ -5338,17 +5450,17 @@ DgaTag::make('example')
 > **Accessibility check** · Read Under review. For a dismissible tag, name the close button for the specific tag.
 
 <details>
-<summary>الطرق والقيم الافتراضية · API and defaults</summary>
+<summary>API and defaults</summary>
 
 [`DgaTag`](../src/Components/DgaTag.php) · [`x-dga::tag`](../resources/views/components/tag.blade.php)
 
-**الصنف الأساسي · Filament base** · `Filament\Schemas\Components\Component`
+**Filament base** · `Filament\Schemas\Components\Component`
 
-**طرق PHP · PHP methods**
+**PHP methods**
 
 `make()`, `dga()`, `success()`, `shape()`, `outlined()`, `dismissible()`, `color()`, `startIcon()`, `endIcon()`, `label()`, `variant()`, `size()`
 
-**قيم Blade الافتراضية · Blade defaults by value**
+**Blade defaults by value**
 
 - `null` → `variant`, `closeLabel`, `startIcon`, `endIcon`, `label`
 - `'default'` → `color`
@@ -5359,52 +5471,37 @@ DgaTag::make('example')
 
 </details>
 
-[الفهرس · Index](#index) · [العربية](components.ar.md#tag) · [English](components.en.md#tag) · [خصائص المصدر · Upstream properties](component-inventory.md#tag)
+<details>
+<summary>Arabic example</summary>
 
-<a id="timeline"></a>
+**وسم**
 
-## مخطط زمني · Timeline
-
-### العربية
-
-رتّب الأحداث زمنيًا. مرّر النص الظاهر إلى `time` والقيمة القابلة للمعالجة إلى `dateTime`.
+أضف وسمًا للفئة أو الاختيار. فعّل الإزالة عندما يكون أثرها واضحًا.
 
 **Filament**
 
 ```php
-use FilamentDga\Components\DgaTimeline;
+use FilamentDga\Components\DgaTag;
 
-DgaTimeline::make('example')
-    ->dga([
-        'items' => [
-            [
-                'label' => 'طلب جديد',
-                'time' => '09:15',
-                'status' => 'success',
-            ],
-            [
-                'label' => 'مراجعة الطلب',
-                'time' => '10:00',
-                'status' => 'info',
-            ],
-        ],
-    ]);
+DgaTag::make('example')
+    ->dga(['label' => 'قيد المراجعة']);
 ```
 
-**Blade** · `items`، واختياريًا `statusLabel`
+**Blade** · حدث اختياري `dga-dismiss`
 
 ```blade
-<x-dga::timeline
-    :items="[
-        ['label' => 'طلب جديد', 'time' => '09:15', 'status' => 'success'],
-        ['label' => 'مراجعة الطلب', 'time' => '10:00', 'status' => 'info'],
-    ]"
-/>
+<x-dga::tag label="قيد المراجعة" />
 ```
 
-> **فحص الوصول** · اقرأ كل وقت مع الحدث وحالته بما في ذلك النجاح في 09:15.
+> **فحص الوصول** · اقرأ قيد المراجعة وخصّص اسم زر الإزالة عندما يكون الوسم قابلًا للحذف.
 
-### English
+</details>
+
+[Back to index](#index) · [Properties](component-inventory.md#tag) · [English](components.en.md#tag) · [Arabic](components.ar.md#tag)
+
+<a id="timeline"></a>
+
+## Timeline
 
 Order events by time. Supply `time` for display and `dateTime` for the machine-readable value.
 
@@ -5452,17 +5549,17 @@ DgaTimeline::make('example')
 > **Accessibility check** · Read each time with its event and status, including success at 09:15.
 
 <details>
-<summary>الطرق والقيم الافتراضية · API and defaults</summary>
+<summary>API and defaults</summary>
 
 [`DgaTimeline`](../src/Components/DgaTimeline.php) · [`x-dga::timeline`](../resources/views/components/timeline.blade.php)
 
-**الصنف الأساسي · Filament base** · `Filament\Schemas\Components\Component`
+**Filament base** · `Filament\Schemas\Components\Component`
 
-**طرق PHP · PHP methods**
+**PHP methods**
 
 `make()`, `dga()`, `orientation()`, `size()`, `items()`
 
-**قيم Blade الافتراضية · Blade defaults by value**
+**Blade defaults by value**
 
 - `[]` → `items`
 - `'vertical'` → `orientation`
@@ -5470,48 +5567,55 @@ DgaTimeline::make('example')
 
 </details>
 
-[الفهرس · Index](#index) · [العربية](components.ar.md#timeline) · [English](components.en.md#timeline) · [خصائص المصدر · Upstream properties](component-inventory.md#timeline)
+<details>
+<summary>Arabic example</summary>
 
-<a id="charts"></a>
+**مخطط زمني**
 
-## مخططات · Charts
-
-### العربية
-
-اختر رسمًا عموديًا أو خطيًا أو دائريًا عبر `type`. مرّر القيم وتسمياتها إلى `data` أو قارن سلاسل متعددة عبر `series` و`categories`.
+رتّب الأحداث زمنيًا. مرّر النص الظاهر إلى `time` والقيمة القابلة للمعالجة إلى `dateTime`.
 
 **Filament**
 
 ```php
-use FilamentDga\Components\DgaCharts;
+use FilamentDga\Components\DgaTimeline;
 
-DgaCharts::make('example')
+DgaTimeline::make('example')
     ->dga([
-        'title' => 'طلبات التراخيص',
-        'data' => [
-            ['label' => 'طلب جديد', 'value' => 12],
-            ['label' => 'قيد المراجعة', 'value' => 8],
-            ['label' => 'معتمد', 'value' => 18],
+        'items' => [
+            [
+                'label' => 'طلب جديد',
+                'time' => '09:15',
+                'status' => 'success',
+            ],
+            [
+                'label' => 'مراجعة الطلب',
+                'time' => '10:00',
+                'status' => 'info',
+            ],
         ],
     ]);
 ```
 
-**Blade** · `data` أو `series`
+**Blade** · `items`، واختياريًا `statusLabel`
 
 ```blade
-<x-dga::charts
-    title="طلبات التراخيص"
-    :data="[
-        ['label' => 'طلب جديد', 'value' => 12],
-        ['label' => 'قيد المراجعة', 'value' => 8],
-        ['label' => 'معتمد', 'value' => 18],
+<x-dga::timeline
+    :items="[
+        ['label' => 'طلب جديد', 'time' => '09:15', 'status' => 'success'],
+        ['label' => 'مراجعة الطلب', 'time' => '10:00', 'status' => 'info'],
     ]"
 />
 ```
 
-> **فحص الوصول** · راجع جدول طلبات التراخيص وقارن القيم 12 و8 و18 بالرسم.
+> **فحص الوصول** · اقرأ كل وقت مع الحدث وحالته بما في ذلك النجاح في 09:15.
 
-### English
+</details>
+
+[Back to index](#index) · [Properties](component-inventory.md#timeline) · [English](components.en.md#timeline) · [Arabic](components.ar.md#timeline)
+
+<a id="charts"></a>
+
+## Charts
 
 Choose bar, line or pie with `type`. Supply labeled `data` points or use `series` and `categories` for comparisons.
 
@@ -5547,17 +5651,17 @@ DgaCharts::make('example')
 > **Accessibility check** · Reach the License applications data table and compare 12, 8 and 18 with the plotted values.
 
 <details>
-<summary>الطرق والقيم الافتراضية · API and defaults</summary>
+<summary>API and defaults</summary>
 
 [`DgaCharts`](../src/Components/DgaCharts.php) · [`x-dga::charts`](../resources/views/components/charts.blade.php)
 
-**الصنف الأساسي · Filament base** · `Filament\Schemas\Components\Component`
+**Filament base** · `Filament\Schemas\Components\Component`
 
-**طرق PHP · PHP methods**
+**PHP methods**
 
 `make()`, `dga()`, `data()`, `chartType()`, `palette()`, `title()`, `legend()`, `stacked()`, `series()`, `categories()`, `donut()`, `area()`, `yMax()`, `width()`, `height()`, `xAxisLabel()`, `yAxisLabel()`, `size()`
 
-**قيم Blade الافتراضية · Blade defaults by value**
+**Blade defaults by value**
 
 - `null` → `title`, `palette`, `yMax`, `xAxisLabel`, `yAxisLabel`, `dir`
 - `'bar'` → `type`
@@ -5571,64 +5675,51 @@ DgaCharts::make('example')
 
 </details>
 
-[الفهرس · Index](#index) · [العربية](components.ar.md#charts) · [English](components.en.md#charts) · [خصائص المصدر · Upstream properties](component-inventory.md#charts)
+<details>
+<summary>Arabic example</summary>
 
-<a id="footer"></a>
+**مخططات**
 
-## التذييل · Footer
-
-### العربية
-
-اجمع روابط الوجهات تحت عناوين واضحة وأضف وصف الخدمة أسفلها.
+اختر رسمًا عموديًا أو خطيًا أو دائريًا عبر `type`. مرّر القيم وتسمياتها إلى `data` أو قارن سلاسل متعددة عبر `series` و`categories`.
 
 **Filament**
 
 ```php
-use FilamentDga\Components\DgaFooter;
+use FilamentDga\Components\DgaCharts;
 
-DgaFooter::make('example')
+DgaCharts::make('example')
     ->dga([
-        'items' => [
-            [
-                'label' => 'طلبات التراخيص',
-                'items' => [
-                    [
-                        'label' => 'طلبات التراخيص',
-                        'href' => '#records',
-                        'active' => true,
-                    ],
-                    ['label' => 'طلب جديد', 'href' => '#create'],
-                ],
-            ],
+        'title' => 'طلبات التراخيص',
+        'data' => [
+            ['label' => 'طلب جديد', 'value' => 12],
+            ['label' => 'قيد المراجعة', 'value' => 8],
+            ['label' => 'معتمد', 'value' => 18],
         ],
-        'caption' => 'تجديد رخصة مزاولة الأنشطة التجارية للمنشآت الصغيرة والمتوسطة',
     ]);
 ```
 
-**Blade** · روابط مجمّعة
+**Blade** · `data` أو `series`
 
 ```blade
-<x-dga::footer
-    :items="[
-        [
-            'label' => 'طلبات التراخيص',
-            'items' => [
-                [
-                    'label' => 'طلبات التراخيص',
-                    'href' => '#records',
-                    'active' => true,
-                ],
-                ['label' => 'طلب جديد', 'href' => '#create'],
-            ],
-        ],
+<x-dga::charts
+    title="طلبات التراخيص"
+    :data="[
+        ['label' => 'طلب جديد', 'value' => 12],
+        ['label' => 'قيد المراجعة', 'value' => 8],
+        ['label' => 'معتمد', 'value' => 18],
     ]"
-    caption="تجديد رخصة مزاولة الأنشطة التجارية للمنشآت الصغيرة والمتوسطة"
 />
 ```
 
-> **فحص الوصول** · انتقل إلى روابط التذييل وراجع روابط مجموعة طلبات التراخيص.
+> **فحص الوصول** · راجع جدول طلبات التراخيص وقارن القيم 12 و8 و18 بالرسم.
 
-### English
+</details>
+
+[Back to index](#index) · [Properties](component-inventory.md#charts) · [English](components.en.md#charts) · [Arabic](components.ar.md#charts)
+
+<a id="footer"></a>
+
+## Footer
 
 Group destination links under descriptive headings and add the service caption beneath them.
 
@@ -5680,17 +5771,17 @@ DgaFooter::make('example')
 > **Accessibility check** · Navigate to Footer links and follow the links under License applications.
 
 <details>
-<summary>الطرق والقيم الافتراضية · API and defaults</summary>
+<summary>API and defaults</summary>
 
 [`DgaFooter`](../src/Components/DgaFooter.php) · [`x-dga::footer`](../resources/views/components/footer.blade.php)
 
-**الصنف الأساسي · Filament base** · `Filament\Schemas\Components\Component`
+**Filament base** · `Filament\Schemas\Components\Component`
 
-**طرق PHP · PHP methods**
+**PHP methods**
 
 `make()`, `dga()`, `caption()`, `background()`, `items()`
 
-**قيم Blade الافتراضية · Blade defaults by value**
+**Blade defaults by value**
 
 - `[]` → `items`
 - `'default'` → `background`
@@ -5698,54 +5789,67 @@ DgaFooter::make('example')
 
 </details>
 
-[الفهرس · Index](#index) · [العربية](components.ar.md#footer) · [English](components.en.md#footer) · [خصائص المصدر · Upstream properties](component-inventory.md#footer)
+<details>
+<summary>Arabic example</summary>
 
-<a id="header"></a>
+**التذييل**
 
-## الترويسة · Header
-
-### العربية
-
-أضف رابط الهوية والتنقل الرئيسي. ميّز العنصر النشط وحافظ على الروابط نفسها في عرض الجوال.
+اجمع روابط الوجهات تحت عناوين واضحة وأضف وصف الخدمة أسفلها.
 
 **Filament**
 
 ```php
-use FilamentDga\Components\DgaHeader;
+use FilamentDga\Components\DgaFooter;
 
-DgaHeader::make('example')
+DgaFooter::make('example')
     ->dga([
         'items' => [
             [
                 'label' => 'طلبات التراخيص',
-                'href' => '#records',
-                'active' => true,
+                'items' => [
+                    [
+                        'label' => 'طلبات التراخيص',
+                        'href' => '#records',
+                        'active' => true,
+                    ],
+                    ['label' => 'طلب جديد', 'href' => '#create'],
+                ],
             ],
-            ['label' => 'طلب جديد', 'href' => '#create'],
         ],
-        'title' => 'طلبات التراخيص',
+        'caption' => 'تجديد رخصة مزاولة الأنشطة التجارية للمنشآت الصغيرة والمتوسطة',
     ]);
 ```
 
-**Blade** · الروابط وقائمة الجوال
+**Blade** · روابط مجمّعة
 
 ```blade
-<x-dga::header
+<x-dga::footer
     :items="[
         [
             'label' => 'طلبات التراخيص',
-            'href' => '#records',
-            'active' => true,
+            'items' => [
+                [
+                    'label' => 'طلبات التراخيص',
+                    'href' => '#records',
+                    'active' => true,
+                ],
+                ['label' => 'طلب جديد', 'href' => '#create'],
+            ],
         ],
-        ['label' => 'طلب جديد', 'href' => '#create'],
     ]"
-    title="طلبات التراخيص"
+    caption="تجديد رخصة مزاولة الأنشطة التجارية للمنشآت الصغيرة والمتوسطة"
 />
 ```
 
-> **فحص الوصول** · حدّد التنقل الرئيسي والصفحة الحالية ثم اختبر القائمة المدمجة في العرض الضيق.
+> **فحص الوصول** · انتقل إلى روابط التذييل وراجع روابط مجموعة طلبات التراخيص.
 
-### English
+</details>
+
+[Back to index](#index) · [Properties](component-inventory.md#footer) · [English](components.en.md#footer) · [Arabic](components.ar.md#footer)
+
+<a id="header"></a>
+
+## Header
 
 Provide a brand link and primary navigation. Mark the active item and keep mobile destinations consistent.
 
@@ -5787,17 +5891,17 @@ DgaHeader::make('example')
 > **Accessibility check** · Locate Main navigation and the current item. Repeat with the compact menu at narrow widths.
 
 <details>
-<summary>الطرق والقيم الافتراضية · API and defaults</summary>
+<summary>API and defaults</summary>
 
 [`DgaHeader`](../src/Components/DgaHeader.php) · [`x-dga::header`](../resources/views/components/header.blade.php)
 
-**الصنف الأساسي · Filament base** · `Filament\Schemas\Components\Component`
+**Filament base** · `Filament\Schemas\Components\Component`
 
-**طرق PHP · PHP methods**
+**PHP methods**
 
 `make()`, `dga()`, `title()`, `fullWidth()`, `brand()`, `href()`, `background()`, `label()`, `items()`
 
-**قيم Blade الافتراضية · Blade defaults by value**
+**Blade defaults by value**
 
 - `[]` → `items`
 - `false` → `fullWidth`
@@ -5807,34 +5911,57 @@ DgaHeader::make('example')
 
 </details>
 
-[الفهرس · Index](#index) · [العربية](components.ar.md#header) · [English](components.en.md#header) · [خصائص المصدر · Upstream properties](component-inventory.md#header)
+<details>
+<summary>Arabic example</summary>
 
-<a id="logo-placeholder"></a>
+**الترويسة**
 
-## موضع الشعار · LogoPlaceholder
-
-### العربية
-
-احجز مكان الهوية أثناء إعداد النموذج الأولي. عيّن `label` إلى الاسم الذي ينبغي للمستخدم قراءته.
+أضف رابط الهوية والتنقل الرئيسي. ميّز العنصر النشط وحافظ على الروابط نفسها في عرض الجوال.
 
 **Filament**
 
 ```php
-use FilamentDga\Components\DgaLogoPlaceholder;
+use FilamentDga\Components\DgaHeader;
 
-DgaLogoPlaceholder::make('example')
-    ->dga(['label' => 'طلبات التراخيص']);
+DgaHeader::make('example')
+    ->dga([
+        'items' => [
+            [
+                'label' => 'طلبات التراخيص',
+                'href' => '#records',
+                'active' => true,
+            ],
+            ['label' => 'طلب جديد', 'href' => '#create'],
+        ],
+        'title' => 'طلبات التراخيص',
+    ]);
 ```
 
-**Blade** · `label`
+**Blade** · الروابط وقائمة الجوال
 
 ```blade
-<x-dga::logo-placeholder label="طلبات التراخيص" />
+<x-dga::header
+    :items="[
+        [
+            'label' => 'طلبات التراخيص',
+            'href' => '#records',
+            'active' => true,
+        ],
+        ['label' => 'طلب جديد', 'href' => '#create'],
+    ]"
+    title="طلبات التراخيص"
+/>
 ```
 
-> **فحص الوصول** · تحقق من اسم الهوية المؤقتة واستبدلها بشعار مصرح به ووصف مناسب.
+> **فحص الوصول** · حدّد التنقل الرئيسي والصفحة الحالية ثم اختبر القائمة المدمجة في العرض الضيق.
 
-### English
+</details>
+
+[Back to index](#index) · [Properties](component-inventory.md#header) · [English](components.en.md#header) · [Arabic](components.ar.md#header)
+
+<a id="logo-placeholder"></a>
+
+## Logo placeholder
 
 Reserve the brand area while prototyping. Set `label` to the name users should encounter.
 
@@ -5856,17 +5983,17 @@ DgaLogoPlaceholder::make('example')
 > **Accessibility check** · Confirm the temporary brand label. Replace it with an authorized logo and suitable alternative.
 
 <details>
-<summary>الطرق والقيم الافتراضية · API and defaults</summary>
+<summary>API and defaults</summary>
 
 [`DgaLogoPlaceholder`](../src/Components/DgaLogoPlaceholder.php) · [`x-dga::logo-placeholder`](../resources/views/components/logo-placeholder.blade.php)
 
-**الصنف الأساسي · Filament base** · `Filament\Schemas\Components\Component`
+**Filament base** · `Filament\Schemas\Components\Component`
 
-**طرق PHP · PHP methods**
+**PHP methods**
 
 `make()`, `dga()`, `layout()`, `mark()`, `label()`, `size()`
 
-**قيم Blade الافتراضية · Blade defaults by value**
+**Blade defaults by value**
 
 - `'sm'` → `size`
 - `'side'` → `layout`
@@ -5874,52 +6001,37 @@ DgaLogoPlaceholder::make('example')
 
 </details>
 
-[الفهرس · Index](#index) · [العربية](components.ar.md#logo-placeholder) · [English](components.en.md#logo-placeholder) · [خصائص المصدر · Upstream properties](component-inventory.md#logo-placeholder)
+<details>
+<summary>Arabic example</summary>
 
-<a id="second-nav-header"></a>
+**موضع الشعار**
 
-## شريط التنقل الثانوي · SecondNavHeader
-
-### العربية
-
-وفّر مستوى تنقل ثانيًا داخل قسم الخدمة الحالي وامنحه اسمًا مميزًا.
+احجز مكان الهوية أثناء إعداد النموذج الأولي. عيّن `label` إلى الاسم الذي ينبغي للمستخدم قراءته.
 
 **Filament**
 
 ```php
-use FilamentDga\Components\DgaSecondNavHeader;
+use FilamentDga\Components\DgaLogoPlaceholder;
 
-DgaSecondNavHeader::make('example')
-    ->dga([
-        'items' => [
-            [
-                'label' => 'طلبات التراخيص',
-                'href' => '#records',
-                'active' => true,
-            ],
-            ['label' => 'طلب جديد', 'href' => '#create'],
-        ],
-    ]);
+DgaLogoPlaceholder::make('example')
+    ->dga(['label' => 'طلبات التراخيص']);
 ```
 
-**Blade** · `items`
+**Blade** · `label`
 
 ```blade
-<x-dga::second-nav-header
-    :items="[
-        [
-            'label' => 'طلبات التراخيص',
-            'href' => '#records',
-            'active' => true,
-        ],
-        ['label' => 'طلب جديد', 'href' => '#create'],
-    ]"
-/>
+<x-dga::logo-placeholder label="طلبات التراخيص" />
 ```
 
-> **فحص الوصول** · ميّز شريط التنقل الثانوي عن الرئيسي وراجع الروابط.
+> **فحص الوصول** · تحقق من اسم الهوية المؤقتة واستبدلها بشعار مصرح به ووصف مناسب.
 
-### English
+</details>
+
+[Back to index](#index) · [Properties](component-inventory.md#logo-placeholder) · [English](components.en.md#logo-placeholder) · [Arabic](components.ar.md#logo-placeholder)
+
+<a id="second-nav-header"></a>
+
+## Secondary navigation
 
 Offer a second level of navigation within the active service section. Preserve a distinct landmark name.
 
@@ -5959,17 +6071,17 @@ DgaSecondNavHeader::make('example')
 > **Accessibility check** · Find Secondary navigation separately from the main header and check its links.
 
 <details>
-<summary>الطرق والقيم الافتراضية · API and defaults</summary>
+<summary>API and defaults</summary>
 
 [`DgaSecondNavHeader`](../src/Components/DgaSecondNavHeader.php) · [`x-dga::second-nav-header`](../resources/views/components/second-nav-header.blade.php)
 
-**الصنف الأساسي · Filament base** · `Filament\Schemas\Components\Component`
+**Filament base** · `Filament\Schemas\Components\Component`
 
-**طرق PHP · PHP methods**
+**PHP methods**
 
 `make()`, `dga()`, `fullWidth()`, `background()`, `divider()`, `items()`
 
-**قيم Blade الافتراضية · Blade defaults by value**
+**Blade defaults by value**
 
 - `[]` → `items`
 - `null` → `actions`
@@ -5979,22 +6091,19 @@ DgaSecondNavHeader::make('example')
 
 </details>
 
-[الفهرس · Index](#index) · [العربية](components.ar.md#second-nav-header) · [English](components.en.md#second-nav-header) · [خصائص المصدر · Upstream properties](component-inventory.md#second-nav-header)
+<details>
+<summary>Arabic example</summary>
 
-<a id="sidebar"></a>
+**شريط التنقل الثانوي**
 
-## شريط جانبي · Sidebar
-
-### العربية
-
-نظّم روابط الأقسام وإجراءاتها بجانب المحتوى واضبط `mobileBreakpoint` ليتناسب مع تخطيط الصفحة.
+وفّر مستوى تنقل ثانيًا داخل قسم الخدمة الحالي وامنحه اسمًا مميزًا.
 
 **Filament**
 
 ```php
-use FilamentDga\Components\DgaSidebar;
+use FilamentDga\Components\DgaSecondNavHeader;
 
-DgaSidebar::make('example')
+DgaSecondNavHeader::make('example')
     ->dga([
         'items' => [
             [
@@ -6004,14 +6113,13 @@ DgaSidebar::make('example')
             ],
             ['label' => 'طلب جديد', 'href' => '#create'],
         ],
-        'title' => 'طلبات التراخيص',
     ]);
 ```
 
-**Blade** · `items` و`open`
+**Blade** · `items`
 
 ```blade
-<x-dga::sidebar
+<x-dga::second-nav-header
     :items="[
         [
             'label' => 'طلبات التراخيص',
@@ -6020,13 +6128,18 @@ DgaSidebar::make('example')
         ],
         ['label' => 'طلب جديد', 'href' => '#create'],
     ]"
-    title="طلبات التراخيص"
 />
 ```
 
-> **فحص الوصول** · حدّد قائمة طلبات التراخيص وتحقق من الوجهة الحالية في العرض المدمج.
+> **فحص الوصول** · ميّز شريط التنقل الثانوي عن الرئيسي وراجع الروابط.
 
-### English
+</details>
+
+[Back to index](#index) · [Properties](component-inventory.md#second-nav-header) · [English](components.en.md#second-nav-header) · [Arabic](components.ar.md#second-nav-header)
+
+<a id="sidebar"></a>
+
+## Sidebar
 
 Organize section links and actions alongside the content. Set `mobileBreakpoint` to fit the surrounding layout.
 
@@ -6068,17 +6181,17 @@ DgaSidebar::make('example')
 > **Accessibility check** · Locate the License applications navigation and verify its selected destination in the compact view.
 
 <details>
-<summary>الطرق والقيم الافتراضية · API and defaults</summary>
+<summary>API and defaults</summary>
 
 [`DgaSidebar`](../src/Components/DgaSidebar.php) · [`x-dga::sidebar`](../resources/views/components/sidebar.blade.php)
 
-**الصنف الأساسي · Filament base** · `Filament\Schemas\Components\Component`
+**Filament base** · `Filament\Schemas\Components\Component`
 
-**طرق PHP · PHP methods**
+**PHP methods**
 
 `make()`, `dga()`, `title()`, `side()`, `collapsible()`, `footer()`, `open()`, `mobileBreakpoint()`, `variant()`, `size()`, `items()`
 
-**قيم Blade الافتراضية · Blade defaults by value**
+**Blade defaults by value**
 
 - `[]` → `items`
 - `null` → `title`, `footer`, `open`
@@ -6092,43 +6205,57 @@ DgaSidebar::make('example')
 
 </details>
 
-[الفهرس · Index](#index) · [العربية](components.ar.md#sidebar) · [English](components.en.md#sidebar) · [خصائص المصدر · Upstream properties](component-inventory.md#sidebar)
+<details>
+<summary>Arabic example</summary>
 
-<a id="dga-provider"></a>
+**شريط جانبي**
 
-## المزود · DgaProvider
-
-### العربية
-
-حدّد اللغة والاتجاه والمظهر والألوان لمنطقة من الصفحة. اضبط لغة Laravel أيضًا لترجمة الرسائل.
+نظّم روابط الأقسام وإجراءاتها بجانب المحتوى واضبط `mobileBreakpoint` ليتناسب مع تخطيط الصفحة.
 
 **Filament**
 
 ```php
-use FilamentDga\Components\DgaProvider;
+use FilamentDga\Components\DgaSidebar;
 
-DgaProvider::make('example')
+DgaSidebar::make('example')
     ->dga([
-        'dir' => 'rtl',
-        'locale' => 'ar',
-        'slot' => 'تجديد رخصة مزاولة الأنشطة التجارية للمنشآت الصغيرة والمتوسطة',
+        'items' => [
+            [
+                'label' => 'طلبات التراخيص',
+                'href' => '#records',
+                'active' => true,
+            ],
+            ['label' => 'طلب جديد', 'href' => '#create'],
+        ],
+        'title' => 'طلبات التراخيص',
     ]);
 ```
 
-**Blade** · `locale`، `dir`، `mode`
+**Blade** · `items` و`open`
 
 ```blade
-<x-dga::dga-provider
-    dir="rtl"
-    locale="ar"
->
-    تجديد رخصة مزاولة الأنشطة التجارية للمنشآت الصغيرة والمتوسطة
-</x-dga::dga-provider>
+<x-dga::sidebar
+    :items="[
+        [
+            'label' => 'طلبات التراخيص',
+            'href' => '#records',
+            'active' => true,
+        ],
+        ['label' => 'طلب جديد', 'href' => '#create'],
+    ]"
+    title="طلبات التراخيص"
+/>
 ```
 
-> **فحص الوصول** · تأكد من وراثة وصف الخدمة للغة والاتجاه والوضع المحدد.
+> **فحص الوصول** · حدّد قائمة طلبات التراخيص وتحقق من الوجهة الحالية في العرض المدمج.
 
-### English
+</details>
+
+[Back to index](#index) · [Properties](component-inventory.md#sidebar) · [English](components.en.md#sidebar) · [Arabic](components.ar.md#sidebar)
+
+<a id="dga-provider"></a>
+
+## DGA provider
 
 Scope language, direction, theme and palette to a subtree. Set the Laravel locale separately for translated messages.
 
@@ -6159,21 +6286,56 @@ DgaProvider::make('example')
 > **Accessibility check** · Check that the license description inherits the chosen language, direction and theme.
 
 <details>
-<summary>الطرق والقيم الافتراضية · API and defaults</summary>
+<summary>API and defaults</summary>
 
 [`DgaProvider`](../src/Components/DgaProvider.php) · [`x-dga::dga-provider`](../resources/views/components/dga-provider.blade.php)
 
-**الصنف الأساسي · Filament base** · `Filament\Schemas\Components\Component`
+**Filament base** · `Filament\Schemas\Components\Component`
 
-**طرق PHP · PHP methods**
+**PHP methods**
 
 `make()`, `dga()`, `dir()`, `locale()`, `mode()`, `theme()`
 
-**قيم Blade الافتراضية · Blade defaults by value**
+**Blade defaults by value**
 
 - `null` → `dir`, `locale`, `mode`, `theme`
 - `'div'` → `as`
 
 </details>
 
-[الفهرس · Index](#index) · [العربية](components.ar.md#dga-provider) · [English](components.en.md#dga-provider) · [خصائص المصدر · Upstream properties](component-inventory.md#dga-provider)
+<details>
+<summary>Arabic example</summary>
+
+**المزود**
+
+حدّد اللغة والاتجاه والمظهر والألوان لمنطقة من الصفحة. اضبط لغة Laravel أيضًا لترجمة الرسائل.
+
+**Filament**
+
+```php
+use FilamentDga\Components\DgaProvider;
+
+DgaProvider::make('example')
+    ->dga([
+        'dir' => 'rtl',
+        'locale' => 'ar',
+        'slot' => 'تجديد رخصة مزاولة الأنشطة التجارية للمنشآت الصغيرة والمتوسطة',
+    ]);
+```
+
+**Blade** · `locale`، `dir`، `mode`
+
+```blade
+<x-dga::dga-provider
+    dir="rtl"
+    locale="ar"
+>
+    تجديد رخصة مزاولة الأنشطة التجارية للمنشآت الصغيرة والمتوسطة
+</x-dga::dga-provider>
+```
+
+> **فحص الوصول** · تأكد من وراثة وصف الخدمة للغة والاتجاه والوضع المحدد.
+
+</details>
+
+[Back to index](#index) · [Properties](component-inventory.md#dga-provider) · [English](components.en.md#dga-provider) · [Arabic](components.ar.md#dga-provider)

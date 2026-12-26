@@ -1,0 +1,114 @@
+# Installation
+
+[Documentation](README.md) / [Examples](examples.md) / [العربية](README.ar.md#install)
+
+Install the package once, then choose the setup for a [Filament panel](#filament-panel) or a [standalone Blade layout](#blade).
+
+## Requirements
+
+| Dependency | Composer constraint | Tested versions |
+| --- | --- | --- |
+| PHP | `^8.3` | 8.3.38, 8.4.29 |
+| Laravel | `^12.0` or `^13.0` | 12.78.0, 13.49.0 |
+| Filament | `^5.12.7` | 5.12.7 |
+| Livewire | `^4.4.9` | 4.4.13 |
+
+Deploying on PHP 8.3? Resolve your application’s lockfile on PHP 8.3 or set Composer’s `config.platform.php` to the deployment version. Run `composer check-platform-reqs` on the target host.
+
+## Install with Composer
+
+Run these commands from your Laravel application directory.
+
+```sh
+composer config repositories.filament-dga vcs \
+  https://github.com/JoDeveloper/filament-dga-components.git
+composer require 'filament-dga/filament-dga-components:^0.1.3'
+php artisan filament:assets
+```
+
+Laravel discovers the service provider. The last command publishes the compiled CSS, JavaScript and local fonts. You can skip the frontend build.
+
+### GitHub access
+
+For a private repository, the account running Composer needs read access. Configure [GitHub authentication for Composer](https://getcomposer.org/doc/articles/authentication-for-private-packages.md#github-oauth) outside version control. Check the deployment account as well as your local account.
+
+## Filament panel
+
+Add the import at the top of your panel provider. In `panel()`, call `plugin()` on the existing panel before returning it.
+
+```php
+use FilamentDga\FilamentDgaPlugin;
+
+$panel->plugin(FilamentDgaPlugin::make());
+```
+
+The plugin loads assets for this panel. Choose how much of the panel to style.
+
+| Plugin configuration | Applies to |
+| --- | --- |
+| `FilamentDgaPlugin::make()` | DGA components only |
+| `FilamentDgaPlugin::make()->theme()` | DGA components and native controls |
+| `FilamentDgaPlugin::make()->full()` | Controls, navigation and the panel shell |
+
+Try the [two-field resource form](examples.md#form). The panel already includes the assets it needs.
+
+## Blade
+
+Outside a Filament panel, include the directives once in the page layout. Livewire supplies Alpine, so load the DGA scripts first.
+
+```blade
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="utf-8">
+    <title>Applications</title>
+    @livewireStyles
+    @dgaStyles
+</head>
+<body>
+    <x-dga::dga-provider locale="en" dir="ltr">
+        <x-dga::tag variant="success-subtle">Approved</x-dga::tag>
+    </x-dga::dga-provider>
+
+    @dgaScripts
+    @livewireScripts
+</body>
+</html>
+```
+
+You should see a green **Approved** tag. Next, [submit a form](examples.md#blade) or [connect a Livewire property](examples.md#livewire).
+
+## Language and direction
+
+The package follows the host application’s locale. Set Laravel’s request locale and the document’s `lang` and `dir` together. Use `locale="en" dir="ltr"` for English or `locale="ar" dir="rtl"` for Arabic on the provider.
+
+Panels follow Filament’s light or dark preference. Set `mode="dark"` or `mode="light"` on a provider to change one region.
+
+<details>
+<summary>Preview English in dark mode and Arabic in light mode</summary>
+
+![A license application in English and Arabic with a name field, city selector, notification switch and submit button](preview.png)
+
+</details>
+
+To customize defaults or translations, publish the files you want to edit.
+
+```sh
+php artisan vendor:publish --tag=filament-dga-config
+php artisan vendor:publish --tag=filament-dga-lang
+```
+
+## Updates
+
+Review the [changelog](../CHANGELOG.md), then update and test in development. The `^0.1.3` constraint accepts later patches in the 0.1 series.
+
+```sh
+composer update filament-dga/filament-dga-components
+php artisan filament:assets
+```
+
+Commit the application’s `composer.lock`. On deployment, run `composer install`, republish assets and rebuild any configuration or view caches your application uses. See [troubleshooting](README.md#troubleshooting) if a page still uses old styles.
+
+## Licenses
+
+This unofficial community package is independent of Saudi Arabia’s Digital Government Authority. The package uses the [MIT license](../LICENSE). Retain the notices for the [Dev-DGA packages](../licenses/dev-dga-packages.txt), [documentation hub](../licenses/dev-dga-hub.txt), [IBM Plex Sans Arabic](../licenses/ibm-plex-sans-arabic.txt) and [IBM Plex Mono](../licenses/ibm-plex-mono.txt). Use government marks and registration details only with the issuing entity’s authorization.

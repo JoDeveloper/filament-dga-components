@@ -47,6 +47,10 @@ foreach ($files as $path) {
     }
     foreach ($xpath->query('//h1 | //h2 | //h3 | //h4 | //h5 | //h6') as $heading) {
         $slug = preg_replace('/[^\p{L}\p{N}\p{M} _-]/u', '', mb_strtolower(trim($heading->textContent)));
+        if (! str_ends_with($page, '.ar.md') && preg_match('/\p{Arabic}/u', $heading->textContent)
+            && ! $xpath->query('ancestor::details', $heading)->length) {
+            $issues[] = "$page needs English headings in the default edition.";
+        }
         $anchors[$path][str_replace(' ', '-', $slug)] = true;
     }
     foreach ($xpath->query('//a[@href] | //img[@src]') as $node) {

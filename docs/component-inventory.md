@@ -1,130 +1,48 @@
-# Component inventory · جرد المكوّنات
+# Component inventory
 
-[Documentation hub](README.md) · [English component guide](components.en.md) · [الدليل العربي](components.ar.md) · [Migration matrix](component-migration-matrix.md)
+[Documentation](README.md) / [Component guide](components.md)
 
-> **Unofficial community project · مشروع مستقل غير رسمي**
->
-> This inventory is an implementation aid for an independent package. Saudi Arabia’s Digital Government Authority (DGA) has not issued, maintained, endorsed or certified it. لم تصدر هيئة الحكومة الرقمية السعودية هذه الحزمة ولم تعتمدها.
+The reviewed upstream contract for all 70 families. Each entry links to the PHP class, Blade view and working examples, then keeps source properties and implementation mappings in an expandable section.
 
-## How to use this inventory
+> **Unofficial community project.** This package is independent of Saudi Arabia’s Digital Government Authority (DGA) and is not issued, maintained, endorsed or certified by it.
 
-The inventory describes the reviewed upstream source contract for all 70 families. It records component-specific and inherited properties, defaults, accessibility expectations, media rules, motion, design tokens and the Laravel mapping used by this package. An unspecified default is inherited, computed or absent from the upstream declaration.
+<details>
+<summary>Scope and attribution</summary>
 
-Use the [component guide](components.en.md) for copy-ready PHP and Blade examples. Use the [PHP API reference](php-api.md) for fluent methods. Use the [migration matrix](component-migration-matrix.md) for test and visual evidence. The [machine-readable catalog](https://github.com/JoDeveloper/filament-dga-components/blob/main/resources/catalog.json) and [upstream snapshot](upstream.json) preserve the complete source data.
+The source hub documents 65 families. The npm distribution adds Field, Footer, Header, SecondNavHeader and LogoPlaceholder, which brings this package inventory to 70. Compound exports such as TableCell, chart types and HelpIcon remain properties or convenience controls inside their family. Calendar is internal and DataTable is a Storybook recipe, so neither creates another family.
 
-The [source hub](https://github.com/DevDhaif/dev-dga-hub/tree/5d598dc8ef3e77cbca5cf2326d6a96646943de66) documents 65 families. The npm distribution adds Field, Footer, Header, SecondNavHeader and LogoPlaceholder, which brings this package inventory to 70. Compound exports such as TableCell, chart types and HelpIcon remain properties or convenience controls inside their family. Calendar is internal and DataTable is a Storybook recipe, so neither creates another family.
+This inventory records component-specific and inherited properties, defaults, accessibility expectations, media rules, motion, design tokens and Laravel mappings. An unspecified default is inherited, computed or absent from the upstream declaration. A Blade prop mapping means the root Blade view declares that input. It does not certify equivalent React types, defaults or behavior in native Filament. Compound children use arrays, slots or nested schemas. A callback needs a DOM event or server handler. Display components do not create an independent Livewire instance.
 
-The final mapping line on each property is a migration aid. Blade prop means the root Blade view declares that input. It does not certify equivalent React types, defaults or behavior in native Filament. Compound children use arrays, slots or nested schemas. A callback needs a DOM event or a server handler. Display components do not create an independent Livewire instance.
+See the [source hub](https://github.com/DevDhaif/dev-dga-hub/tree/5d598dc8ef3e77cbca5cf2326d6a96646943de66), [machine-readable catalog](https://github.com/JoDeveloper/filament-dga-components/blob/main/resources/catalog.json), [upstream snapshot](upstream.json), [migration matrix](component-migration-matrix.md), [PHP API](php-api.md) and [verification report](migration-progress.md).
+
+</details>
 
 ## Browse by category
 
-### Navigation
+**Navigation** · [Accordion](#accordion) · [Breadcrumb](#breadcrumb) · [Carousel](#carousel) · [Collapsible](#collapsible) · [Pagination](#pagination) · [ProgressIndicator](#progress-indicator) · [ScrollArea](#scroll-area) · [Tabs](#tabs)
 
-- [Accordion · أكورديون](#accordion)
-- [Breadcrumb · مسار تنقل](#breadcrumb)
-- [Carousel · معرض متحرك](#carousel)
-- [Collapsible · عنصر قابل للطي](#collapsible)
-- [Pagination · ترقيم صفحات](#pagination)
-- [ProgressIndicator · مؤشر خطوات](#progress-indicator)
-- [ScrollArea · منطقة تمرير](#scroll-area)
-- [Tabs · تبويبات](#tabs)
+**Data display** · [AspectRatio](#aspect-ratio) · [Avatar](#avatar) · [Card](#card) · [CodeSnippet](#code-snippet) · [DescriptionList](#description-list) · [DigitalStamp](#digital-stamp) · [Divider](#divider) · [List](#list) · [Metric](#metric) · [Quote](#quote) · [SaudiRiyal](#saudi-riyal) · [StatusTag](#status-tag) · [StructuredList](#structured-list) · [Table](#table) · [Tag](#tag) · [Timeline](#timeline)
 
-### Data display
+**Actions and buttons** · [Button](#button) · [ContentSwitcher](#content-switcher) · [FloatingButton](#floating-button) · [Link](#link) · [Toggle](#toggle)
 
-- [AspectRatio · نسبة الأبعاد](#aspect-ratio)
-- [Avatar · صورة رمزية](#avatar)
-- [Card · بطاقة](#card)
-- [CodeSnippet · مقتطف كود](#code-snippet)
-- [DescriptionList · قائمة وصف](#description-list)
-- [DigitalStamp · ختم رقمي](#digital-stamp)
-- [Divider · فاصل](#divider)
-- [List · قائمة](#list)
-- [Metric · مؤشر أداء](#metric)
-- [Quote · اقتباس](#quote)
-- [SaudiRiyal · الريال السعودي](#saudi-riyal)
-- [StatusTag · وسم الحالة](#status-tag)
-- [StructuredList · قائمة منظمة](#structured-list)
-- [Table · جدول](#table)
-- [Tag · وسم](#tag)
-- [Timeline · مخطط زمني](#timeline)
+**Data visualization** · [Charts](#charts)
 
-### Actions & buttons
+**Form inputs** · [Checkbox](#checkbox) · [Chip](#chip) · [DatePicker](#date-picker) · [DateRangePicker](#date-range-picker) · [Dropdown](#dropdown) · [Field](#field) · [FileUpload](#file-upload) · [InputOTP](#input-otp) · [NumberInput](#number-input) · [Radio](#radio) · [Rating](#rating) · [SearchBox](#search-box) · [Select](#select) · [Slider](#slider) · [Switch](#switch) · [TagInput](#tag-input) · [TextInput](#text-input) · [Textarea](#textarea)
 
-- [Button · زر](#button)
-- [ContentSwitcher · مبدل المحتوى](#content-switcher)
-- [FloatingButton · زر عائم](#floating-button)
-- [Link · رابط](#link)
-- [Toggle · زر تبديل](#toggle)
+**Overlays** · [Command](#command) · [Drawer](#drawer) · [DropdownMenu](#dropdown-menu) · [Filtration](#filtration) · [Menubar](#menubar) · [Modal](#modal) · [Popover](#popover) · [SlideoutMenu](#slideout-menu)
 
-### Data visualization
+**Feedback** · [EmptyState](#empty-state) · [InlineAlert](#inline-alert) · [Notification](#notification) · [NotificationToast](#notification-toast) · [Progress](#progress) · [Skeleton](#skeleton) · [Spinner](#spinner) · [Tooltip](#tooltip)
 
-- [Charts · مخططات](#charts)
-
-### Form inputs
-
-- [Checkbox · مربع اختيار](#checkbox)
-- [Chip · شريحة](#chip)
-- [DatePicker · منتقي التاريخ](#date-picker)
-- [DateRangePicker · منتقي نطاق التاريخ](#date-range-picker)
-- [Dropdown · قائمة منسدلة](#dropdown)
-- [Field · مجموعة الحقل](#field)
-- [FileUpload · رفع الملفات](#file-upload)
-- [InputOTP · رمز تحقق](#input-otp)
-- [NumberInput · حقل رقمي](#number-input)
-- [Radio · زر اختيار](#radio)
-- [Rating · تقييم](#rating)
-- [SearchBox · مربع بحث](#search-box)
-- [Select · قائمة اختيار](#select)
-- [Slider · شريط تمرير](#slider)
-- [Switch · مفتاح تبديل](#switch)
-- [TagInput · حقل الوسوم](#tag-input)
-- [TextInput · حقل نصي](#text-input)
-- [Textarea · منطقة نصية](#textarea)
-
-### Overlays
-
-- [Command · لوحة أوامر](#command)
-- [Drawer · لوح جانبي](#drawer)
-- [DropdownMenu · قائمة إجراءات](#dropdown-menu)
-- [Filtration · لوح تصفية](#filtration)
-- [Menubar · شريط قوائم](#menubar)
-- [Modal · نافذة حوار](#modal)
-- [Popover · لوح منبثق](#popover)
-- [SlideoutMenu · قائمة منزلقة](#slideout-menu)
-
-### Provider & utilities
-
-- [DgaProvider · المزود](#dga-provider)
-
-### Feedback
-
-- [EmptyState · حالة فارغة](#empty-state)
-- [InlineAlert · تنبيه مضمن](#inline-alert)
-- [Notification · إشعار](#notification)
-- [NotificationToast · إشعار منبثق](#notification-toast)
-- [Progress · مؤشر تقدم](#progress)
-- [Skeleton · هيكل تحميل](#skeleton)
-- [Spinner · مؤشر تحميل](#spinner)
-- [Tooltip · تلميح](#tooltip)
-
-### App shell
-
-- [Footer · التذييل](#footer)
-- [Header · الترويسة](#header)
-- [LogoPlaceholder · موضع الشعار](#logo-placeholder)
-- [SecondNavHeader · شريط التنقل الثانوي](#second-nav-header)
-- [Sidebar · شريط جانبي](#sidebar)
+**App shell and utilities** · [DgaProvider](#dga-provider) · [Footer](#footer) · [Header](#header) · [LogoPlaceholder](#logo-placeholder) · [SecondNavHeader](#second-nav-header) · [Sidebar](#sidebar)
 
 
 <a id="accordion"></a>
 
-## Accordion · أكورديون
+## Accordion
 
 **Navigation** · `DgaAccordion` · base `DgaComponent` · Custom API
 
 Accessible React accordion built on Radix with single or multiple open sections, collapsible mode, sizes, icon alignment, and a flush style. RTL ready.
-
-أكورديون متاح الوصول في React مبني على Radix، يفتح قسماً واحداً أو عدة أقسام، ويوفر الوضع القابل للطي، الأحجام، محاذاة الأيقونة، والنمط المسطح. جاهز للاتجاه العربي.
 
 ### Accessibility and behavior
 
@@ -135,6 +53,19 @@ Headings inside triggers keep the document outline usable. The chevron is decora
 [PHP and Blade examples](examples.md#accordion) · [View](../resources/views/components/accordion.blade.php) · [Class](../src/Components/DgaAccordion.php)
 
 **Declared Blade inputs** · `orientation`, `id`, `items`, `type`, `value`, `defaultValue`, `collapsible`, `disabled`, `size`, `iconAlign`, `flush`, `label`, `title`
+
+<details>
+<summary>العربية</summary>
+
+<div lang="ar" dir="rtl">
+
+**أكورديون**
+
+أكورديون متاح الوصول في React مبني على Radix، يفتح قسماً واحداً أو عدة أقسام، ويوفر الوضع القابل للطي، الأحجام، محاذاة الأيقونة، والنمط المسطح. جاهز للاتجاه العربي.
+
+</div>
+
+</details>
 
 <details>
 <summary>Source details and API properties (17)</summary>
@@ -194,7 +125,7 @@ Headings inside triggers keep the document outline usable. The chevron is decora
 
 - `defaultValue` · `string` · default unspecified
   The value of the item whose content is expanded when the accordion is initially rendered. Use
-`defaultValue` if you do not need to control the state of an accordion.
+  `defaultValue` if you do not need to control the state of an accordion.
   Laravel mapping · Blade prop
 
 - `onValueChange` · `(value: string) => void` · default unspecified
@@ -224,8 +155,8 @@ Headings inside triggers keep the document outline usable. The chevron is decora
 #### AccordionContent
 
 - `forceMount` · `true` · default unspecified
-  Used to force mounting when more control is needed. Useful when
-controlling animation with React animation libraries.
+  Used to force mounting when more control is needed. Useful when controlling animation with React
+  animation libraries.
   Laravel mapping · Compound child. See its parent configuration or slot.
 
 - `asChild` · `boolean` · default unspecified
@@ -254,13 +185,11 @@ Element attributes and children.
 
 <a id="aspect-ratio"></a>
 
-## AspectRatio · نسبة الأبعاد
+## AspectRatio
 
 **Data display** · `DgaAspectRatio` · base `DgaComponent` · Custom API
 
 React aspect ratio container that locks children to a ratio such as 16/9, so images, maps, and embeds do not shift layout while loading.
-
-حاوية نسبة أبعاد في React تثبت المحتوى على نسبة مثل 16/9، مما يمنع الصور، الخرائط، والتضمينات من إزاحة التخطيط أثناء التحميل.
 
 ### Accessibility and behavior
 
@@ -271,6 +200,19 @@ Reserving space avoids layout shifts that disorient users with low vision or mot
 [PHP and Blade examples](examples.md#aspect-ratio) · [View](../resources/views/components/aspect-ratio.blade.php) · [Class](../src/Components/DgaAspectRatio.php)
 
 **Declared Blade inputs** · `ratio`
+
+<details>
+<summary>العربية</summary>
+
+<div lang="ar" dir="rtl">
+
+**نسبة الأبعاد**
+
+حاوية نسبة أبعاد في React تثبت المحتوى على نسبة مثل 16/9، مما يمنع الصور، الخرائط، والتضمينات من إزاحة التخطيط أثناء التحميل.
+
+</div>
+
+</details>
 
 <details>
 <summary>Source details and API properties (2)</summary>
@@ -288,30 +230,26 @@ Reserving space avoids layout shifts that disorient users with low vision or mot
 #### AspectRatio
 
 - `ratio` · `string | number` · default `1`
-  Width-to-height ratio, fed to the native CSS `aspect-ratio` property.
-Prefer the readable string form (`ratio="16/9"`) - it stays legible in the
-rendered DOM and is a true CSS `<ratio>`. The numeric form (`ratio={16 / 9}`)
-also works but JavaScript evaluates it to a float (`1.777…`), so the
-original intent is lost in dev tools. Default `1` (square).
+  Width-to-height ratio, fed to the native CSS `aspect-ratio` property. Prefer the readable string form
+  (`ratio="16/9"`) - it stays legible in the rendered DOM and is a true CSS `<ratio>`. The numeric form
+  (`ratio={16 / 9}`) also works but JavaScript evaluates it to a float (`1.777…`), so the original intent
+  is lost in dev tools. Default `1` (square).
   Laravel mapping · Blade prop
 
 - `asChild` · `boolean` · default unspecified
-  Render the ratio onto the single child element (e.g. an `<img>` / `<video>`)
-via Radix `Slot`, instead of wrapping it in a `<div>`. Avoids an extra
-wrapper around media.
+  Render the ratio onto the single child element (e.g. an `<img>` / `<video>`) via Radix `Slot`, instead
+  of wrapping it in a `<div>`. Avoids an extra wrapper around media.
   Laravel mapping · React composition or ref. Use a slot or template reference.
 
 </details>
 
 <a id="avatar"></a>
 
-## Avatar · صورة رمزية
+## Avatar
 
 **Data display** · `DgaAvatar` · base `DgaComponent` · Custom API
 
 React avatar with image, initials fallback, sizes, shapes, status dot, and stacked groups with +N overflow. Accessible names built in.
-
-صورة رمزية في React تدعم الصورة، بديل الأحرف الأولى، الأحجام، الأشكال، نقطة الحالة، والمجموعات المتراصة مع عداد فائض +N. الاسم المتاح الوصول مدمج.
 
 ### Accessibility and behavior
 
@@ -322,6 +260,19 @@ Groups announce the overflow count as text rather than only showing "+N" visuall
 [PHP and Blade examples](examples.md#avatar) · [View](../resources/views/components/avatar.blade.php) · [Class](../src/Components/DgaAvatar.php)
 
 **Declared Blade inputs** · `size`, `shape`, `status`, `statusLabel`, `colorScheme`, `border`, `src`, `alt`, `fallback`, `label`
+
+<details>
+<summary>العربية</summary>
+
+<div lang="ar" dir="rtl">
+
+**صورة رمزية**
+
+صورة رمزية في React تدعم الصورة، بديل الأحرف الأولى، الأحجام، الأشكال، نقطة الحالة، والمجموعات المتراصة مع عداد فائض +N. الاسم المتاح الوصول مدمج.
+
+</div>
+
+</details>
 
 <details>
 <summary>Source details and API properties (15)</summary>
@@ -398,14 +349,14 @@ Groups announce the overflow count as text rather than only showing "+N" visuall
   Laravel mapping · Blade prop
 
 - `status` · `AvatarStatus` · default unspecified
-  Presence indicator rendered in the bottom-{end} corner. The color tracks
-the status (online → success, busy → destructive, away → warning,
-offline → muted). Position flips in RTL automatically via logical props.
+  Presence indicator rendered in the bottom-{end} corner. The color tracks the status (online → success,
+  busy → destructive, away → warning, offline → muted). Position flips in RTL automatically via logical
+  props.
   Laravel mapping · Blade prop
 
 - `statusLabel` · `string` · default unspecified
-  Accessible label for the status indicator. Defaults to the status value
-(e.g. "online"). Pass a localized string for non-English UIs.
+  Accessible label for the status indicator. Defaults to the status value (e.g. "online"). Pass a
+  localized string for non-English UIs.
   Laravel mapping · Blade prop
 
 - `border` · `boolean` · default unspecified
@@ -433,8 +384,8 @@ offline → muted). Position flips in RTL automatically via logical props.
 #### AvatarGroup
 
 - `max` · `number` · default unspecified
-  Cap the number of visible Avatars. Excess children are collapsed into a
-trailing "+N" chip. When unset, every child is rendered.
+  Cap the number of visible Avatars. Excess children are collapsed into a trailing "+N" chip. When unset,
+  every child is rendered.
   Laravel mapping · Compound child. See its parent configuration or slot.
 
 - `size` · `"sm" | "md" | "lg" | "xs" | "xl" | "2xl" | "3xl"` · default `'md'`
@@ -446,8 +397,8 @@ trailing "+N" chip. When unset, every child is rendered.
   Laravel mapping · Compound child. See its parent configuration or slot.
 
 - `overflowLabel` · `(count: number) => string` · default unspecified
-  Accessible label for the "+N" overflow chip. Defaults to `"N more"` - pass a
-localized builder for non-English UIs.
+  Accessible label for the "+N" overflow chip. Defaults to `"N more"` - pass a localized builder for
+  non-English UIs.
   Laravel mapping · Compound child. See its parent configuration or slot.
 
 #### AvatarImage
@@ -464,13 +415,11 @@ localized builder for non-English UIs.
 
 <a id="breadcrumb"></a>
 
-## Breadcrumb · مسار تنقل
+## Breadcrumb
 
 **Navigation** · `DgaBreadcrumb` · base `DgaComponent` · Custom API
 
 Accessible React breadcrumb trail with links, a current page, custom separators, and collapsing of the middle items. Uses a nav landmark and aria-current.
-
-مسار تنقل متاح الوصول في React يدعم الروابط، الصفحة الحالية، الفواصل المخصصة، وطي العناصر الوسطى. يستخدم معلم nav وaria-current.
 
 ### Accessibility and behavior
 
@@ -481,6 +430,19 @@ The ellipsis for collapsed items is a button that reveals the hidden links.
 [PHP and Blade examples](examples.md#breadcrumb) · [View](../resources/views/components/breadcrumb.blade.php) · [Class](../src/Components/DgaBreadcrumb.php)
 
 **Declared Blade inputs** · `items`, `size`, `separator`, `label`
+
+<details>
+<summary>العربية</summary>
+
+<div lang="ar" dir="rtl">
+
+**مسار تنقل**
+
+مسار تنقل متاح الوصول في React يدعم الروابط، الصفحة الحالية، الفواصل المخصصة، وطي العناصر الوسطى. يستخدم معلم nav وaria-current.
+
+</div>
+
+</details>
 
 <details>
 <summary>Source details and API properties (4)</summary>
@@ -547,23 +509,20 @@ Element attributes and children.
 #### BreadcrumbSeparator
 
 - `children` · `react.ReactNode` · default unspecified
-  Override the default ChevronRight icon with custom content (e.g., `/`, `·`,
-or your own SVG). The wrapper itself stays `aria-hidden` since separators
-are decorative - the visited-state structure is conveyed via the `<ol>`
-+ `aria-current` semantics, not the separator glyph.
+  Override the default ChevronRight icon with custom content (e.g., `/`, `·`, or your own SVG). The
+  wrapper itself stays `aria-hidden` since separators are decorative - the visited-state structure is
+  conveyed via the `<ol>` + `aria-current` semantics, not the separator glyph.
   Laravel mapping · Slot or schema
 
 </details>
 
 <a id="button"></a>
 
-## Button · زر
+## Button
 
 **Actions & buttons** · `DgaButton` · base `DgaAction` · Extension API
 
 Accessible React button for Saudi government platforms: nine variants, sizes, icons, a loading state, and asChild for router links. RTL and dark ready.
-
-زر React متاح الوصول للمنصات الحكومية السعودية: تسعة أنماط، أحجام، أيقونات، حالة تحميل، وخاصية asChild لروابط التوجيه. جاهز للعربية والوضع الداكن.
 
 ### Accessibility and behavior
 
@@ -574,6 +533,19 @@ Icon-only buttons need an `aria-label`, because the icon alone gives screen read
 [PHP and Blade examples](examples.md#button) · [View](../resources/views/components/button.blade.php) · [Class](../src/Components/DgaButton.php)
 
 **Declared Blade inputs** · `variant`, `size`, `fullWidth`, `onColor`, `iconFlip`, `startIcon`, `endIcon`, `disabled`, `loading`, `type`, `href`, `label`
+
+<details>
+<summary>العربية</summary>
+
+<div lang="ar" dir="rtl">
+
+**زر**
+
+زر React متاح الوصول للمنصات الحكومية السعودية: تسعة أنماط، أحجام، أيقونات، حالة تحميل، وخاصية asChild لروابط التوجيه. جاهز للعربية والوضع الداكن.
+
+</div>
+
+</details>
 
 <details>
 <summary>Source details and API properties (9)</summary>
@@ -660,7 +632,8 @@ Icon-only buttons need an `aria-label`, because the icon alone gives screen read
   Laravel mapping · Blade prop
 
 - `startIcon` · `react.ReactNode` · default unspecified
-  Leading icon. For an icon-only button pass the glyph as `children` with an icon size and an `aria-label`.
+  Leading icon. For an icon-only button pass the glyph as `children` with an icon size and an
+  `aria-label`.
   Laravel mapping · Blade prop
 
 - `endIcon` · `react.ReactNode` · default unspecified
@@ -672,31 +645,24 @@ Icon-only buttons need an `aria-label`, because the icon alone gives screen read
   Laravel mapping · Blade prop
 
 - `asChild` · `boolean` · default unspecified
-  Render as the single child element instead of a `<button>`. Lets consumers
-compose Button with router links (`<Button asChild><Link href="…">…</Link></Button>`)
-without `<button><a>` invalid nesting.
-
-The `type` and native `disabled` attributes are dropped in this mode
-(they're meaningless on non-button elements) , the disabled visual + a11y
-state still works via `aria-disabled` + `tabIndex={-1}`. button.css
-matches on `[aria-disabled='true']` alongside `:disabled` so the styling
-applies on any element.
-
-While `disabled` or `loading`, clicks (and Enter, which fires a click on links) are blocked
-before the child's own handler runs, so a router link doesn't navigate.
+  Render as the single child element instead of a `<button>`. Lets consumers compose Button with router
+  links (`<Button asChild><Link href="…">…</Link></Button>`) without `<button><a>` invalid nesting. The
+  `type` and native `disabled` attributes are dropped in this mode (they're meaningless on non-button
+  elements) , the disabled visual + a11y state still works via `aria-disabled` + `tabIndex={-1}`.
+  button.css matches on `[aria-disabled='true']` alongside `:disabled` so the styling applies on any
+  element. While `disabled` or `loading`, clicks (and Enter, which fires a click on links) are blocked
+  before the child's own handler runs, so a router link doesn't navigate.
   Laravel mapping · React composition or ref. Use a slot or template reference.
 
 </details>
 
 <a id="card"></a>
 
-## Card · بطاقة
+## Card
 
 **Data display** · `DgaCard` · base `Section` · Extension API
 
 Composable React card surface with image, icon, header, content, footer, and expandable sections. Selectable and interactive variants for dashboards and portals.
-
-سطح بطاقة مركب في React يضم الصورة، الأيقونة، الرأس، المحتوى، التذييل، والأقسام القابلة للتوسيع. يوفر نمطاً قابلاً للاختيار وآخر تفاعلياً للوحات التحكم والبوابات.
 
 ### Accessibility and behavior
 
@@ -707,6 +673,19 @@ Give the card a heading through `CardTitle` so screen reader users can navigate 
 [PHP and Blade examples](examples.md#card) · [View](../resources/views/components/card.blade.php) · [Class](../src/Components/DgaCard.php)
 
 **Declared Blade inputs** · `variant`, `padding`, `orientation`, `align`, `interactive`, `disabled`, `selectable`, `selected`, `defaultSelected`, `expandable`, `expanded`, `defaultExpanded`, `expandLabel`, `heading`, `title`, `description`, `icon`, `featured`, `size`, `header`, `footer`, `image`, `details`, `minLines`, `clamp`
+
+<details>
+<summary>العربية</summary>
+
+<div lang="ar" dir="rtl">
+
+**بطاقة**
+
+سطح بطاقة مركب في React يضم الصورة، الأيقونة، الرأس، المحتوى، التذييل، والأقسام القابلة للتوسيع. يوفر نمطاً قابلاً للاختيار وآخر تفاعلياً للوحات التحكم والبوابات.
+
+</div>
+
+</details>
 
 <details>
 <summary>Source details and API properties (25)</summary>
@@ -797,14 +776,14 @@ Give the card a heading through `CardTitle` so screen reader users can navigate 
   Laravel mapping · React composition or ref. Use a slot or template reference.
 
 - `disabled` · `boolean` · default unspecified
-  DGA Disabled state - mutes the surface (gray-200 bg / gray-400 text + icon)
-and marks the card `aria-disabled`. Suppresses Selectable toggling.
+  DGA Disabled state - mutes the surface (gray-200 bg / gray-400 text + icon) and marks the card
+  `aria-disabled`. Suppresses Selectable toggling.
   Laravel mapping · Blade prop
 
 - `selectable` · `boolean` · default unspecified
-  DGA Type=Selectable - the whole card becomes a checkbox (`role="checkbox"`,
-Space toggles) with a checkbox indicator at the top inline-end. Controlled
-via `selected` or uncontrolled via `defaultSelected`. Ignores `asChild`.
+  DGA Type=Selectable - the whole card becomes a checkbox (`role="checkbox"`, Space toggles) with a
+  checkbox indicator at the top inline-end. Controlled via `selected` or uncontrolled via
+  `defaultSelected`. Ignores `asChild`.
   Laravel mapping · Blade prop
 
 - `selected` · `boolean` · default unspecified
@@ -820,9 +799,9 @@ via `selected` or uncontrolled via `defaultSelected`. Ignores `asChild`.
   Laravel mapping · DOM event `dga-change`
 
 - `expandable` · `boolean` · default unspecified
-  DGA Type=Expandable - renders a chevron toggle (icon-only Subtle button) at
-the bottom inline-end that shows/hides a `<CardExpandableContent>` region.
-Controlled via `expanded` or uncontrolled via `defaultExpanded`.
+  DGA Type=Expandable - renders a chevron toggle (icon-only Subtle button) at the bottom inline-end that
+  shows/hides a `<CardExpandableContent>` region. Controlled via `expanded` or uncontrolled via
+  `defaultExpanded`.
   Laravel mapping · Blade prop
 
 - `expanded` · `boolean` · default unspecified
@@ -852,7 +831,8 @@ Element attributes and children.
   Laravel mapping · React composition or ref. Use a slot or template reference.
 
 - `minLines` · `number` · default unspecified
-  Reserve room for at least this many 24px lines so cards in a row keep one height (the SDGA mobile News card draws four).
+  Reserve room for at least this many 24px lines so cards in a row keep one height (the SDGA mobile News
+  card draws four).
   Laravel mapping · Compound child. See its parent configuration or slot.
 
 - `clamp` · `number` · default unspecified
@@ -878,9 +858,8 @@ Element attributes and children.
   Laravel mapping · React composition or ref. Use a slot or template reference.
 
 - `featured` · `boolean` · default unspecified
-  Render the DGA Platforms Code "Featured Icon" treatment - a 48px brand-light
-circle around the glyph (vs the bare inline icon). Pair with the SDGA Card
-pattern (featured icon → title → content → footer).
+  Render the DGA Platforms Code "Featured Icon" treatment - a 48px brand-light circle around the glyph (vs
+  the bare inline icon). Pair with the SDGA Card pattern (featured icon → title → content → footer).
   Laravel mapping · Compound child. See its parent configuration or slot.
 
 - `size` · `"md" | "lg"` · default unspecified
@@ -890,9 +869,9 @@ pattern (featured icon → title → content → footer).
 #### CardImage
 
 - `aspectRatio` · `string` · default unspecified
-  Aspect ratio of the image in vertical orientation (e.g. `'16/9'`, `'4/3'`,
-`'1/1'`). Default `'16/9'`, or `'auto'` when `blockSize` is set. Ignored in
-horizontal orientation, where the image fills the card's full height.
+  Aspect ratio of the image in vertical orientation (e.g. `'16/9'`, `'4/3'`, `'1/1'`). Default `'16/9'`,
+  or `'auto'` when `blockSize` is set. Ignored in horizontal orientation, where the image fills the card's
+  full height.
   Laravel mapping · Compound child. See its parent configuration or slot.
 
 - `blockSize` · `string | number` · default unspecified
@@ -909,13 +888,11 @@ horizontal orientation, where the image fills the card's full height.
 
 <a id="carousel"></a>
 
-## Carousel · معرض متحرك
+## Carousel
 
 **Navigation** · `DgaCarousel` · base `DgaComponent` · Custom API
 
 Accessible React carousel with arrows, dots, keyboard, swipe, and loop, using the carousel role pattern with live announcements. RTL-aware navigation.
-
-عرض شرائح متاح الوصول في React يدعم الأسهم، النقاط، لوحة المفاتيح، السحب، والتكرار، ويتبع نموذج الدور carousel مع إعلانات حية. تنقل يراعي الاتجاه من اليمين إلى اليسار.
 
 ### Accessibility and behavior
 
@@ -926,6 +903,19 @@ Slide changes are announced politely, previous and next have accessible names, a
 [PHP and Blade examples](examples.md#carousel) · [View](../resources/views/components/carousel.blade.php) · [Class](../src/Components/DgaCarousel.php)
 
 **Declared Blade inputs** · `items`, `announce`, `index`, `defaultIndex`, `loop`, `controls`, `dotSize`, `arrowStyle`, `arrowSize`, `autoplay`, `autoplayInterval`, `swipe`, `slideSize`, `gap`, `arrowGap`, `arrowPlacement`, `align`, `flush`, `label`, `bare`
+
+<details>
+<summary>العربية</summary>
+
+<div lang="ar" dir="rtl">
+
+**معرض متحرك**
+
+عرض شرائح متاح الوصول في React يدعم الأسهم، النقاط، لوحة المفاتيح، السحب، والتكرار، ويتبع نموذج الدور carousel مع إعلانات حية. تنقل يراعي الاتجاه من اليمين إلى اليسار.
+
+</div>
+
+</details>
 
 <details>
 <summary>Source details and API properties (21)</summary>
@@ -996,7 +986,8 @@ Slide changes are announced politely, previous and next have accessible names, a
   Laravel mapping · Blade prop
 
 - `arrowStyle` · `ArrowStyle` · default `'primary'`
-  Arrow button style: filled green `primary`, transparent `subtle`, or the square gray `neutral` (SDGA Button Neutral).
+  Arrow button style: filled green `primary`, transparent `subtle`, or the square gray `neutral` (SDGA
+  Button Neutral).
   Laravel mapping · Blade prop
 
 - `arrowSize` · `ArrowSize` · default `'lg'`
@@ -1016,9 +1007,9 @@ Slide changes are announced politely, previous and next have accessible names, a
   Laravel mapping · Blade prop
 
 - `slideSize` · `string` · default unspecified
-  Fixed inline size of every slide (any CSS length). Switches to page-based navigation:
-the viewport shows as many whole slides as fit, and arrows/dots move one page at a time.
-Without it, each slide fills the viewport.
+  Fixed inline size of every slide (any CSS length). Switches to page-based navigation: the viewport shows
+  as many whole slides as fit, and arrows/dots move one page at a time. Without it, each slide fills the
+  viewport.
   Laravel mapping · Blade prop
 
 - `gap` · `string` · default unspecified
@@ -1026,7 +1017,8 @@ Without it, each slide fills the viewport.
   Laravel mapping · Blade prop
 
 - `align` · `"center" | "start"` · default `'start'`
-  Where the active page sits when slides don't fill the viewport; `center` lets the neighbours peek at both edges.
+  Where the active page sits when slides don't fill the viewport; `center` lets the neighbours peek at
+  both edges.
   Laravel mapping · Blade prop
 
 - `flush` · `boolean` · default unspecified
@@ -1034,7 +1026,8 @@ Without it, each slide fills the viewport.
   Laravel mapping · Blade prop
 
 - `arrowGap` · `string` · default unspecified
-  Space between the arrows and the viewport (`flank`, SDGA 44px) or their inset from its edges (`overlay`, 0).
+  Space between the arrows and the viewport (`flank`, SDGA 44px) or their inset from its edges (`overlay`,
+  0).
   Laravel mapping · Blade prop
 
 - `arrowPlacement` · `"overlay" | "flank"` · default `'flank'`
@@ -1042,7 +1035,8 @@ Without it, each slide fills the viewport.
   Laravel mapping · Blade prop
 
 - `announce` · `(index: number, count: number) => string` · default unspecified
-  Builds the screen-reader announcement after navigation (a visually hidden status). Defaults to `Slide {n} of {m}`.
+  Builds the screen-reader announcement after navigation (a visually hidden status). Defaults to `Slide
+  {n} of {m}`.
   Laravel mapping · Blade prop
 
 #### CarouselDots
@@ -1077,13 +1071,11 @@ Element attributes and children.
 
 <a id="charts"></a>
 
-## Charts · مخططات
+## Charts
 
 **Data visualization** · `DgaCharts` · base `DgaComponent` · Custom API
 
 Dependency-free React SVG charts using the DGA categorical palette: BarChart, LineChart, and PieChart, each with an accessible table fallback and RTL support.
-
-مخططات بيانية SVG في React بلا اعتماديات، تستخدم لوحة ألوان الهيئة الفئوية: BarChart، LineChart، وPieChart. لكل مخطط جدول بديل متاح الوصول ودعم للاتجاه العربي.
 
 ### Accessibility and behavior
 
@@ -1094,6 +1086,19 @@ Colors come from the DGA categorical scale, and legends use text labels, not col
 [PHP and Blade examples](examples.md#charts) · [View](../resources/views/components/charts.blade.php) · [Class](../src/Components/DgaCharts.php)
 
 **Declared Blade inputs** · `title`, `type`, `series`, `categories`, `data`, `donut`, `legend`, `size`, `palette`, `area`, `stacked`, `curve`, `yMax`, `width`, `height`, `xAxisLabel`, `yAxisLabel`, `dir`
+
+<details>
+<summary>العربية</summary>
+
+<div lang="ar" dir="rtl">
+
+**مخططات**
+
+مخططات بيانية SVG في React بلا اعتماديات، تستخدم لوحة ألوان الهيئة الفئوية: BarChart، LineChart، وPieChart. لكل مخطط جدول بديل متاح الوصول ودعم للاتجاه العربي.
+
+</div>
+
+</details>
 
 <details>
 <summary>Source details and API properties (29)</summary>
@@ -1245,13 +1250,11 @@ Colors come from the DGA categorical scale, and legends use text labels, not col
 
 <a id="checkbox"></a>
 
-## Checkbox · مربع اختيار
+## Checkbox
 
 **Form inputs** · `DgaCheckbox` · base `Checkbox` · Extension API
 
 Accessible React checkbox with label, helper text, error state, indeterminate mode, and three sizes. Built on Radix, wired for forms, and RTL ready.
-
-مربع اختيار متاح الوصول في React يدعم التسمية، النص المساعد، حالة الخطأ، الحالة غير المحددة، وثلاثة أحجام. مبني على Radix، مربوط بالنماذج، وجاهز للاتجاه العربي.
 
 ### Accessibility and behavior
 
@@ -1262,6 +1265,19 @@ Keep consent text short and put the full terms behind a Link so the label stays 
 [PHP and Blade examples](examples.md#checkbox) · [View](../resources/views/components/checkbox.blade.php) · [Class](../src/Components/DgaCheckbox.php)
 
 **Declared Blade inputs** · `id`, `name`, `label`, `helperText`, `error`, `errorMessage`, `disabled`, `required`, `readOnly`, `value`, `defaultChecked`, `checked`, `indeterminate`, `size`, `variant`
+
+<details>
+<summary>العربية</summary>
+
+<div lang="ar" dir="rtl">
+
+**مربع اختيار**
+
+مربع اختيار متاح الوصول في React يدعم التسمية، النص المساعد، حالة الخطأ، الحالة غير المحددة، وثلاثة أحجام. مبني على Radix، مربوط بالنماذج، وجاهز للاتجاه العربي.
+
+</div>
+
+</details>
 
 <details>
 <summary>Source details and API properties (12)</summary>
@@ -1357,13 +1373,11 @@ Keep consent text short and put the full terms behind a Link so the label stays 
 
 <a id="chip"></a>
 
-## Chip · شريحة
+## Chip
 
 **Form inputs** · `DgaChip` · base `DgaComponent` · Custom API
 
 Selectable React chip for filter bars, multi-select lists, and removable tokens, with variants, icons, and a rounded style. Exposes aria-pressed.
-
-شريحة قابلة للاختيار في React لأشرطة التصفية، قوائم الاختيار المتعدد، والرموز القابلة للإزالة. تدعم الأنماط، الأيقونات، والشكل الدائري، وتعرض aria-pressed.
 
 ### Accessibility and behavior
 
@@ -1374,6 +1388,19 @@ The selected state changes fill and border, not only color. A removable chip's c
 [PHP and Blade examples](examples.md#chip) · [View](../resources/views/components/chip.blade.php) · [Class](../src/Components/DgaChip.php)
 
 **Declared Blade inputs** · `variant`, `size`, `rounded`, `onColor`, `selected`, `defaultSelected`, `leadingIcon`, `trailingIcon`, `type`, `disabled`, `label`
+
+<details>
+<summary>العربية</summary>
+
+<div lang="ar" dir="rtl">
+
+**شريحة**
+
+شريحة قابلة للاختيار في React لأشرطة التصفية، قوائم الاختيار المتعدد، والرموز القابلة للإزالة. تدعم الأنماط، الأيقونات، والشكل الدائري، وتعرض aria-pressed.
+
+</div>
+
+</details>
 
 <details>
 <summary>Source details and API properties (10)</summary>
@@ -1469,13 +1496,11 @@ The selected state changes fill and border, not only color. A removable chip's c
 
 <a id="code-snippet"></a>
 
-## CodeSnippet · مقتطف كود
+## CodeSnippet
 
 **Data display** · `DgaCodeSnippet` · base `DgaComponent` · Custom API
 
 React code block with language tabs, line numbers, a copy button, Show More collapsing, and an inline variant. Code stays left to right in Arabic pages.
-
-كتلة كود في React تدعم تبويبات اللغات، أرقام الأسطر، زر النسخ، طي "عرض المزيد"، والنمط المضمن. يبقى الكود من اليسار إلى اليمين في الصفحات العربية.
 
 ### Accessibility and behavior
 
@@ -1486,6 +1511,19 @@ Code is rendered inside `<pre>` and `<code>` with a forced left-to-right directi
 [PHP and Blade examples](examples.md#code-snippet) · [View](../resources/views/components/code-snippet.blade.php) · [Class](../src/Components/DgaCodeSnippet.php)
 
 **Declared Blade inputs** · `code`, `renderCode`, `languages`, `inline`, `prefix`, `value`, `defaultValue`, `lineNumbers`, `maxLines`, `copyLabel`, `copiedLabel`, `showMoreLabel`, `showLessLabel`, `label`
+
+<details>
+<summary>العربية</summary>
+
+<div lang="ar" dir="rtl">
+
+**مقتطف كود**
+
+كتلة كود في React تدعم تبويبات اللغات، أرقام الأسطر، زر النسخ، طي "عرض المزيد"، والنمط المضمن. يبقى الكود من اليسار إلى اليمين في الصفحات العربية.
+
+</div>
+
+</details>
 
 <details>
 <summary>Source details and API properties (17)</summary>
@@ -1600,13 +1638,11 @@ Code is rendered inside `<pre>` and `<code>` with a forced left-to-right directi
 
 <a id="collapsible"></a>
 
-## Collapsible · عنصر قابل للطي
+## Collapsible
 
 **Navigation** · `DgaCollapsible` · base `DgaComponent` · Custom API
 
 React collapsible disclosure built on Radix for a single show-hide region, with your own trigger button, an open-by-default option, and a chevron pattern.
-
-منطقة إظهار وإخفاء واحدة في React مبنية على Radix، تدعم زر مشغل تختاره بنفسك، خيار الفتح افتراضياً، وشكلاً بسهم.
 
 ### Accessibility and behavior
 
@@ -1617,6 +1653,19 @@ Use a real button as the trigger. If you add a chevron, keep it decorative and l
 [PHP and Blade examples](examples.md#collapsible) · [View](../resources/views/components/collapsible.blade.php) · [Class](../src/Components/DgaCollapsible.php)
 
 **Declared Blade inputs** · `open`, `defaultOpen`, `disabled`, `trigger`, `label`
+
+<details>
+<summary>العربية</summary>
+
+<div lang="ar" dir="rtl">
+
+**عنصر قابل للطي**
+
+منطقة إظهار وإخفاء واحدة في React مبنية على Radix، تدعم زر مشغل تختاره بنفسك، خيار الفتح افتراضياً، وشكلاً بسهم.
+
+</div>
+
+</details>
 
 <details>
 <summary>Source details and API properties (8)</summary>
@@ -1662,8 +1711,8 @@ Use a real button as the trigger. If you add a chevron, keep it decorative and l
 #### CollapsibleContent
 
 - `forceMount` · `true` · default unspecified
-  Used to force mounting when more control is needed. Useful when
-controlling animation with React animation libraries.
+  Used to force mounting when more control is needed. Useful when controlling animation with React
+  animation libraries.
   Laravel mapping · Compound child. See its parent configuration or slot.
 
 - `asChild` · `boolean` · default unspecified
@@ -1680,13 +1729,11 @@ controlling animation with React animation libraries.
 
 <a id="command"></a>
 
-## Command · لوحة أوامر
+## Command
 
 **Overlays** · `DgaCommand` · base `DgaComponent` · Custom API
 
 React command palette built on cmdk with fuzzy search, groups, shortcuts, and a CommandDialog that wires Cmd+K and Ctrl+K. Works inline or as an overlay.
-
-لوحة أوامر في React مبنية على cmdk، تدعم البحث التقريبي، المجموعات، الاختصارات، وCommandDialog الذي يربط Cmd+K وCtrl+K. تعمل مضمنة أو منبثقة.
 
 ### Accessibility and behavior
 
@@ -1697,6 +1744,19 @@ The dialog variant traps focus and returns it on close. Shortcuts shown next to 
 [PHP and Blade examples](examples.md#command) · [View](../resources/views/components/command.blade.php) · [Class](../src/Components/DgaCommand.php)
 
 **Declared Blade inputs** · `id`, `value`, `defaultValue`, `items`, `label`, `placeholder`, `emptyMessage`, `description`, `loop`, `shouldFilter`, `filter`, `filterComponentKey`, `dialog`, `shortcut`, `trigger`, `defaultOpen`, `open`, `disabled`, `disablePointerSelection`, `vimBindings`
+
+<details>
+<summary>العربية</summary>
+
+<div lang="ar" dir="rtl">
+
+**لوحة أوامر**
+
+لوحة أوامر في React مبنية على cmdk، تدعم البحث التقريبي، المجموعات، الاختصارات، وCommandDialog الذي يربط Cmd+K وCtrl+K. تعمل مضمنة أو منبثقة.
+
+</div>
+
+</details>
 
 <details>
 <summary>Source details and API properties (46)</summary>
@@ -1751,14 +1811,14 @@ The dialog variant traps focus and returns it on close. Shortcuts shown next to 
   Laravel mapping · Blade prop
 
 - `shouldFilter` · `boolean` · default unspecified
-  Optionally set to `false` to turn off the automatic filtering and sorting.
-If `false`, you must conditionally render valid items based on the search query yourself.
+  Optionally set to `false` to turn off the automatic filtering and sorting. If `false`, you must
+  conditionally render valid items based on the search query yourself.
   Laravel mapping · Blade prop
 
 - `filter` · `CommandFilter` · default unspecified
-  Custom filter function for whether each command menu item should matches the given search query.
-It should return a number between 0 and 1, with 1 being the best match and 0 being hidden entirely.
-By default, uses the `command-score` library.
+  Custom filter function for whether each command menu item should matches the given search query. It
+  should return a number between 0 and 1, with 1 being the best match and 0 being hidden entirely. By
+  default, uses the `command-score` library.
   Laravel mapping · [Command scorer](commands-and-sliders.md) · `filter()`
 
 - `defaultValue` · `string | (readonly string[] & string)` · default unspecified
@@ -1800,9 +1860,9 @@ By default, uses the `command-score` library.
   Laravel mapping · Compound child. See its parent configuration or slot.
 
 - `shortcut` · `string | false` · default `'k'`
-  Key for the built-in document shortcut (with Cmd on macOS / Ctrl elsewhere).
-Defaults to `'k'` (⌘K / Ctrl+K). Pass `false` to bind no listener and wire
-your own. The modifier is fixed; only the key is configurable.
+  Key for the built-in document shortcut (with Cmd on macOS / Ctrl elsewhere). Defaults to `'k'` (⌘K /
+  Ctrl+K). Pass `false` to bind no listener and wire your own. The modifier is fixed; only the key is
+  configurable.
   Laravel mapping · Compound child. See its parent configuration or slot.
 
 - `label` · `react.ReactNode` · default `'Command palette'`
@@ -1822,14 +1882,14 @@ your own. The modifier is fixed; only the key is configurable.
   Laravel mapping · Slot or schema
 
 - `shouldFilter` · `boolean` · default unspecified
-  Optionally set to `false` to turn off the automatic filtering and sorting.
-If `false`, you must conditionally render valid items based on the search query yourself.
+  Optionally set to `false` to turn off the automatic filtering and sorting. If `false`, you must
+  conditionally render valid items based on the search query yourself.
   Laravel mapping · Compound child. See its parent configuration or slot.
 
 - `filter` · `CommandFilter` · default unspecified
-  Custom filter function for whether each command menu item should matches the given search query.
-It should return a number between 0 and 1, with 1 being the best match and 0 being hidden entirely.
-By default, uses the `command-score` library.
+  Custom filter function for whether each command menu item should matches the given search query. It
+  should return a number between 0 and 1, with 1 being the best match and 0 being hidden entirely. By
+  default, uses the `command-score` library.
   Laravel mapping · [Command scorer](commands-and-sliders.md) · `filter()`
 
 - `loop` · `boolean` · default unspecified
@@ -1885,9 +1945,8 @@ By default, uses the `command-score` library.
 #### CommandItem
 
 - `value *` · `string` · default unspecified
-  Stable value for filtering + the `onSelect` payload. Required: cmdk would
-otherwise derive it from the rendered text, so a label / translation /
-icon change would silently change what `onSelect` receives.
+  Stable value for filtering + the `onSelect` payload. Required: cmdk would otherwise derive it from the
+  rendered text, so a label / translation / icon change would silently change what `onSelect` receives.
   Laravel mapping · Compound child. See its parent configuration or slot.
 
 - `startIcon` · `react.ReactNode` · default unspecified
@@ -1899,12 +1958,9 @@ icon change would silently change what `onSelect` receives.
   Laravel mapping · Compound child. See its parent configuration or slot.
 
 - `onSelect` · `(value: string) => void` · default unspecified
-  Fires when the item is chosen (click / Enter). Receives the item's
-`value` (cmdk defaults it to the text content when `value` is omitted).
-
-Action-oriented: items run a command and don't track selection. Inside
-`CommandDialog` the consumer closes the dialog here, e.g.
-`onSelect={() => { setOpen(false); run(); }}`.
+  Fires when the item is chosen (click / Enter). Receives the item's `value` (cmdk defaults it to the text
+  content when `value` is omitted). Action-oriented: items run a command and don't track selection. Inside
+  `CommandDialog` the consumer closes the dialog here, e.g. `onSelect={() => { setOpen(false); run(); }}`.
   Laravel mapping · Compound child. See its parent configuration or slot.
 
 - `children` · `ReactNode` · default unspecified
@@ -1955,13 +2011,11 @@ Action-oriented: items run a command and don't track selection. Inside
 
 <a id="content-switcher"></a>
 
-## ContentSwitcher · مبدل المحتوى
+## ContentSwitcher
 
 **Actions & buttons** · `DgaContentSwitcher` · base `ToggleButtons` · Extension API
 
 React segmented control that switches between mutually exclusive views, with sizes and an on-color variant for dark surfaces. Keyboard and RTL ready.
-
-أداة تحكم مقسمة في React للتبديل بين عروض لا يظهر منها إلا واحد، وتدعم الأحجام ونمطاً للأسطح الداكنة. تعمل بلوحة المفاتيح وفي الاتجاه من اليمين إلى اليسار.
 
 ### Accessibility and behavior
 
@@ -1972,6 +2026,19 @@ The selected segment is exposed to assistive technology, and the selection is sh
 [PHP and Blade examples](examples.md#content-switcher) · [View](../resources/views/components/content-switcher.blade.php) · [Class](../src/Components/DgaContentSwitcher.php)
 
 **Declared Blade inputs** · `items`, `options`, `name`, `value`, `defaultValue`, `orientation`, `size`, `disabled`, `label`, `onColor`, `loop`, `rovingFocus`
+
+<details>
+<summary>العربية</summary>
+
+<div lang="ar" dir="rtl">
+
+**مبدل المحتوى**
+
+أداة تحكم مقسمة في React للتبديل بين عروض لا يظهر منها إلا واحد، وتدعم الأحجام ونمطاً للأسطح الداكنة. تعمل بلوحة المفاتيح وفي الاتجاه من اليمين إلى اليسار.
+
+</div>
+
+</details>
 
 <details>
 <summary>Source details and API properties (13)</summary>
@@ -2024,8 +2091,8 @@ The selected segment is exposed to assistive technology, and the selection is sh
   Laravel mapping · Blade prop
 
 - `defaultValue` · `string` · default unspecified
-  The value of the item that is pressed when initially rendered. Use
-`defaultValue` if you do not need to control the state of a toggle group.
+  The value of the item that is pressed when initially rendered. Use `defaultValue` if you do not need to
+  control the state of a toggle group.
   Laravel mapping · Blade prop
 
 - `onValueChange` · `(value: string) => void` · default unspecified
@@ -2066,13 +2133,11 @@ The selected segment is exposed to assistive technology, and the selection is sh
 
 <a id="date-picker"></a>
 
-## DatePicker · منتقي التاريخ
+## DatePicker
 
 **Form inputs** · `DgaDatePicker` · base `DatePicker` · Extension API
 
 Accessible React date picker with an in-calendar Hijri (Umm al-Qura) and Gregorian toggle, min and max bounds, and Arabic support. Value is always a Date.
-
-منتقي تاريخ متاح الوصول في React يدعم التبديل داخل التقويم بين الهجري (أم القرى) والميلادي، الحدين الأدنى والأقصى، والعربية. القيمة دائماً Date.
 
 ### Accessibility and behavior
 
@@ -2083,6 +2148,19 @@ Dates are announced in the active calendar system, so Hijri users hear Hijri dat
 [PHP and Blade examples](examples.md#date-picker) · [View](../resources/views/components/date-picker.blade.php) · [Class](../src/Components/DgaDatePicker.php)
 
 **Declared Blade inputs** · `id`, `name`, `value`, `defaultValue`, `label`, `helperText`, `error`, `errorMessage`, `size`, `variant`, `disabled`, `required`, `readOnly`, `form`, `calendar`, `minValue`, `maxValue`, `defaultCalendar`, `showCalendarToggle`, `calendarLabels`, `showSecondaryCalendar`
+
+<details>
+<summary>العربية</summary>
+
+<div lang="ar" dir="rtl">
+
+**منتقي التاريخ**
+
+منتقي تاريخ متاح الوصول في React يدعم التبديل داخل التقويم بين الهجري (أم القرى) والميلادي، الحدين الأدنى والأقصى، والعربية. القيمة دائماً Date.
+
+</div>
+
+</details>
 
 <details>
 <summary>Source details and API properties (26)</summary>
@@ -2177,13 +2255,13 @@ Dates are announced in the active calendar system, so Hijri users hear Hijri dat
   Laravel mapping · Blade prop
 
 - `required` · `boolean` · default unspecified
-  Marks the field required: adds the asterisk and `aria-required`, and blocks native form
-submission while empty.
+  Marks the field required: adds the asterisk and `aria-required`, and blocks native form submission while
+  empty.
   Laravel mapping · Blade prop
 
 - `name` · `string` · default unspecified
-  Submits the value under this name in native forms (`FormData`), as a Gregorian `YYYY-MM-DD`
-string even while the calendar displays Hijri. Empty submits `""`; disabled doesn't submit.
+  Submits the value under this name in native forms (`FormData`), as a Gregorian `YYYY-MM-DD` string even
+  while the calendar displays Hijri. Empty submits `""`; disabled doesn't submit.
   Laravel mapping · Blade prop
 
 - `form` · `string` · default unspecified
@@ -2215,8 +2293,7 @@ string even while the calendar displays Hijri. Empty submits `""`; disabled does
   Laravel mapping · HTML attribute. Check target element.
 
 - `calendar` · `CalendarSystem` · default unspecified
-  Calendar system (controlled). Omit to let the user toggle freely with
-the in-popover switch.
+  Calendar system (controlled). Omit to let the user toggle freely with the in-popover switch.
   Laravel mapping · Blade prop
 
 - `defaultCalendar` · `CalendarSystem` · default `'gregorian'`
@@ -2228,9 +2305,8 @@ the in-popover switch.
   Laravel mapping · DOM event `dga-calendar-change`
 
 - `showCalendarToggle` · `boolean` · default `true`
-  Show the Gregorian↔Hijri toggle inside the popover. Defaults to `true`,
-but is forced off when `calendar` is controlled - a toggle that ignores
-its click is a worse footgun than no toggle.
+  Show the Gregorian↔Hijri toggle inside the popover. Defaults to `true`, but is forced off when
+  `calendar` is controlled - a toggle that ignores its click is a worse footgun than no toggle.
   Laravel mapping · Blade prop
 
 - `calendarLabels` · `CalendarLabels` · default unspecified
@@ -2238,23 +2314,20 @@ its click is a worse footgun than no toggle.
   Laravel mapping · Blade prop
 
 - `showSecondaryCalendar` · `boolean` · default `false`
-  When `true`, each day cell also shows the *other* calendar's day number
-as small secondary text (e.g., Hijri active → Gregorian day shown small
-underneath). Helps users cross-reference dates between calendar systems
-without round-tripping the toggle. Defaults to `false`.
+  When `true`, each day cell also shows the *other* calendar's day number as small secondary text (e.g.,
+  Hijri active → Gregorian day shown small underneath). Helps users cross-reference dates between calendar
+  systems without round-tripping the toggle. Defaults to `false`.
   Laravel mapping · Blade prop
 
 </details>
 
 <a id="date-range-picker"></a>
 
-## DateRangePicker · منتقي نطاق التاريخ
+## DateRangePicker
 
 **Form inputs** · `DgaDateRangePicker` · base `DgaControl` · Custom API
 
 Accessible React date range picker for start and end dates on one calendar, with presets, Hijri and Gregorian views, and bounds. Shares the DatePicker core.
-
-منتقي نطاق تاريخ متاح الوصول في React لتاريخي البداية والنهاية على تقويم واحد. يدعم الإعدادات الجاهزة، العرضين الهجري والميلادي، والحدود، ويشارك DatePicker نواته.
 
 ### Accessibility and behavior
 
@@ -2265,6 +2338,19 @@ The field label, helper text, and error follow the TextInput wiring. Presets are
 [PHP and Blade examples](examples.md#date-range-picker) · [View](../resources/views/components/date-range-picker.blade.php) · [Class](../src/Components/DgaDateRangePicker.php)
 
 **Declared Blade inputs** · `id`, `name`, `value`, `defaultValue`, `label`, `helperText`, `error`, `errorMessage`, `size`, `variant`, `disabled`, `required`, `readOnly`, `form`, `calendar`, `minValue`, `maxValue`, `defaultCalendar`, `showCalendarToggle`, `calendarLabels`, `showSecondaryCalendar`, `startName`, `endName`
+
+<details>
+<summary>العربية</summary>
+
+<div lang="ar" dir="rtl">
+
+**منتقي نطاق التاريخ**
+
+منتقي نطاق تاريخ متاح الوصول في React لتاريخي البداية والنهاية على تقويم واحد. يدعم الإعدادات الجاهزة، العرضين الهجري والميلادي، والحدود، ويشارك DatePicker نواته.
+
+</div>
+
+</details>
 
 <details>
 <summary>Source details and API properties (27)</summary>
@@ -2362,13 +2448,13 @@ The field label, helper text, and error follow the TextInput wiring. Presets are
   Laravel mapping · Blade prop
 
 - `required` · `boolean` · default unspecified
-  Marks the field required: adds the asterisk and `aria-required`, and blocks native form
-submission while either end is empty.
+  Marks the field required: adds the asterisk and `aria-required`, and blocks native form submission while
+  either end is empty.
   Laravel mapping · Blade prop
 
 - `startName` · `string` · default unspecified
-  Submits the start date under this name in native forms (`FormData`), as a Gregorian
-`YYYY-MM-DD` string even while the calendar displays Hijri. Empty submits `""`.
+  Submits the start date under this name in native forms (`FormData`), as a Gregorian `YYYY-MM-DD` string
+  even while the calendar displays Hijri. Empty submits `""`.
   Laravel mapping · Blade prop
 
 - `endName` · `string` · default unspecified
@@ -2416,8 +2502,8 @@ submission while either end is empty.
   Laravel mapping · DOM event `dga-calendar-change`
 
 - `showCalendarToggle` · `boolean` · default `true`
-  Show the Gregorian↔Hijri toggle inside the popover. Defaults to `true`, but
-is forced off when `calendar` is controlled.
+  Show the Gregorian↔Hijri toggle inside the popover. Defaults to `true`, but is forced off when
+  `calendar` is controlled.
   Laravel mapping · Blade prop
 
 - `calendarLabels` · `CalendarLabels` · default unspecified
@@ -2425,21 +2511,19 @@ is forced off when `calendar` is controlled.
   Laravel mapping · Blade prop
 
 - `showSecondaryCalendar` · `boolean` · default `false`
-  When `true`, each day cell also shows the *other* calendar's day number as
-small secondary text. Helps cross-reference Hijri↔Gregorian. Default `false`.
+  When `true`, each day cell also shows the *other* calendar's day number as small secondary text. Helps
+  cross-reference Hijri↔Gregorian. Default `false`.
   Laravel mapping · Blade prop
 
 </details>
 
 <a id="description-list"></a>
 
-## DescriptionList · قائمة وصف
+## DescriptionList
 
 **Data display** · `DgaDescriptionList` · base `DgaComponent` · Custom API
 
 React key-value list rendering real dl, dt, and dd markup for review and summary screens, horizontal or vertical, with rich values and Arabic support.
-
-قائمة مفتاح وقيمة في React تعرض عناصر dl، dt، وdd الحقيقية لشاشات المراجعة والملخص. تأتي أفقية أو عمودية، وتدعم القيم الغنية والعربية.
 
 ### Accessibility and behavior
 
@@ -2450,6 +2534,19 @@ Keep terms short and unique, and put rich content such as StatusTag inside the d
 [PHP and Blade examples](examples.md#description-list) · [View](../resources/views/components/description-list.blade.php) · [Class](../src/Components/DgaDescriptionList.php)
 
 **Declared Blade inputs** · `items`, `orientation`, `divided`
+
+<details>
+<summary>العربية</summary>
+
+<div lang="ar" dir="rtl">
+
+**قائمة وصف**
+
+قائمة مفتاح وقيمة في React تعرض عناصر dl، dt، وdd الحقيقية لشاشات المراجعة والملخص. تأتي أفقية أو عمودية، وتدعم القيم الغنية والعربية.
+
+</div>
+
+</details>
 
 <details>
 <summary>Source details and API properties (2)</summary>
@@ -2499,13 +2596,11 @@ Element attributes and children.
 
 <a id="dga-provider"></a>
 
-## DgaProvider · المزود
+## DgaProvider
 
 **Provider & utilities** · `DgaProvider` · base `DgaComponent` · Custom API
 
 DgaProvider is the root of every @dev-dga app: it sets direction, dark mode, and the brand theme, and hosts the portal so overlays inherit them. Wrap once.
-
-يمثل DgaProvider جذر كل تطبيق @dev-dga: يضبط الاتجاه، الوضع الداكن، وسمة العلامة، ويستضيف البوابة لترث الطبقات المنبثقة هذه الإعدادات. غلف به تطبيقك مرة واحدة.
 
 ### Accessibility and behavior
 
@@ -2516,6 +2611,19 @@ Overlays render inside the provider's portal, so they inherit direction, theme, 
 [PHP and Blade examples](examples.md#dga-provider) · [View](../resources/views/components/dga-provider.blade.php) · [Class](../src/Components/DgaProvider.php)
 
 **Declared Blade inputs** · `dir`, `locale`, `mode`, `theme`, `as`
+
+<details>
+<summary>العربية</summary>
+
+<div lang="ar" dir="rtl">
+
+**المزود**
+
+يمثل DgaProvider جذر كل تطبيق @dev-dga: يضبط الاتجاه، الوضع الداكن، وسمة العلامة، ويستضيف البوابة لترث الطبقات المنبثقة هذه الإعدادات. غلف به تطبيقك مرة واحدة.
+
+</div>
+
+</details>
 
 <details>
 <summary>Source details and API properties (8)</summary>
@@ -2548,11 +2656,11 @@ Overlays render inside the provider's portal, so they inherit direction, theme, 
   Laravel mapping · Blade prop
 
 - `theme` · `DgaTheme` · default unspecified
-  Brand theme. `theme.primary` accepts a palette name (`'lavender'`),
-any CSS color string (`'#7C3AED'`, brand step 600; the other steps derive via
-`color-mix()`), or an explicit `{ base, hover, active, foreground? }`
-triplet. In development, a color whose primary buttons fall below 4.5:1 warns once. The override-object pattern (`style={{ '--ddga-color-primary':
-'...' }}`) still works , `style` wins over `theme`.
+  Brand theme. `theme.primary` accepts a palette name (`'lavender'`), any CSS color string (`'#7C3AED'`,
+  brand step 600; the other steps derive via `color-mix()`), or an explicit `{ base, hover, active,
+  foreground? }` triplet. In development, a color whose primary buttons fall below 4.5:1 warns once. The
+  override-object pattern (`style={{ '--ddga-color-primary': '...' }}`) still works , `style` wins over
+  `theme`.
   Laravel mapping · Blade prop
 
 - `as` · `DgaRootElement` · default unspecified
@@ -2575,13 +2683,11 @@ triplet. In development, a color whose primary buttons fall below 4.5:1 warns on
 
 <a id="digital-stamp"></a>
 
-## DigitalStamp · ختم رقمي
+## DigitalStamp
 
 **Data display** · `DgaDigitalStamp` · base `DgaComponent` · Custom API
 
 React DigitalStamp for Saudi government websites: the flag and statement bar, .gov.sa explainer panel, and DGA registration number, in Arabic and English.
-
-مكون DigitalStamp للمواقع الحكومية السعودية في React: شريط العلم والعبارة، ولوحة شرح نطاق .gov.sa، ورقم تسجيل الهيئة، بالعربية والإنجليزية.
 
 ### Accessibility and behavior
 
@@ -2592,6 +2698,19 @@ The default copy is the English SDGA text. Pass the Arabic statement and panel c
 [PHP and Blade examples](examples.md#digital-stamp) · [View](../resources/views/components/digital-stamp.blade.php) · [Class](../src/Components/DgaDigitalStamp.php)
 
 **Declared Blade inputs** · `extension`, `statement`, `triggerLabel`, `domainTitle`, `domainDescription`, `securityTitle`, `securityDescription`, `registrationLabel`, `registrationNumber`, `registrationHref`, `logo`, `open`, `defaultOpen`
+
+<details>
+<summary>العربية</summary>
+
+<div lang="ar" dir="rtl">
+
+**ختم رقمي**
+
+مكون DigitalStamp للمواقع الحكومية السعودية في React: شريط العلم والعبارة، ولوحة شرح نطاق .gov.sa، ورقم تسجيل الهيئة، بالعربية والإنجليزية.
+
+</div>
+
+</details>
 
 <details>
 <summary>Source details and API properties (14)</summary>
@@ -2695,13 +2814,11 @@ The default copy is the English SDGA text. Pass the Arabic statement and panel c
 
 <a id="divider"></a>
 
-## Divider · فاصل
+## Divider
 
 **Data display** · `DgaDivider` · base `DgaComponent` · Custom API
 
 React divider for horizontal or vertical separation, with optional inline label, tones, and a decorative mode. Uses the separator role.
-
-فاصل في React للفصل الأفقي أو العمودي، مع تسمية مضمنة اختيارية، درجات، ووضع زخرفي. يستخدم الدور separator.
 
 ### Accessibility and behavior
 
@@ -2712,6 +2829,19 @@ A labelled divider reads its label as text.
 [PHP and Blade examples](examples.md#divider) · [View](../resources/views/components/divider.blade.php) · [Class](../src/Components/DgaDivider.php)
 
 **Declared Blade inputs** · `orientation`, `variant`, `tone`, `labelPosition`, `decorative`, `label`
+
+<details>
+<summary>العربية</summary>
+
+<div lang="ar" dir="rtl">
+
+**فاصل**
+
+فاصل في React للفصل الأفقي أو العمودي، مع تسمية مضمنة اختيارية، درجات، ووضع زخرفي. يستخدم الدور separator.
+
+</div>
+
+</details>
 
 <details>
 <summary>Source details and API properties (6)</summary>
@@ -2744,38 +2874,35 @@ A labelled divider reads its label as text.
   Laravel mapping · Blade prop
 
 - `tone` · `"primary" | "neutral" | "white" | "alpha-white"` · default `'neutral'`
-  SDGA Color axis. `neutral` (gray-300, default) · `primary` (SA green) ·
-`alpha-white` (30% white) · `white`. The white tones are fixed for use on
-colored / dark surfaces. Override per-instance via `--ddga-divider-color`.
+  SDGA Color axis. `neutral` (gray-300, default) · `primary` (SA green) · `alpha-white` (30% white) ·
+  `white`. The white tones are fixed for use on colored / dark surfaces. Override per-instance via
+  `--ddga-divider-color`.
   Laravel mapping · Blade prop
 
 - `children` · `react.ReactNode` · default unspecified
-  Optional label rendered inside a horizontal divider. Ignored when
-`orientation="vertical"`. When set, the divider renders as a three-part
-flex (line - label - line) instead of a single bar.
+  Optional label rendered inside a horizontal divider. Ignored when `orientation="vertical"`. When set,
+  the divider renders as a three-part flex (line - label - line) instead of a single bar.
   Laravel mapping · Slot or schema
 
 - `labelPosition` · `"center" | "start" | "end"` · default `'center'`
-  Where to place the label along the divider. Defaults to `center`. Ignored
-when no label is provided. `start` and `end` are logical (LTR/RTL aware).
+  Where to place the label along the divider. Defaults to `center`. Ignored when no label is provided.
+  `start` and `end` are logical (LTR/RTL aware).
   Laravel mapping · Blade prop
 
 - `decorative` · `boolean` · default `false`
-  If `true`, the divider is treated as purely decorative and removed from
-the accessibility tree (`role="none"`). Defaults to `false`.
+  If `true`, the divider is treated as purely decorative and removed from the accessibility tree
+  (`role="none"`). Defaults to `false`.
   Laravel mapping · Blade prop
 
 </details>
 
 <a id="drawer"></a>
 
-## Drawer · لوح جانبي
+## Drawer
 
 **Overlays** · `DgaDrawer` · base `DgaModal` · Custom API
 
 React drawer that slides in from the inline start, inline end, or bottom for settings, detail panels, and filter forms. Same focus handling as Modal, RTL-aware sides.
-
-لوح في React ينزلق من بداية السطر أو نهايته أو من الأسفل، للإعدادات، لوحات التفاصيل، ونماذج التصفية. يدير التركيز كما يديره Modal، وتراعي جوانبه الاتجاه من اليمين إلى اليسار.
 
 ### Accessibility and behavior
 
@@ -2786,6 +2913,19 @@ The close button has an accessible name, and the panel follows the page directio
 [PHP and Blade examples](examples.md#drawer) · [View](../resources/views/components/drawer.blade.php) · [Class](../src/Components/DgaDrawer.php)
 
 **Declared Blade inputs** · `id`, `trigger`, `title`, `description`, `footer`, `icon`, `showCloseButton`, `closeLabel`, `open`, `defaultOpen`, `dismissible`, `modal`, `size`, `side`, `disabled`
+
+<details>
+<summary>العربية</summary>
+
+<div lang="ar" dir="rtl">
+
+**لوح جانبي**
+
+لوح في React ينزلق من بداية السطر أو نهايته أو من الأسفل، للإعدادات، لوحات التفاصيل، ونماذج التصفية. يدير التركيز كما يديره Modal، وتراعي جوانبه الاتجاه من اليمين إلى اليسار.
+
+</div>
+
+</details>
 
 <details>
 <summary>Source details and API properties (22)</summary>
@@ -2871,49 +3011,45 @@ Element attributes and children.
   Laravel mapping · Compound child. See its parent configuration or slot.
 
 - `closeLabel` · `string` · default unspecified
-  Localized aria-label for the close button. Defaults to `"Close"`, or `"إغلاق"` when the DgaProvider locale is Arabic.
+  Localized aria-label for the close button. Defaults to `"Close"`, or `"إغلاق"` when the DgaProvider
+  locale is Arabic.
   Laravel mapping · Compound child. See its parent configuration or slot.
 
 - `forceMount` · `true` · default unspecified
-  Used to force mounting when more control is needed. Useful when
-controlling animation with React animation libraries.
+  Used to force mounting when more control is needed. Useful when controlling animation with React
+  animation libraries.
   Laravel mapping · Compound child. See its parent configuration or slot.
 
 - `onOpenAutoFocus` · `(event: Event) => void` · default unspecified
-  Event handler called when auto-focusing on open.
-Can be prevented.
+  Event handler called when auto-focusing on open. Can be prevented.
   Laravel mapping · Compound child. See its parent configuration or slot.
 
 - `onCloseAutoFocus` · `(event: Event) => void` · default unspecified
-  Event handler called when auto-focusing on close.
-Can be prevented.
+  Event handler called when auto-focusing on close. Can be prevented.
   Laravel mapping · Compound child. See its parent configuration or slot.
 
 - `deferPointerDownOutside` · `boolean` · default unspecified
-  When `true`, a `'pointerdown'` event outside of the layered element will
-wait for the interaction's click event before dispatching, allowing
-third-party code to stop propagation of later events and cancel dismissal.
+  When `true`, a `'pointerdown'` event outside of the layered element will wait for the interaction's
+  click event before dispatching, allowing third-party code to stop propagation of later events and cancel
+  dismissal.
   Laravel mapping · Compound child. See its parent configuration or slot.
 
 - `onEscapeKeyDown` · `(event: KeyboardEvent) => void` · default unspecified
-  Event handler called when the escape key is down.
-Can be prevented.
+  Event handler called when the escape key is down. Can be prevented.
   Laravel mapping · Compound child. See its parent configuration or slot.
 
 - `onPointerDownOutside` · `(event: PointerDownOutsideEvent) => void` · default unspecified
-  Event handler called when the a `pointerdown` event happens outside of the `DismissableLayer`.
-Can be prevented.
+  Event handler called when the a `pointerdown` event happens outside of the `DismissableLayer`. Can be
+  prevented.
   Laravel mapping · Compound child. See its parent configuration or slot.
 
 - `onFocusOutside` · `(event: FocusOutsideEvent) => void` · default unspecified
-  Event handler called when the focus moves outside of the `DismissableLayer`.
-Can be prevented.
+  Event handler called when the focus moves outside of the `DismissableLayer`. Can be prevented.
   Laravel mapping · Compound child. See its parent configuration or slot.
 
 - `onInteractOutside` · `(event: PointerDownOutsideEvent | FocusOutsideEvent) => void` · default unspecified
-  Event handler called when an interaction happens outside the `DismissableLayer`.
-Specifically, when a `pointerdown` event happens outside or focus moves outside of it.
-Can be prevented.
+  Event handler called when an interaction happens outside the `DismissableLayer`. Specifically, when a
+  `pointerdown` event happens outside or focus moves outside of it. Can be prevented.
   Laravel mapping · Compound child. See its parent configuration or slot.
 
 - `asChild` · `boolean` · default unspecified
@@ -2950,13 +3086,11 @@ Element attributes and children.
 
 <a id="dropdown"></a>
 
-## Dropdown · قائمة منسدلة
+## Dropdown
 
 **Form inputs** · `DgaDropdown` · base `Select` · Extension API
 
 React dropdown field with single and multiple selection, in-panel search, grouped options, and full field wiring. Built on cmdk for fast filtering in Arabic and English.
-
-حقل قائمة منسدلة في React باختيار مفرد ومتعدد، بحث داخل اللوحة، خيارات مجمعة، وربط كامل للحقل. مبني على cmdk للتصفية السريعة بالعربية والإنجليزية.
 
 ### Accessibility and behavior
 
@@ -2967,6 +3101,19 @@ Selected values are announced, and in multiple mode each selection stays visible
 [PHP and Blade examples](examples.md#dropdown) · [View](../resources/views/components/dropdown.blade.php) · [Class](../src/Components/DgaDropdown.php)
 
 **Declared Blade inputs** · `id`, `name`, `label`, `helperText`, `helperIcon`, `leadingIcon`, `error`, `errorMessage`, `required`, `disabled`, `readOnly`, `size`, `variant`, `options`, `multiple`, `value`, `defaultValue`, `open`, `defaultOpen`, `emptyOption`, `placeholder`, `searchable`, `emptyMessage`, `searchPlaceholder`, `form`, `autoComplete`, `getLabel`
+
+<details>
+<summary>العربية</summary>
+
+<div lang="ar" dir="rtl">
+
+**قائمة منسدلة**
+
+حقل قائمة منسدلة في React باختيار مفرد ومتعدد، بحث داخل اللوحة، خيارات مجمعة، وربط كامل للحقل. مبني على cmdk للتصفية السريعة بالعربية والإنجليزية.
+
+</div>
+
+</details>
 
 <details>
 <summary>Source details and API properties (44)</summary>
@@ -3075,9 +3222,9 @@ Selected values are announced, and in multiple mode each selection stays visible
   Laravel mapping · Blade prop
 
 - `name` · `string` · default unspecified
-  Submits the selection under this name in native forms (`FormData`). Single submits the value,
-or `""` when empty. `multiple` submits one entry per value under this exact name (read with
-`getAll(name)`; pass `name="cities[]"` for PHP and Laravel), and nothing when empty.
+  Submits the selection under this name in native forms (`FormData`). Single submits the value, or `""`
+  when empty. `multiple` submits one entry per value under this exact name (read with `getAll(name)`; pass
+  `name="cities[]"` for PHP and Laravel), and nothing when empty.
   Laravel mapping · Blade prop
 
 - `form` · `string` · default unspecified
@@ -3097,9 +3244,8 @@ or `""` when empty. `multiple` submits one entry per value under this exact name
   Laravel mapping · Blade prop
 
 - `searchable` · `boolean` · default `false`
-  Render the in-panel filter input (combobox behavior). Off by default - the
-plain SDGA dropdown. A hidden focusable input is kept either way for cmdk's
-keyboard model.
+  Render the in-panel filter input (combobox behavior). Off by default - the plain SDGA dropdown. A hidden
+  focusable input is kept either way for cmdk's keyboard model.
   Laravel mapping · Blade prop
 
 - `searchPlaceholder` · `string` · default `'Search…'`
@@ -3216,13 +3362,11 @@ keyboard model.
 
 <a id="dropdown-menu"></a>
 
-## DropdownMenu · قائمة إجراءات
+## DropdownMenu
 
 **Overlays** · `DgaDropdownMenu` · base `DgaComponent` · Custom API
 
 React dropdown action menu built on Radix with items, checkbox and radio items, labels, separators, sub-menus, and trailing slots. Full keyboard and RTL support.
-
-قائمة إجراءات منسدلة في React مبنية على Radix، مع عناصر، مربعات اختيار، أزرار اختيار، تسميات، فواصل، قوائم فرعية، وفتحات نهائية. تدعم لوحة المفاتيح والاتجاه من اليمين إلى اليسار بالكامل.
 
 ### Accessibility and behavior
 
@@ -3233,6 +3377,19 @@ Sub-menus open with the arrow key that points into the reading direction, so the
 [PHP and Blade examples](examples.md#dropdown-menu) · [View](../resources/views/components/dropdown-menu.blade.php) · [Class](../src/Components/DgaDropdownMenu.php)
 
 **Declared Blade inputs** · `items`, `trigger`, `label`, `disabled`, `open`, `defaultOpen`, `modal`, `loop`, `align`, `side`, `sideOffset`
+
+<details>
+<summary>العربية</summary>
+
+<div lang="ar" dir="rtl">
+
+**قائمة إجراءات**
+
+قائمة إجراءات منسدلة في React مبنية على Radix، مع عناصر، مربعات اختيار، أزرار اختيار، تسميات، فواصل، قوائم فرعية، وفتحات نهائية. تدعم لوحة المفاتيح والاتجاه من اليمين إلى اليسار بالكامل.
+
+</div>
+
+</details>
 
 <details>
 <summary>Source details and API properties (77)</summary>
@@ -3334,13 +3491,12 @@ Sub-menus open with the arrow key that points into the reading direction, so the
 #### DropdownMenuContent
 
 - `forceMount` · `true` · default unspecified
-  Used to force mounting when more control is needed. Useful when
-controlling animation with React animation libraries.
+  Used to force mounting when more control is needed. Useful when controlling animation with React
+  animation libraries.
   Laravel mapping · Compound child. See its parent configuration or slot.
 
 - `onCloseAutoFocus` · `(event: Event) => void` · default unspecified
-  Event handler called when auto-focusing on close.
-Can be prevented.
+  Event handler called when auto-focusing on close. Can be prevented.
   Laravel mapping · Compound child. See its parent configuration or slot.
 
 - `loop` · `boolean` · default `false`
@@ -3432,10 +3588,9 @@ Can be prevented.
   Laravel mapping · Compound child. See its parent configuration or slot.
 
 - `trailing` · `react.ReactNode` · default unspecified
-  Trailing element (SDGA "trail"): a counter, icon, `<Tag>`, `<Switch>`, or `<Button>`.
-Interactive trailing content must `stopPropagation()` on its own click (or set
-`onSelect={(e) => e.preventDefault()}` on this item) - otherwise the click bubbles
-to the row and closes the menu.
+  Trailing element (SDGA "trail"): a counter, icon, `<Tag>`, `<Switch>`, or `<Button>`. Interactive
+  trailing content must `stopPropagation()` on its own click (or set `onSelect={(e) =>
+  e.preventDefault()}` on this item) - otherwise the click bubbles to the row and closes the menu.
   Laravel mapping · Compound child. See its parent configuration or slot.
 
 - `asChild` · `boolean` · default unspecified
@@ -3543,13 +3698,12 @@ to the row and closes the menu.
   Laravel mapping · Compound child. See its parent configuration or slot.
 
 - `forceMount` · `true` · default unspecified
-  Used to force mounting when more control is needed. Useful when
-controlling animation with React animation libraries.
+  Used to force mounting when more control is needed. Useful when controlling animation with React
+  animation libraries.
   Laravel mapping · Compound child. See its parent configuration or slot.
 
 - `align` · `AlignSubContent` · default unspecified
-  Controls the direction the subcontent appears from its anchor menu item
-Default: start
+  Controls the direction the subcontent appears from its anchor menu item Default: start
   Laravel mapping · Compound child. See its parent configuration or slot.
 
 - `sideOffset` · `number` · default `6`
@@ -3624,13 +3778,11 @@ Default: start
 
 <a id="empty-state"></a>
 
-## EmptyState · حالة فارغة
+## EmptyState
 
 **Feedback** · `DgaEmptyState` · base `EmptyState` · Extension API
 
 React empty state for no data, no results, and error screens, with media, title, description, and actions, or composable parts. RTL ready.
-
-مكون حالة فارغة في React لشاشات بلا بيانات أو بلا نتائج ولشاشات الخطأ، مع وسائط، عنوان، وصف، وإجراءات، أو أجزاء قابلة للتركيب. جاهز للاتجاه العربي.
 
 ### Accessibility and behavior
 
@@ -3641,6 +3793,19 @@ Actions are real buttons or links, so keyboard users can recover without leaving
 [PHP and Blade examples](examples.md#empty-state) · [View](../resources/views/components/empty-state.blade.php) · [Class](../src/Components/DgaEmptyState.php)
 
 **Declared Blade inputs** · `variant`, `size`, `icon`, `title`, `description`, `action`, `secondaryAction`
+
+<details>
+<summary>العربية</summary>
+
+<div lang="ar" dir="rtl">
+
+**حالة فارغة**
+
+مكون حالة فارغة في React لشاشات بلا بيانات أو بلا نتائج ولشاشات الخطأ، مع وسائط، عنوان، وصف، وإجراءات، أو أجزاء قابلة للتركيب. جاهز للاتجاه العربي.
+
+</div>
+
+</details>
 
 <details>
 <summary>Source details and API properties (11)</summary>
@@ -3696,8 +3861,8 @@ Actions are real buttons or links, so keyboard users can recover without leaving
   Laravel mapping · Blade prop
 
 - `icon` · `react.ReactNode` · default unspecified
-  Leading media (icon or illustration). Pass `false` to hide the media.
-Defaults to a variant-appropriate icon. Ignored when `children` is set.
+  Leading media (icon or illustration). Pass `false` to hide the media. Defaults to a variant-appropriate
+  icon. Ignored when `children` is set.
   Laravel mapping · Blade prop
 
 - `title` · `react.ReactNode` · default unspecified
@@ -3717,9 +3882,9 @@ Defaults to a variant-appropriate icon. Ignored when `children` is set.
   Laravel mapping · Blade prop
 
 - `asChild` · `boolean` · default unspecified
-  Render the consumer's own element as the root (Radix `Slot`) instead of a
-`<div>`, so the empty-state surface can compose with a custom container.
-As with the other composable parts, supply a single child element.
+  Render the consumer's own element as the root (Radix `Slot`) instead of a `<div>`, so the empty-state
+  surface can compose with a custom container. As with the other composable parts, supply a single child
+  element.
   Laravel mapping · React composition or ref. Use a slot or template reference.
 
 #### EmptyStateActions
@@ -3748,13 +3913,11 @@ Element attributes and children.
 
 <a id="field"></a>
 
-## Field · مجموعة الحقل
+## Field
 
 **Form inputs** · `DgaField` · base `DgaComponent` · Custom API
 
 Associates labels, help and errors with a control.
-
-يربط التسمية والتعليمات ورسالة الخطأ بالحقل.
 
 ### Accessibility and behavior
 
@@ -3763,6 +3926,19 @@ Use meaningful landmarks, a visible accessible name and native keyboard semantic
 [PHP and Blade examples](examples.md#field) · [View](../resources/views/components/field.blade.php) · [Class](../src/Components/DgaField.php)
 
 **Declared Blade inputs** · `id`, `name`, `label`, `helperText`, `helperIcon`, `error`, `errorMessage`, `required`
+
+<details>
+<summary>العربية</summary>
+
+<div lang="ar" dir="rtl">
+
+**مجموعة الحقل**
+
+يربط التسمية والتعليمات ورسالة الخطأ بالحقل.
+
+</div>
+
+</details>
 
 <details>
 <summary>Source details and API properties (11)</summary>
@@ -3849,13 +4025,11 @@ Element attributes and children.
 
 <a id="file-upload"></a>
 
-## FileUpload · رفع الملفات
+## FileUpload
 
 **Form inputs** · `DgaFileUpload` · base `FileUpload` · Extension API
 
 React file upload with drag and drop, accept and size validation, per-file status and progress, and a compact button variant. Controlled or uncontrolled, RTL ready.
-
-مكون رفع ملفات في React بالسحب والإفلات، مع التحقق من النوع والحجم، حالة وتقدم لكل ملف، ونمط زر مضغوط. يعمل خاضعاً للتحكم أو دونه، وجاهز للاتجاه العربي.
 
 ### Accessibility and behavior
 
@@ -3866,6 +4040,19 @@ Each file row exposes its status and a labelled remove button. The field label, 
 [PHP and Blade examples](examples.md#file-upload) · [View](../resources/views/components/file-upload.blade.php) · [Class](../src/Components/DgaFileUpload.php)
 
 **Declared Blade inputs** · `id`, `name`, `variant`, `files`, `accept`, `maxSize`, `maxFiles`, `multiple`, `disabled`, `required`, `label`, `title`, `description`, `buttonLabel`, `error`, `errorMessage`, `removeLabel`
+
+<details>
+<summary>العربية</summary>
+
+<div lang="ar" dir="rtl">
+
+**رفع الملفات**
+
+مكون رفع ملفات في React بالسحب والإفلات، مع التحقق من النوع والحجم، حالة وتقدم لكل ملف، ونمط زر مضغوط. يعمل خاضعاً للتحكم أو دونه، وجاهز للاتجاه العربي.
+
+</div>
+
+</details>
 
 <details>
 <summary>Source details and API properties (22)</summary>
@@ -3918,16 +4105,16 @@ Each file row exposes its status and a labelled remove button. The field label, 
   Laravel mapping · Blade prop
 
 - `files` · `UploadFile[]` · default unspecified
-  Controlled list of files to render. The consumer is the source of truth. With `name`, the
-native input mirrors this list, so the files submit through `FormData` (multipart) and
-`required` passes once the list is non-empty. `form.reset()` doesn't clear the list; clear
-`files` in your own reset handler. Omit it for an uncontrolled field: the component keeps the
-selected files, shows a remove button per file, and `form.reset()` clears them.
+  Controlled list of files to render. The consumer is the source of truth. With `name`, the native input
+  mirrors this list, so the files submit through `FormData` (multipart) and `required` passes once the
+  list is non-empty. `form.reset()` doesn't clear the list; clear `files` in your own reset handler. Omit
+  it for an uncontrolled field: the component keeps the selected files, shows a remove button per file,
+  and `form.reset()` clears them.
   Laravel mapping · Blade prop
 
 - `onFilesAdded` · `(accepted: File[]) => void` · default unspecified
-  Called with the files that passed validation. When `files` is controlled, wrap each in
-an {@link UploadFile} (assigning an `id`) and start the upload.
+  Called with the files that passed validation. When `files` is controlled, wrap each in an {@link
+  UploadFile} (assigning an `id`) and start the upload.
   Laravel mapping · DOM event `dga-files-added`
 
 - `onFilesRejected` · `(rejections: FileRejection[]) => void` · default unspecified
@@ -3947,8 +4134,7 @@ an {@link UploadFile} (assigning an `id`) and start the upload.
   Laravel mapping · Blade prop
 
 - `maxFiles` · `number` · default unspecified
-  Maximum total files (existing + incoming). When `multiple` is false this
-is forced to 1.
+  Maximum total files (existing + incoming). When `multiple` is false this is forced to 1.
   Laravel mapping · Blade prop
 
 - `multiple` · `boolean` · default `true`
@@ -3960,8 +4146,7 @@ is forced to 1.
   Laravel mapping · Blade prop
 
 - `required` · `boolean` · default unspecified
-  Marks the field required: renders the asterisk and sets the input's
-`required` attribute.
+  Marks the field required: renders the asterisk and sets the input's `required` attribute.
   Laravel mapping · Blade prop
 
 - `label` · `react.ReactNode` · default unspecified
@@ -4012,13 +4197,11 @@ is forced to 1.
 
 <a id="filtration"></a>
 
-## Filtration · لوح تصفية
+## Filtration
 
 **Overlays** · `DgaFiltration` · base `DgaComponent` · Custom API
 
 React faceted filter panel, overlay or inline, with sections, checkbox filters, a results count, and Apply and Clear buttons. State stays in your code.
-
-لوحة مرشحات متعددة الأوجه في React، منبثقة أو مضمنة، مع أقسام، مرشحات بمربعات اختيار، عداد نتائج، وزري التطبيق والمسح. تبقى الحالة في كودك.
 
 ### Accessibility and behavior
 
@@ -4029,6 +4212,19 @@ Apply and Clear are buttons, and the results count is text so screen readers can
 [PHP and Blade examples](examples.md#filtration) · [View](../resources/views/components/filtration.blade.php) · [Class](../src/Components/DgaFiltration.php)
 
 **Declared Blade inputs** · `items`, `options`, `trigger`, `label`, `name`, `open`, `defaultOpen`, `overlay`, `size`, `value`, `defaultValue`, `searchable`, `searchPlaceholder`, `collapseAfter`, `applyLabel`, `clearLabel`, `closeOnApply`, `multiple`, `disabled`, `side`, `align`, `sideOffset`
+
+<details>
+<summary>العربية</summary>
+
+<div lang="ar" dir="rtl">
+
+**لوح تصفية**
+
+لوحة مرشحات متعددة الأوجه في React، منبثقة أو مضمنة، مع أقسام، مرشحات بمربعات اختيار، عداد نتائج، وزري التطبيق والمسح. تبقى الحالة في كودك.
+
+</div>
+
+</details>
 
 <details>
 <summary>Source details and API properties (71)</summary>
@@ -4238,54 +4434,48 @@ Apply and Clear are buttons, and the results count is text so screen readers can
 #### FiltrationPanel
 
 - `deferPointerDownOutside` · `boolean` · default unspecified
-  When `true`, a `'pointerdown'` event outside of the layered element will
-wait for the interaction's click event before dispatching, allowing
-third-party code to stop propagation of later events and cancel dismissal.
+  When `true`, a `'pointerdown'` event outside of the layered element will wait for the interaction's
+  click event before dispatching, allowing third-party code to stop propagation of later events and cancel
+  dismissal.
   Laravel mapping · Compound child. See its parent configuration or slot.
 
 - `onEscapeKeyDown` · `(event: KeyboardEvent) => void` · default unspecified
-  Event handler called when the escape key is down.
-Can be prevented.
+  Event handler called when the escape key is down. Can be prevented.
   Laravel mapping · Compound child. See its parent configuration or slot.
 
 - `onPointerDownOutside` · `(event: PointerDownOutsideEvent) => void` · default unspecified
-  Event handler called when the a `pointerdown` event happens outside of the `DismissableLayer`.
-Can be prevented.
+  Event handler called when the a `pointerdown` event happens outside of the `DismissableLayer`. Can be
+  prevented.
   Laravel mapping · Compound child. See its parent configuration or slot.
 
 - `onFocusOutside` · `(event: FocusOutsideEvent) => void` · default unspecified
-  Event handler called when the focus moves outside of the `DismissableLayer`.
-Can be prevented.
+  Event handler called when the focus moves outside of the `DismissableLayer`. Can be prevented.
   Laravel mapping · Compound child. See its parent configuration or slot.
 
 - `onInteractOutside` · `(event: PointerDownOutsideEvent | FocusOutsideEvent) => void` · default unspecified
-  Event handler called when an interaction happens outside the `DismissableLayer`.
-Specifically, when a `pointerdown` event happens outside or focus moves outside of it.
-Can be prevented.
+  Event handler called when an interaction happens outside the `DismissableLayer`. Specifically, when a
+  `pointerdown` event happens outside or focus moves outside of it. Can be prevented.
   Laravel mapping · Compound child. See its parent configuration or slot.
 
 - `forceMount` · `true` · default unspecified
-  Used to force mounting when more control is needed. Useful when
-controlling animation with React animation libraries.
+  Used to force mounting when more control is needed. Useful when controlling animation with React
+  animation libraries.
   Laravel mapping · Compound child. See its parent configuration or slot.
 
 - `onOpenAutoFocus` · `(event: Event) => void` · default unspecified
-  Event handler called when auto-focusing on open.
-Can be prevented.
+  Event handler called when auto-focusing on open. Can be prevented.
   Laravel mapping · Compound child. See its parent configuration or slot.
 
 - `onCloseAutoFocus` · `(event: Event) => void` · default unspecified
-  Event handler called when auto-focusing on close.
-Can be prevented.
+  Event handler called when auto-focusing on close. Can be prevented.
   Laravel mapping · Compound child. See its parent configuration or slot.
 
 - `loopFocus` · `boolean` · default `true`
-  When `true`, tabbing from the last item will focus the first tabbable and
-shift+tab from the first item will focus the last tabbable. When `false`,
-tabbing out of the content follows the trigger's place in the tab order:
-tab from the last item focuses the next tabbable after the trigger, and
-shift+tab from the first item focuses the trigger. Only applies to
-non-modal popovers, modal popovers always loop focus.
+  When `true`, tabbing from the last item will focus the first tabbable and shift+tab from the first item
+  will focus the last tabbable. When `false`, tabbing out of the content follows the trigger's place in
+  the tab order: tab from the last item focuses the next tabbable after the trigger, and shift+tab from
+  the first item focuses the trigger. Only applies to non-modal popovers, modal popovers always loop
+  focus.
   Laravel mapping · Compound child. See its parent configuration or slot.
 
 - `side` · `"top" | "right" | "bottom" | "left"` · default unspecified
@@ -4375,7 +4565,8 @@ non-modal popovers, modal popovers always loop focus.
   Laravel mapping · Compound child. See its parent configuration or slot.
 
 - `startIcon` · `react.ReactNode` · default unspecified
-  Leading icon. For an icon-only button pass the glyph as `children` with an icon size and an `aria-label`.
+  Leading icon. For an icon-only button pass the glyph as `children` with an icon size and an
+  `aria-label`.
   Laravel mapping · Compound child. See its parent configuration or slot.
 
 - `endIcon` · `react.ReactNode` · default unspecified
@@ -4390,13 +4581,11 @@ non-modal popovers, modal popovers always loop focus.
 
 <a id="floating-button"></a>
 
-## FloatingButton · زر عائم
+## FloatingButton
 
 **Actions & buttons** · `DgaFloatingButton` · base `DgaButton` · Extension API
 
 React floating action button for the one primary action on a screen: icon-only or extended pill, on plain or colored surfaces, with asChild for links. RTL-aware.
-
-زر إجراء عائم (FAB) في React للإجراء الرئيسي الوحيد في الشاشة: أيقونة فقط أو حبة ممتدة، على سطح عادي أو ملون، مع asChild للروابط. يراعي الاتجاه من اليمين إلى اليسار.
 
 ### Accessibility and behavior
 
@@ -4407,6 +4596,19 @@ Because the button floats, check that it does not overlap focusable content and 
 [PHP and Blade examples](examples.md#floating-button) · [View](../resources/views/components/floating-button.blade.php) · [Class](../src/Components/DgaFloatingButton.php)
 
 **Declared Blade inputs** · `variant`, `size`, `onColor`, `iconFlip`, `icon`, `disabled`, `type`, `label`
+
+<details>
+<summary>العربية</summary>
+
+<div lang="ar" dir="rtl">
+
+**زر عائم**
+
+زر إجراء عائم (FAB) في React للإجراء الرئيسي الوحيد في الشاشة: أيقونة فقط أو حبة ممتدة، على سطح عادي أو ملون، مع asChild للروابط. يراعي الاتجاه من اليمين إلى اليسار.
+
+</div>
+
+</details>
 
 <details>
 <summary>Source details and API properties (7)</summary>
@@ -4470,8 +4672,8 @@ Because the button floats, check that it does not overlap focusable content and 
   Laravel mapping · Blade prop
 
 - `children` · `react.ReactNode` · default unspecified
-  Optional label. Present → an **extended** pill (icon + label, gap 8); omit →
-a circular **icon-only** FAB (then provide an `aria-label`).
+  Optional label. Present → an **extended** pill (icon + label, gap 8); omit → a circular **icon-only**
+  FAB (then provide an `aria-label`).
   Laravel mapping · Slot or schema
 
 - `iconFlip` · `boolean` · default unspecified
@@ -4479,23 +4681,21 @@ a circular **icon-only** FAB (then provide an `aria-label`).
   Laravel mapping · Blade prop
 
 - `asChild` · `boolean` · default unspecified
-  Render as the single child element instead of a `<button>`, to compose with
-router links: `<FloatingButton asChild icon={…}><a href="…" /></FloatingButton>`.
-`type` and native `disabled` are dropped; disabled then relies on
-`aria-disabled` + `tabIndex={-1}` (consumer must still gate the action).
+  Render as the single child element instead of a `<button>`, to compose with router links:
+  `<FloatingButton asChild icon={…}><a href="…" /></FloatingButton>`. `type` and native `disabled` are
+  dropped; disabled then relies on `aria-disabled` + `tabIndex={-1}` (consumer must still gate the
+  action).
   Laravel mapping · React composition or ref. Use a slot or template reference.
 
 </details>
 
 <a id="footer"></a>
 
-## Footer · التذييل
+## Footer
 
 **App shell** · `DgaFooter` · base `DgaComponent` · Custom API
 
 Grouped links, legal notices and platform identity.
-
-مجموعات الروابط والمعلومات القانونية وهوية المنصة.
 
 ### Accessibility and behavior
 
@@ -4504,6 +4704,19 @@ Use meaningful landmarks, a visible accessible name and native keyboard semantic
 [PHP and Blade examples](examples.md#footer) · [View](../resources/views/components/footer.blade.php) · [Class](../src/Components/DgaFooter.php)
 
 **Declared Blade inputs** · `items`, `background`, `caption`, `logos`, `meta`, `legal`, `icons`
+
+<details>
+<summary>العربية</summary>
+
+<div lang="ar" dir="rtl">
+
+**التذييل**
+
+مجموعات الروابط والمعلومات القانونية وهوية المنصة.
+
+</div>
+
+</details>
 
 <details>
 <summary>Source details and API properties (4)</summary>
@@ -4543,7 +4756,8 @@ Use meaningful landmarks, a visible accessible name and native keyboard semantic
 #### Footer
 
 - `background` · `"default" | "dark"` · default `'default'`
-  SDGA Background Color: gray-100 `default` or `dark` green (white text; pass `onColor` to the icon buttons).
+  SDGA Background Color: gray-100 `default` or `dark` green (white text; pass `onColor` to the icon
+  buttons).
   Laravel mapping · Blade prop
 
 #### FooterCaption
@@ -4606,13 +4820,11 @@ Element attributes and children.
 
 <a id="header"></a>
 
-## Header · الترويسة
+## Header
 
 **App shell** · `DgaHeader` · base `DgaComponent` · Custom API
 
 Platform identity, navigation and user actions.
-
-هوية المنصة وروابط التنقل وإجراءات المستخدم.
 
 ### Accessibility and behavior
 
@@ -4621,6 +4833,19 @@ Use meaningful landmarks, a visible accessible name and native keyboard semantic
 [PHP and Blade examples](examples.md#header) · [View](../resources/views/components/header.blade.php) · [Class](../src/Components/DgaHeader.php)
 
 **Declared Blade inputs** · `items`, `fullWidth`, `brand`, `title`, `actions`, `href`, `label`, `background`
+
+<details>
+<summary>العربية</summary>
+
+<div lang="ar" dir="rtl">
+
+**الترويسة**
+
+هوية المنصة وروابط التنقل وإجراءات المستخدم.
+
+</div>
+
+</details>
 
 <details>
 <summary>Source details and API properties (20)</summary>
@@ -4708,7 +4933,8 @@ Use meaningful landmarks, a visible accessible name and native keyboard semantic
   Laravel mapping · Compound child. See its parent configuration or slot.
 
 - `iconOnly` · `boolean` · default unspecified
-  Hide the label visually (it still names the control). With `asChild`, wrap your own label in a visually hidden element.
+  Hide the label visually (it still names the control). With `asChild`, wrap your own label in a visually
+  hidden element.
   Laravel mapping · Compound child. See its parent configuration or slot.
 
 - `iconPosition` · `"top" | "inline"` · default `'inline'`
@@ -4801,13 +5027,11 @@ Element attributes and children.
 
 <a id="inline-alert"></a>
 
-## InlineAlert · تنبيه مضمن
+## InlineAlert
 
 **Feedback** · `DgaInlineAlert` · base `Callout` · Extension API
 
 React inline alert for in-page messages: info, success, warning, and error types, a title, actions, and a dismiss button. Announced through live regions.
-
-تنبيه مضمن في React للرسائل داخل الصفحة: أنواع المعلومة، النجاح، التحذير، والخطأ، مع عنوان، إجراءات، وزر إغلاق. تعلنه التقنيات المساعدة عبر المناطق الحية.
 
 ### Accessibility and behavior
 
@@ -4818,6 +5042,19 @@ The dismiss button has an accessible name. Place the alert near the content it d
 [PHP and Blade examples](examples.md#inline-alert) · [View](../resources/views/components/inline-alert.blade.php) · [Class](../src/Components/DgaInlineAlert.php)
 
 **Declared Blade inputs** · `title`, `description`, `icon`, `actions`, `dismissible`, `open`, `closeLabel`, `live`, `type`, `appearance`
+
+<details>
+<summary>العربية</summary>
+
+<div lang="ar" dir="rtl">
+
+**تنبيه مضمن**
+
+تنبيه مضمن في React للرسائل داخل الصفحة: أنواع المعلومة، النجاح، التحذير، والخطأ، مع عنوان، إجراءات، وزر إغلاق. تعلنه التقنيات المساعدة عبر المناطق الحية.
+
+</div>
+
+</details>
 
 <details>
 <summary>Source details and API properties (10)</summary>
@@ -4899,14 +5136,13 @@ The dismiss button has an accessible name. Place the alert near the content it d
   Laravel mapping · Blade prop
 
 - `icon` · `react.ReactNode` · default unspecified
-  Featured leading icon. Pass `false` to hide it. Defaults to the SDGA glyph
-for the type (help-circle for neutral/info/destructive, triangle for warning,
-check for success).
+  Featured leading icon. Pass `false` to hide it. Defaults to the SDGA glyph for the type (help-circle for
+  neutral/info/destructive, triangle for warning, check for success).
   Laravel mapping · Blade prop
 
 - `actions` · `react.ReactNode` · default unspecified
-  Action buttons row - pass `InlineAlertAction`s. On narrow widths they stack
-full-width and the first one renders as the filled primary.
+  Action buttons row - pass `InlineAlertAction`s. On narrow widths they stack full-width and the first one
+  renders as the filled primary.
   Laravel mapping · Blade prop
 
 - `onClose` · `() => void` · default unspecified
@@ -4918,12 +5154,13 @@ full-width and the first one renders as the filled primary.
   Laravel mapping · Blade prop
 
 - `closeLabel` · `string` · default unspecified
-  Localized close-button label. Defaults to `"Dismiss"`, or `"إغلاق"` when the DgaProvider locale is Arabic.
+  Localized close-button label. Defaults to `"Dismiss"`, or `"إغلاق"` when the DgaProvider locale is
+  Arabic.
   Laravel mapping · Blade prop
 
 - `live` · `"polite" | "assertive"` · default unspecified
-  Wire the alert into the a11y tree as a live region. `polite` (role=status)
-announces gracefully; `assertive` (role=alert) interrupts. Omit for static banners.
+  Wire the alert into the a11y tree as a live region. `polite` (role=status) announces gracefully;
+  `assertive` (role=alert) interrupts. Omit for static banners.
   Laravel mapping · Blade prop
 
 #### InlineAlertAction
@@ -4936,13 +5173,11 @@ announces gracefully; `assertive` (role=alert) interrupts. Omit for static banne
 
 <a id="input-otp"></a>
 
-## InputOTP · رمز تحقق
+## InputOTP
 
 **Form inputs** · `DgaInputOTP` · base `OneTimeCodeInput` · Extension API
 
 React one-time passcode input for sign-in and verification: six-digit SMS codes, grouping, masked PIN, paste, autofill, and onComplete. Digits stay LTR in Arabic.
-
-حقل رمز تحقق لمرة واحدة في React لتسجيل الدخول والتحقق: رموز رسائل نصية من 6 خانات، تجميع الخانات، رقم سري مقنّع، لصق، تعبئة تلقائية، وonComplete.
 
 ### Accessibility and behavior
 
@@ -4953,6 +5188,19 @@ SMS autofill and paste both fill the slots. Digits keep a left-to-right order in
 [PHP and Blade examples](examples.md#input-otp) · [View](../resources/views/components/input-otp.blade.php) · [Class](../src/Components/DgaInputOTP.php)
 
 **Declared Blade inputs** · `id`, `name`, `label`, `helperText`, `error`, `errorMessage`, `length`, `groupSizes`, `size`, `mask`, `separator`, `value`, `defaultValue`, `pattern`, `disabled`, `readOnly`, `autoFocus`, `required`, `form`
+
+<details>
+<summary>العربية</summary>
+
+<div lang="ar" dir="rtl">
+
+**رمز تحقق**
+
+حقل رمز تحقق لمرة واحدة في React لتسجيل الدخول والتحقق: رموز رسائل نصية من 6 خانات، تجميع الخانات، رقم سري مقنّع، لصق، تعبئة تلقائية، وonComplete.
+
+</div>
+
+</details>
 
 <details>
 <summary>Source details and API properties (19)</summary>
@@ -5070,13 +5318,11 @@ SMS autofill and paste both fill the slots. Digits keep a left-to-right order in
 
 <a id="link"></a>
 
-## Link · رابط
+## Link
 
 **Actions & buttons** · `DgaLink` · base `DgaAction` · Extension API
 
 Accessible React text link in three tones and two sizes, with inline and external modes for Saudi government sites. Mirrors its trailing icon in RTL.
-
-رابط نصي متاح الوصول في React، بـ 3 درجات وحجمين، مع وضع مضمن ووضع خارجي للمواقع الحكومية السعودية. تنعكس أيقونته النهائية في الاتجاه من اليمين إلى اليسار.
 
 ### Accessibility and behavior
 
@@ -5087,6 +5333,19 @@ Directional icons flip in RTL so the arrow still points along the reading direct
 [PHP and Blade examples](examples.md#link) · [View](../resources/views/components/link.blade.php) · [Class](../src/Components/DgaLink.php)
 
 **Declared Blade inputs** · `href`, `tone`, `size`, `inline`, `disabled`, `external`, `externalIcon`, `rel`, `startIcon`, `endIcon`, `iconFlip`, `label`
+
+<details>
+<summary>العربية</summary>
+
+<div lang="ar" dir="rtl">
+
+**رابط**
+
+رابط نصي متاح الوصول في React، بـ 3 درجات وحجمين، مع وضع مضمن ووضع خارجي للمواقع الحكومية السعودية. تنعكس أيقونته النهائية في الاتجاه من اليمين إلى اليسار.
+
+</div>
+
+</details>
 
 <details>
 <summary>Source details and API properties (10)</summary>
@@ -5135,8 +5394,8 @@ Directional icons flip in RTL so the arrow still points along the reading direct
 #### Link
 
 - `tone` · `"primary" | "onColor" | "neutral"` · default `'primary'`
-  Color family (SDGA Style axis). `primary` (SA green), `neutral` (gray-700),
-`onColor` (white - for dark/colored surfaces).
+  Color family (SDGA Style axis). `primary` (SA green), `neutral` (gray-700), `onColor` (white - for
+  dark/colored surfaces).
   Laravel mapping · Blade prop
 
 - `size` · `"sm" | "md"` · default `'md'`
@@ -5144,8 +5403,8 @@ Directional icons flip in RTL so the arrow still points along the reading direct
   Laravel mapping · Blade prop
 
 - `inline` · `boolean` · default `false`
-  Underline always (for links inside running prose - WCAG 1.4.1). When `false`
-the link only underlines on hover/pressed. Set this for any in-text link.
+  Underline always (for links inside running prose - WCAG 1.4.1). When `false` the link only underlines on
+  hover/pressed. Set this for any in-text link.
   Laravel mapping · Blade prop
 
 - `disabled` · `boolean` · default unspecified
@@ -5153,15 +5412,14 @@ the link only underlines on hover/pressed. Set this for any in-text link.
   Laravel mapping · Blade prop
 
 - `external` · `boolean` · default unspecified
-  External link: appends a decorative ↗ icon and sets
-`rel="noopener noreferrer"` (merged with any consumer `rel`). `target` is
-left to the consumer - forcing `_blank` is an a11y opinion best owned by
-the caller.
+  External link: appends a decorative ↗ icon and sets `rel="noopener noreferrer"` (merged with any
+  consumer `rel`). `target` is left to the consumer - forcing `_blank` is an a11y opinion best owned by
+  the caller.
   Laravel mapping · Blade prop
 
 - `externalIcon` · `boolean` · default `true`
-  Show the ↗ icon on an `external` link. Set `false` to keep the `rel`
-hardening without the icon (footer and legal links).
+  Show the ↗ icon on an `external` link. Set `false` to keep the `rel` hardening without the icon (footer
+  and legal links).
   Laravel mapping · Blade prop
 
 - `startIcon` · `react.ReactNode` · default unspecified
@@ -5169,8 +5427,8 @@ hardening without the icon (footer and legal links).
   Laravel mapping · Blade prop
 
 - `endIcon` · `react.ReactNode` · default unspecified
-  Trailing icon. Decorative. When both `external` and `endIcon` are set, the
-consumer's `endIcon` wins (the auto ↗ is suppressed).
+  Trailing icon. Decorative. When both `external` and `endIcon` are set, the consumer's `endIcon` wins
+  (the auto ↗ is suppressed).
   Laravel mapping · Blade prop
 
 - `iconFlip` · `boolean` · default unspecified
@@ -5178,21 +5436,19 @@ consumer's `endIcon` wins (the auto ↗ is suppressed).
   Laravel mapping · Blade prop
 
 - `asChild` · `boolean` · default unspecified
-  Render as the single child element instead of an `<a>`. Lets consumers
-compose with framework routers (`<Link asChild><RouterLink to="…">…</RouterLink></Link>`).
+  Render as the single child element instead of an `<a>`. Lets consumers compose with framework routers
+  (`<Link asChild><RouterLink to="…">…</RouterLink></Link>`).
   Laravel mapping · React composition or ref. Use a slot or template reference.
 
 </details>
 
 <a id="list"></a>
 
-## List · قائمة
+## List
 
 **Data display** · `DgaList` · base `DgaComponent` · Custom API
 
 React list component for bullet, numbered, and icon lists with consistent rhythm, nesting, tones, and Arabic abjad counters in RTL.
-
-مكون قائمة في React للقوائم النقطية، المرقمة، والأيقونية، مع إيقاع متسق، تداخل، درجات، وترقيم أبجدي عربي في الاتجاه من اليمين إلى اليسار.
 
 ### Accessibility and behavior
 
@@ -5203,6 +5459,19 @@ Nested lists keep proper structure so screen readers report levels correctly. In
 [PHP and Blade examples](examples.md#list) · [View](../resources/views/components/list.blade.php) · [Class](../src/Components/DgaList.php)
 
 **Declared Blade inputs** · `items`, `variant`, `tone`, `icon`, `level`
+
+<details>
+<summary>العربية</summary>
+
+<div lang="ar" dir="rtl">
+
+**قائمة**
+
+مكون قائمة في React للقوائم النقطية، المرقمة، والأيقونية، مع إيقاع متسق، تداخل، درجات، وترقيم أبجدي عربي في الاتجاه من اليمين إلى اليسار.
+
+</div>
+
+</details>
 
 <details>
 <summary>Source details and API properties (4)</summary>
@@ -5247,13 +5516,11 @@ Nested lists keep proper structure so screen readers report levels correctly. In
 
 <a id="logo-placeholder"></a>
 
-## LogoPlaceholder · موضع الشعار
+## LogoPlaceholder
 
 **App shell** · `DgaLogoPlaceholder` · base `DgaComponent` · Custom API
 
 Labelled logo or supplied brand mark.
-
-شعار تعريفي مع اسم المنصة.
 
 ### Accessibility and behavior
 
@@ -5262,6 +5529,19 @@ Use meaningful landmarks, a visible accessible name and native keyboard semantic
 [PHP and Blade examples](examples.md#logo-placeholder) · [View](../resources/views/components/logo-placeholder.blade.php) · [Class](../src/Components/DgaLogoPlaceholder.php)
 
 **Declared Blade inputs** · `size`, `layout`, `label`, `mark`
+
+<details>
+<summary>العربية</summary>
+
+<div lang="ar" dir="rtl">
+
+**موضع الشعار**
+
+شعار تعريفي مع اسم المنصة.
+
+</div>
+
+</details>
 
 <details>
 <summary>Source details and API properties (5)</summary>
@@ -5316,13 +5596,11 @@ Use meaningful landmarks, a visible accessible name and native keyboard semantic
 
 <a id="menubar"></a>
 
-## Menubar · شريط قوائم
+## Menubar
 
 **Overlays** · `DgaMenubar` · base `DgaComponent` · Custom API
 
 React desktop-style horizontal menu bar built on Radix, with nested menus, checkbox and radio items, and outline triggers. Arrow keys move across and within menus.
-
-شريط قوائم أفقي بأسلوب سطح المكتب في React مبني على Radix، مع قوائم متداخلة، عناصر مربعات اختيار وأزرار اختيار، ومشغلات محددة. تتنقل مفاتيح الأسهم بين القوائم وداخلها.
 
 ### Accessibility and behavior
 
@@ -5333,6 +5611,19 @@ Checkbox and radio items expose `aria-checked`. The arrow keys follow the readin
 [PHP and Blade examples](examples.md#menubar) · [View](../resources/views/components/menubar.blade.php) · [Class](../src/Components/DgaMenubar.php)
 
 **Declared Blade inputs** · `items`, `label`, `size`, `variant`, `disabled`, `loop`, `value`, `defaultValue`
+
+<details>
+<summary>العربية</summary>
+
+<div lang="ar" dir="rtl">
+
+**شريط قوائم**
+
+شريط قوائم أفقي بأسلوب سطح المكتب في React مبني على Radix، مع قوائم متداخلة، عناصر مربعات اختيار وأزرار اختيار، ومشغلات محددة. تتنقل مفاتيح الأسهم بين القوائم وداخلها.
+
+</div>
+
+</details>
 
 <details>
 <summary>Source details and API properties (83)</summary>
@@ -5438,13 +5729,12 @@ Checkbox and radio items expose `aria-checked`. The arrow keys follow the readin
   Laravel mapping · Compound child. See its parent configuration or slot.
 
 - `forceMount` · `true` · default unspecified
-  Used to force mounting when more control is needed. Useful when
-controlling animation with React animation libraries.
+  Used to force mounting when more control is needed. Useful when controlling animation with React
+  animation libraries.
   Laravel mapping · Compound child. See its parent configuration or slot.
 
 - `onCloseAutoFocus` · `(event: Event) => void` · default unspecified
-  Event handler called when auto-focusing on close.
-Can be prevented.
+  Event handler called when auto-focusing on close. Can be prevented.
   Laravel mapping · Compound child. See its parent configuration or slot.
 
 - `loop` · `boolean` · default `false`
@@ -5662,13 +5952,12 @@ Can be prevented.
   Laravel mapping · Compound child. See its parent configuration or slot.
 
 - `forceMount` · `true` · default unspecified
-  Used to force mounting when more control is needed. Useful when
-controlling animation with React animation libraries.
+  Used to force mounting when more control is needed. Useful when controlling animation with React
+  animation libraries.
   Laravel mapping · Compound child. See its parent configuration or slot.
 
 - `align` · `AlignSubContent` · default unspecified
-  Controls the direction the subcontent appears from its anchor menu item
-Default: start
+  Controls the direction the subcontent appears from its anchor menu item Default: start
   Laravel mapping · Compound child. See its parent configuration or slot.
 
 - `sideOffset` · `number` · default `6`
@@ -5747,13 +6036,11 @@ Default: start
 
 <a id="metric"></a>
 
-## Metric · مؤشر أداء
+## Metric
 
 **Data display** · `DgaMetric` · base `DgaComponent` · Custom API
 
 React KPI metric card with label, value, change delta, trend, an optional sparkline, icon, and action slots. Group tiles with MetricGroup for dashboards.
-
-بطاقة مؤشر أداء في React فيها تسمية، قيمة، مقدار تغير، اتجاه، مخطط مصغر اختياري، أيقونة، وفتحات إجراء. اجمع البطاقات في MetricGroup للوحات التحكم.
 
 ### Accessibility and behavior
 
@@ -5764,6 +6051,19 @@ The sparkline is hidden from assistive technology and the value carries the mean
 [PHP and Blade examples](examples.md#metric) · [View](../resources/views/components/metric.blade.php) · [Class](../src/Components/DgaMetric.php)
 
 **Declared Blade inputs** · `layout`, `icon`, `label`, `action`, `value`, `change`, `trend`, `changeType`, `changeLabel`, `chart`, `data`, `markers`, `footer`
+
+<details>
+<summary>العربية</summary>
+
+<div lang="ar" dir="rtl">
+
+**مؤشر أداء**
+
+بطاقة مؤشر أداء في React فيها تسمية، قيمة، مقدار تغير، اتجاه، مخطط مصغر اختياري، أيقونة، وفتحات إجراء. اجمع البطاقات في MetricGroup للوحات التحكم.
+
+</div>
+
+</details>
 
 <details>
 <summary>Source details and API properties (20)</summary>
@@ -5864,9 +6164,9 @@ The sparkline is hidden from assistive technology and the value carries the mean
   Laravel mapping · Blade prop
 
 - `asChild` · `boolean` · default unspecified
-  Render the card as its single child (a router `<Link>`), so the whole card navigates. The
-child's own children render after the figures. Don't combine with `action` or `footer`
-controls: interactive content inside a link is invalid.
+  Render the card as its single child (a router `<Link>`), so the whole card navigates. The child's own
+  children render after the figures. Don't combine with `action` or `footer` controls: interactive content
+  inside a link is invalid.
   Laravel mapping · React composition or ref. Use a slot or template reference.
 
 #### MetricChange
@@ -5904,21 +6204,19 @@ controls: interactive content inside a link is invalid.
   Laravel mapping · Compound child. See its parent configuration or slot.
 
 - `columns` · `number` · default unspecified
-  Fixed column count for the horizontal grid (collapses to one column on
-narrow screens). Omit for an auto-fit responsive grid.
+  Fixed column count for the horizontal grid (collapses to one column on narrow screens). Omit for an
+  auto-fit responsive grid.
   Laravel mapping · Compound child. See its parent configuration or slot.
 
 </details>
 
 <a id="modal"></a>
 
-## Modal · نافذة حوار
+## Modal
 
 **Overlays** · `DgaModal` · base `DgaComponent` · Custom API
 
 Accessible React modal dialog built on Radix: header icon, title, description, body, footer actions, sizes, focus trapping, and Escape to close. Inherits theme and RTL.
-
-حوار منبثق متاح الوصول في React مبني على Radix: أيقونة رأس، عنوان، وصف، جسم، إجراءات تذييل، أحجام، حصر للتركيز، وEscape للإغلاق. يرث السمة والاتجاه.
 
 ### Accessibility and behavior
 
@@ -5929,6 +6227,19 @@ The close button uses `closeLabel` as its accessible name, and the overlay inher
 [PHP and Blade examples](examples.md#modal) · [View](../resources/views/components/modal.blade.php) · [Class](../src/Components/DgaModal.php)
 
 **Declared Blade inputs** · `id`, `trigger`, `title`, `description`, `footer`, `icon`, `showCloseButton`, `closeLabel`, `open`, `defaultOpen`, `dismissible`, `modal`, `size`, `centered`, `disabled`
+
+<details>
+<summary>العربية</summary>
+
+<div lang="ar" dir="rtl">
+
+**نافذة حوار**
+
+حوار منبثق متاح الوصول في React مبني على Radix: أيقونة رأس، عنوان، وصف، جسم، إجراءات تذييل، أحجام، حصر للتركيز، وEscape للإغلاق. يرث السمة والاتجاه.
+
+</div>
+
+</details>
 
 <details>
 <summary>Source details and API properties (27)</summary>
@@ -6029,54 +6340,50 @@ Element attributes and children.
   Laravel mapping · Compound child. See its parent configuration or slot.
 
 - `showCloseButton` · `boolean` · default `true`
-  Render the corner X close button. Defaults to `true`. Set `false` for
-action-forcing dialogs where the user must pick a footer action.
+  Render the corner X close button. Defaults to `true`. Set `false` for action-forcing dialogs where the
+  user must pick a footer action.
   Laravel mapping · Compound child. See its parent configuration or slot.
 
 - `closeLabel` · `string` · default unspecified
-  Localized label for the close button. Defaults to `"Close"`, or `"إغلاق"` when the DgaProvider locale is Arabic.
+  Localized label for the close button. Defaults to `"Close"`, or `"إغلاق"` when the DgaProvider locale is
+  Arabic.
   Laravel mapping · Compound child. See its parent configuration or slot.
 
 - `forceMount` · `true` · default unspecified
-  Used to force mounting when more control is needed. Useful when
-controlling animation with React animation libraries.
+  Used to force mounting when more control is needed. Useful when controlling animation with React
+  animation libraries.
   Laravel mapping · Compound child. See its parent configuration or slot.
 
 - `onOpenAutoFocus` · `(event: Event) => void` · default unspecified
-  Event handler called when auto-focusing on open.
-Can be prevented.
+  Event handler called when auto-focusing on open. Can be prevented.
   Laravel mapping · Compound child. See its parent configuration or slot.
 
 - `onCloseAutoFocus` · `(event: Event) => void` · default unspecified
-  Event handler called when auto-focusing on close.
-Can be prevented.
+  Event handler called when auto-focusing on close. Can be prevented.
   Laravel mapping · Compound child. See its parent configuration or slot.
 
 - `deferPointerDownOutside` · `boolean` · default unspecified
-  When `true`, a `'pointerdown'` event outside of the layered element will
-wait for the interaction's click event before dispatching, allowing
-third-party code to stop propagation of later events and cancel dismissal.
+  When `true`, a `'pointerdown'` event outside of the layered element will wait for the interaction's
+  click event before dispatching, allowing third-party code to stop propagation of later events and cancel
+  dismissal.
   Laravel mapping · Compound child. See its parent configuration or slot.
 
 - `onEscapeKeyDown` · `(event: KeyboardEvent) => void` · default unspecified
-  Event handler called when the escape key is down.
-Can be prevented.
+  Event handler called when the escape key is down. Can be prevented.
   Laravel mapping · Compound child. See its parent configuration or slot.
 
 - `onPointerDownOutside` · `(event: PointerDownOutsideEvent) => void` · default unspecified
-  Event handler called when the a `pointerdown` event happens outside of the `DismissableLayer`.
-Can be prevented.
+  Event handler called when the a `pointerdown` event happens outside of the `DismissableLayer`. Can be
+  prevented.
   Laravel mapping · Compound child. See its parent configuration or slot.
 
 - `onFocusOutside` · `(event: FocusOutsideEvent) => void` · default unspecified
-  Event handler called when the focus moves outside of the `DismissableLayer`.
-Can be prevented.
+  Event handler called when the focus moves outside of the `DismissableLayer`. Can be prevented.
   Laravel mapping · Compound child. See its parent configuration or slot.
 
 - `onInteractOutside` · `(event: PointerDownOutsideEvent | FocusOutsideEvent) => void` · default unspecified
-  Event handler called when an interaction happens outside the `DismissableLayer`.
-Specifically, when a `pointerdown` event happens outside or focus moves outside of it.
-Can be prevented.
+  Event handler called when an interaction happens outside the `DismissableLayer`. Specifically, when a
+  `pointerdown` event happens outside or focus moves outside of it. Can be prevented.
   Laravel mapping · Compound child. See its parent configuration or slot.
 
 - `asChild` · `boolean` · default unspecified
@@ -6119,13 +6426,11 @@ Element attributes and children.
 
 <a id="notification"></a>
 
-## Notification · إشعار
+## Notification
 
 **Feedback** · `DgaNotification` · base `DgaComponent` · Custom API
 
 React full-width notification banner for system messages at the top of a page: semantic types, a bold lead, actions, and a dismiss button. RTL ready.
-
-شريط إشعار بعرض كامل في React لرسائل النظام في أعلى الصفحة: أنواع دلالية، عبارة افتتاحية بارزة، إجراءات، وزر إغلاق. جاهز للاتجاه العربي.
 
 ### Accessibility and behavior
 
@@ -6136,6 +6441,19 @@ Keep the banner in the document flow so keyboard users encounter it before the c
 [PHP and Blade examples](examples.md#notification) · [View](../resources/views/components/notification.blade.php) · [Class](../src/Components/DgaNotification.php)
 
 **Declared Blade inputs** · `title`, `description`, `icon`, `actions`, `dismissible`, `open`, `closeLabel`, `live`, `lead`, `type`
+
+<details>
+<summary>العربية</summary>
+
+<div lang="ar" dir="rtl">
+
+**إشعار**
+
+شريط إشعار بعرض كامل في React لرسائل النظام في أعلى الصفحة: أنواع دلالية، عبارة افتتاحية بارزة، إجراءات، وزر إغلاق. جاهز للاتجاه العربي.
+
+</div>
+
+</details>
 
 <details>
 <summary>Source details and API properties (9)</summary>
@@ -6210,8 +6528,8 @@ Keep the banner in the document flow so keyboard users encounter it before the c
   Laravel mapping · Blade prop
 
 - `actions` · `react.ReactNode` · default unspecified
-  Trailing action row - compose `<Link tone="neutral">` and/or
-`<Button variant="black" size="md">` (the exact SDGA action variants).
+  Trailing action row - compose `<Link tone="neutral">` and/or `<Button variant="black" size="md">` (the
+  exact SDGA action variants).
   Laravel mapping · Blade prop
 
 - `onClose` · `() => void` · default unspecified
@@ -6223,25 +6541,24 @@ Keep the banner in the document flow so keyboard users encounter it before the c
   Laravel mapping · Blade prop
 
 - `closeLabel` · `string` · default unspecified
-  Localized close-button label. Defaults to `"Dismiss"`, or `"إغلاق"` when the DgaProvider locale is Arabic.
+  Localized close-button label. Defaults to `"Dismiss"`, or `"إغلاق"` when the DgaProvider locale is
+  Arabic.
   Laravel mapping · Blade prop
 
 - `live` · `"polite" | "assertive"` · default unspecified
-  Wire the banner into the a11y tree as a live region. `polite` (role=status)
-announces gracefully; `assertive` (role=alert) interrupts. Omit for static banners.
+  Wire the banner into the a11y tree as a live region. `polite` (role=status) announces gracefully;
+  `assertive` (role=alert) interrupts. Omit for static banners.
   Laravel mapping · Blade prop
 
 </details>
 
 <a id="notification-toast"></a>
 
-## NotificationToast · إشعار منبثق
+## NotificationToast
 
 **Feedback** · `DgaNotificationToast` · base `Notification` · Extension API
 
 React toast notifications fired from a toast() function: variants, actions such as undo, updates in place, and a single viewport mounted near the app root.
-
-إشعارات منبثقة في React تظهر عند استدعاء دالة toast(): أنماط، إجراءات مثل التراجع، تحديث في المكان، ومنفذ عرض واحد قرب جذر التطبيق.
 
 ### Accessibility and behavior
 
@@ -6252,6 +6569,19 @@ Because toasts are transient, never put required information only in a toast. Re
 [PHP and Blade examples](examples.md#notification-toast) · [View](../resources/views/components/notification-toast.blade.php) · [Class](../src/Components/DgaNotificationToast.php)
 
 **Declared Blade inputs** · `title`, `description`, `icon`, `actions`, `open`, `closeLabel`, `live`, `variant`, `duration`, `position`, `containerized`, `closeButton`, `hideIcon`, `swipeDirection`, `store`, `toasts`
+
+<details>
+<summary>العربية</summary>
+
+<div lang="ar" dir="rtl">
+
+**إشعار منبثق**
+
+إشعارات منبثقة في React تظهر عند استدعاء دالة toast(): أنماط، إجراءات مثل التراجع، تحديث في المكان، ومنفذ عرض واحد قرب جذر التطبيق.
+
+</div>
+
+</details>
 
 <details>
 <summary>Source details and API properties (9)</summary>
@@ -6319,12 +6649,10 @@ Because toasts are transient, never put required information only in a toast. Re
   Laravel mapping · Blade prop
 
 - `containerized` · `boolean` · default `false`
-  Pin the viewport to a positioned ancestor (via `position: absolute`)
-instead of the browser viewport (`position: fixed`). Set this for
-Storybook stories, embedded widgets, and any layout where the NotificationToast
-should stay within a parent box. Caller is responsible for placing the
-NotificationToast inside an element with `position: relative` (or other positioned
-containing block).
+  Pin the viewport to a positioned ancestor (via `position: absolute`) instead of the browser viewport
+  (`position: fixed`). Set this for Storybook stories, embedded widgets, and any layout where the
+  NotificationToast should stay within a parent box. Caller is responsible for placing the
+  NotificationToast inside an element with `position: relative` (or other positioned containing block).
   Laravel mapping · Blade prop
 
 - `duration` · `number` · default `4000`
@@ -6336,7 +6664,8 @@ containing block).
   Laravel mapping · Blade prop
 
 - `closeLabel` · `string` · default unspecified
-  Localized label for the close button. Defaults to `"Dismiss"`, or `"إغلاق"` when the DgaProvider locale is Arabic.
+  Localized label for the close button. Defaults to `"Dismiss"`, or `"إغلاق"` when the DgaProvider locale
+  is Arabic.
   Laravel mapping · Blade prop
 
 - `hideIcon` · `boolean` · default `false`
@@ -6352,24 +6681,21 @@ containing block).
   Laravel mapping · Blade prop
 
 - `store` · `ToastStore` · default unspecified
-  The toast store this NotificationToast subscribes to. Defaults to the module-level
-singleton so the bare `toast()` API works without setup. Pass an isolated
-store (created via `createToastStore()` + `createToast(store)`) when you
-need multiple independent NotificationToasts on the same page - common in
-Storybook, docs sites, and embedded widgets.
+  The toast store this NotificationToast subscribes to. Defaults to the module-level singleton so the bare
+  `toast()` API works without setup. Pass an isolated store (created via `createToastStore()` +
+  `createToast(store)`) when you need multiple independent NotificationToasts on the same page - common in
+  Storybook, docs sites, and embedded widgets.
   Laravel mapping · [Named toast store](notifications-and-tags.md) · `store()`
 
 </details>
 
 <a id="number-input"></a>
 
-## NumberInput · حقل رقمي
+## NumberInput
 
 **Form inputs** · `DgaNumberInput` · base `TextInput` · Extension API
 
 React numeric input with plus and minus steppers, min, max, step, and decimal support. Holds number or null, wires label and error states, and stays LTR in Arabic.
-
-حقل رقمي في React بأزرار زيادة ونقصان، مع min، max، step، ودعم الكسور. يحمل رقماً أو null، ويربط التسمية وحالات الخطأ. يبقى من اليسار إلى اليمين في العربية.
 
 ### Accessibility and behavior
 
@@ -6380,6 +6706,19 @@ Values are clamped rather than rejected, so users do not lose their input. Digit
 [PHP and Blade examples](examples.md#number-input) · [View](../resources/views/components/number-input.blade.php) · [Class](../src/Components/DgaNumberInput.php)
 
 **Declared Blade inputs** · `id`, `name`, `label`, `helperText`, `helperIcon`, `placeholder`, `error`, `errorMessage`, `size`, `variant`, `stepperVariant`, `min`, `max`, `step`, `value`, `defaultValue`, `hideControls`, `incrementLabel`, `decrementLabel`, `required`, `disabled`, `readOnly`
+
+<details>
+<summary>العربية</summary>
+
+<div lang="ar" dir="rtl">
+
+**حقل رقمي**
+
+حقل رقمي في React بأزرار زيادة ونقصان، مع min، max، step، ودعم الكسور. يحمل رقماً أو null، ويربط التسمية وحالات الخطأ. يبقى من اليسار إلى اليمين في العربية.
+
+</div>
+
+</details>
 
 <details>
 <summary>Source details and API properties (17)</summary>
@@ -6503,13 +6842,11 @@ Values are clamped rather than rejected, so users do not lose their input. Digit
 
 <a id="pagination"></a>
 
-## Pagination · ترقيم صفحات
+## Pagination
 
 **Navigation** · `DgaPagination` · base `DgaComponent` · Custom API
 
 Accessible React pagination with previous and next, page links, an underline-bar current page, ellipses, and the paginationRange helper for a stable width.
-
-ترقيم صفحات متاح الوصول في React: زرا السابق والتالي، روابط الصفحات، صفحة حالية بشريط سفلي، علامات حذف، ودالة paginationRange المساعدة لعرض ثابت.
 
 ### Accessibility and behavior
 
@@ -6520,6 +6857,19 @@ Previous and next have accessible names, and their icons flip in RTL so they poi
 [PHP and Blade examples](examples.md#pagination) · [View](../resources/views/components/pagination.blade.php) · [Class](../src/Components/DgaPagination.php)
 
 **Declared Blade inputs** · `page`, `totalPages`, `size`, `href`, `siblings`, `label`, `disabled`
+
+<details>
+<summary>العربية</summary>
+
+<div lang="ar" dir="rtl">
+
+**ترقيم صفحات**
+
+ترقيم صفحات متاح الوصول في React: زرا السابق والتالي، روابط الصفحات، صفحة حالية بشريط سفلي، علامات حذف، ودالة paginationRange المساعدة لعرض ثابت.
+
+</div>
+
+</details>
 
 <details>
 <summary>Source details and API properties (7)</summary>
@@ -6611,13 +6961,11 @@ Element attributes and children.
 
 <a id="popover"></a>
 
-## Popover · لوح منبثق
+## Popover
 
 **Overlays** · `DgaPopover` · base `DgaComponent` · Custom API
 
 React popover built on Radix for rich content anchored to a trigger: inline edit forms, filters, and previews, with an optional arrow and modal focus trapping.
-
-لوحة منبثقة في React مبنية على Radix لمحتوى غني مثبت على مشغل: نماذج تحرير مضمنة، مرشحات، ومعاينات، مع سهم اختياري وحصر للتركيز في وضع modal.
 
 ### Accessibility and behavior
 
@@ -6628,6 +6976,19 @@ Anchor the popover to a focusable trigger so keyboard users can open it.
 [PHP and Blade examples](examples.md#popover) · [View](../resources/views/components/popover.blade.php) · [Class](../src/Components/DgaPopover.php)
 
 **Declared Blade inputs** · `id`, `trigger`, `label`, `title`, `text`, `side`, `align`, `sideOffset`, `modal`, `arrow`, `open`, `defaultOpen`, `delayDuration`, `disabled`, `inverted`, `icon`, `size`, `closeLabel`, `showCloseButton`
+
+<details>
+<summary>العربية</summary>
+
+<div lang="ar" dir="rtl">
+
+**لوح منبثق**
+
+لوحة منبثقة في React مبنية على Radix لمحتوى غني مثبت على مشغل: نماذج تحرير مضمنة، مرشحات، ومعاينات، مع سهم اختياري وحصر للتركيز في وضع modal.
+
+</div>
+
+</details>
 
 <details>
 <summary>Source details and API properties (33)</summary>
@@ -6700,8 +7061,8 @@ Anchor the popover to a focusable trigger so keyboard users can open it.
 #### PopoverClose
 
 - `closeLabel` · `string` · default unspecified
-  Localized label for the default corner-X button. Only used when no
-`children` (and no `asChild`) are provided. Defaults to `"Close"`, or `"إغلاق"` when the DgaProvider locale is Arabic.
+  Localized label for the default corner-X button. Only used when no `children` (and no `asChild`) are
+  provided. Defaults to `"Close"`, or `"إغلاق"` when the DgaProvider locale is Arabic.
   Laravel mapping · Compound child. See its parent configuration or slot.
 
 - `asChild` · `boolean` · default unspecified
@@ -6719,54 +7080,48 @@ Anchor the popover to a focusable trigger so keyboard users can open it.
   Laravel mapping · Compound child. See its parent configuration or slot.
 
 - `deferPointerDownOutside` · `boolean` · default unspecified
-  When `true`, a `'pointerdown'` event outside of the layered element will
-wait for the interaction's click event before dispatching, allowing
-third-party code to stop propagation of later events and cancel dismissal.
+  When `true`, a `'pointerdown'` event outside of the layered element will wait for the interaction's
+  click event before dispatching, allowing third-party code to stop propagation of later events and cancel
+  dismissal.
   Laravel mapping · Compound child. See its parent configuration or slot.
 
 - `onEscapeKeyDown` · `(event: KeyboardEvent) => void` · default unspecified
-  Event handler called when the escape key is down.
-Can be prevented.
+  Event handler called when the escape key is down. Can be prevented.
   Laravel mapping · Compound child. See its parent configuration or slot.
 
 - `onPointerDownOutside` · `(event: PointerDownOutsideEvent) => void` · default unspecified
-  Event handler called when the a `pointerdown` event happens outside of the `DismissableLayer`.
-Can be prevented.
+  Event handler called when the a `pointerdown` event happens outside of the `DismissableLayer`. Can be
+  prevented.
   Laravel mapping · Compound child. See its parent configuration or slot.
 
 - `onFocusOutside` · `(event: FocusOutsideEvent) => void` · default unspecified
-  Event handler called when the focus moves outside of the `DismissableLayer`.
-Can be prevented.
+  Event handler called when the focus moves outside of the `DismissableLayer`. Can be prevented.
   Laravel mapping · Compound child. See its parent configuration or slot.
 
 - `onInteractOutside` · `(event: PointerDownOutsideEvent | FocusOutsideEvent) => void` · default unspecified
-  Event handler called when an interaction happens outside the `DismissableLayer`.
-Specifically, when a `pointerdown` event happens outside or focus moves outside of it.
-Can be prevented.
+  Event handler called when an interaction happens outside the `DismissableLayer`. Specifically, when a
+  `pointerdown` event happens outside or focus moves outside of it. Can be prevented.
   Laravel mapping · Compound child. See its parent configuration or slot.
 
 - `forceMount` · `true` · default unspecified
-  Used to force mounting when more control is needed. Useful when
-controlling animation with React animation libraries.
+  Used to force mounting when more control is needed. Useful when controlling animation with React
+  animation libraries.
   Laravel mapping · Compound child. See its parent configuration or slot.
 
 - `onOpenAutoFocus` · `(event: Event) => void` · default unspecified
-  Event handler called when auto-focusing on open.
-Can be prevented.
+  Event handler called when auto-focusing on open. Can be prevented.
   Laravel mapping · Compound child. See its parent configuration or slot.
 
 - `onCloseAutoFocus` · `(event: Event) => void` · default unspecified
-  Event handler called when auto-focusing on close.
-Can be prevented.
+  Event handler called when auto-focusing on close. Can be prevented.
   Laravel mapping · Compound child. See its parent configuration or slot.
 
 - `loopFocus` · `boolean` · default `true`
-  When `true`, tabbing from the last item will focus the first tabbable and
-shift+tab from the first item will focus the last tabbable. When `false`,
-tabbing out of the content follows the trigger's place in the tab order:
-tab from the last item focuses the next tabbable after the trigger, and
-shift+tab from the first item focuses the trigger. Only applies to
-non-modal popovers, modal popovers always loop focus.
+  When `true`, tabbing from the last item will focus the first tabbable and shift+tab from the first item
+  will focus the last tabbable. When `false`, tabbing out of the content follows the trigger's place in
+  the tab order: tab from the last item focuses the next tabbable after the trigger, and shift+tab from
+  the first item focuses the trigger. Only applies to non-modal popovers, modal popovers always loop
+  focus.
   Laravel mapping · Compound child. See its parent configuration or slot.
 
 - `side` · `"top" | "right" | "bottom" | "left"` · default unspecified
@@ -6827,13 +7182,11 @@ non-modal popovers, modal popovers always loop focus.
 
 <a id="progress"></a>
 
-## Progress · مؤشر تقدم
+## Progress
 
 **Feedback** · `DgaProgress` · base `DgaComponent` · Custom API
 
 React linear progress bar and circular progress ring with determinate and indeterminate states, feedback states, label, helper text, and value display.
-
-شريط تقدم خطي وحلقة تقدم دائرية في React: حالة محددة وغير محددة، حالات تغذية راجعة، تسمية، نص مساعد، وعرض للقيمة.
 
 ### Accessibility and behavior
 
@@ -6844,6 +7197,19 @@ Use `getValueLabel` to announce a friendlier value such as "3 of 5 files".
 [PHP and Blade examples](examples.md#progress) · [View](../resources/views/components/progress.blade.php) · [Class](../src/Components/DgaProgress.php)
 
 **Declared Blade inputs** · `id`, `size`, `state`, `variant`, `value`, `max`, `getValueLabel`, `label`, `helperText`, `showValue`, `required`, `circular`, `segments`, `thickness`, `description`
+
+<details>
+<summary>العربية</summary>
+
+<div lang="ar" dir="rtl">
+
+**مؤشر تقدم**
+
+شريط تقدم خطي وحلقة تقدم دائرية في React: حالة محددة وغير محددة، حالات تغذية راجعة، تسمية، نص مساعد، وعرض للقيمة.
+
+</div>
+
+</details>
 
 <details>
 <summary>Source details and API properties (23)</summary>
@@ -6994,13 +7360,11 @@ Use `getValueLabel` to announce a friendlier value such as "3 of 5 files".
 
 <a id="progress-indicator"></a>
 
-## ProgressIndicator · مؤشر خطوات
+## ProgressIndicator
 
 **Navigation** · `DgaProgressIndicator` · base `DgaComponent` · Custom API
 
 React stepper for multi-step flows with completed, current, and upcoming states, horizontal and vertical layouts, and a dot appearance. Marks the current step for screen readers.
-
-مؤشر خطوات في React للتدفقات متعددة الخطوات: حالات الخطوة (مكتملة، حالية، قادمة)، تخطيط أفقي أو عمودي، ومظهر نقطي. يحدد الخطوة الحالية لقارئ الشاشة.
 
 ### Accessibility and behavior
 
@@ -7011,6 +7375,19 @@ Keep step titles short and unique so they read well in the list.
 [PHP and Blade examples](examples.md#progress-indicator) · [View](../resources/views/components/progress-indicator.blade.php) · [Class](../src/Components/DgaProgressIndicator.php)
 
 **Declared Blade inputs** · `items`, `orientation`, `appearance`, `current`
+
+<details>
+<summary>العربية</summary>
+
+<div lang="ar" dir="rtl">
+
+**مؤشر خطوات**
+
+مؤشر خطوات في React للتدفقات متعددة الخطوات: حالات الخطوة (مكتملة، حالية، قادمة)، تخطيط أفقي أو عمودي، ومظهر نقطي. يحدد الخطوة الحالية لقارئ الشاشة.
+
+</div>
+
+</details>
 
 <details>
 <summary>Source details and API properties (4)</summary>
@@ -7074,9 +7451,9 @@ Element attributes and children.
 #### StepIndicator
 
 - `step` · `string | number` · default unspecified
-  The 1-based step number to render. Shown for `current` and `upcoming`
-steps, and for `completed` steps in the `dot` appearance. Ignored for a
-`completed` step in the `circles` appearance - it shows a check instead.
+  The 1-based step number to render. Shown for `current` and `upcoming` steps, and for `completed` steps
+  in the `dot` appearance. Ignored for a `completed` step in the `circles` appearance - it shows a check
+  instead.
   Laravel mapping · Compound child. See its parent configuration or slot.
 
 #### StepTitle
@@ -7087,13 +7464,11 @@ Element attributes and children.
 
 <a id="quote"></a>
 
-## Quote · اقتباس
+## Quote
 
 **Data display** · `DgaQuote` · base `DgaComponent` · Custom API
 
 React pull quote and blockquote with optional title, author, author title, and avatar, in sizes and tints. Renders semantic blockquote markup.
-
-اقتباس بارز في React: عنوان اختياري، مؤلف، صفة المؤلف، صورة رمزية، أحجام، وتلوينات. يعرض عنصر blockquote الدلالي.
 
 ### Accessibility and behavior
 
@@ -7104,6 +7479,19 @@ Decorative quotation marks are `aria-hidden`.
 [PHP and Blade examples](examples.md#quote) · [View](../resources/views/components/quote.blade.php) · [Class](../src/Components/DgaQuote.php)
 
 **Declared Blade inputs** · `size`, `whiteBackground`, `quoteTitle`, `author`, `authorTitle`, `avatar`, `cite`
+
+<details>
+<summary>العربية</summary>
+
+<div lang="ar" dir="rtl">
+
+**اقتباس**
+
+اقتباس بارز في React: عنوان اختياري، مؤلف، صفة المؤلف، صورة رمزية، أحجام، وتلوينات. يعرض عنصر blockquote الدلالي.
+
+</div>
+
+</details>
 
 <details>
 <summary>Source details and API properties (8)</summary>
@@ -7167,8 +7555,8 @@ Decorative quotation marks are `aria-hidden`.
   Laravel mapping · Blade prop
 
 - `avatar` · `react.ReactNode` · default unspecified
-  Avatar media (e.g. an `<Avatar />`), shown 80px at the inline-start of the author row.
-Decorative (`aria-hidden`); only rendered alongside textual attribution.
+  Avatar media (e.g. an `<Avatar />`), shown 80px at the inline-start of the author row. Decorative
+  (`aria-hidden`); only rendered alongside textual attribution.
   Laravel mapping · Blade prop
 
 - `cite` · `string` · default unspecified
@@ -7179,13 +7567,11 @@ Decorative (`aria-hidden`); only rendered alongside textual attribution.
 
 <a id="radio"></a>
 
-## Radio · زر اختيار
+## Radio
 
 **Form inputs** · `DgaRadio` · base `Radio` · Extension API
 
 Accessible React radio group with a shared label, helper text, error state, horizontal layout, and Arabic support. One choice from a small visible set.
-
-مجموعة أزرار اختيار متاحة الوصول في React: تسمية مشتركة، نص مساعد، حالة خطأ، تخطيط أفقي، ودعم عربي. لاختيار خيار واحد من مجموعة صغيرة ظاهرة.
 
 ### Accessibility and behavior
 
@@ -7196,6 +7582,19 @@ Space or Enter selects the focused option. Errors set `aria-invalid` on the grou
 [PHP and Blade examples](examples.md#radio) · [View](../resources/views/components/radio.blade.php) · [Class](../src/Components/DgaRadio.php)
 
 **Declared Blade inputs** · `id`, `name`, `label`, `helperText`, `error`, `errorMessage`, `disabled`, `required`, `readOnly`, `value`, `checked`, `options`, `defaultValue`, `variant`, `orientation`
+
+<details>
+<summary>العربية</summary>
+
+<div lang="ar" dir="rtl">
+
+**زر اختيار**
+
+مجموعة أزرار اختيار متاحة الوصول في React: تسمية مشتركة، نص مساعد، حالة خطأ، تخطيط أفقي، ودعم عربي. لاختيار خيار واحد من مجموعة صغيرة ظاهرة.
+
+</div>
+
+</details>
 
 <details>
 <summary>Source details and API properties (23)</summary>
@@ -7338,13 +7737,11 @@ Space or Enter selects the focused option. Errors set `aria-invalid` on the grou
 
 <a id="rating"></a>
 
-## Rating · تقييم
+## Rating
 
 **Form inputs** · `DgaRating` · base `DgaControl` · Custom API
 
 Accessible React star rating that works as an input or a read-only display, with half-star precision, sizes, brand tone, and full keyboard support.
-
-تقييم بالنجوم متاح الوصول في React، يصلح حقلاً للإدخال أو عرضاً للقراءة فقط: دقة نصف نجمة، أحجام، درجة العلامة، ودعم كامل للوحة المفاتيح.
 
 ### Accessibility and behavior
 
@@ -7355,6 +7752,19 @@ Label the control through `label` or `aria-label`, and use the error message to 
 [PHP and Blade examples](examples.md#rating) · [View](../resources/views/components/rating.blade.php) · [Class](../src/Components/DgaRating.php)
 
 **Declared Blade inputs** · `id`, `name`, `label`, `helperText`, `error`, `errorMessage`, `size`, `tone`, `max`, `value`, `defaultValue`, `allowHalf`, `disabled`, `readOnly`, `form`, `icon`, `formatValueText`, `required`
+
+<details>
+<summary>العربية</summary>
+
+<div lang="ar" dir="rtl">
+
+**تقييم**
+
+تقييم بالنجوم متاح الوصول في React، يصلح حقلاً للإدخال أو عرضاً للقراءة فقط: دقة نصف نجمة، أحجام، درجة العلامة، ودعم كامل للوحة المفاتيح.
+
+</div>
+
+</details>
 
 <details>
 <summary>Source details and API properties (21)</summary>
@@ -7422,8 +7832,8 @@ Label the control through `label` or `aria-label`, and use the error message to 
   Laravel mapping · Blade prop
 
 - `name` · `string` · default unspecified
-  Submits the value under this name in native forms (`FormData`), as a number string such as
-`"4"` or `"3.5"`. Unrated submits `"0"`; disabled doesn't submit.
+  Submits the value under this name in native forms (`FormData`), as a number string such as `"4"` or
+  `"3.5"`. Unrated submits `"0"`; disabled doesn't submit.
   Laravel mapping · Blade prop
 
 - `form` · `string` · default unspecified
@@ -7447,19 +7857,18 @@ Label the control through `label` or `aria-label`, and use the error message to 
   Laravel mapping · Blade prop
 
 - `tone` · `"default" | "brand"` · default `'default'`
-  SDGA Style axis. `default` (gold) · `brand` (SA green). Recolor per
-instance via the `--ddga-rating-color` CSS variable.
+  SDGA Style axis. `default` (gold) · `brand` (SA green). Recolor per instance via the
+  `--ddga-rating-color` CSS variable.
   Laravel mapping · Blade prop
 
 - `icon` · `react.ReactNode` · default unspecified
-  Symbol rendered instead of the default star (e.g. a heart). Used for both
-the empty and filled layers - fill/empty colors come from CSS, so pass an
-icon that uses `currentColor`. Defaults to the SDGA star.
+  Symbol rendered instead of the default star (e.g. a heart). Used for both the empty and filled layers -
+  fill/empty colors come from CSS, so pass an icon that uses `currentColor`. Defaults to the SDGA star.
   Laravel mapping · Blade prop
 
 - `formatValueText` · `(value: number, max: number) => string` · default unspecified
-  Builds the accessible value text / read-only label. Defaults to
-`"{value} out of {max} stars"`. Override for localization.
+  Builds the accessible value text / read-only label. Defaults to `"{value} out of {max} stars"`. Override
+  for localization.
   Laravel mapping · Blade prop
 
 - `id` · `string` · default unspecified
@@ -7482,13 +7891,11 @@ icon that uses `currentColor`. Defaults to the SDGA star.
 
 <a id="saudi-riyal"></a>
 
-## SaudiRiyal · الريال السعودي
+## SaudiRiyal
 
 **Data display** · `DgaSaudiRiyal` · base `DgaComponent` · Custom API
 
 React SaudiRiyal component that renders the official Riyal symbol with SDGA-compliant amount formatting: fixed symbol position, RTL-safe sign, numerals, and tones.
-
-مكون SaudiRiyal في React يعرض رمز الريال الرسمي بتنسيق مبالغ متوافق مع SDGA: موضع ثابت للرمز، إشارة سالب صحيحة في الاتجاه من اليمين إلى اليسار، أرقام، ودرجات.
 
 ### Accessibility and behavior
 
@@ -7499,6 +7906,19 @@ The component inherits font size so it scales with the surrounding text.
 [PHP and Blade examples](examples.md#saudi-riyal) · [View](../resources/views/components/saudi-riyal.blade.php) · [Class](../src/Components/DgaSaudiRiyal.php)
 
 **Declared Blade inputs** · `value`, `size`, `tone`, `decimals`, `numerals`, `currencyLabel`, `locale`, `symbolOnly`, `appearance`
+
+<details>
+<summary>العربية</summary>
+
+<div lang="ar" dir="rtl">
+
+**الريال السعودي**
+
+مكون SaudiRiyal في React يعرض رمز الريال الرسمي بتنسيق مبالغ متوافق مع SDGA: موضع ثابت للرمز، إشارة سالب صحيحة في الاتجاه من اليمين إلى اليسار، أرقام، ودرجات.
+
+</div>
+
+</details>
 
 <details>
 <summary>Source details and API properties (11)</summary>
@@ -7547,7 +7967,8 @@ The component inherits font size so it scales with the surrounding text.
   Laravel mapping · Blade prop
 
 - `value` · `string | number` · default unspecified
-  The amount. A `number` is formatted (grouping, `decimals`, `numerals`); a string renders as-is (e.g. "123 million").
+  The amount. A `number` is formatted (grouping, `decimals`, `numerals`); a string renders as-is (e.g.
+  "123 million").
   Laravel mapping · Blade prop
 
 - `decimals` · `number` · default unspecified
@@ -7567,7 +7988,8 @@ The component inherits font size so it scales with the surrounding text.
   Laravel mapping · React composition or ref. Use a slot or template reference.
 
 - `children` · `react.ReactNode` · default unspecified
-  Passthrough content when `value` is omitted (ignored in `asChild` mode, where the child is the wrapper element).
+  Passthrough content when `value` is omitted (ignored in `asChild` mode, where the child is the wrapper
+  element).
   Laravel mapping · Slot or schema
 
 #### SaudiRiyalSymbol
@@ -7588,13 +8010,11 @@ The component inherits font size so it scales with the surrounding text.
 
 <a id="scroll-area"></a>
 
-## ScrollArea · منطقة تمرير
+## ScrollArea
 
 **Navigation** · `DgaScrollArea` · base `DgaComponent` · Custom API
 
 React scroll area with themed cross-browser scrollbars for vertical, horizontal, or both axes. Bounded like native overflow and keyboard scrollable when named.
-
-منطقة تمرير في React بأشرطة تمرير منسقة في كل المتصفحات، للمحور العمودي أو الأفقي أو كليهما. تحتاج إلى أبعاد محددة كما في overflow الأصلي، وتقبل التمرير بلوحة المفاتيح حين تحمل اسماً.
 
 ### Accessibility and behavior
 
@@ -7605,6 +8025,19 @@ The custom scrollbars are visual only. Content inside stays in the normal readin
 [PHP and Blade examples](examples.md#scroll-area) · [View](../resources/views/components/scroll-area.blade.php) · [Class](../src/Components/DgaScrollArea.php)
 
 **Declared Blade inputs** · `orientation`, `label`, `height`, `type`, `scrollHideDelay`, `viewportProps`
+
+<details>
+<summary>العربية</summary>
+
+<div lang="ar" dir="rtl">
+
+**منطقة تمرير**
+
+منطقة تمرير في React بأشرطة تمرير منسقة في كل المتصفحات، للمحور العمودي أو الأفقي أو كليهما. تحتاج إلى أبعاد محددة كما في overflow الأصلي، وتقبل التمرير بلوحة المفاتيح حين تحمل اسماً.
+
+</div>
+
+</details>
 
 <details>
 <summary>Source details and API properties (8)</summary>
@@ -7640,9 +8073,9 @@ The custom scrollbars are visual only. Content inside stays in the normal readin
   Laravel mapping · React composition or ref. Use a slot or template reference.
 
 - `viewportProps` · `Omit<react.DetailedHTMLProps<react.HTMLAttributes<HTMLDivElement>, HTMLDivElement>, "ref">` · default unspecified
-  Extra props forwarded to the viewport element (use `viewportRef` for the ref).
-To drop the extra tab stop when the scrolled content is itself fully focusable
-(e.g. a list of links), pass `viewportProps={{ tabIndex: -1 }}`.
+  Extra props forwarded to the viewport element (use `viewportRef` for the ref). To drop the extra tab
+  stop when the scrolled content is itself fully focusable (e.g. a list of links), pass `viewportProps={{
+  tabIndex: -1 }}`.
   Laravel mapping · Blade prop
 
 - `aria-label` · `string` · default unspecified
@@ -7669,13 +8102,11 @@ To drop the extra tab stop when the scrolled content is itself fully focusable
 
 <a id="search-box"></a>
 
-## SearchBox · مربع بحث
+## SearchBox
 
 **Form inputs** · `DgaSearchBox` · base `TextInput` · Extension API
 
 React search field built on TextInput with a magnifier, voice search, a clear button, and Enter to search. Works for live filtering and full search pages.
-
-حقل بحث في React مبني على TextInput: عدسة، بحث صوتي، زر مسح، وEnter للبحث. يناسب التصفية الحية وصفحات البحث الكاملة.
 
 ### Accessibility and behavior
 
@@ -7686,6 +8117,19 @@ When filtering live, announce the result count in a live region so screen reader
 [PHP and Blade examples](examples.md#search-box) · [View](../resources/views/components/search-box.blade.php) · [Class](../src/Components/DgaSearchBox.php)
 
 **Declared Blade inputs** · `id`, `name`, `label`, `helperText`, `helperIcon`, `placeholder`, `value`, `defaultValue`, `error`, `errorMessage`, `size`, `variant`, `required`, `disabled`, `readOnly`, `clearLabel`, `clearable`, `voiceSearch`, `voiceLabel`
+
+<details>
+<summary>العربية</summary>
+
+<div lang="ar" dir="rtl">
+
+**مربع بحث**
+
+حقل بحث في React مبني على TextInput: عدسة، بحث صوتي، زر مسح، وEnter للبحث. يناسب التصفية الحية وصفحات البحث الكاملة.
+
+</div>
+
+</details>
 
 <details>
 <summary>Source details and API properties (14)</summary>
@@ -7767,13 +8211,11 @@ When filtering live, announce the result count in a live region so screen reader
 
 <a id="second-nav-header"></a>
 
-## SecondNavHeader · شريط التنقل الثانوي
+## SecondNavHeader
 
 **App shell** · `DgaSecondNavHeader` · base `DgaComponent` · Custom API
 
 Contextual navigation for a service.
-
-روابط فرعية خاصة بالخدمة.
 
 ### Accessibility and behavior
 
@@ -7782,6 +8224,19 @@ Use meaningful landmarks, a visible accessible name and native keyboard semantic
 [PHP and Blade examples](examples.md#second-nav-header) · [View](../resources/views/components/second-nav-header.blade.php) · [Class](../src/Components/DgaSecondNavHeader.php)
 
 **Declared Blade inputs** · `items`, `actions`, `fullWidth`, `divider`, `background`
+
+<details>
+<summary>العربية</summary>
+
+<div lang="ar" dir="rtl">
+
+**شريط التنقل الثانوي**
+
+روابط فرعية خاصة بالخدمة.
+
+</div>
+
+</details>
 
 <details>
 <summary>Source details and API properties (4)</summary>
@@ -7840,13 +8295,11 @@ Element attributes and children.
 
 <a id="select"></a>
 
-## Select · قائمة اختيار
+## Select
 
 **Form inputs** · `DgaSelect` · base `Select` · Extension API
 
 Accessible React single-select field built on Radix, with label, helper text, error state, placeholder, and disabled options. Inherits dark mode and RTL.
-
-حقل اختيار مفرد متاح الوصول في React مبني على Radix، مع تسمية، نص مساعد، حالة خطأ، نص نائب، وخيارات معطلة. يرث الوضع الداكن والاتجاه من اليمين إلى اليسار.
 
 ### Accessibility and behavior
 
@@ -7857,6 +8310,19 @@ Helper text and errors are announced through `aria-describedby` and `aria-invali
 [PHP and Blade examples](examples.md#select) · [View](../resources/views/components/select.blade.php) · [Class](../src/Components/DgaSelect.php)
 
 **Declared Blade inputs** · `id`, `name`, `label`, `helperText`, `helperIcon`, `leadingIcon`, `error`, `errorMessage`, `required`, `disabled`, `readOnly`, `size`, `variant`, `options`, `multiple`, `value`, `defaultValue`, `open`, `defaultOpen`, `emptyOption`, `placeholder`, `searchable`, `emptyMessage`, `searchPlaceholder`, `form`, `autoComplete`
+
+<details>
+<summary>العربية</summary>
+
+<div lang="ar" dir="rtl">
+
+**قائمة اختيار**
+
+حقل اختيار مفرد متاح الوصول في React مبني على Radix، مع تسمية، نص مساعد، حالة خطأ، نص نائب، وخيارات معطلة. يرث الوضع الداكن والاتجاه من اليمين إلى اليسار.
+
+</div>
+
+</details>
 
 <details>
 <summary>Source details and API properties (28)</summary>
@@ -7929,7 +8395,7 @@ Helper text and errors are announced through `aria-describedby` and `aria-invali
 
 - `emptyOption` · `react.ReactNode` · default unspecified
   Label for a first option that means "no value" (`None`, `All`). It maps to `""` in `value`,
-`defaultValue`, `onValueChange`, and the submitted form value, and is selected by default.
+  `defaultValue`, `onValueChange`, and the submitted form value, and is selected by default.
   Laravel mapping · Blade prop
 
 - `children *` · `react.ReactNode` · default unspecified
@@ -8022,13 +8488,11 @@ Helper text and errors are announced through `aria-describedby` and `aria-invali
 
 <a id="sidebar"></a>
 
-## Sidebar · شريط جانبي
+## Sidebar
 
 **App shell** · `DgaSidebar` · base `DgaComponent` · Custom API
 
 React application sidebar with groups, menus, sub-menus, badges, and a collapsible icon rail on desktop that becomes a drawer on mobile. Flips sides in RTL.
-
-شريط جانبي للتطبيقات في React: مجموعات، قوائم، قوائم فرعية، شارات، وشريط أيقونات قابلة للطي على سطح المكتب. يتحول الشريط إلى درج في الجوال، وينعكس جانبه في الاتجاه من اليمين إلى اليسار.
 
 ### Accessibility and behavior
 
@@ -8039,6 +8503,19 @@ The trigger has an accessible name, and `SidebarProvider` offers a keyboard shor
 [PHP and Blade examples](examples.md#sidebar) · [View](../resources/views/components/sidebar.blade.php) · [Class](../src/Components/DgaSidebar.php)
 
 **Declared Blade inputs** · `items`, `title`, `footer`, `side`, `collapsible`, `variant`, `defaultOpen`, `open`, `mobileBreakpoint`, `keyboardShortcut`, `size`
+
+<details>
+<summary>العربية</summary>
+
+<div lang="ar" dir="rtl">
+
+**شريط جانبي**
+
+شريط جانبي للتطبيقات في React: مجموعات، قوائم، قوائم فرعية، شارات، وشريط أيقونات قابلة للطي على سطح المكتب. يتحول الشريط إلى درج في الجوال، وينعكس جانبه في الاتجاه من اليمين إلى اليسار.
+
+</div>
+
+</details>
 
 <details>
 <summary>Source details and API properties (22)</summary>
@@ -8144,9 +8621,9 @@ Element attributes and children.
   Laravel mapping · React composition or ref. Use a slot or template reference.
 
 - `scrollable` · `boolean` · default unspecified
-  Kept for compatibility. Since 1.5.0 the inset is always the shell's vertical scroll region, so
-this has no effect. For a fixed header with only the body scrolling, nest a scroll region inside
-the inset (see the App shell story).
+  Kept for compatibility. Since 1.5.0 the inset is always the shell's vertical scroll region, so this has
+  no effect. For a fixed header with only the body scrolling, nest a scroll region inside the inset (see
+  the App shell story).
   Laravel mapping · Compound child. See its parent configuration or slot.
 
 #### SidebarMenu
@@ -8257,13 +8734,11 @@ Element attributes and children.
 
 <a id="skeleton"></a>
 
-## Skeleton · هيكل تحميل
+## Skeleton
 
 **Feedback** · `DgaSkeleton` · base `DgaComponent` · Custom API
 
 React skeleton placeholder that mimics the shape of loading content: text lines, circles, cards, and inline shapes, with a shimmer that respects reduced motion.
-
-عنصر نائب في React يحاكي شكل المحتوى أثناء التحميل: أسطر نص ودوائر وبطاقات وأشكال مضمنة، بلمعان يحترم تفضيل تقليل الحركة.
 
 ### Accessibility and behavior
 
@@ -8274,6 +8749,19 @@ The shimmer animation is disabled when the user prefers reduced motion.
 [PHP and Blade examples](examples.md#skeleton) · [View](../resources/views/components/skeleton.blade.php) · [Class](../src/Components/DgaSkeleton.php)
 
 **Declared Blade inputs** · `shape`, `animation`, `width`, `height`
+
+<details>
+<summary>العربية</summary>
+
+<div lang="ar" dir="rtl">
+
+**هيكل تحميل**
+
+عنصر نائب في React يحاكي شكل المحتوى أثناء التحميل: أسطر نص ودوائر وبطاقات وأشكال مضمنة، بلمعان يحترم تفضيل تقليل الحركة.
+
+</div>
+
+</details>
 
 <details>
 <summary>Source details and API properties (4)</summary>
@@ -8307,26 +8795,24 @@ The shimmer animation is disabled when the user prefers reduced motion.
   Laravel mapping · Blade prop
 
 - `width` · `string | number` · default unspecified
-  Inline width override (any valid CSS length, e.g. `"60%"`, `200`, `"4rem"`).
-Defaults: `text` → `100%`; `rectangle` → `100%`; `circle`/`square` → `40px`.
+  Inline width override (any valid CSS length, e.g. `"60%"`, `200`, `"4rem"`). Defaults: `text` → `100%`;
+  `rectangle` → `100%`; `circle`/`square` → `40px`.
   Laravel mapping · Blade prop
 
 - `height` · `string | number` · default unspecified
-  Inline height override. Defaults: `text` → `1em` (tracks line-height, ≈ SDGA Line 22/14);
-`rectangle` → `40px` (= SDGA Large); `circle`/`square` → matches `width` (aspect-ratio 1).
+  Inline height override. Defaults: `text` → `1em` (tracks line-height, ≈ SDGA Line 22/14); `rectangle` →
+  `40px` (= SDGA Large); `circle`/`square` → matches `width` (aspect-ratio 1).
   Laravel mapping · Blade prop
 
 </details>
 
 <a id="slideout-menu"></a>
 
-## SlideoutMenu · قائمة منزلقة
+## SlideoutMenu
 
 **Overlays** · `DgaSlideoutMenu` · base `DgaComponent` · Custom API
 
 React slide-in navigation panel with a header, grouped items, current-page links, and a footer, using real nav and list semantics. Side flips in RTL.
-
-لوحة تنقل منزلقة في React برأس وعناصر مجمعة وروابط الصفحة الحالية وتذييل، بدلالات nav وقوائم حقيقية. ينعكس الجانب في الاتجاه من اليمين إلى اليسار.
 
 ### Accessibility and behavior
 
@@ -8337,6 +8823,19 @@ The close button and trigger have accessible names, and the panel opens from the
 [PHP and Blade examples](examples.md#slideout-menu) · [View](../resources/views/components/slideout-menu.blade.php) · [Class](../src/Components/DgaSlideoutMenu.php)
 
 **Declared Blade inputs** · `items`, `side`, `background`, `modal`, `trigger`, `title`, `description`, `icon`, `footer`, `showCloseButton`, `closeLabel`, `open`, `defaultOpen`, `sidebarButton`, `headerButton`, `disabled`, `id`
+
+<details>
+<summary>العربية</summary>
+
+<div lang="ar" dir="rtl">
+
+**قائمة منزلقة**
+
+لوحة تنقل منزلقة في React برأس وعناصر مجمعة وروابط الصفحة الحالية وتذييل، بدلالات nav وقوائم حقيقية. ينعكس الجانب في الاتجاه من اليمين إلى اليسار.
+
+</div>
+
+</details>
 
 <details>
 <summary>Source details and API properties (30)</summary>
@@ -8430,45 +8929,40 @@ Element attributes and children.
   Laravel mapping · Compound child. See its parent configuration or slot.
 
 - `forceMount` · `true` · default unspecified
-  Used to force mounting when more control is needed. Useful when
-controlling animation with React animation libraries.
+  Used to force mounting when more control is needed. Useful when controlling animation with React
+  animation libraries.
   Laravel mapping · Compound child. See its parent configuration or slot.
 
 - `onOpenAutoFocus` · `(event: Event) => void` · default unspecified
-  Event handler called when auto-focusing on open.
-Can be prevented.
+  Event handler called when auto-focusing on open. Can be prevented.
   Laravel mapping · Compound child. See its parent configuration or slot.
 
 - `onCloseAutoFocus` · `(event: Event) => void` · default unspecified
-  Event handler called when auto-focusing on close.
-Can be prevented.
+  Event handler called when auto-focusing on close. Can be prevented.
   Laravel mapping · Compound child. See its parent configuration or slot.
 
 - `deferPointerDownOutside` · `boolean` · default unspecified
-  When `true`, a `'pointerdown'` event outside of the layered element will
-wait for the interaction's click event before dispatching, allowing
-third-party code to stop propagation of later events and cancel dismissal.
+  When `true`, a `'pointerdown'` event outside of the layered element will wait for the interaction's
+  click event before dispatching, allowing third-party code to stop propagation of later events and cancel
+  dismissal.
   Laravel mapping · Compound child. See its parent configuration or slot.
 
 - `onEscapeKeyDown` · `(event: KeyboardEvent) => void` · default unspecified
-  Event handler called when the escape key is down.
-Can be prevented.
+  Event handler called when the escape key is down. Can be prevented.
   Laravel mapping · Compound child. See its parent configuration or slot.
 
 - `onPointerDownOutside` · `(event: PointerDownOutsideEvent) => void` · default unspecified
-  Event handler called when the a `pointerdown` event happens outside of the `DismissableLayer`.
-Can be prevented.
+  Event handler called when the a `pointerdown` event happens outside of the `DismissableLayer`. Can be
+  prevented.
   Laravel mapping · Compound child. See its parent configuration or slot.
 
 - `onFocusOutside` · `(event: FocusOutsideEvent) => void` · default unspecified
-  Event handler called when the focus moves outside of the `DismissableLayer`.
-Can be prevented.
+  Event handler called when the focus moves outside of the `DismissableLayer`. Can be prevented.
   Laravel mapping · Compound child. See its parent configuration or slot.
 
 - `onInteractOutside` · `(event: PointerDownOutsideEvent | FocusOutsideEvent) => void` · default unspecified
-  Event handler called when an interaction happens outside the `DismissableLayer`.
-Specifically, when a `pointerdown` event happens outside or focus moves outside of it.
-Can be prevented.
+  Event handler called when an interaction happens outside the `DismissableLayer`. Specifically, when a
+  `pointerdown` event happens outside or focus moves outside of it. Can be prevented.
   Laravel mapping · Compound child. See its parent configuration or slot.
 
 - `asChild` · `boolean` · default unspecified
@@ -8502,7 +8996,8 @@ Element attributes and children.
   Laravel mapping · Compound child. See its parent configuration or slot.
 
 - `closeLabel` · `string` · default unspecified
-  Localized aria-label for the close button. Defaults to `"Close"`, or `"إغلاق"` when the DgaProvider locale is Arabic.
+  Localized aria-label for the close button. Defaults to `"Close"`, or `"إغلاق"` when the DgaProvider
+  locale is Arabic.
   Laravel mapping · Compound child. See its parent configuration or slot.
 
 #### SlideoutMenuItem
@@ -8529,7 +9024,7 @@ Element attributes and children.
 
 - `expanded` · `boolean` · default unspecified
   SDGA Nav Drawer "Parent (Sub-menu)": renders a rotating chevron in the trailing slot and sets
-`aria-expanded`. Render the level-2 rows after this item while it is expanded.
+  `aria-expanded`. Render the level-2 rows after this item while it is expanded.
   Laravel mapping · Compound child. See its parent configuration or slot.
 
 #### SlideoutMenuSeparator
@@ -8552,13 +9047,11 @@ Element attributes and children.
 
 <a id="slider"></a>
 
-## Slider · شريط تمرير
+## Slider
 
 **Form inputs** · `DgaSlider` · base `Slider` · Extension API
 
 Accessible React slider for a single value or a two-thumb range, with a live readout, custom formatting, sizes, and field wiring. Keyboard and RTL ready.
-
-شريط تمرير متاح الوصول في React لقيمة واحدة أو نطاق بمقبضين، مع عرض حي للقيمة وتنسيق مخصص وأحجام وربط للحقل. يعمل بلوحة المفاتيح وفي الاتجاه من اليمين إلى اليسار.
 
 ### Accessibility and behavior
 
@@ -8569,6 +9062,19 @@ Name multiple thumbs with `thumbLabels`. The track flips in RTL so the arrow key
 [PHP and Blade examples](examples.md#slider) · [View](../resources/views/components/slider.blade.php) · [Class](../src/Components/DgaSlider.php)
 
 **Declared Blade inputs** · `id`, `name`, `label`, `helperText`, `error`, `errorMessage`, `disabled`, `required`, `readOnly`, `value`, `defaultValue`, `min`, `max`, `step`, `size`, `showValue`, `thumbLabels`, `form`, `labelledBy`, `minDifference`, `maxDifference`, `minStepsBetweenThumbs`, `preserveThumbOrder`, `thumbAlignment`, `formatValue`, `orientation`, `inverted`, `dir`
+
+<details>
+<summary>العربية</summary>
+
+<div lang="ar" dir="rtl">
+
+**شريط تمرير**
+
+شريط تمرير متاح الوصول في React لقيمة واحدة أو نطاق بمقبضين، مع عرض حي للقيمة وتنسيق مخصص وأحجام وربط للحقل. يعمل بلوحة المفاتيح وفي الاتجاه من اليمين إلى اليسار.
+
+</div>
+
+</details>
 
 <details>
 <summary>Source details and API properties (24)</summary>
@@ -8650,13 +9156,12 @@ Name multiple thumbs with `thumbLabels`. The track flips in RTL so the arrow key
   Laravel mapping · Blade prop
 
 - `formatValue` · `(value: number) => string` · default unspecified
-  Formats each value for `showValue` and the thumb's `aria-valuetext`
-(e.g. percentages or currency).
+  Formats each value for `showValue` and the thumb's `aria-valuetext` (e.g. percentages or currency).
   Laravel mapping · Blade prop
 
 - `thumbLabels` · `[string, string]` · default unspecified
-  Accessible names for the two range thumbs. Ignored for single thumbs.
-Defaults to `['Minimum', 'Maximum']`.
+  Accessible names for the two range thumbs. Ignored for single thumbs. Defaults to `['Minimum',
+  'Maximum']`.
   Laravel mapping · Blade prop
 
 - `name` · `string` · default unspecified
@@ -8692,9 +9197,9 @@ Defaults to `['Minimum', 'Maximum']`.
   Laravel mapping · Blade prop
 
 - `preserveThumbOrder` · `boolean` · default `false`
-  When `true`, thumbs keep their relative order and won't cross over one
-another while dragging. Each thumb is constrained to the values of its
-neighbors instead of swapping positions when dragged past them.
+  When `true`, thumbs keep their relative order and won't cross over one another while dragging. Each
+  thumb is constrained to the values of its neighbors instead of swapping positions when dragged past
+  them.
   Laravel mapping · [Thumb crossing](commands-and-sliders.md) · `preserveThumbOrder()`
 
 - `inverted` · `boolean` · default unspecified
@@ -8702,19 +9207,14 @@ neighbors instead of swapping positions when dragged past them.
   Laravel mapping · Blade prop
 
 - `thumbAlignment` · `ThumbAlignment` · default `'edge-proportional'`
-  How thumbs are positioned at the slider's edges and how they follow the
-pointer while dragging.
-
-- `'edge-proportional'`: Thumbs stop at the slider's edges, staying within
-  its bounds. The value is proportional to the pointer's position along the
-  whole slider, so pressing 25% of the way along always sets 25% of the
-  range, regardless of thumb size or where a thumb was grabbed. To stay
-  within bounds, a dragged thumb moves slightly less than the pointer.
-- `'edge'`: Thumbs stop at the slider's edges, staying within its bounds.
-  Pressing the track moves a thumb's center to the pointer, and a dragged
-  thumb keeps the point where it was grabbed under the pointer.
-- `'center'`: Thumbs are centered on the slider's edges at the minimum and
-  maximum values, extending past them.
+  How thumbs are positioned at the slider's edges and how they follow the pointer while dragging. -
+  `'edge-proportional'`: Thumbs stop at the slider's edges, staying within its bounds. The value is
+  proportional to the pointer's position along the whole slider, so pressing 25% of the way along always
+  sets 25% of the range, regardless of thumb size or where a thumb was grabbed. To stay within bounds, a
+  dragged thumb moves slightly less than the pointer. - `'edge'`: Thumbs stop at the slider's edges,
+  staying within its bounds. Pressing the track moves a thumb's center to the pointer, and a dragged thumb
+  keeps the point where it was grabbed under the pointer. - `'center'`: Thumbs are centered on the
+  slider's edges at the minimum and maximum values, extending past them.
   Laravel mapping · [Thumb alignment](commands-and-sliders.md) · `thumbAlignment()`
 
 - `form` · `string` · default unspecified
@@ -8725,13 +9225,11 @@ pointer while dragging.
 
 <a id="spinner"></a>
 
-## Spinner · مؤشر تحميل
+## Spinner
 
 **Feedback** · `DgaSpinner` · base `DgaComponent` · Custom API
 
 React indeterminate loading spinner that follows the current text size and color, with sizes, tones, and an accessible label by default.
-
-مؤشر تحميل غير محدد في React يتبع حجم النص ولونه الحاليين، بأحجام ودرجات وتسمية متاحة افتراضياً.
 
 ### Accessibility and behavior
 
@@ -8742,6 +9240,19 @@ Pair the spinner with `aria-busy="true"` on the region that is loading so the st
 [PHP and Blade examples](examples.md#spinner) · [View](../resources/views/components/spinner.blade.php) · [Class](../src/Components/DgaSpinner.php)
 
 **Declared Blade inputs** · `size`, `tone`, `label`
+
+<details>
+<summary>العربية</summary>
+
+<div lang="ar" dir="rtl">
+
+**مؤشر تحميل**
+
+مؤشر تحميل غير محدد في React يتبع حجم النص ولونه الحاليين، بأحجام ودرجات وتسمية متاحة افتراضياً.
+
+</div>
+
+</details>
 
 <details>
 <summary>Source details and API properties (3)</summary>
@@ -8772,23 +9283,20 @@ Pair the spinner with `aria-busy="true"` on the region that is loading so the st
   Laravel mapping · Blade prop
 
 - `aria-label` · `string` · default unspecified
-  Defines a string value that labels the current element.
-Accessible label announced by screen readers. Defaults to "Loading".
-Pass `aria-hidden="true"` (e.g. inside a Button that already has its
-own label) to suppress.
+  Defines a string value that labels the current element. Accessible label announced by screen readers.
+  Defaults to "Loading". Pass `aria-hidden="true"` (e.g. inside a Button that already has its own label)
+  to suppress.
   Laravel mapping · HTML attribute. Check target element.
 
 </details>
 
 <a id="status-tag"></a>
 
-## StatusTag · وسم الحالة
+## StatusTag
 
 **Data display** · `DgaStatusTag` · base `DgaComponent` · Custom API
 
 React status pill with a colored dot and label for request and process states: success, warning, error, info, and neutral tones in filled or subtle styles.
-
-حبة حالة في React بنقطة ملونة وتسمية لحالات الطلبات والإجراءات: نجاح وتحذير وخطأ ومعلومة ومحايد، بأنماط معبأة أو خفيفة.
 
 ### Accessibility and behavior
 
@@ -8799,6 +9307,19 @@ Tones are chosen to meet contrast in both fills and both themes. Keep labels sho
 [PHP and Blade examples](examples.md#status-tag) · [View](../resources/views/components/status-tag.blade.php) · [Class](../src/Components/DgaStatusTag.php)
 
 **Declared Blade inputs** · `tone`, `status`, `size`, `label`
+
+<details>
+<summary>العربية</summary>
+
+<div lang="ar" dir="rtl">
+
+**وسم الحالة**
+
+حبة حالة في React بنقطة ملونة وتسمية لحالات الطلبات والإجراءات: نجاح وتحذير وخطأ ومعلومة ومحايد، بأنماط معبأة أو خفيفة.
+
+</div>
+
+</details>
 
 <details>
 <summary>Source details and API properties (3)</summary>
@@ -8861,13 +9382,11 @@ Tones are chosen to meet contrast in both fills and both themes. Keep labels sho
 
 <a id="structured-list"></a>
 
-## StructuredList · قائمة منظمة
+## StructuredList
 
 **Data display** · `DgaStructuredList` · base `DgaTable` · Custom API
 
 Lightweight React structured list for header and text rows, with selectable rows, compact density, and no sorting overhead. Renders a real table.
-
-قائمة منظمة خفيفة في React لصفوف الترويسة والنص، مع صفوف قابلة للاختيار وكثافة مضغوطة ودون عبء الفرز. تعرض جدولاً حقيقياً.
 
 ### Accessibility and behavior
 
@@ -8878,6 +9397,19 @@ Give the table an `aria-label` that names the data set.
 [PHP and Blade examples](examples.md#structured-list) · [View](../resources/views/components/structured-list.blade.php) · [Class](../src/Components/DgaStructuredList.php)
 
 **Declared Blade inputs** · `columns`, `rows`, `caption`, `selectable`, `selected`, `footer`, `emptyMessage`, `compact`, `contained`, `rowDivider`, `colDivider`
+
+<details>
+<summary>العربية</summary>
+
+<div lang="ar" dir="rtl">
+
+**قائمة منظمة**
+
+قائمة منظمة خفيفة في React لصفوف الترويسة والنص، مع صفوف قابلة للاختيار وكثافة مضغوطة ودون عبء الفرز. تعرض جدولاً حقيقياً.
+
+</div>
+
+</details>
 
 <details>
 <summary>Source details and API properties (12)</summary>
@@ -8960,13 +9492,13 @@ Element attributes and children.
 #### StructuredListRow
 
 - `selected` · `boolean` · default unspecified
-  Selected state of a `selectable` row (controlled). Drives the row's
-auto-rendered checkbox + `data-state="selected"`.
+  Selected state of a `selectable` row (controlled). Drives the row's auto-rendered checkbox +
+  `data-state="selected"`.
   Laravel mapping · Compound child. See its parent configuration or slot.
 
 - `onSelectedChange` · `(selected: boolean) => void` · default unspecified
-  Fired when a `selectable` row toggles - by its checkbox, a click anywhere
-on the row, or keyboard on the checkbox.
+  Fired when a `selectable` row toggles - by its checkbox, a click anywhere on the row, or keyboard on the
+  checkbox.
   Laravel mapping · Compound child. See its parent configuration or slot.
 
 - `disabled` · `boolean` · default unspecified
@@ -8981,13 +9513,11 @@ on the row, or keyboard on the checkbox.
 
 <a id="switch"></a>
 
-## Switch · مفتاح تبديل
+## Switch
 
 **Form inputs** · `DgaSwitch` · base `Toggle` · Extension API
 
 Accessible React switch for a single binary setting that applies immediately, with label, helper text, and states. Built on Radix and mirrored in RTL.
-
-مفتاح تبديل متاح الوصول في React لإعداد ثنائي واحد يسري فوراً، مع تسمية ونص مساعد وحالات. مبني على Radix ومعكوس في الاتجاه من اليمين إلى اليسار.
 
 ### Accessibility and behavior
 
@@ -8998,6 +9528,19 @@ The thumb moves along the reading direction, so the on position sits at the inli
 [PHP and Blade examples](examples.md#switch) · [View](../resources/views/components/switch.blade.php) · [Class](../src/Components/DgaSwitch.php)
 
 **Declared Blade inputs** · `id`, `name`, `label`, `helperText`, `error`, `errorMessage`, `disabled`, `required`, `readOnly`, `value`, `defaultChecked`, `checked`, `checkIcon`, `labelPosition`
+
+<details>
+<summary>العربية</summary>
+
+<div lang="ar" dir="rtl">
+
+**مفتاح تبديل**
+
+مفتاح تبديل متاح الوصول في React لإعداد ثنائي واحد يسري فوراً، مع تسمية ونص مساعد وحالات. مبني على Radix ومعكوس في الاتجاه من اليمين إلى اليسار.
+
+</div>
+
+</details>
 
 <details>
 <summary>Source details and API properties (11)</summary>
@@ -9098,13 +9641,11 @@ The thumb moves along the reading direction, so the on position sits at the inli
 
 <a id="table"></a>
 
-## Table · جدول
+## Table
 
 **Data display** · `DgaTable` · base `DgaComponent` · Custom API
 
 Composable React data table with header, body, footer, caption, sortable and filterable headers, selectable rows, sizes, striping, and a sticky header.
-
-جدول بيانات مركب في React برأس وجسم وتذييل وتعليق وترويسات قابلة للفرز والتصفية وصفوف قابلة للاختيار وأحجام وتلوين متناوب للصفوف وترويسة ثابتة.
 
 ### Accessibility and behavior
 
@@ -9115,6 +9656,19 @@ Sortable headers expose `aria-sort`, and the toggle buttons announce their state
 [PHP and Blade examples](examples.md#table) · [View](../resources/views/components/table.blade.php) · [Class](../src/Components/DgaTable.php)
 
 **Declared Blade inputs** · `columns`, `rows`, `caption`, `size`, `striped`, `contained`, `stickyHeader`, `maxHeight`, `selectable`, `selected`, `footer`, `emptyMessage`, `structured`, `compact`, `rowDivider`, `colDivider`
+
+<details>
+<summary>العربية</summary>
+
+<div lang="ar" dir="rtl">
+
+**جدول**
+
+جدول بيانات مركب في React برأس وجسم وتذييل وتعليق وترويسات قابلة للفرز والتصفية وصفوف قابلة للاختيار وأحجام وتلوين متناوب للصفوف وترويسة ثابتة.
+
+</div>
+
+</details>
 
 <details>
 <summary>Source details and API properties (19)</summary>
@@ -9179,13 +9733,11 @@ Sortable headers expose `aria-sort`, and the toggle buttons announce their state
   Laravel mapping · Blade prop
 
 - `aria-label` · `string` · default unspecified
-  Accessible name for the **scroll region** wrapping the table. Strongly
-recommended: a wide table scrolls horizontally, and a named, focusable
-region lets keyboard and screen-reader users find and scroll it. When
-provided, the wrapper becomes `role="region"` `tabindex="0"`; when omitted,
-it degrades to a plain scroll container and a dev warning fires.
-Note: this names the region, not the `<table>` - use `<TableCaption>` for
-the table's own name.
+  Accessible name for the **scroll region** wrapping the table. Strongly recommended: a wide table scrolls
+  horizontally, and a named, focusable region lets keyboard and screen-reader users find and scroll it.
+  When provided, the wrapper becomes `role="region"` `tabindex="0"`; when omitted, it degrades to a plain
+  scroll container and a dev warning fires. Note: this names the region, not the `<table>` - use
+  `<TableCaption>` for the table's own name.
   Laravel mapping · HTML attribute. Check target element.
 
 - `aria-labelledby` · `string` · default unspecified
@@ -9193,10 +9745,9 @@ the table's own name.
   Laravel mapping · HTML attribute. Check target element.
 
 - `maxHeight` · `string | number` · default unspecified
-  Caps the scroll region's block-size (number → px) so the body scrolls
-vertically within it. **Required for `stickyHeader` to engage** - sticky
-needs a height-constrained, scrollable ancestor; without it the region
-grows to content height and the header has nothing to stick to.
+  Caps the scroll region's block-size (number → px) so the body scrolls vertically within it. **Required
+  for `stickyHeader` to engage** - sticky needs a height-constrained, scrollable ancestor; without it the
+  region grows to content height and the header has nothing to stick to.
   Laravel mapping · Blade prop
 
 #### TableBody
@@ -9224,8 +9775,8 @@ Element attributes and children.
   Laravel mapping · Compound child. See its parent configuration or slot.
 
 - `sortable` · `boolean` · default unspecified
-  Renders the column as sortable: wraps content in a button and sets
-`aria-sort`. Sort *logic* is the consumer's - wire `onClick`.
+  Renders the column as sortable: wraps content in a button and sets `aria-sort`. Sort *logic* is the
+  consumer's - wire `onClick`.
   Laravel mapping · Compound child. See its parent configuration or slot.
 
 - `sortDirection` · `false | "desc" | "asc"` · default `false`
@@ -9233,35 +9784,29 @@ Element attributes and children.
   Laravel mapping · Compound child. See its parent configuration or slot.
 
 - `sortLabel` · `string` · default unspecified
-  Visually-hidden, **caller-localized** cue appended to the sort button's
-accessible name (e.g. "activate to sort ascending"). `aria-sort` already
-conveys state, but a focused button otherwise announces only its column
-label; this adds the action cue. Kept as a prop (not hard-coded text) so
-the design system stays language-neutral - pass Arabic in RTL. Only used
-when `sortable`. Typed `string` (not `ReactNode`) so interactive content
-can't be hidden into a keyboard-reachable, invisible trap.
+  Visually-hidden, **caller-localized** cue appended to the sort button's accessible name (e.g. "activate
+  to sort ascending"). `aria-sort` already conveys state, but a focused button otherwise announces only
+  its column label; this adds the action cue. Kept as a prop (not hard-coded text) so the design system
+  stays language-neutral - pass Arabic in RTL. Only used when `sortable`. Typed `string` (not `ReactNode`)
+  so interactive content can't be hidden into a keyboard-reachable, invisible trap.
   Laravel mapping · Compound child. See its parent configuration or slot.
 
 - `filterable` · `boolean` · default unspecified
-  Renders the column's filter toggle: an icon-only funnel button sharing the
-sort icon-box treatment, with `aria-pressed`. Filter *logic* is the
-consumer's - wire `onClick`. Takes precedence over `sortable`.
+  Renders the column's filter toggle: an icon-only funnel button sharing the sort icon-box treatment, with
+  `aria-pressed`. Filter *logic* is the consumer's - wire `onClick`. Takes precedence over `sortable`.
   Laravel mapping · Compound child. See its parent configuration or slot.
 
 - `filterActive` · `boolean` · default `false`
-  Whether the filter is currently applied - drives `aria-pressed` and the
-active (filled) icon-box.
+  Whether the filter is currently applied - drives `aria-pressed` and the active (filled) icon-box.
   Laravel mapping · Compound child. See its parent configuration or slot.
 
 - `filterLabel` · `string` · default unspecified
-  Visually-hidden, **caller-localized** name for the icon-only filter button
-(e.g. "Filter"). Required with `filterable` so the toggle has an accessible
-name; a dev warning fires when missing.
+  Visually-hidden, **caller-localized** name for the icon-only filter button (e.g. "Filter"). Required
+  with `filterable` so the toggle has an accessible name; a dev warning fires when missing.
   Laravel mapping · Compound child. See its parent configuration or slot.
 
 - `onClick` · `react.MouseEventHandler<HTMLButtonElement>` · default unspecified
-  Click handler bound to the sort/filter button (only rendered when
-`sortable` or `filterable`).
+  Click handler bound to the sort/filter button (only rendered when `sortable` or `filterable`).
   Laravel mapping · Compound child. See its parent configuration or slot.
 
 - `disabled` · `boolean` · default unspecified
@@ -9275,9 +9820,8 @@ Element attributes and children.
 #### TableRow
 
 - `selected` · `boolean` · default unspecified
-  Visually highlights the row and sets `data-state="selected"`. Selection
-semantics for assistive tech come from a checkbox in the cell (see the
-DataTable recipe), not from the row.
+  Visually highlights the row and sets `data-state="selected"`. Selection semantics for assistive tech
+  come from a checkbox in the cell (see the DataTable recipe), not from the row.
   Laravel mapping · Compound child. See its parent configuration or slot.
 
 #### TableRowLink
@@ -9290,13 +9834,11 @@ DataTable recipe), not from the row.
 
 <a id="tabs"></a>
 
-## Tabs · تبويبات
+## Tabs
 
 **Navigation** · `DgaTabs` · base `Tabs` · Extension API
 
 Accessible React tabs built on Radix with a roving tablist, icons, full-width and flush styles, overflow handling, and Arabic labels. Arrow keys move between tabs.
-
-تبويبات متاحة الوصول في React مبنية على Radix بقائمة تبويب متنقلة وأيقونات وأنماط بعرض كامل ومسطحة ومعالجة للفائض وتسميات عربية. تنقل مفاتيح الأسهم التركيز بين التبويبات.
 
 ### Accessibility and behavior
 
@@ -9307,6 +9849,19 @@ Give the list an `aria-label`. Overflowing tabs move into a "More" menu whose la
 [PHP and Blade examples](examples.md#tabs) · [View](../resources/views/components/tabs.blade.php) · [Class](../src/Components/DgaTabs.php)
 
 **Declared Blade inputs** · `id`, `items`, `value`, `defaultValue`, `orientation`, `size`, `fullWidth`, `flush`, `overflow`, `moreLabel`, `disabled`, `label`, `activationMode`
+
+<details>
+<summary>العربية</summary>
+
+<div lang="ar" dir="rtl">
+
+**تبويبات**
+
+تبويبات متاحة الوصول في React مبنية على Radix بقائمة تبويب متنقلة وأيقونات وأنماط بعرض كامل ومسطحة ومعالجة للفائض وتسميات عربية. تنقل مفاتيح الأسهم التركيز بين التبويبات.
+
+</div>
+
+</details>
 
 <details>
 <summary>Source details and API properties (21)</summary>
@@ -9373,8 +9928,8 @@ Give the list an `aria-label`. Overflowing tabs move into a "More" menu whose la
   Laravel mapping · DOM event `dga-change`
 
 - `orientation` · `Orientation` · default `horizontal`
-  The orientation the tabs are layed out.
-Mainly so arrow navigation is done accordingly (left & right vs. up & down)
+  The orientation the tabs are layed out. Mainly so arrow navigation is done accordingly (left & right vs.
+  up & down)
   Laravel mapping · Blade prop
 
 - `dir` · `Direction` · default unspecified
@@ -9396,8 +9951,8 @@ Mainly so arrow navigation is done accordingly (left & right vs. up & down)
   Laravel mapping · Compound child. See its parent configuration or slot.
 
 - `forceMount` · `true` · default unspecified
-  Used to force mounting when more control is needed. Useful when
-controlling animation with React animation libraries.
+  Used to force mounting when more control is needed. Useful when controlling animation with React
+  animation libraries.
   Laravel mapping · Compound child. See its parent configuration or slot.
 
 #### TabsList
@@ -9411,9 +9966,8 @@ controlling animation with React animation libraries.
   Laravel mapping · Compound child. See its parent configuration or slot.
 
 - `overflow` · `boolean` · default unspecified
-  Collapse tabs that don't fit into a trailing "More" overflow menu (SDGA
-"More Tab"). Horizontal lists only - the list fills its container's inline
-size and pushes the overflow trigger to the trailing edge.
+  Collapse tabs that don't fit into a trailing "More" overflow menu (SDGA "More Tab"). Horizontal lists
+  only - the list fills its container's inline size and pushes the overflow trigger to the trailing edge.
   Laravel mapping · Compound child. See its parent configuration or slot.
 
 - `moreLabel` · `string` · default `'More tabs'`
@@ -9431,9 +9985,8 @@ size and pushes the overflow trigger to the trailing edge.
 #### TabsTrigger
 
 - `startIcon` · `react.ReactNode` · default unspecified
-  Leading icon, rendered before the label in a decorative (`aria-hidden`)
-wrapper. Ignored when `asChild` is set - compose icons inside your own
-element in that mode.
+  Leading icon, rendered before the label in a decorative (`aria-hidden`) wrapper. Ignored when `asChild`
+  is set - compose icons inside your own element in that mode.
   Laravel mapping · Compound child. See its parent configuration or slot.
 
 - `endIcon` · `react.ReactNode` · default unspecified
@@ -9452,13 +10005,11 @@ element in that mode.
 
 <a id="tag"></a>
 
-## Tag · وسم
+## Tag
 
 **Data display** · `DgaTag` · base `DgaComponent` · Custom API
 
 Compact React tag for categories and keywords, in the SDGA tone set, three sizes, with icons and a dismissible mode. RTL ready.
-
-وسم مضغوط في React للفئات والكلمات المفتاحية، بمجموعة درجات SDGA وثلاثة أحجام وأيقونات ووضع قابل للإزالة. جاهز للاتجاه العربي.
 
 ### Accessibility and behavior
 
@@ -9469,6 +10020,19 @@ The dismiss button has an accessible name that includes the tag text, and the to
 [PHP and Blade examples](examples.md#tag) · [View](../resources/views/components/tag.blade.php) · [Class](../src/Components/DgaTag.php)
 
 **Declared Blade inputs** · `variant`, `color`, `size`, `shape`, `iconOnly`, `outlined`, `dismissible`, `open`, `closeLabel`, `startIcon`, `endIcon`, `label`
+
+<details>
+<summary>العربية</summary>
+
+<div lang="ar" dir="rtl">
+
+**وسم**
+
+وسم مضغوط في React للفئات والكلمات المفتاحية، بمجموعة درجات SDGA وثلاثة أحجام وأيقونات ووضع قابل للإزالة. جاهز للاتجاه العربي.
+
+</div>
+
+</details>
 
 <details>
 <summary>Source details and API properties (12)</summary>
@@ -9573,14 +10137,11 @@ The dismiss button has an accessible name that includes the tag text, and the to
   Laravel mapping · Blade prop
 
 - `dismissible` · `boolean` · default unspecified
-  Render a trailing close button - turns the tag into the DGA "tag/chip"
-pattern. Uncontrolled by default: the tag hides itself when the close
-button is clicked. Pass `open` to control visibility yourself.
-
-Not combinable with `asChild` - the consumer's slotted element (usually an
-`<a>`) would end up with an interactive `<button>` inside it, which is
-invalid HTML. In that combo the close button is suppressed and a dev
-warning is logged.
+  Render a trailing close button - turns the tag into the DGA "tag/chip" pattern. Uncontrolled by default:
+  the tag hides itself when the close button is clicked. Pass `open` to control visibility yourself. Not
+  combinable with `asChild` - the consumer's slotted element (usually an `<a>`) would end up with an
+  interactive `<button>` inside it, which is invalid HTML. In that combo the close button is suppressed
+  and a dev warning is logged.
   Laravel mapping · Blade prop
 
 - `open` · `boolean` · default unspecified
@@ -9592,20 +10153,19 @@ warning is logged.
   Laravel mapping · DOM event `dga-dismiss`
 
 - `closeLabel` · `string` · default unspecified
-  Accessible label on the close button. Defaults to `"Dismiss"`, or `"إزالة"` when the DgaProvider locale is Arabic.
+  Accessible label on the close button. Defaults to `"Dismiss"`, or `"إزالة"` when the DgaProvider locale
+  is Arabic.
   Laravel mapping · Blade prop
 
 </details>
 
 <a id="tag-input"></a>
 
-## TagInput · حقل الوسوم
+## TagInput
 
 **Form inputs** · `DgaTagInput` · base `TagsInput` · Extension API
 
 React tag input that commits typed text as removable chips, with validation, a maximum count, de-duplication, and field wiring. Keyboard and Arabic ready.
-
-حقل وسوم في React يحول النص المكتوب إلى شرائح قابلة للإزالة، مع تحقق وحد أقصى ومنع التكرار وربط للحقل. يعمل بلوحة المفاتيح وبالعربية.
 
 ### Accessibility and behavior
 
@@ -9616,6 +10176,19 @@ The field label, helper text, and error are wired like TextInput. Each remove bu
 [PHP and Blade examples](examples.md#tag-input) · [View](../resources/views/components/tag-input.blade.php) · [Class](../src/Components/DgaTagInput.php)
 
 **Declared Blade inputs** · `id`, `name`, `label`, `helperText`, `error`, `errorMessage`, `disabled`, `required`, `readOnly`, `value`, `defaultValue`, `max`, `allowDuplicates`, `caseSensitive`, `delimiters`, `validate`, `validationKey`, `chipVariant`, `size`, `placeholder`, `removeLabel`, `formatAnnouncement`
+
+<details>
+<summary>العربية</summary>
+
+<div lang="ar" dir="rtl">
+
+**حقل الوسوم**
+
+حقل وسوم في React يحول النص المكتوب إلى شرائح قابلة للإزالة، مع تحقق وحد أقصى ومنع التكرار وربط للحقل. يعمل بلوحة المفاتيح وبالعربية.
+
+</div>
+
+</details>
 
 <details>
 <summary>Source details and API properties (17)</summary>
@@ -9658,9 +10231,9 @@ The field label, helper text, and error are wired like TextInput. Each remove bu
   Laravel mapping · Blade prop
 
 - `name` · `string` · default unspecified
-  Submits each tag as its own `FormData` entry under this exact name, in order, like a native
-`<select multiple>`: read them with `getAll(name)`. For PHP and Laravel arrays, pass
-`name="tags[]"`. No tags submits nothing, and the uncommitted draft text is never submitted.
+  Submits each tag as its own `FormData` entry under this exact name, in order, like a native `<select
+  multiple>`: read them with `getAll(name)`. For PHP and Laravel arrays, pass `name="tags[]"`. No tags
+  submits nothing, and the uncommitted draft text is never submitted.
   Laravel mapping · Blade prop
 
 - `value` · `string[]` · default unspecified
@@ -9727,13 +10300,11 @@ The field label, helper text, and error are wired like TextInput. Each remove bu
 
 <a id="text-input"></a>
 
-## TextInput · حقل نصي
+## TextInput
 
 **Form inputs** · `DgaTextInput` · base `TextInput` · Extension API
 
 Accessible single-line React text field with built-in label, helper text, error message, prefix and suffix adornments, and fill styles. Arabic and RTL ready.
-
-حقل نصي أحادي السطر متاح الوصول في React مع تسمية مدمجة ونص مساعد ورسالة خطأ وبادئات ولاحقات وأنماط تعبئة. جاهز للعربية والاتجاه من اليمين إلى اليسار.
 
 ### Accessibility and behavior
 
@@ -9744,6 +10315,19 @@ Do not use the placeholder as the only label. It disappears on input and fails c
 [PHP and Blade examples](examples.md#text-input) · [View](../resources/views/components/text-input.blade.php) · [Class](../src/Components/DgaTextInput.php)
 
 **Declared Blade inputs** · `id`, `name`, `label`, `helperText`, `helperIcon`, `error`, `errorMessage`, `size`, `variant`, `startAdornment`, `endAdornment`, `type`, `value`, `required`, `disabled`, `readOnly`, `placeholder`
+
+<details>
+<summary>العربية</summary>
+
+<div lang="ar" dir="rtl">
+
+**حقل نصي**
+
+حقل نصي أحادي السطر متاح الوصول في React مع تسمية مدمجة ونص مساعد ورسالة خطأ وبادئات ولاحقات وأنماط تعبئة. جاهز للعربية والاتجاه من اليمين إلى اليسار.
+
+</div>
+
+</details>
 
 <details>
 <summary>Source details and API properties (13)</summary>
@@ -9823,15 +10407,13 @@ Do not use the placeholder as the only label. It disappears on input and fails c
   Laravel mapping · Blade prop
 
 - `startAdornment` · `react.ReactNode` · default unspecified
-  Content rendered inside the field, before the input (icon, `TextInputAffix`,
-or short text). Not `aria-hidden` (may be interactive); mark
-purely-decorative icons `aria-hidden` yourself.
+  Content rendered inside the field, before the input (icon, `TextInputAffix`, or short text). Not
+  `aria-hidden` (may be interactive); mark purely-decorative icons `aria-hidden` yourself.
   Laravel mapping · Blade prop
 
 - `endAdornment` · `react.ReactNode` · default unspecified
-  Content rendered inside the field, after the input. Compose a clear button
-or password-reveal toggle here with `<Button size="icon-sm">`, the 28px
-in-field icon size that fits without overflow.
+  Content rendered inside the field, after the input. Compose a clear button or password-reveal toggle
+  here with `<Button size="icon-sm">`, the 28px in-field icon size that fits without overflow.
   Laravel mapping · Blade prop
 
 #### TextInputAffix
@@ -9858,13 +10440,11 @@ in-field icon size that fits without overflow.
 
 <a id="textarea"></a>
 
-## Textarea · منطقة نصية
+## Textarea
 
 **Form inputs** · `DgaTextarea` · base `Textarea` · Extension API
 
 Accessible multi-line React text field that shares the TextInput label, helper, and error contract, with rows, resize control, and fill styles. RTL ready.
-
-حقل نصي متعدد الأسطر متاح الوصول في React يشارك TextInput عقد التسمية والنص المساعد والخطأ، مع rows والتحكم في تغيير الحجم وأنماط التعبئة.
 
 ### Accessibility and behavior
 
@@ -9875,6 +10455,19 @@ Keep the default height generous, because keyboard users cannot drag the resize 
 [PHP and Blade examples](examples.md#textarea) · [View](../resources/views/components/textarea.blade.php) · [Class](../src/Components/DgaTextarea.php)
 
 **Declared Blade inputs** · `id`, `name`, `label`, `helperText`, `helperIcon`, `placeholder`, `error`, `errorMessage`, `variant`, `resize`, `value`, `required`, `disabled`, `readOnly`, `rows`
+
+<details>
+<summary>العربية</summary>
+
+<div lang="ar" dir="rtl">
+
+**منطقة نصية**
+
+حقل نصي متعدد الأسطر متاح الوصول في React يشارك TextInput عقد التسمية والنص المساعد والخطأ، مع rows والتحكم في تغيير الحجم وأنماط التعبئة.
+
+</div>
+
+</details>
 
 <details>
 <summary>Source details and API properties (7)</summary>
@@ -9947,20 +10540,19 @@ Keep the default height generous, because keyboard users cannot drag the resize 
   Laravel mapping · Blade prop
 
 - `resize` · `"vertical" | "none"` · default `'vertical'`
-  Vertical resize handle (`none` locks it for fixed layouts). Horizontal/both omitted - they break form layout.
+  Vertical resize handle (`none` locks it for fixed layouts). Horizontal/both omitted - they break form
+  layout.
   Laravel mapping · Blade prop
 
 </details>
 
 <a id="timeline"></a>
 
-## Timeline · مخطط زمني
+## Timeline
 
 **Data display** · `DgaTimeline` · base `DgaComponent` · Custom API
 
 React vertical timeline for order history, request tracking, and activity feeds, with status markers, icons, and avatars. Ordered list semantics.
-
-مخطط زمني عمودي في React لسجل الطلبات وتتبع المعاملات وموجز النشاط، بعلامات حالة وأيقونات وصور رمزية. يستخدم دلالات القائمة المرتبة.
 
 ### Accessibility and behavior
 
@@ -9971,6 +10563,19 @@ Keep the newest or oldest first consistently across the product.
 [PHP and Blade examples](examples.md#timeline) · [View](../resources/views/components/timeline.blade.php) · [Class](../src/Components/DgaTimeline.php)
 
 **Declared Blade inputs** · `items`, `orientation`, `size`
+
+<details>
+<summary>العربية</summary>
+
+<div lang="ar" dir="rtl">
+
+**مخطط زمني**
+
+مخطط زمني عمودي في React لسجل الطلبات وتتبع المعاملات وموجز النشاط، بعلامات حالة وأيقونات وصور رمزية. يستخدم دلالات القائمة المرتبة.
+
+</div>
+
+</details>
 
 <details>
 <summary>Source details and API properties (3)</summary>
@@ -10044,13 +10649,11 @@ Element attributes and children.
 
 <a id="toggle"></a>
 
-## Toggle · زر تبديل
+## Toggle
 
 **Actions & buttons** · `DgaToggle` · base `Toggle` · Extension API
 
 Two-state React toggle button for toolbars and formatting controls, with variants and sizes. Exposes aria-pressed and supports icon-only use with a label.
-
-زر تبديل ثنائي الحالة في React لأشرطة الأدوات وأدوات التنسيق، بأنماط وأحجام. يعرض aria-pressed ويدعم الاستخدام بأيقونة فقط مع تسمية.
 
 ### Accessibility and behavior
 
@@ -10061,6 +10664,19 @@ Icon-only toggles need an `aria-label` that names the control, not the state; th
 [PHP and Blade examples](examples.md#toggle) · [View](../resources/views/components/toggle.blade.php) · [Class](../src/Components/DgaToggle.php)
 
 **Declared Blade inputs** · `variant`, `size`, `pressed`, `defaultPressed`, `disabled`, `label`
+
+<details>
+<summary>العربية</summary>
+
+<div lang="ar" dir="rtl">
+
+**زر تبديل**
+
+زر تبديل ثنائي الحالة في React لأشرطة الأدوات وأدوات التنسيق، بأنماط وأحجام. يعرض aria-pressed ويدعم الاستخدام بأيقونة فقط مع تسمية.
+
+</div>
+
+</details>
 
 <details>
 <summary>Source details and API properties (6)</summary>
@@ -10111,8 +10727,8 @@ Icon-only toggles need an `aria-label` that names the control, not the state; th
   Laravel mapping · Blade prop
 
 - `defaultPressed` · `boolean` · default `false`
-  The state of the toggle when initially rendered. Use `defaultPressed`
-if you do not need to control the state of the toggle.
+  The state of the toggle when initially rendered. Use `defaultPressed` if you do not need to control the
+  state of the toggle.
   Laravel mapping · Blade prop
 
 - `onPressedChange` · `(pressed: boolean) => void` · default unspecified
@@ -10123,13 +10739,11 @@ if you do not need to control the state of the toggle.
 
 <a id="tooltip"></a>
 
-## Tooltip · تلميح
+## Tooltip
 
 **Feedback** · `DgaTooltip` · base `DgaComponent` · Custom API
 
 Accessible React tooltip built on Radix that shows on hover and focus, with a HelpIcon trigger, a title and icon variant, and an inverted surface. RTL ready.
-
-تلميح متاح الوصول في React مبني على Radix يظهر عند مرور المؤشر والتركيز، مع مشغل HelpIcon ونمط بعنوان وأيقونة وسطح معكوس. جاهز للاتجاه العربي.
 
 ### Accessibility and behavior
 
@@ -10140,6 +10754,19 @@ The trigger must itself be focusable, so wrap a button or link with `TooltipTrig
 [PHP and Blade examples](examples.md#tooltip) · [View](../resources/views/components/tooltip.blade.php) · [Class](../src/Components/DgaTooltip.php)
 
 **Declared Blade inputs** · `id`, `trigger`, `label`, `title`, `text`, `side`, `align`, `sideOffset`, `arrow`, `open`, `defaultOpen`, `disableHoverableContent`, `delayDuration`, `disabled`, `inverted`, `icon`
+
+<details>
+<summary>العربية</summary>
+
+<div lang="ar" dir="rtl">
+
+**تلميح**
+
+تلميح متاح الوصول في React مبني على Radix يظهر عند مرور المؤشر والتركيز، مع مشغل HelpIcon ونمط بعنوان وأيقونة وسطح معكوس. جاهز للاتجاه العربي.
+
+</div>
+
+</details>
 
 <details>
 <summary>Source details and API properties (40)</summary>
@@ -10225,8 +10852,8 @@ The trigger must itself be focusable, so wrap a button or link with `TooltipTrig
   Laravel mapping · Compound child. See its parent configuration or slot.
 
 - `delayDuration` · `number` · default `700`
-  The duration from when the pointer enters the trigger until the tooltip gets opened. This will
-override the prop with the same name passed to Provider.
+  The duration from when the pointer enters the trigger until the tooltip gets opened. This will override
+  the prop with the same name passed to Provider.
   Laravel mapping · Compound child. See its parent configuration or slot.
 
 #### Tooltip
@@ -10248,12 +10875,13 @@ override the prop with the same name passed to Provider.
   Laravel mapping · DOM event `dga-open-change`
 
 - `delayDuration` · `number` · default `700`
-  The duration from when the pointer enters the trigger until the tooltip gets opened. This will
-override the prop with the same name passed to Provider.
+  The duration from when the pointer enters the trigger until the tooltip gets opened. This will override
+  the prop with the same name passed to Provider.
   Laravel mapping · Blade prop
 
 - `disableHoverableContent` · `boolean` · default `false`
-  When `true`, trying to hover the content will result in the tooltip closing as the pointer leaves the trigger.
+  When `true`, trying to hover the content will result in the tooltip closing as the pointer leaves the
+  trigger.
   Laravel mapping · Blade prop
 
 #### TooltipContent
@@ -10323,8 +10951,8 @@ override the prop with the same name passed to Provider.
   Laravel mapping · Compound child. See its parent configuration or slot.
 
 - `forceMount` · `true` · default unspecified
-  Used to force mounting when more control is needed. Useful when
-controlling animation with React animation libraries.
+  Used to force mounting when more control is needed. Useful when controlling animation with React
+  animation libraries.
   Laravel mapping · Compound child. See its parent configuration or slot.
 
 - `aria-label` · `string` · default unspecified
@@ -10332,13 +10960,11 @@ controlling animation with React animation libraries.
   Laravel mapping · Compound child. See its parent configuration or slot.
 
 - `onEscapeKeyDown` · `(event: KeyboardEvent) => void` · default unspecified
-  Event handler called when the escape key is down.
-Can be prevented.
+  Event handler called when the escape key is down. Can be prevented.
   Laravel mapping · Compound child. See its parent configuration or slot.
 
 - `onPointerDownOutside` · `(event: PointerDownOutsideEvent) => void` · default unspecified
-  Event handler called when the a `pointerdown` event happens outside of the `Tooltip`.
-Can be prevented.
+  Event handler called when the a `pointerdown` event happens outside of the `Tooltip`. Can be prevented.
   Laravel mapping · Compound child. See its parent configuration or slot.
 
 #### TooltipTrigger

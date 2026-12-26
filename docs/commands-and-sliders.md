@@ -1,30 +1,39 @@
-# Commands and sliders · الأوامر وشرائط التمرير
+# Commands and sliders
 
-[Documentation home](README.md) · [PHP API](php-api.md) · [Livewire examples](examples.md)
+[Documentation](README.md) / [Component guide](components.md)
 
-> **Unofficial community project · مشروع مستقل غير رسمي**
->
-> This package is independent of Saudi Arabia’s Digital Government Authority. لم تصدر هيئة الحكومة الرقمية السعودية هذه الحزمة ولم تعتمدها.
+Use these components for searchable actions and validated numeric ranges in Filament, Blade and Livewire.
 
-Use this guide for searchable command lists and numeric ranges. The controls use the host Alpine runtime. Load the [panel plugin or standalone assets](architecture.md) once. The [local controls page](http://127.0.0.1:8731/controls) and [Livewire fixture](https://github.com/JoDeveloper/filament-dga-components/blob/main/workbench/ControlForm.php) provide working references.
-
-## Search a command list
-
-### Browser filtering
-
-Register one scorer after `@dgaScripts` and before Livewire starts. The callback receives the stable value, the trimmed search and the item's keywords. Return a finite score from 0 to 1. A zero hides an item. Higher scores appear first. Clearing the query restores source order.
+## Start with a command
 
 ```blade
 <x-dga::command
-    label="الخدمات"
-    filter="license"
+    label="Services"
+    trigger="Search"
+    placeholder="Search services"
+    :items="[
+        ['label' => 'Renew a license', 'value' => 'renew'],
+        ['label' => 'Track a request', 'value' => 'track'],
+    ]"
     dialog
     shortcut="m"
-    description="البحث عن خدمة"
-    trigger="بحث"
+    wire:model.live="selected"
+/>
+```
+
+Load the [panel plugin or standalone assets](architecture.md) once. The component uses the host Alpine runtime. The [local controls page](http://127.0.0.1:8731/controls) and [Livewire fixture](https://github.com/JoDeveloper/filament-dga-components/blob/main/workbench/ControlForm.php) show the complete setup.
+
+## Filter commands
+
+Register one browser scorer after `@dgaScripts` and before Livewire starts. It receives the stable value, trimmed search and keyword array. Return a finite score from 0 to 1. A score of zero hides an item. Higher scores rank first. The highest visible item determines a group rank. Ties preserve source order. Clearing the query restores the original order.
+
+```blade
+<x-dga::command
+    label="Services"
+    filter="license"
     :items="[
-        ['label' => 'تجديد رخصة', 'value' => 'renew', 'keywords' => ['تجديد', 'رخصة']],
-        ['label' => 'متابعة الطلب', 'value' => 'track', 'keywords' => ['متابعة']],
+        ['label' => 'Renew a license', 'value' => 'renew', 'keywords' => ['license']],
+        ['label' => 'Track a request', 'value' => 'track', 'keywords' => ['request']],
     ]"
 />
 
@@ -34,6 +43,7 @@ Register one scorer after `@dgaScripts` and before Livewire starts. The callback
         'license',
         (value, search, keywords) => {
             if (value.startsWith(search)) return 1
+
             return keywords.some(word => word.startsWith(search)) ? 0.8 : 0
         },
     )
@@ -41,15 +51,15 @@ Register one scorer after `@dgaScripts` and before Livewire starts. The callback
 @livewireScripts
 ```
 
-Call `unregister()` when a page-specific scorer is removed. A missing or failed scorer raises `dga-filter-error` and shows a localized message. The default scorer searches labels, values and keywords without a server request. Set `shouldFilter(false)` to preserve supplied order. Register trusted application code only.
+Call `unregister()` when a page-specific registration is removed. A missing or failed scorer raises `dga-filter-error` and presents a localized error. The default scorer matches labels, values and keywords without a server request. Set `shouldFilter(false)` to preserve supplied order. Register trusted application code only.
 
-For an inline command, bind the highlighted value with `x-model` or `wire:model`. Listen for `dga-value-change` when the highlight changes and `dga-select` when a value is activated. Both events expose `event.detail.value`. Use `dga-open-change` for a dialog. Give each shortcut a unique key or set `:shortcut="false"`.
+For an inline command, bind the highlighted value with `x-model` or `wire:model`. The `dga-value-change` and `dga-select` events expose `event.detail.value`. Use `dga-open-change` for a dialog. Set `:shortcut="false"` when a shortcut is not appropriate.
 
-Arrow keys move between enabled items. Home and End jump to the first and last item. Enter activates an item. Escape closes a dialog. `loop()` wraps movement at either end.
+Arrow keys move through enabled items. Home and End jump to the first and last item. Enter activates a command. Escape closes a dialog. `loop()` wraps at either end.
 
-### Filament and Livewire filtering
+## Filter in a Filament schema
 
-Use a PHP scorer when ranking depends on application data. Give the component a unique key and render it in a Livewire schema. The server receives the search string and loads configured items. Non-empty searches are debounced by 150 ms. Stale results are discarded. Authorize the selected operation separately.
+Use a PHP scorer when ranking depends on application data. A Livewire schema sends the search string to the server, debounces non-empty searches by 150 ms and discards stale responses. Authorize the selected operation separately.
 
 ```php
 use FilamentDga\Components\DgaCommand;
@@ -60,12 +70,12 @@ DgaCommand::make('requests')
         [
             'label' => 'Renew a license',
             'value' => 'renew',
-            'keywords' => ['license', 'تجديد'],
+            'keywords' => ['license'],
         ],
         [
             'label' => 'Track a request',
             'value' => 'track',
-            'keywords' => ['request', 'متابعة'],
+            'keywords' => ['request'],
         ],
     ])
     ->filter(static function (string $value, string $search, array $keywords): float {
@@ -77,9 +87,7 @@ DgaCommand::make('requests')
     });
 ```
 
-## Configure a range
-
-The Filament API keeps state, validation, hydration and Livewire modifiers. Use `preserveThumbOrder()` when the first thumb must remain the minimum value. `thumbAlignment()` controls the visual relationship between the thumb and track.
+## Start with a range
 
 ```php
 use FilamentDga\Components\DgaSlider;
@@ -101,8 +109,7 @@ DgaSlider::make('weight')
 ```blade
 <x-dga::slider
     name="weight"
-    label="الوزن"
-    dir="rtl"
+    label="Weight"
     :value="[2.25, 8.5]"
     :min="0"
     :max="10"
@@ -110,17 +117,17 @@ DgaSlider::make('weight')
     :min-steps-between-thumbs="2"
     preserve-thumb-order
     thumb-alignment="edge"
-    :thumb-labels="['الحد الأدنى', 'الحد الأعلى']"
+    :thumb-labels="['Minimum weight', 'Maximum weight']"
     show-value
-    format-value=":value كجم"
+    format-value=":value kg"
 />
 ```
 
-For Livewire, initialize the state with a number or a list of numbers, pass it as `:value`, and add `wire:model="weight"`. A scalar creates one input. A list creates one range input per thumb with array form names.
+For Livewire, initialize state with a number or list of numbers, pass it as `:value` and add `wire:model="weight"`. A scalar creates one input. A list creates one range input per thumb with array form names.
 
 Continuous changes emit `dga-change`. A keyboard change or the end of a drag emits `dga-commit`. Both events expose a number or list in `detail.value`. `formatValue()` applies the `:value` placeholder to visible and accessible value text.
 
-### Thumb alignment
+## Tune thumb movement
 
 | `thumbAlignment` | Visible thumb travel | Pointer travel |
 | --- | --- | --- |
@@ -128,22 +135,54 @@ Continuous changes emit `dga-change`. A keyboard change or the end of a drag emi
 | `edge` | Stays inside the track | Inset by half the thumb at each end |
 | `center` | The thumb center reaches each endpoint | Entire track |
 
-Crossing is enabled by default. The active handle follows the change and values remain sorted. `preserveThumbOrder()` clamps movement to the neighboring values, including the minimum gap. The gap is the step multiplied by `minStepsBetweenThumbs`. The example therefore uses a 0.5 kg gap.
+Crossing is enabled by default. The active handle follows the change and values remain sorted. `preserveThumbOrder()` clamps movement to neighboring values, including the minimum gap. The gap equals `step * minStepsBetweenThumbs`. The example uses a 0.5 kg gap.
 
-Home and End select the bounds. Arrow keys move one step. Page Up, Page Down and Shift plus an arrow move ten steps. RTL, inversion and vertical orientation change the travel direction.
+Home and End select bounds. Arrow keys move one step. Page Up, Page Down and Shift plus an arrow move ten steps. RTL, inversion and vertical orientation change the direction of travel.
 
-### Choose the rendering path
+## Choose the rendering path
 
-Filament's native slider remains the default for native features such as pips, nonlinear points and tooltip renderers. DGA alignment, thumb order, labels, value display, read-only mode, size, spacing and external form options use native range inputs inside the Filament wrapper. Choose one rendering path per field.
+Filament's native slider remains the default for pips, nonlinear points and tooltip renderers. DGA alignment, thumb order, labels, value display, read-only mode, size, spacing and external form options use native range inputs inside the Filament wrapper. Choose one rendering path per field.
 
 The DGA path checks bounds, steps, array count, ordering and gap on submission. The default step of one is enforced by the rail and Livewire. Set a decimal step when fractional values are valid. Validate scalar bounds and steps on the server for standalone form posts. [SliderRangeRule](../src/Support/SliderRangeRule.php) checks relationships inside a numeric list.
 
-## التحقق بالعربية
+<details>
+<summary>Arabic guidance</summary>
 
 يمكن فرز الأوامر في المتصفح عبر مسجّل باسم ثابت، أو في الخادم عبر دالة PHP. تعني الدرجة صفر إخفاء العنصر وتظهر الدرجات الأعلى أولاً. لا يرسل الفرز المحلي طلبًا إلى الخادم.
 
+```blade
+<x-dga::command
+    label="الخدمات"
+    filter="license"
+    trigger="بحث"
+    :items="[
+        ['label' => 'تجديد رخصة', 'value' => 'renew', 'keywords' => ['تجديد']],
+        ['label' => 'متابعة الطلب', 'value' => 'track', 'keywords' => ['متابعة']],
+    ]"
+/>
+```
+
 ثبّت ترتيب مقابض شريط التمرير عبر `preserveThumbOrder()`، واختر محاذاة المقبض من خلال `thumbAlignment()`. استخدم تسمية واضحة لكل مقبض، واربط الحالة عبر `wire:model`، ثم احفظ القيم بعد التحقق من الحدود والخطوة والفاصل في الخادم.
 
-## Verification · التحقق
+```blade
+<x-dga::slider
+    name="weight"
+    label="الوزن"
+    dir="rtl"
+    :value="[2.25, 8.5]"
+    :min="0"
+    :max="10"
+    :step="0.25"
+    :thumb-labels="['الحد الأدنى', 'الحد الأعلى']"
+    show-value
+    format-value=":value كجم"
+/>
+```
+
+</details>
+
+## Verification
 
 [PHP assertions](https://github.com/JoDeveloper/filament-dga-components/blob/main/tests/Feature/CommandSliderTest.php) · [Browser checks](https://github.com/JoDeveloper/filament-dga-components/blob/main/tests/Browser/control-parity.mjs) · [React interaction comparison](https://github.com/JoDeveloper/filament-dga-components/blob/main/tests/Browser/slider-reference.mjs)
+
+> Unofficial community project. This package is not issued, maintained, endorsed or certified by Saudi Arabia’s Digital Government Authority.

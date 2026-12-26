@@ -1,5 +1,5 @@
 @php
-    $ar = request('lang') !== 'en';
+    $ar = request('lang') === 'ar';
     $lang = $ar ? 'ar' : 'en';
     app()->setLocale($lang);
     $mode = request('mode') === 'dark' ? 'dark' : 'light';

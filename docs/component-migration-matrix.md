@@ -1,10 +1,10 @@
-# Component migration matrix · مصفوفة الترحيل
+# Component migration matrix
 
 [Documentation](README.md) / [Component guide](components.md) / [Verification report](migration-progress.md)
 
 Expand a category to find the PHP class, native Filament base, tested examples and visual results for each component. For filtering and sorting, download the [complete nine-column matrix](component-migration-matrix.csv).
 
-> **Unofficial community project · مشروع مستقل غير رسمي**
+> **Unofficial community project**
 >
 > These results describe the tested fixtures. The Saudi Digital Government Authority has not certified this package.
 
@@ -26,7 +26,12 @@ The package includes **24 native extensions** and **46 custom components**. Each
 - **Visual parity** shows original matches → contrast-adjusted matches out of 20. The [comparison method](migration-progress.md#visual-comparison) uses five widths, both languages and both modes. It checks equal heights and pixel differences at threshold 0.1.
 - **RTL and dark** count gallery previews for both rendering paths. **Adjusted** identifies a measured contrast change. See the [manual accessibility checks](accessibility.md) for the remaining review.
 
-**بالعربية** — افتح الفئة للاطّلاع على صنف PHP وأساسه في Filament. يوضّح كل سجل عدد الصور المتطابقة من عشرين قبل تحسين التباين وبعده، ونتائج فحص الاتجاه والوضع الداكن، ورابط المثال. لا تثبت هذه النتائج مطابقة رسمية.
+<details>
+<summary>العربية</summary>
+
+افتح الفئة للاطّلاع على صنف PHP وأساسه في Filament. يوضّح كل سجل عدد الصور المتطابقة من عشرين قبل تحسين التباين وبعده، ونتائج فحص الاتجاه والوضع الداكن، ورابط المثال. لا تثبت هذه النتائج مطابقة رسمية.
+
+</details>
 
 <details>
 <summary>Navigation (8)</summary>

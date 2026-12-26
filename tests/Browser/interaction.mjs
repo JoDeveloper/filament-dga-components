@@ -33,7 +33,7 @@ const test = async (name, fn) => {
         failures.push([name, e.message.slice(0, 400)])
     }
 }
-const gallery = async (item) => go('gallery?item=' + item)
+const gallery = async (item) => go('gallery?lang=ar&item=' + item)
 const service = async (screen) => go('services?screen=' + screen)
 const blade = page.locator('[data-preview=blade]')
 const php = page.locator('[data-preview=php]')

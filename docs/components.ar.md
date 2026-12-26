@@ -1,16 +1,14 @@
 # دليل المكوّنات
 
-[الفهرس](#index) · [التوثيق](README.md) · [اللغتان](components.md) · [English](components.en.md)
+[التوثيق](README.ar.md) · [التثبيت](../README.ar.md) · [English](components.md)
 
-اختر المكوّن لتعرف متى تستخدمه وكيف تجرّبه بلوحة المفاتيح. انسخ مثال Filament أو Blade، وافتح **الطرق والقيم الافتراضية** للاطّلاع على اسم الصنف وإعداداته.
+اختر مكوّنًا للاطّلاع على مثالَي Filament وBlade. افتح «الطرق والقيم الافتراضية» لمعرفة الإعدادات المتاحة.
 
-> **مشروع مستقل غير رسمي.** لم تصدر هيئة الحكومة الرقمية السعودية هذه الحزمة ولم تعتمدها.
-
-[التثبيت](../README.ar.md) · [أمثلة Livewire](examples.md) · [قالب مستقل](architecture.md#standalone-layout) · [إتاحة الوصول](accessibility.md)
+**مشروع مستقل غير رسمي.** لم تصدر هيئة الحكومة الرقمية السعودية هذه الحزمة ولم تعتمدها.
 
 <a id="index"></a>
 
-## المكوّنات حسب الاستخدام
+## الفهرس
 
 **حقول النماذج**
 
@@ -109,12 +107,15 @@
 
 [المزود](#dga-provider)
 
-### أين تضع المثال؟
+<details>
+<summary>أين أضع المثال؟</summary>
 
-- **الحقول والعرض** — ضع سطر `use` في بداية الملف، ثم أدرج المكوّن في `$schema->components([...])`. استبدل `example` باسم فريد.
-- **الإجراءات** — أضف الزر إلى قائمة الإجراءات وعرّف `save()` في المكوّن الأب. أرسل الإشعارات من داخل دالة التنفيذ.
-- **الربط** — استخدم `wire:model` للحقول المتوافقة أو استمع إلى الحدث المذكور بجانب Blade. في نموذج HTML عادي، استخدم `name` وحدد وجهة الإرسال.
-- **الإعدادات** — استخدم `camelCase` في PHP و`kebab-case` في Blade. قد تُستبدل `null` بترجمة أو معرّف عند العرض. احتفظ بأساليب Filament للتحقق من القيم والصلاحيات.
+- انقل سطر `use` إلى بداية الملف وأضف الحقل أو مكوّن العرض إلى `$schema->components([...])`. استبدل `example` باسم فريد.
+- ضع الأزرار في قائمة الإجراءات وعرّف `save()` في المكوّن الأب. أرسل الإشعارات من دالة التنفيذ.
+- استخدم `wire:model` عند ربط الحقول المتوافقة، أو `name` في نموذج HTML عادي.
+- استخدم `camelCase` للخصائص في PHP و`kebab-case` للسمات في Blade. قد تتحوّل `null` إلى تسمية مترجمة أو معرّف عند العرض.
+
+</details>
 
 <a id="checkbox"></a>
 
@@ -159,7 +160,7 @@ DgaCheckbox::make('example')
 
 </details>
 
-[الفهرس](#index) · [العربية](components.ar.md#checkbox) · [English](components.en.md#checkbox) · [خصائص المصدر](component-inventory.md#checkbox)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.md#checkbox) · [المثال](components.ar.md#checkbox) · [English](components.en.md#checkbox)
 
 <a id="chip"></a>
 
@@ -205,7 +206,7 @@ DgaChip::make('example')
 
 </details>
 
-[الفهرس](#index) · [العربية](components.ar.md#chip) · [English](components.en.md#chip) · [خصائص المصدر](component-inventory.md#chip)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.md#chip) · [المثال](components.ar.md#chip) · [English](components.en.md#chip)
 
 <a id="date-picker"></a>
 
@@ -253,7 +254,7 @@ DgaDatePicker::make('example')
 
 </details>
 
-[الفهرس](#index) · [العربية](components.ar.md#date-picker) · [English](components.en.md#date-picker) · [خصائص المصدر](component-inventory.md#date-picker)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.md#date-picker) · [المثال](components.ar.md#date-picker) · [English](components.en.md#date-picker)
 
 <a id="date-range-picker"></a>
 
@@ -307,7 +308,7 @@ DgaDateRangePicker::make('example')
 
 </details>
 
-[الفهرس](#index) · [العربية](components.ar.md#date-range-picker) · [English](components.en.md#date-range-picker) · [خصائص المصدر](component-inventory.md#date-range-picker)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.md#date-range-picker) · [المثال](components.ar.md#date-range-picker) · [English](components.en.md#date-range-picker)
 
 <a id="dropdown"></a>
 
@@ -361,7 +362,7 @@ DgaDropdown::make('example')
 
 </details>
 
-[الفهرس](#index) · [العربية](components.ar.md#dropdown) · [English](components.en.md#dropdown) · [خصائص المصدر](component-inventory.md#dropdown)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.md#dropdown) · [المثال](components.ar.md#dropdown) · [English](components.en.md#dropdown)
 
 <a id="field"></a>
 
@@ -417,7 +418,7 @@ DgaField::make('example')
 
 </details>
 
-[الفهرس](#index) · [العربية](components.ar.md#field) · [English](components.en.md#field) · [خصائص المصدر](component-inventory.md#field)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.md#field) · [المثال](components.ar.md#field) · [English](components.en.md#field)
 
 <a id="file-upload"></a>
 
@@ -463,7 +464,7 @@ DgaFileUpload::make('example')
 
 </details>
 
-[الفهرس](#index) · [العربية](components.ar.md#file-upload) · [English](components.en.md#file-upload) · [خصائص المصدر](component-inventory.md#file-upload)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.md#file-upload) · [المثال](components.ar.md#file-upload) · [English](components.en.md#file-upload)
 
 <a id="input-otp"></a>
 
@@ -511,7 +512,7 @@ DgaInputOTP::make('example')
 
 </details>
 
-[الفهرس](#index) · [العربية](components.ar.md#input-otp) · [English](components.en.md#input-otp) · [خصائص المصدر](component-inventory.md#input-otp)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.md#input-otp) · [المثال](components.ar.md#input-otp) · [English](components.en.md#input-otp)
 
 <a id="number-input"></a>
 
@@ -558,7 +559,7 @@ DgaNumberInput::make('example')
 
 </details>
 
-[الفهرس](#index) · [العربية](components.ar.md#number-input) · [English](components.en.md#number-input) · [خصائص المصدر](component-inventory.md#number-input)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.md#number-input) · [المثال](components.ar.md#number-input) · [English](components.en.md#number-input)
 
 <a id="radio"></a>
 
@@ -612,7 +613,7 @@ DgaRadio::make('example')
 
 </details>
 
-[الفهرس](#index) · [العربية](components.ar.md#radio) · [English](components.en.md#radio) · [خصائص المصدر](component-inventory.md#radio)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.md#radio) · [المثال](components.ar.md#radio) · [English](components.en.md#radio)
 
 <a id="rating"></a>
 
@@ -659,7 +660,7 @@ DgaRating::make('example')
 
 </details>
 
-[الفهرس](#index) · [العربية](components.ar.md#rating) · [English](components.en.md#rating) · [خصائص المصدر](component-inventory.md#rating)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.md#rating) · [المثال](components.ar.md#rating) · [English](components.en.md#rating)
 
 <a id="search-box"></a>
 
@@ -705,7 +706,7 @@ DgaSearchBox::make('example')
 
 </details>
 
-[الفهرس](#index) · [العربية](components.ar.md#search-box) · [English](components.en.md#search-box) · [خصائص المصدر](component-inventory.md#search-box)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.md#search-box) · [المثال](components.ar.md#search-box) · [English](components.en.md#search-box)
 
 <a id="select"></a>
 
@@ -759,7 +760,7 @@ DgaSelect::make('example')
 
 </details>
 
-[الفهرس](#index) · [العربية](components.ar.md#select) · [English](components.en.md#select) · [خصائص المصدر](component-inventory.md#select)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.md#select) · [المثال](components.ar.md#select) · [English](components.en.md#select)
 
 <a id="slider"></a>
 
@@ -813,7 +814,7 @@ DgaSlider::make('example')
 
 </details>
 
-[الفهرس](#index) · [العربية](components.ar.md#slider) · [English](components.en.md#slider) · [خصائص المصدر](component-inventory.md#slider)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.md#slider) · [المثال](components.ar.md#slider) · [English](components.en.md#slider)
 
 <a id="switch"></a>
 
@@ -857,7 +858,7 @@ DgaSwitch::make('example')
 
 </details>
 
-[الفهرس](#index) · [العربية](components.ar.md#switch) · [English](components.en.md#switch) · [خصائص المصدر](component-inventory.md#switch)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.md#switch) · [المثال](components.ar.md#switch) · [English](components.en.md#switch)
 
 <a id="tag-input"></a>
 
@@ -904,7 +905,7 @@ DgaTagInput::make('example')
 
 </details>
 
-[الفهرس](#index) · [العربية](components.ar.md#tag-input) · [English](components.en.md#tag-input) · [خصائص المصدر](component-inventory.md#tag-input)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.md#tag-input) · [المثال](components.ar.md#tag-input) · [English](components.en.md#tag-input)
 
 <a id="text-input"></a>
 
@@ -958,7 +959,7 @@ DgaTextInput::make('example')
 
 </details>
 
-[الفهرس](#index) · [العربية](components.ar.md#text-input) · [English](components.en.md#text-input) · [خصائص المصدر](component-inventory.md#text-input)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.md#text-input) · [المثال](components.ar.md#text-input) · [English](components.en.md#text-input)
 
 <a id="textarea"></a>
 
@@ -1004,7 +1005,7 @@ DgaTextarea::make('example')
 
 </details>
 
-[الفهرس](#index) · [العربية](components.ar.md#textarea) · [English](components.en.md#textarea) · [خصائص المصدر](component-inventory.md#textarea)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.md#textarea) · [المثال](components.ar.md#textarea) · [English](components.en.md#textarea)
 
 <a id="button"></a>
 
@@ -1051,7 +1052,7 @@ DgaButton::make('example')
 
 </details>
 
-[الفهرس](#index) · [العربية](components.ar.md#button) · [English](components.en.md#button) · [خصائص المصدر](component-inventory.md#button)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.md#button) · [المثال](components.ar.md#button) · [English](components.en.md#button)
 
 <a id="content-switcher"></a>
 
@@ -1114,7 +1115,7 @@ DgaContentSwitcher::make('example')
 
 </details>
 
-[الفهرس](#index) · [العربية](components.ar.md#content-switcher) · [English](components.en.md#content-switcher) · [خصائص المصدر](component-inventory.md#content-switcher)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.md#content-switcher) · [المثال](components.ar.md#content-switcher) · [English](components.en.md#content-switcher)
 
 <a id="floating-button"></a>
 
@@ -1161,7 +1162,7 @@ DgaFloatingButton::make('example')
 
 </details>
 
-[الفهرس](#index) · [العربية](components.ar.md#floating-button) · [English](components.en.md#floating-button) · [خصائص المصدر](component-inventory.md#floating-button)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.md#floating-button) · [المثال](components.ar.md#floating-button) · [English](components.en.md#floating-button)
 
 <a id="link"></a>
 
@@ -1207,7 +1208,7 @@ DgaLink::make('example')
 
 </details>
 
-[الفهرس](#index) · [العربية](components.ar.md#link) · [English](components.en.md#link) · [خصائص المصدر](component-inventory.md#link)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.md#link) · [المثال](components.ar.md#link) · [English](components.en.md#link)
 
 <a id="toggle"></a>
 
@@ -1252,7 +1253,7 @@ DgaToggle::make('example')
 
 </details>
 
-[الفهرس](#index) · [العربية](components.ar.md#toggle) · [English](components.en.md#toggle) · [خصائص المصدر](component-inventory.md#toggle)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.md#toggle) · [المثال](components.ar.md#toggle) · [English](components.en.md#toggle)
 
 <a id="accordion"></a>
 
@@ -1327,7 +1328,7 @@ DgaAccordion::make('example')
 
 </details>
 
-[الفهرس](#index) · [العربية](components.ar.md#accordion) · [English](components.en.md#accordion) · [خصائص المصدر](component-inventory.md#accordion)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.md#accordion) · [المثال](components.ar.md#accordion) · [English](components.en.md#accordion)
 
 <a id="breadcrumb"></a>
 
@@ -1389,7 +1390,7 @@ DgaBreadcrumb::make('example')
 
 </details>
 
-[الفهرس](#index) · [العربية](components.ar.md#breadcrumb) · [English](components.en.md#breadcrumb) · [خصائص المصدر](component-inventory.md#breadcrumb)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.md#breadcrumb) · [المثال](components.ar.md#breadcrumb) · [English](components.en.md#breadcrumb)
 
 <a id="carousel"></a>
 
@@ -1456,7 +1457,7 @@ DgaCarousel::make('example')
 
 </details>
 
-[الفهرس](#index) · [العربية](components.ar.md#carousel) · [English](components.en.md#carousel) · [خصائص المصدر](component-inventory.md#carousel)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.md#carousel) · [المثال](components.ar.md#carousel) · [English](components.en.md#carousel)
 
 <a id="collapsible"></a>
 
@@ -1508,7 +1509,7 @@ DgaCollapsible::make('example')
 
 </details>
 
-[الفهرس](#index) · [العربية](components.ar.md#collapsible) · [English](components.en.md#collapsible) · [خصائص المصدر](component-inventory.md#collapsible)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.md#collapsible) · [المثال](components.ar.md#collapsible) · [English](components.en.md#collapsible)
 
 <a id="pagination"></a>
 
@@ -1553,7 +1554,7 @@ DgaPagination::make('example')
 
 </details>
 
-[الفهرس](#index) · [العربية](components.ar.md#pagination) · [English](components.en.md#pagination) · [خصائص المصدر](component-inventory.md#pagination)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.md#pagination) · [المثال](components.ar.md#pagination) · [English](components.en.md#pagination)
 
 <a id="progress-indicator"></a>
 
@@ -1604,7 +1605,7 @@ DgaProgressIndicator::make('example')
 
 </details>
 
-[الفهرس](#index) · [العربية](components.ar.md#progress-indicator) · [English](components.en.md#progress-indicator) · [خصائص المصدر](component-inventory.md#progress-indicator)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.md#progress-indicator) · [المثال](components.ar.md#progress-indicator) · [English](components.en.md#progress-indicator)
 
 <a id="scroll-area"></a>
 
@@ -1663,7 +1664,7 @@ DgaScrollArea::make('example')
 
 </details>
 
-[الفهرس](#index) · [العربية](components.ar.md#scroll-area) · [English](components.en.md#scroll-area) · [خصائص المصدر](component-inventory.md#scroll-area)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.md#scroll-area) · [المثال](components.ar.md#scroll-area) · [English](components.en.md#scroll-area)
 
 <a id="tabs"></a>
 
@@ -1736,7 +1737,7 @@ DgaTabs::make('example')
 
 </details>
 
-[الفهرس](#index) · [العربية](components.ar.md#tabs) · [English](components.en.md#tabs) · [خصائص المصدر](component-inventory.md#tabs)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.md#tabs) · [المثال](components.ar.md#tabs) · [English](components.en.md#tabs)
 
 <a id="command"></a>
 
@@ -1801,7 +1802,7 @@ DgaCommand::make('example')
 
 </details>
 
-[الفهرس](#index) · [العربية](components.ar.md#command) · [English](components.en.md#command) · [خصائص المصدر](component-inventory.md#command)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.md#command) · [المثال](components.ar.md#command) · [English](components.en.md#command)
 
 <a id="drawer"></a>
 
@@ -1856,7 +1857,7 @@ DgaDrawer::make('example')
 
 </details>
 
-[الفهرس](#index) · [العربية](components.ar.md#drawer) · [English](components.en.md#drawer) · [خصائص المصدر](component-inventory.md#drawer)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.md#drawer) · [المثال](components.ar.md#drawer) · [English](components.en.md#drawer)
 
 <a id="dropdown-menu"></a>
 
@@ -1924,7 +1925,7 @@ DgaDropdownMenu::make('example')
 
 </details>
 
-[الفهرس](#index) · [العربية](components.ar.md#dropdown-menu) · [English](components.en.md#dropdown-menu) · [خصائص المصدر](component-inventory.md#dropdown-menu)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.md#dropdown-menu) · [المثال](components.ar.md#dropdown-menu) · [English](components.en.md#dropdown-menu)
 
 <a id="filtration"></a>
 
@@ -1981,7 +1982,7 @@ DgaFiltration::make('example')
 
 </details>
 
-[الفهرس](#index) · [العربية](components.ar.md#filtration) · [English](components.en.md#filtration) · [خصائص المصدر](component-inventory.md#filtration)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.md#filtration) · [المثال](components.ar.md#filtration) · [English](components.en.md#filtration)
 
 <a id="menubar"></a>
 
@@ -2065,7 +2066,7 @@ DgaMenubar::make('example')
 
 </details>
 
-[الفهرس](#index) · [العربية](components.ar.md#menubar) · [English](components.en.md#menubar) · [خصائص المصدر](component-inventory.md#menubar)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.md#menubar) · [المثال](components.ar.md#menubar) · [English](components.en.md#menubar)
 
 <a id="modal"></a>
 
@@ -2119,7 +2120,7 @@ DgaModal::make('example')
 
 </details>
 
-[الفهرس](#index) · [العربية](components.ar.md#modal) · [English](components.en.md#modal) · [خصائص المصدر](component-inventory.md#modal)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.md#modal) · [المثال](components.ar.md#modal) · [English](components.en.md#modal)
 
 <a id="popover"></a>
 
@@ -2177,7 +2178,7 @@ DgaPopover::make('example')
 
 </details>
 
-[الفهرس](#index) · [العربية](components.ar.md#popover) · [English](components.en.md#popover) · [خصائص المصدر](component-inventory.md#popover)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.md#popover) · [المثال](components.ar.md#popover) · [English](components.en.md#popover)
 
 <a id="slideout-menu"></a>
 
@@ -2242,7 +2243,7 @@ DgaSlideoutMenu::make('example')
 
 </details>
 
-[الفهرس](#index) · [العربية](components.ar.md#slideout-menu) · [English](components.en.md#slideout-menu) · [خصائص المصدر](component-inventory.md#slideout-menu)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.md#slideout-menu) · [المثال](components.ar.md#slideout-menu) · [English](components.en.md#slideout-menu)
 
 <a id="empty-state"></a>
 
@@ -2286,7 +2287,7 @@ DgaEmptyState::make('example')
 
 </details>
 
-[الفهرس](#index) · [العربية](components.ar.md#empty-state) · [English](components.en.md#empty-state) · [خصائص المصدر](component-inventory.md#empty-state)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.md#empty-state) · [المثال](components.ar.md#empty-state) · [English](components.en.md#empty-state)
 
 <a id="inline-alert"></a>
 
@@ -2341,7 +2342,7 @@ DgaInlineAlert::make('example')
 
 </details>
 
-[الفهرس](#index) · [العربية](components.ar.md#inline-alert) · [English](components.en.md#inline-alert) · [خصائص المصدر](component-inventory.md#inline-alert)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.md#inline-alert) · [المثال](components.ar.md#inline-alert) · [English](components.en.md#inline-alert)
 
 <a id="notification"></a>
 
@@ -2395,7 +2396,7 @@ DgaNotification::make('example')
 
 </details>
 
-[الفهرس](#index) · [العربية](components.ar.md#notification) · [English](components.en.md#notification) · [خصائص المصدر](component-inventory.md#notification)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.md#notification) · [المثال](components.ar.md#notification) · [English](components.en.md#notification)
 
 <a id="notification-toast"></a>
 
@@ -2453,7 +2454,7 @@ DgaNotificationToast::make()
 
 </details>
 
-[الفهرس](#index) · [العربية](components.ar.md#notification-toast) · [English](components.en.md#notification-toast) · [خصائص المصدر](component-inventory.md#notification-toast)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.md#notification-toast) · [المثال](components.ar.md#notification-toast) · [English](components.en.md#notification-toast)
 
 <a id="progress"></a>
 
@@ -2501,7 +2502,7 @@ DgaProgress::make('example')
 
 </details>
 
-[الفهرس](#index) · [العربية](components.ar.md#progress) · [English](components.en.md#progress) · [خصائص المصدر](component-inventory.md#progress)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.md#progress) · [المثال](components.ar.md#progress) · [English](components.en.md#progress)
 
 <a id="skeleton"></a>
 
@@ -2545,7 +2546,7 @@ DgaSkeleton::make('example')
 
 </details>
 
-[الفهرس](#index) · [العربية](components.ar.md#skeleton) · [English](components.en.md#skeleton) · [خصائص المصدر](component-inventory.md#skeleton)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.md#skeleton) · [المثال](components.ar.md#skeleton) · [English](components.en.md#skeleton)
 
 <a id="spinner"></a>
 
@@ -2587,7 +2588,7 @@ DgaSpinner::make('example')
 
 </details>
 
-[الفهرس](#index) · [العربية](components.ar.md#spinner) · [English](components.en.md#spinner) · [خصائص المصدر](component-inventory.md#spinner)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.md#spinner) · [المثال](components.ar.md#spinner) · [English](components.en.md#spinner)
 
 <a id="tooltip"></a>
 
@@ -2644,7 +2645,7 @@ DgaTooltip::make('example')
 
 </details>
 
-[الفهرس](#index) · [العربية](components.ar.md#tooltip) · [English](components.en.md#tooltip) · [خصائص المصدر](component-inventory.md#tooltip)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.md#tooltip) · [المثال](components.ar.md#tooltip) · [English](components.en.md#tooltip)
 
 <a id="aspect-ratio"></a>
 
@@ -2693,7 +2694,7 @@ DgaAspectRatio::make('example')
 
 </details>
 
-[الفهرس](#index) · [العربية](components.ar.md#aspect-ratio) · [English](components.en.md#aspect-ratio) · [خصائص المصدر](component-inventory.md#aspect-ratio)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.md#aspect-ratio) · [المثال](components.ar.md#aspect-ratio) · [English](components.en.md#aspect-ratio)
 
 <a id="avatar"></a>
 
@@ -2743,7 +2744,7 @@ DgaAvatar::make('example')
 
 </details>
 
-[الفهرس](#index) · [العربية](components.ar.md#avatar) · [English](components.en.md#avatar) · [خصائص المصدر](component-inventory.md#avatar)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.md#avatar) · [المثال](components.ar.md#avatar) · [English](components.en.md#avatar)
 
 <a id="card"></a>
 
@@ -2797,7 +2798,7 @@ DgaCard::make('example')
 
 </details>
 
-[الفهرس](#index) · [العربية](components.ar.md#card) · [English](components.en.md#card) · [خصائص المصدر](component-inventory.md#card)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.md#card) · [المثال](components.ar.md#card) · [English](components.en.md#card)
 
 <a id="code-snippet"></a>
 
@@ -2846,7 +2847,7 @@ DgaCodeSnippet::make('example')
 
 </details>
 
-[الفهرس](#index) · [العربية](components.ar.md#code-snippet) · [English](components.en.md#code-snippet) · [خصائص المصدر](component-inventory.md#code-snippet)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.md#code-snippet) · [المثال](components.ar.md#code-snippet) · [English](components.en.md#code-snippet)
 
 <a id="description-list"></a>
 
@@ -2894,7 +2895,7 @@ DgaDescriptionList::make('example')
 
 </details>
 
-[الفهرس](#index) · [العربية](components.ar.md#description-list) · [English](components.en.md#description-list) · [خصائص المصدر](component-inventory.md#description-list)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.md#description-list) · [المثال](components.ar.md#description-list) · [English](components.en.md#description-list)
 
 <a id="digital-stamp"></a>
 
@@ -2938,7 +2939,7 @@ DgaDigitalStamp::make('example')
 
 </details>
 
-[الفهرس](#index) · [العربية](components.ar.md#digital-stamp) · [English](components.en.md#digital-stamp) · [خصائص المصدر](component-inventory.md#digital-stamp)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.md#digital-stamp) · [المثال](components.ar.md#digital-stamp) · [English](components.en.md#digital-stamp)
 
 <a id="divider"></a>
 
@@ -2985,7 +2986,7 @@ DgaDivider::make('example')
 
 </details>
 
-[الفهرس](#index) · [العربية](components.ar.md#divider) · [English](components.en.md#divider) · [خصائص المصدر](component-inventory.md#divider)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.md#divider) · [المثال](components.ar.md#divider) · [English](components.en.md#divider)
 
 <a id="list"></a>
 
@@ -3031,7 +3032,7 @@ DgaList::make('example')
 
 </details>
 
-[الفهرس](#index) · [العربية](components.ar.md#list) · [English](components.en.md#list) · [خصائص المصدر](component-inventory.md#list)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.md#list) · [المثال](components.ar.md#list) · [English](components.en.md#list)
 
 <a id="metric"></a>
 
@@ -3081,7 +3082,7 @@ DgaMetric::make('example')
 
 </details>
 
-[الفهرس](#index) · [العربية](components.ar.md#metric) · [English](components.en.md#metric) · [خصائص المصدر](component-inventory.md#metric)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.md#metric) · [المثال](components.ar.md#metric) · [English](components.en.md#metric)
 
 <a id="quote"></a>
 
@@ -3132,7 +3133,7 @@ DgaQuote::make('example')
 
 </details>
 
-[الفهرس](#index) · [العربية](components.ar.md#quote) · [English](components.en.md#quote) · [خصائص المصدر](component-inventory.md#quote)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.md#quote) · [المثال](components.ar.md#quote) · [English](components.en.md#quote)
 
 <a id="saudi-riyal"></a>
 
@@ -3178,7 +3179,7 @@ DgaSaudiRiyal::make('example')
 
 </details>
 
-[الفهرس](#index) · [العربية](components.ar.md#saudi-riyal) · [English](components.en.md#saudi-riyal) · [خصائص المصدر](component-inventory.md#saudi-riyal)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.md#saudi-riyal) · [المثال](components.ar.md#saudi-riyal) · [English](components.en.md#saudi-riyal)
 
 <a id="status-tag"></a>
 
@@ -3223,7 +3224,7 @@ DgaStatusTag::make('example')
 
 </details>
 
-[الفهرس](#index) · [العربية](components.ar.md#status-tag) · [English](components.en.md#status-tag) · [خصائص المصدر](component-inventory.md#status-tag)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.md#status-tag) · [المثال](components.ar.md#status-tag) · [English](components.en.md#status-tag)
 
 <a id="structured-list"></a>
 
@@ -3292,7 +3293,7 @@ DgaStructuredList::make('example')
 
 </details>
 
-[الفهرس](#index) · [العربية](components.ar.md#structured-list) · [English](components.en.md#structured-list) · [خصائص المصدر](component-inventory.md#structured-list)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.md#structured-list) · [المثال](components.ar.md#structured-list) · [English](components.en.md#structured-list)
 
 <a id="table"></a>
 
@@ -3362,7 +3363,7 @@ DgaTable::make('example')
 
 </details>
 
-[الفهرس](#index) · [العربية](components.ar.md#table) · [English](components.en.md#table) · [خصائص المصدر](component-inventory.md#table)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.md#table) · [المثال](components.ar.md#table) · [English](components.en.md#table)
 
 <a id="tag"></a>
 
@@ -3409,7 +3410,7 @@ DgaTag::make('example')
 
 </details>
 
-[الفهرس](#index) · [العربية](components.ar.md#tag) · [English](components.en.md#tag) · [خصائص المصدر](component-inventory.md#tag)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.md#tag) · [المثال](components.ar.md#tag) · [English](components.en.md#tag)
 
 <a id="timeline"></a>
 
@@ -3471,7 +3472,7 @@ DgaTimeline::make('example')
 
 </details>
 
-[الفهرس](#index) · [العربية](components.ar.md#timeline) · [English](components.en.md#timeline) · [خصائص المصدر](component-inventory.md#timeline)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.md#timeline) · [المثال](components.ar.md#timeline) · [English](components.en.md#timeline)
 
 <a id="charts"></a>
 
@@ -3535,7 +3536,7 @@ DgaCharts::make('example')
 
 </details>
 
-[الفهرس](#index) · [العربية](components.ar.md#charts) · [English](components.en.md#charts) · [خصائص المصدر](component-inventory.md#charts)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.md#charts) · [المثال](components.ar.md#charts) · [English](components.en.md#charts)
 
 <a id="footer"></a>
 
@@ -3609,7 +3610,7 @@ DgaFooter::make('example')
 
 </details>
 
-[الفهرس](#index) · [العربية](components.ar.md#footer) · [English](components.en.md#footer) · [خصائص المصدر](component-inventory.md#footer)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.md#footer) · [المثال](components.ar.md#footer) · [English](components.en.md#footer)
 
 <a id="header"></a>
 
@@ -3675,7 +3676,7 @@ DgaHeader::make('example')
 
 </details>
 
-[الفهرس](#index) · [العربية](components.ar.md#header) · [English](components.en.md#header) · [خصائص المصدر](component-inventory.md#header)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.md#header) · [المثال](components.ar.md#header) · [English](components.en.md#header)
 
 <a id="logo-placeholder"></a>
 
@@ -3719,7 +3720,7 @@ DgaLogoPlaceholder::make('example')
 
 </details>
 
-[الفهرس](#index) · [العربية](components.ar.md#logo-placeholder) · [English](components.en.md#logo-placeholder) · [خصائص المصدر](component-inventory.md#logo-placeholder)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.md#logo-placeholder) · [المثال](components.ar.md#logo-placeholder) · [English](components.en.md#logo-placeholder)
 
 <a id="second-nav-header"></a>
 
@@ -3783,7 +3784,7 @@ DgaSecondNavHeader::make('example')
 
 </details>
 
-[الفهرس](#index) · [العربية](components.ar.md#second-nav-header) · [English](components.en.md#second-nav-header) · [خصائص المصدر](component-inventory.md#second-nav-header)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.md#second-nav-header) · [المثال](components.ar.md#second-nav-header) · [English](components.en.md#second-nav-header)
 
 <a id="sidebar"></a>
 
@@ -3853,7 +3854,7 @@ DgaSidebar::make('example')
 
 </details>
 
-[الفهرس](#index) · [العربية](components.ar.md#sidebar) · [English](components.en.md#sidebar) · [خصائص المصدر](component-inventory.md#sidebar)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.md#sidebar) · [المثال](components.ar.md#sidebar) · [English](components.en.md#sidebar)
 
 <a id="dga-provider"></a>
 
@@ -3905,4 +3906,4 @@ DgaProvider::make('example')
 
 </details>
 
-[الفهرس](#index) · [العربية](components.ar.md#dga-provider) · [English](components.en.md#dga-provider) · [خصائص المصدر](component-inventory.md#dga-provider)
+[الفهرس](#index) · [خصائص المصدر](component-inventory.md#dga-provider) · [المثال](components.ar.md#dga-provider) · [English](components.en.md#dga-provider)

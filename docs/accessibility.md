@@ -1,18 +1,20 @@
-# Accessibility review · مراجعة إتاحة الوصول
+# Accessibility review
 
-**Unofficial community project.** This package is not issued, maintained, endorsed or certified by Saudi Arabia’s Digital Government Authority (DGA).
+[Documentation](README.md) / [Component guide](components.md)
 
-**مشروع مستقل غير رسمي.** لا تتبع الحزمة هيئة الحكومة الرقمية السعودية، ولم تصدرها الهيئة أو تعتمدها ولا تتولى صيانتها.
+> **Unofficial community project.** This package is independent of Saudi Arabia’s Digital Government Authority (DGA). It is not issued, maintained, endorsed or certified by DGA.
 
-[Component guide](components.en.md) · [الدليل العربي](components.ar.md) · [Migration report](migration-progress.md) · [Safari checklist](safari.md)
+## Key results
 
-## Scope and claim
+- 70 component families were reviewed in Arabic RTL and English LTR, light and dark.
+- 840 narrow-layout checks and 840 resize and ARIA checks passed.
+- 644 accessible names, 628 pointer targets and 1,320 Chromium keyboard stops were measured.
+- All six reviewed contrast corrections meet 4.5:1. The full details are in [visual comparison](migration-progress.md#visual-comparison).
+- Safari’s native accessibility tree was inspected for all samples. VoiceOver speech remains unverified.
 
-This review covers the 70 component families, their Blade and Filament examples, and selected service scenarios. The automated target is WCAG 2.2 AA. It does not represent DGA approval, a third-party audit or complete conformance for an application that consumes this package. The host application remains responsible for its content, data, policies, page structure and end-to-end journeys.
+This is repository evidence against a WCAG 2.2 AA target. It is not a DGA approval, a third-party audit or a complete conformance claim for a consuming application. The host remains responsible for its content, data, policies, page structure and end-to-end journeys.
 
-يشمل هذا التقرير العائلات السبعين وأمثلة Blade وFilament وبعض سيناريوهات الخدمات. يستهدف الفحص الآلي مستوى AA من WCAG 2.2. لا يمثل التقرير اعتمادًا من الهيئة أو تدقيقًا مستقلاً أو مطابقة كاملة للتطبيق المستفيد. تبقى مسؤولية المحتوى والبيانات والصلاحيات ومسارات الخدمة على التطبيق المضيف.
-
-## Sources and precedence
+## Official sources
 
 1. The [DGA Platforms Code guide v1.0, pages 7 and 10](https://dga.gov.sa/sites/default/files/2024-11/دليل%20كود%20المنصات%20نظام%20التصميم%20الموحد%20للمملكة%20العربية%20السعودية-V1.0%20.pdf#page=7) describes consistent government interfaces and inclusion. Its 55-element inventory is separate from the Dev-DGA package and cannot approve this implementation.
 2. The [DGA digital accessibility policy](https://dga.gov.sa/en/digital-accessibility-policy) adopts WCAG 2.2 AA. The [digital channels guideline v2.0, DGA-1-2-4-203](https://dga.gov.sa/sites/default/files/2024-05/Guideline%20For%20Web%20Accessibility%20of%20Digital%20Channels%20Content%20to%20Serve%20People%20with%20Disabilities%20and%20the%20Elderly-V2.0_0.pdf#page=6) provides criterion guidance. The matrix links to the [W3C normative text](https://www.w3.org/TR/WCAG22/).
@@ -21,7 +23,7 @@ This review covers the 70 component families, their Blade and Filament examples,
 
 ## Compliance matrix
 
-The matrix keeps each required field together so it remains readable on a narrow screen. **Result** describes repository evidence. **Remaining gap** describes work for the host or manual review.
+Expand a requirement to see the test results and what your application still needs to verify.
 
 ### Consistency and official identity
 
@@ -42,10 +44,10 @@ The matrix keeps each required field together so it remains readable on a narrow
 
 - **Source reference** — [DGA homepage](https://dga.gov.sa/en) and [issuing service](https://dga.gov.sa/en/listing-services/issue-digital-stamp).
 - **Applicable components** — DigitalStamp, Header, Footer and Link.
-- **Implementation** — Expandable domain and HTTPS instructions with optional registration link. Demonstration text is marked as sample wording.
+- **Implementation** — Expandable domain and HTTPS instructions with an optional registration link. Demonstration text is marked as sample wording.
 - **Verification method** — Gallery render and source review.
 - **Result** — Partial.
-- **Remaining gap** — Host must verify registration, domain, HTTPS, wording and brand rights.
+- **Remaining gap** — The host must verify registration, domain, HTTPS, wording and brand rights.
 
 </details>
 
@@ -161,6 +163,21 @@ The role and target checks run at 375 and 1280 CSS pixels in both languages and 
 
 For each [component row](component-migration-matrix.md), test relevant variants and states in Arabic and English, both themes, with keyboard and touch. Repeat with NVDA and Firefox or Chrome, VoiceOver and Safari, and a mobile screen reader. Record device, OS, browser, assistive technology, state, expected result, actual result and issue owner. Include validation, cancellation, error recovery, skip links, landmarks, media alternatives and help placement.
 
-## نطاق التحقق
+<details>
+<summary>العربية</summary>
 
-اعتمدنا [سياسة هيئة الحكومة الرقمية](https://dga.gov.sa/en/digital-accessibility-policy) واستهدفنا المستوى AA من WCAG 2.2. شمل الفحص الآلي جميع المكونات في الاتجاهين والوضعين، مع اختبارات بعرض 320 بكسل وتباعد نص موسّع وألوان مفروضة. اجتازت العينات المقيسة الحد الأدنى 4.5:1. رُوجعت شجرة الوصول في سفاري، وبقي التحقق من نطق VoiceOver والتكبير وأهداف اللمس وجميع الحالات التفاعلية ومسارات التطبيق الفعلية. يجب أن تتحقق الجهة من بيانات الختم الرقمي وحقوق الهوية قبل الاستخدام. لا تُعد النتائج شهادة مطابقة.
+### النطاق والنتائج
+
+تشمل المراجعة العائلات السبعين وأمثلة Blade وFilament. اجتازت 840 مراجعة للتخطيط الضيق و840 مراجعة لتغيير الحجم وARIA. قيسَت الأسماء والأهداف والتنقل بلوحة المفاتيح، ورُوجعت شجرة الوصول في سفاري. لم يكتمل التحقق من نطق VoiceOver. لا يمثل هذا التقرير اعتمادًا من الهيئة أو تدقيقًا مستقلاً.
+
+يتطلب الإصدار PHP 8.3 أو أحدث ضمن نطاق الحزمة، وقد اجتازت التطبيقات النظيفة الاختبار على PHP 8.3.38 و8.4.29 مع Laravel 12 و13.
+
+### المصادر الرسمية
+
+تستند المراجعة إلى [دليل كود المنصات من هيئة الحكومة الرقمية](https://dga.gov.sa/sites/default/files/2024-11/دليل%20كود%20المنصات%20نظام%20التصميم%20الموحد%20للمملكة%20العربية%20السعودية-V1.0%20.pdf#page=7)، و[سياسة الإتاحة الرقمية](https://dga.gov.sa/en/digital-accessibility-policy)، و[دليل إتاحة القنوات الرقمية](https://dga.gov.sa/sites/default/files/2024-05/Guideline%20For%20Web%20Accessibility%20of%20Digital%20Channels%20Content%20to%20Serve%20People%20with%20Disabilities%20and%20the%20Elderly-V2.0_0.pdf#page=6)، و[نص WCAG 2.2](https://www.w3.org/TR/WCAG22/). يوضح [موقع الهيئة](https://dga.gov.sa/en) سياق الختم الرقمي، ويجب الحصول على بيانات التسجيل من [خدمة الإصدار](https://dga.gov.sa/en/listing-services/issue-digital-stamp).
+
+### المتبقي
+
+يجب على التطبيق المضيف مراجعة الهوية والشعارات وبيانات الختم، والتباين في لوحاته المخصصة، والتكبير الحقيقي، والنطق، وترتيب القراءة، والإعلانات الحية، ومسارات الخدمة الكاملة. لا تُعد النتائج شهادة مطابقة.
+
+</details>

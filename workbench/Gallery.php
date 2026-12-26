@@ -25,7 +25,7 @@ class Gallery extends Page
     public string $state = 'default';
 
     #[Locked]
-    public bool $ar = true;
+    public bool $ar = false;
 
     public array $data = [];
 
@@ -33,7 +33,7 @@ class Gallery extends Page
 
     public function mount(): void
     {
-        $this->ar = request('lang') !== 'en';
+        $this->ar = request('lang') === 'ar';
         app()->setLocale($this->ar ? 'ar' : 'en');
         $this->item = (string) request('item', 'button');
         abort_unless(isset(Examples::catalog()[$this->item]), 404);

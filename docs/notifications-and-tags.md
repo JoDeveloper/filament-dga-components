@@ -1,18 +1,10 @@
-# Notifications and tag validation · الإشعارات والتحقق من الوسوم
+# Notifications and tag validation
 
-[Documentation home](README.md) · [PHP API](php-api.md) · [Architecture](architecture.md)
+[Documentation](README.md) / [Component guide](components.md)
 
-> **Unofficial community project · مشروع مستقل غير رسمي**
->
-> This package is independent of Saudi Arabia’s Digital Government Authority. لم تصدر هيئة الحكومة الرقمية السعودية هذه الحزمة ولم تعتمدها.
+Use these components for toast queues, Livewire status updates and validated tags.
 
-Load the [panel plugin or standalone assets](architecture.md) once. Standalone Livewire pages should load `@dgaScripts` before `@livewireScripts`. Both controls use the page's existing Alpine instance.
-
-## Show toast messages
-
-### Mount a queue
-
-Mount one viewport for each store. A bare component subscribes to the default store. A named viewport follows the logical start and end positions of its text direction.
+## Start with a toast
 
 ```blade
 <x-dga::notification-toast />
@@ -20,13 +12,17 @@ Mount one viewport for each store. A bare component subscribes to the default st
 <div style="position: relative; min-height: 16rem">
     <x-dga::notification-toast
         store="requests"
-        position="top-start"
+        position="top-end"
         containerized
         :duration="6000"
-        close-label="إغلاق"
+        close-label="Close"
     />
 </div>
 ```
+
+Load the [panel plugin or standalone assets](architecture.md) once. Standalone Livewire pages should load `@dgaScripts` before `@livewireScripts`. Both controls use the page's existing Alpine instance.
+
+## Configure a toast viewport
 
 The six positions combine `top` or `bottom` with `start`, `center` or `end`. The default is `bottom-end`. Set `:close-button="false"` to hide the close button or `hide-icon` to hide the status glyph. Set `swipe-direction="left"` to override vertical dismissal.
 
@@ -34,25 +30,23 @@ The default duration is 4,000 ms. An item can override the viewport duration. Us
 
 For one inline message, provide a title or slot and omit `store`. This path supports `open`, custom icons and action slots. Use `:toasts="[$notification]"` to seed a queue from PHP objects or toast arrays.
 
-### Send from PHP
+## Send from PHP
 
 ```php
 use FilamentDga\Components\DgaNotificationToast;
 
-// Ordinary Filament notification with native actions and duration.
 DgaNotificationToast::make()
     ->title('Saved')
     ->success()
     ->send();
 
-// Flash a named viewport for the next page.
 DgaNotificationToast::make('request-42')
     ->store('requests')
-    ->title('تم إرسال الطلب')
-    ->body('رقم الطلب ٤٢')
+    ->title('Request sent')
+    ->body('Request 42')
     ->success()
-    ->toastAction('عرض الطلب', 'view')
-    ->secondaryToastAction('تراجع', 'undo', 'التراجع عن الإرسال')
+    ->toastAction('View request', 'view')
+    ->secondaryToastAction('Undo', 'undo', 'Undo submission')
     ->send();
 
 return redirect()->route('requests.index');
@@ -60,9 +54,7 @@ return redirect()->route('requests.index');
 
 `store()` selects the default DGA queue. `store('requests')` selects a named queue. With a store selected, `send()` uses the Laravel session. The matching viewport consumes each message once.
 
-### Update a queue from Livewire
-
-Use these methods inside an active Livewire component to update the mounted page.
+## Update a queue from Livewire
 
 ```php
 $toast = DgaNotificationToast::make('request-42')->store('requests');
@@ -103,9 +95,7 @@ Queue actions dispatch the bubbling `dga-toast-action` browser event with `{stor
 </div>
 ```
 
-عند اختيار قائمة بالاسم، يحفظ `send()` الرسالة في الجلسة لعرضها مرة واحدة. استخدم `dispatchTo($this)` لتحديث الصفحة الحالية عبر Livewire. يحدّث المعرّف المتكرر الإشعار في موضعه داخل القائمة نفسها.
-
-### Use the JavaScript store
+## Use the JavaScript store
 
 Call `window.DgaToasts` after the package script has loaded. `toast` and `toastStore` refer to the default pair. `store(name)` returns a stable named instance.
 
@@ -142,7 +132,7 @@ unsubscribe()
 
 The callable and its `.default`, `.info`, `.success`, `.warning`, `.error` and `.destructive` helpers return an ID. `.error` aliases `.destructive`. Two queues may reuse the same ID. Within one queue, resending an ID replaces the whole item, preserves its position and resets the countdown.
 
-`createToastStore()` makes an independent store. Register it before the named viewport initializes or the name is first used.
+`createToastStore()` makes an independent store. Register it before a named viewport initializes or the name is first used.
 
 ```js
 const custom = createToastStore()
@@ -160,15 +150,13 @@ Registration rejects replacement of a different existing instance. Queue entries
 
 Clicking either action calls its function and dismisses the item. A registered function can perform client work. The package never evaluates server-provided callback strings or markup.
 
-## Validate tags
-
-### Filament and Livewire
+## Validate tags in Filament
 
 ```php
 use FilamentDga\Components\DgaTagInput;
 
 DgaTagInput::make('codes')
-    ->label('رموز الخدمات')
+    ->label('Service codes')
     ->required()
     ->maxTags(5)
     ->caseSensitive(false)
@@ -185,7 +173,7 @@ Each candidate that passes local checks makes a Livewire request to the field's 
 
 Without DGA-specific options, `DgaTagInput` renders native Filament `TagsInput`. Validation, duplicate policies, tag count, read-only mode and chip options select the shared DGA control inside Filament's field wrapper. Native suggestion menus, tag reordering, prefixes and suffixes remain available on the native path.
 
-### Standalone Blade
+## Validate tags in standalone Blade
 
 Register a named JavaScript validator during Alpine initialization. The same browser callback can be selected with `->clientValidator('city')` in Filament.
 
@@ -200,10 +188,10 @@ document.addEventListener('alpine:init', () => {
 ```blade
 <x-dga::tag-input
     name="cities[]"
-    label="المدن"
+    label="Cities"
     validate="city"
     :max="5"
-    :delimiters="[',', '،']"
+    :delimiters="[',']"
     x-on:dga-before-tag-add="
         if ($event.detail.value === 'reserved') $event.preventDefault()
     "
@@ -232,8 +220,42 @@ $validated = $request->validate([
 
 Enter or a configured delimiter attempts to add a tag. A rejected draft remains editable. Paste processes delimiters and line breaks in order, keeping accepted fragments. Backspace on an empty draft removes the last chip. Reset restores the original list. The form submits one hidden value per accepted chip under the supplied name. The draft is never part of the submitted array.
 
+<details>
+<summary>Arabic guidance</summary>
+
+عند اختيار قائمة بالاسم، يحفظ `send()` الرسالة في الجلسة لعرضها مرة واحدة. استخدم `dispatchTo($this)` لتحديث الصفحة الحالية عبر Livewire. يحدّث المعرّف المتكرر الإشعار في موضعه داخل القائمة نفسها.
+
+```blade
+<x-dga::notification-toast
+    store="requests"
+    position="top-start"
+    containerized
+    :duration="6000"
+    close-label="إغلاق"
+/>
+```
+
+```php
+use FilamentDga\Components\DgaTagInput;
+
+DgaTagInput::make('codes')
+    ->label('رموز الخدمات')
+    ->required()
+    ->maxTags(5)
+    ->caseSensitive(false)
+    ->allowDuplicates(false)
+    ->validate(fn (string $tag, array $tags): bool =>
+        $tag !== 'blocked'
+        && ($tag !== 'second' || in_array('first', $tags, true)))
+    ->live();
+```
+
 يبقى النص المرفوض في حقل الإدخال لتصحيحه. عند لصق عدة وسوم يُفحص كل وسم بالترتيب مع الوسوم المقبولة قبله. يراجع الخادم القائمة كاملة عند الحفظ حتى عند تجاوز فحص المتصفح.
 
-## Verification · التحقق
+</details>
 
-Run `vendor/bin/phpunit tests/Feature/NotificationTagTest.php`. With the [workbench fixture](https://github.com/JoDeveloper/filament-dga-components/blob/main/workbench/resources/views/notifications.blade.php) at `http://127.0.0.1:8731/notifications`, run `node tests/Browser/notifications.mjs`. Set `DGA_URL` to use another workbench origin.
+## Verification
+
+Run `vendor/bin/phpunit tests/Feature/NotificationTagTest.php`. With the [workbench fixture](https://github.com/JoDeveloper/filament-dga-components/blob/main/workbench/resources/views/notifications.blade.php) at `http://127.0.0.1:8731/notifications`, run [the browser check](https://github.com/JoDeveloper/filament-dga-components/blob/main/tests/Browser/notifications.mjs). Set `DGA_URL` to use another workbench origin.
+
+> Unofficial community project. This package is not issued, maintained, endorsed or certified by Saudi Arabia’s Digital Government Authority.

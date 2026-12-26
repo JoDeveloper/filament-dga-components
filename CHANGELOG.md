@@ -1,6 +1,6 @@
 # Changelog
 
-[Documentation](docs/README.md) · [Upgrade instructions](README.md#updates-and-support)
+[Documentation](docs/README.md) · [Upgrade instructions](docs/installation.md#updates)
 
 This independent community package has no affiliation with Saudi Arabia’s Digital Government Authority.
 
@@ -8,6 +8,7 @@ This independent community package has no affiliation with Saudi Arabia’s Digi
 
 - Added PHP 8.3 support for Laravel 12 and 13. The component APIs and compiled assets are unchanged.
 - Updated the development lockfile and HTML checks to run on PHP 8.3. CI now tests both Laravel versions on PHP 8.3 and 8.4.
+- Made English the default for the documentation and component gallery. Arabic guides and RTL examples remain available from the language links.
 
 ## [0.1.2](https://github.com/JoDeveloper/filament-dga-components/tree/v0.1.2) · 2026-12-26
 

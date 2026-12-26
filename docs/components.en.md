@@ -1,43 +1,41 @@
 # Component guide
 
-[Index](#index) · [Documentation](README.md) · [العربية](components.ar.md) · [Both languages](components.md)
+[Documentation](README.md) · [Installation](installation.md) · [Examples](examples.md) · [العربية](components.ar.md)
 
-Choose a component to see when to use it, copy a Filament or Blade example, and check its keyboard behavior. Expand **API and defaults** for class names, methods and default values.
+Choose a component to see its Filament and Blade examples. Open **API and defaults** for methods and configuration.
 
-> **Unofficial community project.** Saudi Arabia’s Digital Government Authority (DGA) has not issued or endorsed this package.
-
-[Install](../README.md#install-in-an-existing-filament-application) · [Livewire recipes](examples.md) · [Standalone layout](architecture.md#standalone-layout) · [Accessibility](accessibility.md)
+**Unofficial community project.** Independent of the Saudi Digital Government Authority.
 
 <a id="index"></a>
 
-## Browse by task
+## Find a component
 
 **Form inputs**
 
 [Checkbox](#checkbox) ·
 [Chip](#chip) ·
-[DatePicker](#date-picker) ·
-[DateRangePicker](#date-range-picker) ·
+[Date picker](#date-picker) ·
+[Date range picker](#date-range-picker) ·
 [Dropdown](#dropdown) ·
 [Field](#field) ·
-[FileUpload](#file-upload) ·
-[InputOTP](#input-otp) ·
-[NumberInput](#number-input) ·
+[File upload](#file-upload) ·
+[One-time password (OTP)](#input-otp) ·
+[Number input](#number-input) ·
 [Radio](#radio) ·
 [Rating](#rating) ·
-[SearchBox](#search-box) ·
+[Search box](#search-box) ·
 [Select](#select) ·
 [Slider](#slider) ·
 [Switch](#switch) ·
-[TagInput](#tag-input) ·
-[TextInput](#text-input) ·
-[Textarea](#textarea)
+[Tag input](#tag-input) ·
+[Text input](#text-input) ·
+[Text area](#textarea)
 
 **Actions & buttons**
 
 [Button](#button) ·
-[ContentSwitcher](#content-switcher) ·
-[FloatingButton](#floating-button) ·
+[Content switcher](#content-switcher) ·
+[Floating button](#floating-button) ·
 [Link](#link) ·
 [Toggle](#toggle)
 
@@ -48,27 +46,27 @@ Choose a component to see when to use it, copy a Filament or Blade example, and 
 [Carousel](#carousel) ·
 [Collapsible](#collapsible) ·
 [Pagination](#pagination) ·
-[ProgressIndicator](#progress-indicator) ·
-[ScrollArea](#scroll-area) ·
+[Progress indicator](#progress-indicator) ·
+[Scroll area](#scroll-area) ·
 [Tabs](#tabs)
 
 **Overlays**
 
 [Command](#command) ·
 [Drawer](#drawer) ·
-[DropdownMenu](#dropdown-menu) ·
+[Dropdown menu](#dropdown-menu) ·
 [Filtration](#filtration) ·
 [Menubar](#menubar) ·
 [Modal](#modal) ·
 [Popover](#popover) ·
-[SlideoutMenu](#slideout-menu)
+[Slideout menu](#slideout-menu)
 
 **Feedback**
 
-[EmptyState](#empty-state) ·
-[InlineAlert](#inline-alert) ·
+[Empty state](#empty-state) ·
+[Inline alert](#inline-alert) ·
 [Notification](#notification) ·
-[NotificationToast](#notification-toast) ·
+[Notification toast](#notification-toast) ·
 [Progress](#progress) ·
 [Skeleton](#skeleton) ·
 [Spinner](#spinner) ·
@@ -76,19 +74,19 @@ Choose a component to see when to use it, copy a Filament or Blade example, and 
 
 **Data display**
 
-[AspectRatio](#aspect-ratio) ·
+[Aspect ratio](#aspect-ratio) ·
 [Avatar](#avatar) ·
 [Card](#card) ·
-[CodeSnippet](#code-snippet) ·
-[DescriptionList](#description-list) ·
-[DigitalStamp](#digital-stamp) ·
+[Code snippet](#code-snippet) ·
+[Description list](#description-list) ·
+[Digital stamp](#digital-stamp) ·
 [Divider](#divider) ·
 [List](#list) ·
 [Metric](#metric) ·
 [Quote](#quote) ·
-[SaudiRiyal](#saudi-riyal) ·
-[StatusTag](#status-tag) ·
-[StructuredList](#structured-list) ·
+[Saudi riyal](#saudi-riyal) ·
+[Status tag](#status-tag) ·
+[Structured list](#structured-list) ·
 [Table](#table) ·
 [Tag](#tag) ·
 [Timeline](#timeline)
@@ -101,21 +99,23 @@ Choose a component to see when to use it, copy a Filament or Blade example, and 
 
 [Footer](#footer) ·
 [Header](#header) ·
-[LogoPlaceholder](#logo-placeholder) ·
-[SecondNavHeader](#second-nav-header) ·
+[Logo placeholder](#logo-placeholder) ·
+[Secondary navigation](#second-nav-header) ·
 [Sidebar](#sidebar)
 
 **Provider & utilities**
 
-[DgaProvider](#dga-provider)
+[DGA provider](#dga-provider)
 
+<details>
+<summary>Where do I put the code?</summary>
 
-### Where does the example go?
+- Move `use` to the file header. Put fields and display components in `$schema->components([...])`. Give each a unique name in place of `example`.
+- Add buttons to an action list and implement `save()` on the host. Send toasts from an action handler.
+- Bind compatible fields with `wire:model` or use `name` for plain HTML forms. Verify the value and permissions on the server.
+- Use camelCase in PHP and kebab-case in Blade. A `null` default may resolve to a translation or generated ID.
 
-- **Fields and display components** — move `use` to the file header. Put the expression in `$schema->components([...])` and replace `example` with a unique name.
-- **Actions** — add buttons to an action list and implement `save()` on the host. Send a toast from an action handler.
-- **Binding** — use `wire:model` on compatible fields or listen for the event beside the Blade example. For a plain HTML form, set `name` and a submit handler.
-- **Options** — use camelCase in PHP and kebab-case in Blade. A `null` default may resolve to a translation or generated ID. Keep validation and authorization on the server.
+</details>
 
 <a id="checkbox"></a>
 
@@ -160,7 +160,7 @@ DgaCheckbox::make('example')
 
 </details>
 
-[Index](#index) · [العربية](components.ar.md#checkbox) · [English](components.en.md#checkbox) · [Upstream properties](component-inventory.md#checkbox)
+[Back to index](#index) · [Properties](component-inventory.md#checkbox) · [English](components.en.md#checkbox) · [Arabic](components.ar.md#checkbox)
 
 <a id="chip"></a>
 
@@ -206,11 +206,11 @@ DgaChip::make('example')
 
 </details>
 
-[Index](#index) · [العربية](components.ar.md#chip) · [English](components.en.md#chip) · [Upstream properties](component-inventory.md#chip)
+[Back to index](#index) · [Properties](component-inventory.md#chip) · [English](components.en.md#chip) · [Arabic](components.ar.md#chip)
 
 <a id="date-picker"></a>
 
-## DatePicker
+## Date picker
 
 Store a civil date in `YYYY-MM-DD` form. Set `calendar` to lock the display to Gregorian or Hijri.
 
@@ -254,11 +254,11 @@ DgaDatePicker::make('example')
 
 </details>
 
-[Index](#index) · [العربية](components.ar.md#date-picker) · [English](components.en.md#date-picker) · [Upstream properties](component-inventory.md#date-picker)
+[Back to index](#index) · [Properties](component-inventory.md#date-picker) · [English](components.en.md#date-picker) · [Arabic](components.ar.md#date-picker)
 
 <a id="date-range-picker"></a>
 
-## DateRangePicker
+## Date range picker
 
 Store both endpoints in an array with `from` and `to`. Validate their order and allowed range on submission.
 
@@ -308,7 +308,7 @@ DgaDateRangePicker::make('example')
 
 </details>
 
-[Index](#index) · [العربية](components.ar.md#date-range-picker) · [English](components.en.md#date-range-picker) · [Upstream properties](component-inventory.md#date-range-picker)
+[Back to index](#index) · [Properties](component-inventory.md#date-range-picker) · [English](components.en.md#date-range-picker) · [Arabic](components.ar.md#date-range-picker)
 
 <a id="dropdown"></a>
 
@@ -362,7 +362,7 @@ DgaDropdown::make('example')
 
 </details>
 
-[Index](#index) · [العربية](components.ar.md#dropdown) · [English](components.en.md#dropdown) · [Upstream properties](component-inventory.md#dropdown)
+[Back to index](#index) · [Properties](component-inventory.md#dropdown) · [English](components.en.md#dropdown) · [Arabic](components.ar.md#dropdown)
 
 <a id="field"></a>
 
@@ -418,11 +418,11 @@ DgaField::make('example')
 
 </details>
 
-[Index](#index) · [العربية](components.ar.md#field) · [English](components.en.md#field) · [Upstream properties](component-inventory.md#field)
+[Back to index](#index) · [Properties](component-inventory.md#field) · [English](components.en.md#field) · [Arabic](components.ar.md#field)
 
 <a id="file-upload"></a>
 
-## FileUpload
+## File upload
 
 Choose a drop zone or button. Blade `maxSize` is in bytes. In PHP use `maxBytes()` and enforce file limits on the server.
 
@@ -464,11 +464,11 @@ DgaFileUpload::make('example')
 
 </details>
 
-[Index](#index) · [العربية](components.ar.md#file-upload) · [English](components.en.md#file-upload) · [Upstream properties](component-inventory.md#file-upload)
+[Back to index](#index) · [Properties](component-inventory.md#file-upload) · [English](components.en.md#file-upload) · [Arabic](components.ar.md#file-upload)
 
 <a id="input-otp"></a>
 
-## InputOTP
+## One-time password (OTP)
 
 Collect one code as a string to preserve leading zeros. Match `length` to the server challenge and allow paste.
 
@@ -512,11 +512,11 @@ DgaInputOTP::make('example')
 
 </details>
 
-[Index](#index) · [العربية](components.ar.md#input-otp) · [English](components.en.md#input-otp) · [Upstream properties](component-inventory.md#input-otp)
+[Back to index](#index) · [Properties](component-inventory.md#input-otp) · [English](components.en.md#input-otp) · [Arabic](components.ar.md#input-otp)
 
 <a id="number-input"></a>
 
-## NumberInput
+## Number input
 
 Collect a quantity with a lower bound, upper bound and step. Use a text field for identifiers containing leading zeros.
 
@@ -559,7 +559,7 @@ DgaNumberInput::make('example')
 
 </details>
 
-[Index](#index) · [العربية](components.ar.md#number-input) · [English](components.en.md#number-input) · [Upstream properties](component-inventory.md#number-input)
+[Back to index](#index) · [Properties](component-inventory.md#number-input) · [English](components.en.md#number-input) · [Arabic](components.ar.md#number-input)
 
 <a id="radio"></a>
 
@@ -613,7 +613,7 @@ DgaRadio::make('example')
 
 </details>
 
-[Index](#index) · [العربية](components.ar.md#radio) · [English](components.en.md#radio) · [Upstream properties](component-inventory.md#radio)
+[Back to index](#index) · [Properties](component-inventory.md#radio) · [English](components.en.md#radio) · [Arabic](components.ar.md#radio)
 
 <a id="rating"></a>
 
@@ -664,11 +664,11 @@ DgaRating::make('example')
 
 </details>
 
-[Index](#index) · [العربية](components.ar.md#rating) · [English](components.en.md#rating) · [Upstream properties](component-inventory.md#rating)
+[Back to index](#index) · [Properties](component-inventory.md#rating) · [English](components.en.md#rating) · [Arabic](components.ar.md#rating)
 
 <a id="search-box"></a>
 
-## SearchBox
+## Search box
 
 Collect a search term. Use the search event for explicit submission or debounce live updates in the host.
 
@@ -716,7 +716,7 @@ DgaSearchBox::make('example')
 
 </details>
 
-[Index](#index) · [العربية](components.ar.md#search-box) · [English](components.en.md#search-box) · [Upstream properties](component-inventory.md#search-box)
+[Back to index](#index) · [Properties](component-inventory.md#search-box) · [English](components.en.md#search-box) · [Arabic](components.ar.md#search-box)
 
 <a id="select"></a>
 
@@ -770,7 +770,7 @@ DgaSelect::make('example')
 
 </details>
 
-[Index](#index) · [العربية](components.ar.md#select) · [English](components.en.md#select) · [Upstream properties](component-inventory.md#select)
+[Back to index](#index) · [Properties](component-inventory.md#select) · [English](components.en.md#select) · [Arabic](components.ar.md#select)
 
 <a id="slider"></a>
 
@@ -824,7 +824,7 @@ DgaSlider::make('example')
 
 </details>
 
-[Index](#index) · [العربية](components.ar.md#slider) · [English](components.en.md#slider) · [Upstream properties](component-inventory.md#slider)
+[Back to index](#index) · [Properties](component-inventory.md#slider) · [English](components.en.md#slider) · [Arabic](components.ar.md#slider)
 
 <a id="switch"></a>
 
@@ -868,11 +868,11 @@ DgaSwitch::make('example')
 
 </details>
 
-[Index](#index) · [العربية](components.ar.md#switch) · [English](components.en.md#switch) · [Upstream properties](component-inventory.md#switch)
+[Back to index](#index) · [Properties](component-inventory.md#switch) · [English](components.en.md#switch) · [Arabic](components.ar.md#switch)
 
 <a id="tag-input"></a>
 
-## TagInput
+## Tag input
 
 Collect an array of tags. Define delimiters, duplicate handling and maximum count, and validate submitted tags.
 
@@ -915,11 +915,11 @@ DgaTagInput::make('example')
 
 </details>
 
-[Index](#index) · [العربية](components.ar.md#tag-input) · [English](components.en.md#tag-input) · [Upstream properties](component-inventory.md#tag-input)
+[Back to index](#index) · [Properties](component-inventory.md#tag-input) · [English](components.en.md#tag-input) · [Arabic](components.ar.md#tag-input)
 
 <a id="text-input"></a>
 
-## TextInput
+## Text input
 
 Collect a single line of text with a visible label. Keep formatting instructions in helper text.
 
@@ -969,11 +969,11 @@ DgaTextInput::make('example')
 
 </details>
 
-[Index](#index) · [العربية](components.ar.md#text-input) · [English](components.en.md#text-input) · [Upstream properties](component-inventory.md#text-input)
+[Back to index](#index) · [Properties](component-inventory.md#text-input) · [English](components.en.md#text-input) · [Arabic](components.ar.md#text-input)
 
 <a id="textarea"></a>
 
-## Textarea
+## Text area
 
 Collect a longer response and set an appropriate number of rows. Explain length limits before entry.
 
@@ -1015,7 +1015,7 @@ DgaTextarea::make('example')
 
 </details>
 
-[Index](#index) · [العربية](components.ar.md#textarea) · [English](components.en.md#textarea) · [Upstream properties](component-inventory.md#textarea)
+[Back to index](#index) · [Properties](component-inventory.md#textarea) · [English](components.en.md#textarea) · [Arabic](components.ar.md#textarea)
 
 <a id="button"></a>
 
@@ -1062,11 +1062,11 @@ DgaButton::make('example')
 
 </details>
 
-[Index](#index) · [العربية](components.ar.md#button) · [English](components.en.md#button) · [Upstream properties](component-inventory.md#button)
+[Back to index](#index) · [Properties](component-inventory.md#button) · [English](components.en.md#button) · [Arabic](components.ar.md#button)
 
 <a id="content-switcher"></a>
 
-## ContentSwitcher
+## Content switcher
 
 Choose one view of the same data. Keep option values stable across languages and translate only the labels.
 
@@ -1125,11 +1125,11 @@ DgaContentSwitcher::make('example')
 
 </details>
 
-[Index](#index) · [العربية](components.ar.md#content-switcher) · [English](components.en.md#content-switcher) · [Upstream properties](component-inventory.md#content-switcher)
+[Back to index](#index) · [Properties](component-inventory.md#content-switcher) · [English](components.en.md#content-switcher) · [Arabic](components.ar.md#content-switcher)
 
 <a id="floating-button"></a>
 
-## FloatingButton
+## Floating button
 
 Keep the most frequent page action within reach. Give an icon-only trigger an accessible name.
 
@@ -1172,7 +1172,7 @@ DgaFloatingButton::make('example')
 
 </details>
 
-[Index](#index) · [العربية](components.ar.md#floating-button) · [English](components.en.md#floating-button) · [Upstream properties](component-inventory.md#floating-button)
+[Back to index](#index) · [Properties](component-inventory.md#floating-button) · [English](components.en.md#floating-button) · [Arabic](components.ar.md#floating-button)
 
 <a id="link"></a>
 
@@ -1218,7 +1218,7 @@ DgaLink::make('example')
 
 </details>
 
-[Index](#index) · [العربية](components.ar.md#link) · [English](components.en.md#link) · [Upstream properties](component-inventory.md#link)
+[Back to index](#index) · [Properties](component-inventory.md#link) · [English](components.en.md#link) · [Arabic](components.ar.md#link)
 
 <a id="toggle"></a>
 
@@ -1263,7 +1263,7 @@ DgaToggle::make('example')
 
 </details>
 
-[Index](#index) · [العربية](components.ar.md#toggle) · [English](components.en.md#toggle) · [Upstream properties](component-inventory.md#toggle)
+[Back to index](#index) · [Properties](component-inventory.md#toggle) · [English](components.en.md#toggle) · [Arabic](components.ar.md#toggle)
 
 <a id="accordion"></a>
 
@@ -1338,7 +1338,7 @@ DgaAccordion::make('example')
 
 </details>
 
-[Index](#index) · [العربية](components.ar.md#accordion) · [English](components.en.md#accordion) · [Upstream properties](component-inventory.md#accordion)
+[Back to index](#index) · [Properties](component-inventory.md#accordion) · [English](components.en.md#accordion) · [Arabic](components.ar.md#accordion)
 
 <a id="breadcrumb"></a>
 
@@ -1400,7 +1400,7 @@ DgaBreadcrumb::make('example')
 
 </details>
 
-[Index](#index) · [العربية](components.ar.md#breadcrumb) · [English](components.en.md#breadcrumb) · [Upstream properties](component-inventory.md#breadcrumb)
+[Back to index](#index) · [Properties](component-inventory.md#breadcrumb) · [English](components.en.md#breadcrumb) · [Arabic](components.ar.md#breadcrumb)
 
 <a id="carousel"></a>
 
@@ -1467,7 +1467,7 @@ DgaCarousel::make('example')
 
 </details>
 
-[Index](#index) · [العربية](components.ar.md#carousel) · [English](components.en.md#carousel) · [Upstream properties](component-inventory.md#carousel)
+[Back to index](#index) · [Properties](component-inventory.md#carousel) · [English](components.en.md#carousel) · [Arabic](components.ar.md#carousel)
 
 <a id="collapsible"></a>
 
@@ -1519,7 +1519,7 @@ DgaCollapsible::make('example')
 
 </details>
 
-[Index](#index) · [العربية](components.ar.md#collapsible) · [English](components.en.md#collapsible) · [Upstream properties](component-inventory.md#collapsible)
+[Back to index](#index) · [Properties](component-inventory.md#collapsible) · [English](components.en.md#collapsible) · [Arabic](components.ar.md#collapsible)
 
 <a id="pagination"></a>
 
@@ -1564,11 +1564,11 @@ DgaPagination::make('example')
 
 </details>
 
-[Index](#index) · [العربية](components.ar.md#pagination) · [English](components.en.md#pagination) · [Upstream properties](component-inventory.md#pagination)
+[Back to index](#index) · [Properties](component-inventory.md#pagination) · [English](components.en.md#pagination) · [Arabic](components.ar.md#pagination)
 
 <a id="progress-indicator"></a>
 
-## ProgressIndicator
+## Progress indicator
 
 Describe the stages of a process. Number `current` from one or supply the state of each item explicitly.
 
@@ -1615,11 +1615,11 @@ DgaProgressIndicator::make('example')
 
 </details>
 
-[Index](#index) · [العربية](components.ar.md#progress-indicator) · [English](components.en.md#progress-indicator) · [Upstream properties](component-inventory.md#progress-indicator)
+[Back to index](#index) · [Properties](component-inventory.md#progress-indicator) · [English](components.en.md#progress-indicator) · [Arabic](components.ar.md#progress-indicator)
 
 <a id="scroll-area"></a>
 
-## ScrollArea
+## Scroll area
 
 Constrain a long region with `height`. Name the viewport and keep all its contents keyboard reachable.
 
@@ -1674,7 +1674,7 @@ DgaScrollArea::make('example')
 
 </details>
 
-[Index](#index) · [العربية](components.ar.md#scroll-area) · [English](components.en.md#scroll-area) · [Upstream properties](component-inventory.md#scroll-area)
+[Back to index](#index) · [Properties](component-inventory.md#scroll-area) · [English](components.en.md#scroll-area) · [Arabic](components.ar.md#scroll-area)
 
 <a id="tabs"></a>
 
@@ -1747,7 +1747,7 @@ DgaTabs::make('example')
 
 </details>
 
-[Index](#index) · [العربية](components.ar.md#tabs) · [English](components.en.md#tabs) · [Upstream properties](component-inventory.md#tabs)
+[Back to index](#index) · [Properties](component-inventory.md#tabs) · [English](components.en.md#tabs) · [Arabic](components.ar.md#tabs)
 
 <a id="command"></a>
 
@@ -1814,7 +1814,7 @@ DgaCommand::make('example')
 
 </details>
 
-[Index](#index) · [العربية](components.ar.md#command) · [English](components.en.md#command) · [Upstream properties](component-inventory.md#command)
+[Back to index](#index) · [Properties](component-inventory.md#command) · [English](components.en.md#command) · [Arabic](components.ar.md#command)
 
 <a id="drawer"></a>
 
@@ -1869,11 +1869,11 @@ DgaDrawer::make('example')
 
 </details>
 
-[Index](#index) · [العربية](components.ar.md#drawer) · [English](components.en.md#drawer) · [Upstream properties](component-inventory.md#drawer)
+[Back to index](#index) · [Properties](component-inventory.md#drawer) · [English](components.en.md#drawer) · [Arabic](components.ar.md#drawer)
 
 <a id="dropdown-menu"></a>
 
-## DropdownMenu
+## Dropdown menu
 
 Group actions under one trigger. Nested `items` create submenus. Use stable values to distinguish actions.
 
@@ -1939,7 +1939,7 @@ DgaDropdownMenu::make('example')
 
 </details>
 
-[Index](#index) · [العربية](components.ar.md#dropdown-menu) · [English](components.en.md#dropdown-menu) · [Upstream properties](component-inventory.md#dropdown-menu)
+[Back to index](#index) · [Properties](component-inventory.md#dropdown-menu) · [English](components.en.md#dropdown-menu) · [Arabic](components.ar.md#dropdown-menu)
 
 <a id="filtration"></a>
 
@@ -1996,7 +1996,7 @@ DgaFiltration::make('example')
 
 </details>
 
-[Index](#index) · [العربية](components.ar.md#filtration) · [English](components.en.md#filtration) · [Upstream properties](component-inventory.md#filtration)
+[Back to index](#index) · [Properties](component-inventory.md#filtration) · [English](components.en.md#filtration) · [Arabic](components.ar.md#filtration)
 
 <a id="menubar"></a>
 
@@ -2086,7 +2086,7 @@ DgaMenubar::make('example')
 
 </details>
 
-[Index](#index) · [العربية](components.ar.md#menubar) · [English](components.en.md#menubar) · [Upstream properties](component-inventory.md#menubar)
+[Back to index](#index) · [Properties](component-inventory.md#menubar) · [English](components.en.md#menubar) · [Arabic](components.ar.md#menubar)
 
 <a id="modal"></a>
 
@@ -2140,7 +2140,7 @@ DgaModal::make('example')
 
 </details>
 
-[Index](#index) · [العربية](components.ar.md#modal) · [English](components.en.md#modal) · [Upstream properties](component-inventory.md#modal)
+[Back to index](#index) · [Properties](component-inventory.md#modal) · [English](components.en.md#modal) · [Arabic](components.ar.md#modal)
 
 <a id="popover"></a>
 
@@ -2198,11 +2198,11 @@ DgaPopover::make('example')
 
 </details>
 
-[Index](#index) · [العربية](components.ar.md#popover) · [English](components.en.md#popover) · [Upstream properties](component-inventory.md#popover)
+[Back to index](#index) · [Properties](component-inventory.md#popover) · [English](components.en.md#popover) · [Arabic](components.ar.md#popover)
 
 <a id="slideout-menu"></a>
 
-## SlideoutMenu
+## Slideout menu
 
 Move navigation into a side panel on small screens. Preserve group headings and the current destination.
 
@@ -2263,11 +2263,11 @@ DgaSlideoutMenu::make('example')
 
 </details>
 
-[Index](#index) · [العربية](components.ar.md#slideout-menu) · [English](components.en.md#slideout-menu) · [Upstream properties](component-inventory.md#slideout-menu)
+[Back to index](#index) · [Properties](component-inventory.md#slideout-menu) · [English](components.en.md#slideout-menu) · [Arabic](components.ar.md#slideout-menu)
 
 <a id="empty-state"></a>
 
-## EmptyState
+## Empty state
 
 Explain why a collection is empty and offer a relevant next step. Use a separate message for a failed request.
 
@@ -2307,11 +2307,11 @@ DgaEmptyState::make('example')
 
 </details>
 
-[Index](#index) · [العربية](components.ar.md#empty-state) · [English](components.en.md#empty-state) · [Upstream properties](component-inventory.md#empty-state)
+[Back to index](#index) · [Properties](component-inventory.md#empty-state) · [English](components.en.md#empty-state) · [Arabic](components.ar.md#empty-state)
 
 <a id="inline-alert"></a>
 
-## InlineAlert
+## Inline alert
 
 Place feedback beside the relevant task. Use a descriptive title and specify `live` for dynamic updates.
 
@@ -2362,7 +2362,7 @@ DgaInlineAlert::make('example')
 
 </details>
 
-[Index](#index) · [العربية](components.ar.md#inline-alert) · [English](components.en.md#inline-alert) · [Upstream properties](component-inventory.md#inline-alert)
+[Back to index](#index) · [Properties](component-inventory.md#inline-alert) · [English](components.en.md#inline-alert) · [Arabic](components.ar.md#inline-alert)
 
 <a id="notification"></a>
 
@@ -2416,11 +2416,11 @@ DgaNotification::make('example')
 
 </details>
 
-[Index](#index) · [العربية](components.ar.md#notification) · [English](components.en.md#notification) · [Upstream properties](component-inventory.md#notification)
+[Back to index](#index) · [Properties](component-inventory.md#notification) · [English](components.en.md#notification) · [Arabic](components.ar.md#notification)
 
 <a id="notification-toast"></a>
 
-## NotificationToast
+## Notification toast
 
 Send short feedback after an action. Use a named store for independent queues and keep important instructions available elsewhere.
 
@@ -2474,7 +2474,7 @@ DgaNotificationToast::make()
 
 </details>
 
-[Index](#index) · [العربية](components.ar.md#notification-toast) · [English](components.en.md#notification-toast) · [Upstream properties](component-inventory.md#notification-toast)
+[Back to index](#index) · [Properties](component-inventory.md#notification-toast) · [English](components.en.md#notification-toast) · [Arabic](components.ar.md#notification-toast)
 
 <a id="progress"></a>
 
@@ -2522,7 +2522,7 @@ DgaProgress::make('example')
 
 </details>
 
-[Index](#index) · [العربية](components.ar.md#progress) · [English](components.en.md#progress) · [Upstream properties](component-inventory.md#progress)
+[Back to index](#index) · [Properties](component-inventory.md#progress) · [English](components.en.md#progress) · [Arabic](components.ar.md#progress)
 
 <a id="skeleton"></a>
 
@@ -2566,7 +2566,7 @@ DgaSkeleton::make('example')
 
 </details>
 
-[Index](#index) · [العربية](components.ar.md#skeleton) · [English](components.en.md#skeleton) · [Upstream properties](component-inventory.md#skeleton)
+[Back to index](#index) · [Properties](component-inventory.md#skeleton) · [English](components.en.md#skeleton) · [Arabic](components.ar.md#skeleton)
 
 <a id="spinner"></a>
 
@@ -2608,7 +2608,7 @@ DgaSpinner::make('example')
 
 </details>
 
-[Index](#index) · [العربية](components.ar.md#spinner) · [English](components.en.md#spinner) · [Upstream properties](component-inventory.md#spinner)
+[Back to index](#index) · [Properties](component-inventory.md#spinner) · [English](components.en.md#spinner) · [Arabic](components.ar.md#spinner)
 
 <a id="tooltip"></a>
 
@@ -2665,11 +2665,11 @@ DgaTooltip::make('example')
 
 </details>
 
-[Index](#index) · [العربية](components.ar.md#tooltip) · [English](components.en.md#tooltip) · [Upstream properties](component-inventory.md#tooltip)
+[Back to index](#index) · [Properties](component-inventory.md#tooltip) · [English](components.en.md#tooltip) · [Arabic](components.ar.md#tooltip)
 
 <a id="aspect-ratio"></a>
 
-## AspectRatio
+## Aspect ratio
 
 Reserve space for an image or video before it loads. Pass width divided by height as `ratio` and put the media in the slot.
 
@@ -2714,7 +2714,7 @@ DgaAspectRatio::make('example')
 
 </details>
 
-[Index](#index) · [العربية](components.ar.md#aspect-ratio) · [English](components.en.md#aspect-ratio) · [Upstream properties](component-inventory.md#aspect-ratio)
+[Back to index](#index) · [Properties](component-inventory.md#aspect-ratio) · [English](components.en.md#aspect-ratio) · [Arabic](components.ar.md#aspect-ratio)
 
 <a id="avatar"></a>
 
@@ -2764,7 +2764,7 @@ DgaAvatar::make('example')
 
 </details>
 
-[Index](#index) · [العربية](components.ar.md#avatar) · [English](components.en.md#avatar) · [Upstream properties](component-inventory.md#avatar)
+[Back to index](#index) · [Properties](component-inventory.md#avatar) · [English](components.en.md#avatar) · [Arabic](components.ar.md#avatar)
 
 <a id="card"></a>
 
@@ -2818,11 +2818,11 @@ DgaCard::make('example')
 
 </details>
 
-[Index](#index) · [العربية](components.ar.md#card) · [English](components.en.md#card) · [Upstream properties](component-inventory.md#card)
+[Back to index](#index) · [Properties](component-inventory.md#card) · [English](components.en.md#card) · [Arabic](components.ar.md#card)
 
 <a id="code-snippet"></a>
 
-## CodeSnippet
+## Code snippet
 
 Pass the source as `code`. Limit long examples with `maxLines` and give the copy action a clear label.
 
@@ -2867,11 +2867,11 @@ DgaCodeSnippet::make('example')
 
 </details>
 
-[Index](#index) · [العربية](components.ar.md#code-snippet) · [English](components.en.md#code-snippet) · [Upstream properties](component-inventory.md#code-snippet)
+[Back to index](#index) · [Properties](component-inventory.md#code-snippet) · [English](components.en.md#code-snippet) · [Arabic](components.ar.md#code-snippet)
 
 <a id="description-list"></a>
 
-## DescriptionList
+## Description list
 
 Pair each term with its value for a read-only summary. A keyed array works for simple values.
 
@@ -2918,11 +2918,11 @@ DgaDescriptionList::make('example')
 
 </details>
 
-[Index](#index) · [العربية](components.ar.md#description-list) · [English](components.en.md#description-list) · [Upstream properties](component-inventory.md#description-list)
+[Back to index](#index) · [Properties](component-inventory.md#description-list) · [English](components.en.md#description-list) · [Arabic](components.ar.md#description-list)
 
 <a id="digital-stamp"></a>
 
-## DigitalStamp
+## Digital stamp
 
 Explain how to verify a government domain and secure connection. Only the issuing authority can supply valid registration details.
 
@@ -2962,7 +2962,7 @@ DgaDigitalStamp::make('example')
 
 </details>
 
-[Index](#index) · [العربية](components.ar.md#digital-stamp) · [English](components.en.md#digital-stamp) · [Upstream properties](component-inventory.md#digital-stamp)
+[Back to index](#index) · [Properties](component-inventory.md#digital-stamp) · [English](components.en.md#digital-stamp) · [Arabic](components.ar.md#digital-stamp)
 
 <a id="divider"></a>
 
@@ -3009,7 +3009,7 @@ DgaDivider::make('example')
 
 </details>
 
-[Index](#index) · [العربية](components.ar.md#divider) · [English](components.en.md#divider) · [Upstream properties](component-inventory.md#divider)
+[Back to index](#index) · [Properties](component-inventory.md#divider) · [English](components.en.md#divider) · [Arabic](components.ar.md#divider)
 
 <a id="list"></a>
 
@@ -3055,7 +3055,7 @@ DgaList::make('example')
 
 </details>
 
-[Index](#index) · [العربية](components.ar.md#list) · [English](components.en.md#list) · [Upstream properties](component-inventory.md#list)
+[Back to index](#index) · [Properties](component-inventory.md#list) · [English](components.en.md#list) · [Arabic](components.ar.md#list)
 
 <a id="metric"></a>
 
@@ -3110,7 +3110,7 @@ DgaMetric::make('example')
 
 </details>
 
-[Index](#index) · [العربية](components.ar.md#metric) · [English](components.en.md#metric) · [Upstream properties](component-inventory.md#metric)
+[Back to index](#index) · [Properties](component-inventory.md#metric) · [English](components.en.md#metric) · [Arabic](components.ar.md#metric)
 
 <a id="quote"></a>
 
@@ -3161,11 +3161,11 @@ DgaQuote::make('example')
 
 </details>
 
-[Index](#index) · [العربية](components.ar.md#quote) · [English](components.en.md#quote) · [Upstream properties](component-inventory.md#quote)
+[Back to index](#index) · [Properties](component-inventory.md#quote) · [English](components.en.md#quote) · [Arabic](components.ar.md#quote)
 
 <a id="saudi-riyal"></a>
 
-## SaudiRiyal
+## Saudi riyal
 
 Pass a numeric amount and set `decimals` for display precision. Use `currencyLabel` for the accessible currency name.
 
@@ -3207,11 +3207,11 @@ DgaSaudiRiyal::make('example')
 
 </details>
 
-[Index](#index) · [العربية](components.ar.md#saudi-riyal) · [English](components.en.md#saudi-riyal) · [Upstream properties](component-inventory.md#saudi-riyal)
+[Back to index](#index) · [Properties](component-inventory.md#saudi-riyal) · [English](components.en.md#saudi-riyal) · [Arabic](components.ar.md#saudi-riyal)
 
 <a id="status-tag"></a>
 
-## StatusTag
+## Status tag
 
 Pair a short status with an appropriate tone. Keep the status word meaningful without surrounding text.
 
@@ -3252,11 +3252,11 @@ DgaStatusTag::make('example')
 
 </details>
 
-[Index](#index) · [العربية](components.ar.md#status-tag) · [English](components.en.md#status-tag) · [Upstream properties](component-inventory.md#status-tag)
+[Back to index](#index) · [Properties](component-inventory.md#status-tag) · [English](components.en.md#status-tag) · [Arabic](components.ar.md#status-tag)
 
 <a id="structured-list"></a>
 
-## StructuredList
+## Structured list
 
 Present consistent rows under named columns. Use `compact` to reduce spacing and provide an empty message.
 
@@ -3321,7 +3321,7 @@ DgaStructuredList::make('example')
 
 </details>
 
-[Index](#index) · [العربية](components.ar.md#structured-list) · [English](components.en.md#structured-list) · [Upstream properties](component-inventory.md#structured-list)
+[Back to index](#index) · [Properties](component-inventory.md#structured-list) · [English](components.en.md#structured-list) · [Arabic](components.ar.md#structured-list)
 
 <a id="table"></a>
 
@@ -3391,7 +3391,7 @@ DgaTable::make('example')
 
 </details>
 
-[Index](#index) · [العربية](components.ar.md#table) · [English](components.en.md#table) · [Upstream properties](component-inventory.md#table)
+[Back to index](#index) · [Properties](component-inventory.md#table) · [English](components.en.md#table) · [Arabic](components.ar.md#table)
 
 <a id="tag"></a>
 
@@ -3438,7 +3438,7 @@ DgaTag::make('example')
 
 </details>
 
-[Index](#index) · [العربية](components.ar.md#tag) · [English](components.en.md#tag) · [Upstream properties](component-inventory.md#tag)
+[Back to index](#index) · [Properties](component-inventory.md#tag) · [English](components.en.md#tag) · [Arabic](components.ar.md#tag)
 
 <a id="timeline"></a>
 
@@ -3508,7 +3508,7 @@ DgaTimeline::make('example')
 
 </details>
 
-[Index](#index) · [العربية](components.ar.md#timeline) · [English](components.en.md#timeline) · [Upstream properties](component-inventory.md#timeline)
+[Back to index](#index) · [Properties](component-inventory.md#timeline) · [English](components.en.md#timeline) · [Arabic](components.ar.md#timeline)
 
 <a id="charts"></a>
 
@@ -3572,7 +3572,7 @@ DgaCharts::make('example')
 
 </details>
 
-[Index](#index) · [العربية](components.ar.md#charts) · [English](components.en.md#charts) · [Upstream properties](component-inventory.md#charts)
+[Back to index](#index) · [Properties](component-inventory.md#charts) · [English](components.en.md#charts) · [Arabic](components.ar.md#charts)
 
 <a id="footer"></a>
 
@@ -3646,7 +3646,7 @@ DgaFooter::make('example')
 
 </details>
 
-[Index](#index) · [العربية](components.ar.md#footer) · [English](components.en.md#footer) · [Upstream properties](component-inventory.md#footer)
+[Back to index](#index) · [Properties](component-inventory.md#footer) · [English](components.en.md#footer) · [Arabic](components.ar.md#footer)
 
 <a id="header"></a>
 
@@ -3712,11 +3712,11 @@ DgaHeader::make('example')
 
 </details>
 
-[Index](#index) · [العربية](components.ar.md#header) · [English](components.en.md#header) · [Upstream properties](component-inventory.md#header)
+[Back to index](#index) · [Properties](component-inventory.md#header) · [English](components.en.md#header) · [Arabic](components.ar.md#header)
 
 <a id="logo-placeholder"></a>
 
-## LogoPlaceholder
+## Logo placeholder
 
 Reserve the brand area while prototyping. Set `label` to the name users should encounter.
 
@@ -3756,11 +3756,11 @@ DgaLogoPlaceholder::make('example')
 
 </details>
 
-[Index](#index) · [العربية](components.ar.md#logo-placeholder) · [English](components.en.md#logo-placeholder) · [Upstream properties](component-inventory.md#logo-placeholder)
+[Back to index](#index) · [Properties](component-inventory.md#logo-placeholder) · [English](components.en.md#logo-placeholder) · [Arabic](components.ar.md#logo-placeholder)
 
 <a id="second-nav-header"></a>
 
-## SecondNavHeader
+## Secondary navigation
 
 Offer a second level of navigation within the active service section. Preserve a distinct landmark name.
 
@@ -3820,7 +3820,7 @@ DgaSecondNavHeader::make('example')
 
 </details>
 
-[Index](#index) · [العربية](components.ar.md#second-nav-header) · [English](components.en.md#second-nav-header) · [Upstream properties](component-inventory.md#second-nav-header)
+[Back to index](#index) · [Properties](component-inventory.md#second-nav-header) · [English](components.en.md#second-nav-header) · [Arabic](components.ar.md#second-nav-header)
 
 <a id="sidebar"></a>
 
@@ -3890,11 +3890,11 @@ DgaSidebar::make('example')
 
 </details>
 
-[Index](#index) · [العربية](components.ar.md#sidebar) · [English](components.en.md#sidebar) · [Upstream properties](component-inventory.md#sidebar)
+[Back to index](#index) · [Properties](component-inventory.md#sidebar) · [English](components.en.md#sidebar) · [Arabic](components.ar.md#sidebar)
 
 <a id="dga-provider"></a>
 
-## DgaProvider
+## DGA provider
 
 Scope language, direction, theme and palette to a subtree. Set the Laravel locale separately for translated messages.
 
@@ -3942,4 +3942,4 @@ DgaProvider::make('example')
 
 </details>
 
-[Index](#index) · [العربية](components.ar.md#dga-provider) · [English](components.en.md#dga-provider) · [Upstream properties](component-inventory.md#dga-provider)
+[Back to index](#index) · [Properties](component-inventory.md#dga-provider) · [English](components.en.md#dga-provider) · [Arabic](components.ar.md#dga-provider)

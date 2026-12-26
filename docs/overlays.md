@@ -1,29 +1,10 @@
-# Dialogs and menus · النوافذ والقوائم
+# Dialogs and menus
 
-[Documentation home](README.md) · [PHP API](php-api.md) · [Livewire examples](examples.md)
+[Documentation](README.md) / [Component guide](components.md)
 
-> **Unofficial community project · مشروع مستقل غير رسمي**
->
-> This package is independent of Saudi Arabia’s Digital Government Authority. لم تصدر هيئة الحكومة الرقمية السعودية هذه الحزمة ولم تعتمدها.
+Use these components for dialogs, drawers, menus and popovers with Filament, Blade and Livewire.
 
-Load the [panel plugin or standalone assets](architecture.md) once. Each overlay accepts `modal`, `open` and `defaultOpen` in PHP. Each method accepts a boolean or a Filament closure. Blade uses `:modal`, `:open` and `:default-open`. An explicit `open` value wins over `defaultOpen` during initialization.
-
-## Choose an overlay
-
-**Modal by default**
-
-- `DgaModal` · `x-dga::modal`
-- `DgaDrawer` · `x-dga::drawer`
-- `DgaSlideoutMenu` · `x-dga::slideout-menu`
-- `DgaDropdownMenu` · `x-dga::dropdown-menu`
-
-**Nonmodal by default**
-
-- `DgaPopover` · `x-dga::popover`
-
-These defaults follow the Dialog, DropdownMenu and Popover roots used by Dev-DGA React 1.9.0. The slideout uses a gray surface on the logical start side. Dropdown menus use a six-pixel offset by default. Arrow keys stop at the ends unless `loop` is enabled.
-
-## Build a Filament schema
+## Start with a schema
 
 ```php
 use FilamentDga\Components\DgaDrawer;
@@ -32,30 +13,44 @@ use FilamentDga\Components\DgaModal;
 use FilamentDga\Components\DgaPopover;
 use FilamentDga\Components\DgaSlideoutMenu;
 
-$links = [['label' => 'الطلبات', 'href' => '/requests']];
+$links = [['label' => 'Requests', 'href' => '/requests']];
 
 $schema->components([
     DgaModal::make('review')
-        ->title('مراجعة الطلب')
-        ->trigger('مراجعة')
+        ->title('Review request')
+        ->trigger('Review')
         ->modal(),
     DgaDrawer::make('details')
-        ->title('التفاصيل')
+        ->title('Request details')
         ->modal(false),
     DgaSlideoutMenu::make('services')
-        ->title('الخدمات')
+        ->title('Services')
         ->items($links)
         ->modal(false),
     DgaDropdownMenu::make('actions')
-        ->trigger('إجراءات')
+        ->trigger('Actions')
         ->items($links)
         ->modal(false),
     DgaPopover::make('help')
-        ->trigger('المساعدة')
-        ->text('أدخل رقم الطلب.')
+        ->trigger('Help')
+        ->text('Enter the request number.')
         ->modal(),
 ]);
 ```
+
+## Choose an overlay
+
+Each overlay accepts `modal`, `open` and `defaultOpen` in PHP. Each method accepts a boolean or a Filament closure. Blade uses `:modal`, `:open` and `:default-open`. An explicit `open` value wins over `defaultOpen` at initialization.
+
+| Filament component | Blade component | Default `modal` |
+| --- | --- | --- |
+| `DgaModal` | `x-dga::modal` | `true` |
+| `DgaDrawer` | `x-dga::drawer` | `true` |
+| `DgaSlideoutMenu` | `x-dga::slideout-menu` | `true` |
+| `DgaDropdownMenu` | `x-dga::dropdown-menu` | `true` |
+| `DgaPopover` | `x-dga::popover` | `false` |
+
+These defaults follow the Dialog, DropdownMenu and Popover roots used by Dev-DGA React 1.9.0. The slideout uses a gray surface on the logical start side. Dropdown menus use a six-pixel offset by default. Arrow keys stop at the ends unless `loop` is enabled.
 
 ## Connect Blade and Livewire
 
@@ -64,23 +59,23 @@ Bind a public boolean property for two-way updates. This example uses `public bo
 ```blade
 <x-dga::modal
     id="review"
-    title="مراجعة الطلب"
-    trigger="مراجعة"
+    title="Review request"
+    trigger="Review"
     wire:model.live="reviewing"
 >
-    <x-dga::popover trigger="المساعدة" modal>
-        تأكد من صحة البيانات.
+    <x-dga::popover trigger="Help" modal>
+        Check the request details before sending.
     </x-dga::popover>
 
     <x-slot:footer>
         <x-dga::button x-on:click="$dispatch('dga-close')">
-            إغلاق
+            Close
         </x-dga::button>
     </x-slot:footer>
 </x-dga::modal>
 
-<x-dga::drawer title="التفاصيل" :modal="false">
-    معلومات الطلب
+<x-dga::drawer title="Request details" :modal="false">
+    Request information
 </x-dga::drawer>
 ```
 
@@ -107,12 +102,35 @@ A tooltip describes its trigger with `aria-describedby`. Only the trigger partic
 
 The panel stays inside its component DOM tree during Livewire updates. Internal surface keys are scoped to each wrapper's children. Closing or unmounting restores previous inert states and disconnects observers.
 
-## التفاعل باللغة العربية
+<details>
+<summary>Arabic guidance</summary>
 
 تمنع النوافذ المشروطة التفاعل مع الصفحة الخلفية وتوقف تمريرها مؤقتًا. استخدم `:modal="false"` للسماح بالتفاعل مع الصفحة. عند الضغط خارج نافذة غير مشروطة ينتقل التركيز إلى العنصر الذي اختاره المستخدم.
 
+```php
+$links = [['label' => 'الطلبات', 'href' => '/requests']];
+
+$schema->components([
+    DgaModal::make('review')
+        ->title('مراجعة الطلب')
+        ->trigger('مراجعة')
+        ->modal(),
+    DgaDrawer::make('details')
+        ->title('التفاصيل')
+        ->modal(false),
+    DgaSlideoutMenu::make('services')
+        ->title('الخدمات')
+        ->items($links)
+        ->modal(false),
+]);
+```
+
 يغلق مفتاح Escape الطبقة الأقرب ويعيد التركيز إلى زر الفتح. تتبع أسهم القوائم الفرعية اتجاه الصفحة. اربط حالة الفتح بخاصية منطقية في Livewire عبر `wire:model.live`.
 
-## Verification · التحقق
+</details>
 
-Run `vendor/bin/phpunit --filter OverlayParityTest` for the server-side contract. With the workbench running, `node tests/Browser/overlays.mjs` checks both modes, open-state axe scans, keyboard focus, nested dismissal, Livewire rerenders and cleanup. Set `DGA_URL` to override the workbench URL.
+## Verification
+
+Run `vendor/bin/phpunit --filter OverlayParityTest` for the server-side contract. With the workbench running, run [the browser check](https://github.com/JoDeveloper/filament-dga-components/blob/main/tests/Browser/overlays.mjs). It checks both modes, open-state axe scans, keyboard focus, nested dismissal, Livewire rerenders and cleanup. Set `DGA_URL` to override the workbench URL.
+
+> Unofficial community project. This package is not issued, maintained, endorsed or certified by Saudi Arabia’s Digital Government Authority.

@@ -1,56 +1,53 @@
-# Documentation · التوثيق
+# Documentation
 
-[Install in English](../README.md) · [التثبيت بالعربية](../README.ar.md) · [Release notes](../CHANGELOG.md)
+[Quick start](../README.md) · [All 70 components](components.md) · [العربية](README.ar.md)
 
-Start with the **[English component guide](components.en.md)**, **[الدليل العربي](components.ar.md)** or **[both languages together](components.md)**. Each of the 70 entries includes a Filament example, a Blade example, bindings and an accessibility check.
+Build forms, actions and page layouts with Filament, Blade or Livewire. This is an unofficial community package, independent of Saudi Arabia’s Digital Government Authority.
 
-اختر الدليل العربي أو الإنجليزي، أو افتح الدليل المزدوج لمقارنة المثالين. لكل مكوّن شرح لاستخدامه، ومثالان في Filament وBlade، وطريقة الربط، وخطوة لفحص إتاحة الوصول.
+## Start here
 
-> **Unofficial community project · مشروع مستقل غير رسمي**
->
-> Independent of Saudi Arabia’s Digital Government Authority. لم تصدر هيئة الحكومة الرقمية السعودية هذه الحزمة ولم تعتمدها.
+1. [Install the package](installation.md) and register it in a panel or a Blade layout.
+2. Build a [Filament form](examples.md#form), submit a [Blade form](examples.md#blade) or [bind a Livewire property](examples.md#livewire).
+3. Try the [text input](components.md#text-input), [select](components.md#select) and [button](components.md#button) examples.
 
-## Start building · ابدأ التطبيق
+## Find a component
 
-1. **Install and register** the [panel plugin](../README.md#register-the-panel-plugin) or set up a [standalone Blade layout](architecture.md#standalone-layout).
-2. **Build a form** with a [text input](components.en.md#text-input), [city selector](components.en.md#select) and [submit button](components.en.md#button).
-3. **Connect the form** to [Livewire](examples.md), then [customize the theme](design-token-mapping.md) and test both directions.
+The [component guide](components.md) groups controls by task. Each entry includes PHP and Blade examples, state or event handling, defaults and an accessibility check. Expand **Arabic example** for the RTL version.
 
-لإنشاء نموذج، ابدأ [بحقل الاسم](components.ar.md#text-input) و[اختيار المدينة](components.ar.md#select) و[زر الإرسال](components.ar.md#button). جرّب [ربط الحقول](examples.md) واضبط [الخطوط والألوان](design-token-mapping.md) ثم اختبر الاتجاهين.
+For a single language, use the [English edition](components.en.md) or [النسخة العربية](components.ar.md).
 
-## Work with components · استخدام المكوّنات
+## How-to guides
 
-| Guide | What it covers |
+| I want to… | Guide |
 | --- | --- |
-| [PHP API](php-api.md) | Factories, native methods and schema composition |
-| [Commands and sliders](commands-and-sliders.md) | Search ranking, range limits and thumb order |
-| [Dialogs and menus](overlays.md) | Modal behavior, Escape and focus return |
-| [Notifications and tags](notifications-and-tags.md) | Named queues, delivery and validation |
-| [Architecture](architecture.md) | Panel modes, assets, state and trusted content |
-| [Performance](performance.md) | Local measurements and production checks |
+| Choose a factory or find a method | [PHP API](php-api.md) |
+| Update a preview when a field changes | [Reactive forms](examples.md#reactive-preview) |
+| Confirm an action and restore focus | [Dialogs and menus](overlays.md) |
+| Queue a toast or validate tags | [Notifications and tags](notifications-and-tags.md) |
+| Configure search or range inputs | [Commands and sliders](commands-and-sliders.md) |
+| Change colors, typography or dark mode | [Design tokens](design-token-mapping.md) |
+| Understand state, assets and panel scope | [Architecture](architecture.md) |
+| Check keyboard and screen reader support | [Accessibility](accessibility.md) |
 
-## Migrate or verify · الترحيل والتحقق
+## Troubleshooting
 
-- Use the [upstream inventory](component-inventory.md) for source types and defaults. Compare the [migration matrix](component-migration-matrix.md) with the [Laravel API differences](migration-progress.md#changes-in-the-laravel-api).
-- Review the [six contrast adjustments](migration-progress.md#visual-comparison) and [ten property checks](migration-progress.md#property-verification).
-- Check [DGA guidance and accessibility](accessibility.md) and the [Safari and VoiceOver checklist](safari.md) before deploying. VoiceOver speech still needs manual review.
+**Styles or fonts are missing.** Run `php artisan filament:assets`. Check that the browser can load the published CSS and WOFF2 files.
 
-راجع [فروق التنفيذ](migration-progress.md) و[متطلبات الوصول](accessibility.md). يتطلب التحقق من نطق VoiceOver اختبارًا يدويًا في [سفاري](safari.md).
+**A menu will not open.** In a [Blade layout](installation.md#blade), load `@dgaScripts` before Alpine starts. Livewire already supplies Alpine.
 
-<a id="troubleshooting"></a>
+**A selection disappears after an update.** Match the stored value to an option key. Check the field’s state path and validation errors.
 
-## Troubleshooting · حل المشكلات
+**The text direction is wrong.** Check the [request locale, page direction and provider](installation.md#language-and-direction) together.
 
-**Styles or fonts are missing.** Run `php artisan filament:assets`. Confirm that the application serves the published CSS and WOFF2 files at the URLs in the browser’s network panel.
+## Verification and maintenance
 
-**A menu does not open.** Load `@dgaScripts` before Alpine starts. Livewire already supplies Alpine. Check the browser console for a blocked script or a second Alpine installation.
+<details>
+<summary>Migration results, test reports and manual checks</summary>
 
-**A selection disappears on update.** Compare the option keys with the stored value and check the field’s state path. Inspect validation errors on the host.
+- Compare the [upstream inventory](component-inventory.md) with the [migration matrix](component-migration-matrix.md) and [Laravel API changes](migration-progress.md#changes-in-the-laravel-api).
+- Review the [ten property checks](migration-progress.md#property-verification) and [six contrast adjustments](migration-progress.md#visual-comparison).
+- Read the [performance measurements](performance.md) and [Safari checklist](safari.md). VoiceOver speech still needs manual review.
 
-**Arabic text appears in an English layout.** Set the Laravel request locale, the document’s `lang` and `dir`, and any nested provider together. Check for a theme or direction override.
+</details>
 
-**بالعربية** — عند غياب التنسيق أعد نشر الأصول. إذا تعذّر فتح القوائم تحقّق من ترتيب تحميل Alpine. عند فقد اختيار بعد التحديث راجع مفاتيح الخيارات ومسار الحالة. طابق لغة التطبيق واتجاه الصفحة مع إعدادات المزوّد.
-
-## Maintain the package · صيانة الحزمة
-
-[Contribute and run tests](../CONTRIBUTING.md) · [Report security issues](../SECURITY.md) · [Prepare a release](release.md) · [License](../LICENSE)
+[Run the tests](../CONTRIBUTING.md) · [Security](../SECURITY.md) · [Changelog](../CHANGELOG.md) · [Release checklist](release.md) · [Licenses](installation.md#licenses)

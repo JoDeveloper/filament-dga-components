@@ -1,8 +1,8 @@
-# Safari and VoiceOver checks · فحص سفاري وقارئ الشاشة
+# Safari and VoiceOver checks
 
-**Unofficial community project.** The Saudi Digital Government Authority (DGA) does not issue, maintain, endorse or certify this package.
+[Documentation](README.md) / [Component guide](components.md)
 
-**مشروع مستقل غير رسمي.** لا تتبع هيئة الحكومة الرقمية السعودية هذه الحزمة، ولم تصدرها الهيئة أو تعتمدها.
+> **Unofficial community project.** This package is independent of Saudi Arabia’s Digital Government Authority (DGA). It is not issued, maintained, endorsed or certified by DGA.
 
 ## What this checklist covers
 
@@ -12,805 +12,956 @@ The skeleton is intentionally decorative. The file picker exposes one labeled ac
 
 > **Speech remains unverified.** VoiceOver started, but the session disconnected before reliable component speech could be captured. Mac permissions were left unchanged. Safari tree inspection, browser accessibility snapshots and focus checks cannot establish pronunciation, timing, rotor order or a complete VoiceOver pass. WebKit results refer to Playwright’s engine. This review does not confer WCAG or DGA certification.
 
-**بالعربية** — شمل فحص شجرة الوصول في سفاري العينات السبعين باللغتين والوضعين. انقطع الاتصال قبل التحقق من النطق الفعلي في VoiceOver، وبقيت أذونات الجهاز دون تغيير. لا تثبت النتائج الآلية صحة النطق أو ترتيب القراءة أو المطابقة الرسمية.
-
 ## Reproduce in the workbench
 
-1. Start the [local workbench](../CONTRIBUTING.md). Open the [Arabic screen](http://127.0.0.1:8731/screen-reader?lang=ar) or [English screen](http://127.0.0.1:8731/screen-reader?lang=en) in Safari. Select a theme and a group of ten.
+1. Start the [local workbench](../CONTRIBUTING.md). Open the [English screen](http://127.0.0.1:8731/screen-reader) or [Arabic screen](http://127.0.0.1:8731/screen-reader?lang=ar) in Safari. Select a theme and a group of ten.
 2. Start VoiceOver with Command–F5. Move by heading and use the VoiceOver modifier with Right Arrow. Compare names, roles, values, descriptions and disabled states in both languages.
 3. Use Option–Tab and Shift–Option–Tab to check traversal when Safari’s Tab setting skips links. The timed focus walk visits one real element per nondecorative sample. Any key or pointer press stops it. The walk never synthesizes speech.
 4. Repeat the individual controls. Check announcements after validation, updates and dismissal, then check focus after each overlay. Record language, theme, component, action, spoken result and any difference. Restore VoiceOver’s starting state.
 
-## Component checklist · قائمة الفحص
+## Component checklist
 
-Expand an entry to see its expected interaction, binding or event and code link. Groups follow the Safari test page order.
-
-افتح اسم المكوّن لعرض التفاعل المتوقع والحدث المرتبط به ورابط الشيفرة. تتطابق المجموعات مع ترتيب صفحة اختبار سفاري.
+Follow the interaction for each component. Expand the entry for the binding or event and the Arabic version. Groups follow the Safari test page order.
 
 <!-- catalog:start -->
 
-### Group 1 · المجموعة 1
+### Group 1
+
+**[Accordion](components.md#accordion)** — Expand New request with Space. Move between section headers with arrows and verify the open state.
 
 <details>
-<summary>Accordion · أكورديون</summary>
+<summary>Binding and Arabic check</summary>
 
-Expand New request with Space. Move between section headers with arrows and verify the open state.
+`dga-change`
 
 افتح طلبًا جديدًا بالمسافة وتنقّل بين العناوين بالأسهم وتحقق من حالة التوسيع.
 
-[English example](components.en.md#accordion) · [المثال العربي](components.ar.md#accordion) · `dga-change`
+[المثال العربي](components.ar.md#accordion)
 
 </details>
 
-<details>
-<summary>AspectRatio · نسبة الأبعاد</summary>
+**[Aspect ratio](components.md#aspect-ratio)** — Keep the license description in reading order when the container changes width. Supply alternatives for media.
 
-Keep the license description in reading order when the container changes width. Supply alternatives for media.
+<details>
+<summary>Binding and Arabic check</summary>
+
+Slot
 
 تحقّق من ترتيب وصف الخدمة عند تغيير العرض وأضف بديلًا للوسائط.
 
-[English example](components.en.md#aspect-ratio) · [المثال العربي](components.ar.md#aspect-ratio) · Slot
+[المثال العربي](components.ar.md#aspect-ratio)
 
 </details>
 
-<details>
-<summary>Avatar · صورة رمزية</summary>
+**[Avatar](components.md#avatar)** — Read the initials SM and the Online image label. Supply alt text for a meaningful portrait.
 
-Read the initials SM and the Online image label. Supply alt text for a meaningful portrait.
+<details>
+<summary>Binding and Arabic check</summary>
+
+Image and fallback
 
 تحقّق من الحرفين س م وحالة متصل وأضف وصفًا للصورة ذات المعنى.
 
-[English example](components.en.md#avatar) · [المثال العربي](components.ar.md#avatar) · Image and fallback
+[المثال العربي](components.ar.md#avatar)
 
 </details>
 
-<details>
-<summary>Breadcrumb · مسار تنقل</summary>
+**[Breadcrumb](components.md#breadcrumb)** — Follow License applications. New request identifies the current page.
 
-Follow License applications. New request identifies the current page.
+<details>
+<summary>Binding and Arabic check</summary>
+
+`href`
 
 اتبع رابط طلبات التراخيص وتحقّق من تمييز الصفحة الحالية طلب جديد.
 
-[English example](components.en.md#breadcrumb) · [المثال العربي](components.ar.md#breadcrumb) · `href`
+[المثال العربي](components.ar.md#breadcrumb)
 
 </details>
 
-<details>
-<summary>Button · زر</summary>
+**[Button](components.md#button)** — Activate Submit request once with Enter or Space. Loading must prevent a second submission.
 
-Activate Submit request once with Enter or Space. Loading must prevent a second submission.
+<details>
+<summary>Binding and Arabic check</summary>
+
+`wire:click`
 
 فعّل إرسال الطلب مرة واحدة وتحقق من منع الإرسال المتكرر أثناء التحميل.
 
-[English example](components.en.md#button) · [المثال العربي](components.ar.md#button) · `wire:click`
+[المثال العربي](components.ar.md#button)
 
 </details>
 
-<details>
-<summary>Card · بطاقة</summary>
+**[Card](components.md#card)** — Read the License applications heading before its body. Keep actions independently focusable.
 
-Read the License applications heading before its body. Keep actions independently focusable.
+<details>
+<summary>Binding and Arabic check</summary>
+
+Heading and slot
 
 اقرأ عنوان طلبات التراخيص قبل المحتوى وأبقِ الإجراءات قابلة للتركيز.
 
-[English example](components.en.md#card) · [المثال العربي](components.ar.md#card) · Heading and slot
+[المثال العربي](components.ar.md#card)
 
 </details>
 
-<details>
-<summary>Carousel · معرض متحرك</summary>
+**[Carousel](components.md#carousel)** — Move from slide 1 of 3 to the next slide. Verify that hidden slides are skipped and autoplay can pause.
 
-Move from slide 1 of 3 to the next slide. Verify that hidden slides are skipped and autoplay can pause.
+<details>
+<summary>Binding and Arabic check</summary>
+
+`dga-index-change`
 
 انتقل من الشريحة الأولى إلى التالية وتحقق من تخطي الشرائح المخفية وإمكانية الإيقاف.
 
-[English example](components.en.md#carousel) · [المثال العربي](components.ar.md#carousel) · `dga-index-change`
+[المثال العربي](components.ar.md#carousel)
 
 </details>
 
-<details>
-<summary>Charts · مخططات</summary>
+**[Charts](components.md#charts)** — Reach the License applications data table and compare 12, 8 and 18 with the plotted values.
 
-Reach the License applications data table and compare 12, 8 and 18 with the plotted values.
+<details>
+<summary>Binding and Arabic check</summary>
+
+`data` or `series`
 
 راجع جدول طلبات التراخيص وقارن القيم 12 و8 و18 بالرسم.
 
-[English example](components.en.md#charts) · [المثال العربي](components.ar.md#charts) · `data` or `series`
+[المثال العربي](components.ar.md#charts)
 
 </details>
 
-<details>
-<summary>Checkbox · مربع اختيار</summary>
+**[Checkbox](components.md#checkbox)** — Toggle Receive notifications with Space. Test checked and mixed states.
 
-Toggle Receive notifications with Space. Test checked and mixed states.
+<details>
+<summary>Binding and Arabic check</summary>
+
+`wire:model`, `dga-change`
 
 بدّل استلام الإشعارات بالمسافة واختبر التحديد الجزئي والكامل.
 
-[English example](components.en.md#checkbox) · [المثال العربي](components.ar.md#checkbox) · `wire:model`, `dga-change`
+[المثال العربي](components.ar.md#checkbox)
 
 </details>
 
-<details>
-<summary>Chip · شريحة</summary>
+**[Chip](components.md#chip)** — Press Under review and verify the pressed state changes without replacing its name.
 
-Press Under review and verify the pressed state changes without replacing its name.
+<details>
+<summary>Binding and Arabic check</summary>
+
+`dga-change`
 
 اضغط قيد المراجعة وتأكد من تبدّل حالة الضغط وثبات الاسم.
 
-[English example](components.en.md#chip) · [المثال العربي](components.ar.md#chip) · `dga-change`
+[المثال العربي](components.ar.md#chip)
 
 </details>
 
-### Group 2 · المجموعة 2
+### Group 2
+
+**[Code snippet](components.md#code-snippet)** — Read code in its source order. Activate Copy code and verify feedback.
 
 <details>
-<summary>CodeSnippet · مقتطف كود</summary>
+<summary>Binding and Arabic check</summary>
 
-Read code in its source order. Activate Copy code and verify feedback.
+`dga-copy`
 
 اقرأ الشيفرة بترتيبها وفعّل نسخ الشيفرة وتحقق من النتيجة.
 
-[English example](components.en.md#code-snippet) · [المثال العربي](components.ar.md#code-snippet) · `dga-copy`
+[المثال العربي](components.ar.md#code-snippet)
 
 </details>
 
-<details>
-<summary>Collapsible · عنصر قابل للطي</summary>
+**[Collapsible](components.md#collapsible)** — Expand Review request and collapse it again. Hidden content must leave the tab order.
 
-Expand Review request and collapse it again. Hidden content must leave the tab order.
+<details>
+<summary>Binding and Arabic check</summary>
+
+`dga-open-change`
 
 افتح مراجعة الطلب ثم اطوها وتحقق من تخطي المحتوى المخفي.
 
-[English example](components.en.md#collapsible) · [المثال العربي](components.ar.md#collapsible) · `dga-open-change`
+[المثال العربي](components.ar.md#collapsible)
 
 </details>
 
-<details>
-<summary>Command · لوحة أوامر</summary>
+**[Command](components.md#command)** — Type in Search, move among results with arrows and commit with Enter. Check the active option.
 
-Type in Search, move among results with arrows and commit with Enter. Check the active option.
+<details>
+<summary>Binding and Arabic check</summary>
+
+`dga-value-change`, `dga-select`
 
 اكتب في بحث وتنقل بالأسهم ثم أكد الاختيار بمفتاح الإدخال.
 
-[English example](components.en.md#command) · [المثال العربي](components.ar.md#command) · `dga-value-change`, `dga-select`
+[المثال العربي](components.ar.md#command)
 
 </details>
 
-<details>
-<summary>ContentSwitcher · مبدل المحتوى</summary>
+**[Content switcher](components.md#content-switcher)** — Change City from Riyadh to Jeddah with the directional arrow. Only the selected choice is pressed.
 
-Change City from Riyadh to Jeddah with the directional arrow. Only the selected choice is pressed.
+<details>
+<summary>Binding and Arabic check</summary>
+
+`dga-change`
 
 غيّر المدينة من الرياض إلى جدة بالسهم الأيسر وتحقق من تحديد خيار واحد.
 
-[English example](components.en.md#content-switcher) · [المثال العربي](components.ar.md#content-switcher) · `dga-change`
+[المثال العربي](components.ar.md#content-switcher)
 
 </details>
 
-<details>
-<summary>DatePicker · منتقي التاريخ</summary>
+**[Date picker](components.md#date-picker)** — Inspect Application date and the selected calendar. Open with Alt+Down, change the calendar, then Escape back to the trigger.
 
-Inspect Application date and the selected calendar. Open with Alt+Down, change the calendar, then Escape back to the trigger.
+<details>
+<summary>Binding and Arabic check</summary>
+
+`dga-change`, `dga-calendar-change`
 
 راجع تاريخ التقديم والتقويم المحدد وبدّل التقويم ثم عُد إلى زر الفتح بمفتاح الهروب.
 
-[English example](components.en.md#date-picker) · [المثال العربي](components.ar.md#date-picker) · `dga-change`, `dga-calendar-change`
+[المثال العربي](components.ar.md#date-picker)
 
 </details>
 
-<details>
-<summary>DateRangePicker · منتقي نطاق التاريخ</summary>
+**[Date range picker](components.md#date-range-picker)** — Distinguish Start date from End date for Application period. Verify each full date separately.
 
-Distinguish Start date from End date for Application period. Verify each full date separately.
+<details>
+<summary>Binding and Arabic check</summary>
+
+`wire:model` with `from` and `to`
 
 ميّز تاريخ البداية عن تاريخ النهاية لفترة التقديم وراجع وصف كل تاريخ.
 
-[English example](components.en.md#date-range-picker) · [المثال العربي](components.ar.md#date-range-picker) · `wire:model` with `from` and `to`
+[المثال العربي](components.ar.md#date-range-picker)
 
 </details>
 
-<details>
-<summary>DescriptionList · قائمة وصف</summary>
+**[Description list](components.md#description-list)** — Read each term with its value, including City and Riyadh.
 
-Read each term with its value, including City and Riyadh.
+<details>
+<summary>Binding and Arabic check</summary>
+
+`items`
 
 اقرأ كل مصطلح مع قيمته مثل المدينة والرياض.
 
-[English example](components.en.md#description-list) · [المثال العربي](components.ar.md#description-list) · `items`
+[المثال العربي](components.ar.md#description-list)
 
 </details>
 
-<details>
-<summary>DgaProvider · المزود</summary>
+**[DGA provider](components.md#dga-provider)** — Check that the license description inherits the chosen language, direction and theme.
 
-Check that the license description inherits the chosen language, direction and theme.
+<details>
+<summary>Binding and Arabic check</summary>
+
+`locale`, `dir`, `mode`
 
 تأكد من وراثة وصف الخدمة للغة والاتجاه والوضع المحدد.
 
-[English example](components.en.md#dga-provider) · [المثال العربي](components.ar.md#dga-provider) · `locale`, `dir`, `mode`
+[المثال العربي](components.ar.md#dga-provider)
 
 </details>
 
-<details>
-<summary>DigitalStamp · ختم رقمي</summary>
+**[Digital stamp](components.md#digital-stamp)** — Expand the government website verification guidance. Replace demonstration content only with valid issuer details.
 
-Expand the government website verification guidance. Replace demonstration content only with valid issuer details.
+<details>
+<summary>Binding and Arabic check</summary>
+
+`dga-open-change`
 
 وسّع إرشادات التحقق من الموقع واحرص على استخدام بيانات تسجيل صحيحة عند النشر.
 
-[English example](components.en.md#digital-stamp) · [المثال العربي](components.ar.md#digital-stamp) · `dga-open-change`
+[المثال العربي](components.ar.md#digital-stamp)
 
 </details>
 
-<details>
-<summary>Divider · فاصل</summary>
+**[Divider](components.md#divider)** — Read License applications as the separator name. Omit names for decorative lines.
 
-Read License applications as the separator name. Omit names for decorative lines.
+<details>
+<summary>Binding and Arabic check</summary>
+
+Label or slot
 
 تحقّق من اسم الفاصل طلبات التراخيص وتجاهل الخطوط الزخرفية.
 
-[English example](components.en.md#divider) · [المثال العربي](components.ar.md#divider) · Label or slot
+[المثال العربي](components.ar.md#divider)
 
 </details>
 
-### Group 3 · المجموعة 3
+### Group 3
+
+**[Drawer](components.md#drawer)** — Open Review request. Check the drawer title, focus containment in modal mode and return on Escape.
 
 <details>
-<summary>Drawer · لوح جانبي</summary>
+<summary>Binding and Arabic check</summary>
 
-Open Review request. Check the drawer title, focus containment in modal mode and return on Escape.
+`dga-open-change`
 
 افتح مراجعة الطلب وتحقق من عنوان اللوحة واحتواء التركيز ثم عودته عند الإغلاق.
 
-[English example](components.en.md#drawer) · [المثال العربي](components.ar.md#drawer) · `dga-open-change`
+[المثال العربي](components.ar.md#drawer)
 
 </details>
 
-<details>
-<summary>Dropdown · قائمة منسدلة</summary>
+**[Dropdown](components.md#dropdown)** — Open the City combobox, select a city by keyboard and confirm its value.
 
-Open the City combobox, select a city by keyboard and confirm its value.
+<details>
+<summary>Binding and Arabic check</summary>
+
+`wire:model`, `dga-change`
 
 افتح قائمة المدينة واختر مدينة بلوحة المفاتيح وراجع القيمة.
 
-[English example](components.en.md#dropdown) · [المثال العربي](components.ar.md#dropdown) · `wire:model`, `dga-change`
+[المثال العربي](components.ar.md#dropdown)
 
 </details>
 
-<details>
-<summary>DropdownMenu · قائمة إجراءات</summary>
+**[Dropdown menu](components.md#dropdown-menu)** — Open Review request and use arrows to reach a submenu. Escape should return to the parent.
 
-Open Review request and use arrows to reach a submenu. Escape should return to the parent.
+<details>
+<summary>Binding and Arabic check</summary>
+
+`dga-select`, `dga-open-change`
 
 افتح مراجعة الطلب وادخل القائمة الفرعية بالأسهم وعُد إلى الأصل بمفتاح الهروب.
 
-[English example](components.en.md#dropdown-menu) · [المثال العربي](components.ar.md#dropdown-menu) · `dga-select`, `dga-open-change`
+[المثال العربي](components.ar.md#dropdown-menu)
 
 </details>
 
-<details>
-<summary>EmptyState · حالة فارغة</summary>
+**[Empty state](components.md#empty-state)** — Read No requests and the next action in order. Keep the empty message visible.
 
-Read No requests and the next action in order. Keep the empty message visible.
+<details>
+<summary>Binding and Arabic check</summary>
+
+Title and description
 
 اقرأ لا توجد طلبات ثم الخطوة التالية وأبق الرسالة ظاهرة.
 
-[English example](components.en.md#empty-state) · [المثال العربي](components.ar.md#empty-state) · Title and description
+[المثال العربي](components.ar.md#empty-state)
 
 </details>
 
-<details>
-<summary>Field · مجموعة الحقل</summary>
+**[Field](components.md#field)** — Focus Applicant name. Check that its label, required state and ID guidance belong to the supplied control.
 
-Focus Applicant name. Check that its label, required state and ID guidance belong to the supplied control.
+<details>
+<summary>Binding and Arabic check</summary>
+
+Bind the slotted control
 
 ركّز على اسم المستفيد وتأكد من ارتباط التسمية والإلزام وتوجيهات الهوية بالحقل.
 
-[English example](components.en.md#field) · [المثال العربي](components.ar.md#field) · Bind the slotted control
+[المثال العربي](components.ar.md#field)
 
 </details>
 
-<details>
-<summary>FileUpload · رفع الملفات</summary>
+**[File upload](components.md#file-upload)** — Activate Browse files for Attachments. Check rejection and removal feedback and focus after the last removal.
 
-Activate Browse files for Attachments. Check rejection and removal feedback and focus after the last removal.
+<details>
+<summary>Binding and Arabic check</summary>
+
+`wire:model`, `dga-files-added`, `dga-files-rejected`, `dga-file-remove`
 
 فعّل تصفح الملفات للمرفقات وراجع رسائل الرفض والإزالة وموضع التركيز بعد حذف آخر ملف.
 
-[English example](components.en.md#file-upload) · [المثال العربي](components.ar.md#file-upload) · `wire:model`, `dga-files-added`, `dga-files-rejected`, `dga-file-remove`
+[المثال العربي](components.ar.md#file-upload)
 
 </details>
 
-<details>
-<summary>Filtration · لوح تصفية</summary>
+**[Filtration](components.md#filtration)** — Open Filter, select a status, apply it and verify focus returns. Test clearing separately.
 
-Open Filter, select a status, apply it and verify focus returns. Test clearing separately.
+<details>
+<summary>Binding and Arabic check</summary>
+
+`dga-apply`, `dga-clear`
 
 افتح تصفية وحدد حالة ثم طبّق التصفية وراجع عودة التركيز واختبر المسح.
 
-[English example](components.en.md#filtration) · [المثال العربي](components.ar.md#filtration) · `dga-apply`, `dga-clear`
+[المثال العربي](components.ar.md#filtration)
 
 </details>
 
-<details>
-<summary>FloatingButton · زر عائم</summary>
+**[Floating button](components.md#floating-button)** — Reach New request by keyboard. Check that the floating control does not obscure focused content.
 
-Reach New request by keyboard. Check that the floating control does not obscure focused content.
+<details>
+<summary>Binding and Arabic check</summary>
+
+`wire:click`
 
 انتقل إلى طلب جديد بلوحة المفاتيح وتأكد من عدم حجب موضع التركيز.
 
-[English example](components.en.md#floating-button) · [المثال العربي](components.ar.md#floating-button) · `wire:click`
+[المثال العربي](components.ar.md#floating-button)
 
 </details>
 
-<details>
-<summary>Footer · التذييل</summary>
+**[Footer](components.md#footer)** — Navigate to Footer links and follow the links under License applications.
 
-Navigate to Footer links and follow the links under License applications.
+<details>
+<summary>Binding and Arabic check</summary>
+
+Grouped links
 
 انتقل إلى روابط التذييل وراجع روابط مجموعة طلبات التراخيص.
 
-[English example](components.en.md#footer) · [المثال العربي](components.ar.md#footer) · Grouped links
+[المثال العربي](components.ar.md#footer)
 
 </details>
 
-<details>
-<summary>Header · الترويسة</summary>
+**[Header](components.md#header)** — Locate Main navigation and the current item. Repeat with the compact menu at narrow widths.
 
-Locate Main navigation and the current item. Repeat with the compact menu at narrow widths.
+<details>
+<summary>Binding and Arabic check</summary>
+
+Links and mobile menu
 
 حدّد التنقل الرئيسي والصفحة الحالية ثم اختبر القائمة المدمجة في العرض الضيق.
 
-[English example](components.en.md#header) · [المثال العربي](components.ar.md#header) · Links and mobile menu
+[المثال العربي](components.ar.md#header)
 
 </details>
 
-### Group 4 · المجموعة 4
+### Group 4
+
+**[Inline alert](components.md#inline-alert)** — Read Application saved and its description. Choose live behavior for messages inserted after an action.
 
 <details>
-<summary>InlineAlert · تنبيه مضمن</summary>
+<summary>Binding and Arabic check</summary>
 
-Read Application saved and its description. Choose live behavior for messages inserted after an action.
+`live`, optional `dga-dismiss`
 
 اقرأ حُفظ الطلب بنجاح ووصفه واضبط الإعلان عند ظهور رسالة بعد إجراء.
 
-[English example](components.en.md#inline-alert) · [المثال العربي](components.ar.md#inline-alert) · `live`, optional `dga-dismiss`
+[المثال العربي](components.ar.md#inline-alert)
 
 </details>
 
-<details>
-<summary>InputOTP · رمز تحقق</summary>
+**[One-time password (OTP)](components.md#input-otp)** — Paste a complete Verification code into the single field. Check the completion event once.
 
-Paste a complete Verification code into the single field. Check the completion event once.
+<details>
+<summary>Binding and Arabic check</summary>
+
+`wire:model`, `dga-complete`
 
 الصق رمز التحقق كاملًا في حقل واحد وتأكد من إطلاق حدث الاكتمال مرة واحدة.
 
-[English example](components.en.md#input-otp) · [المثال العربي](components.ar.md#input-otp) · `wire:model`, `dga-complete`
+[المثال العربي](components.ar.md#input-otp)
 
 </details>
 
-<details>
-<summary>Link · رابط</summary>
+**[Link](components.md#link)** — Follow License applications with Enter. Keep the destination clear in the link text.
 
-Follow License applications with Enter. Keep the destination clear in the link text.
+<details>
+<summary>Binding and Arabic check</summary>
+
+`href`
 
 افتح طلبات التراخيص بمفتاح الإدخال واستخدم نصًا يوضح الوجهة.
 
-[English example](components.en.md#link) · [المثال العربي](components.ar.md#link) · `href`
+[المثال العربي](components.ar.md#link)
 
 </details>
 
-<details>
-<summary>List · قائمة</summary>
+**[List](components.md#list)** — Navigate the list of three request states and verify item boundaries.
 
-Navigate the list of three request states and verify item boundaries.
+<details>
+<summary>Binding and Arabic check</summary>
+
+`items`
 
 تنقل بين حالات الطلب الثلاث وتحقّق من حدود كل عنصر.
 
-[English example](components.en.md#list) · [المثال العربي](components.ar.md#list) · `items`
+[المثال العربي](components.ar.md#list)
 
 </details>
 
-<details>
-<summary>LogoPlaceholder · موضع الشعار</summary>
+**[Logo placeholder](components.md#logo-placeholder)** — Confirm the temporary brand label. Replace it with an authorized logo and suitable alternative.
 
-Confirm the temporary brand label. Replace it with an authorized logo and suitable alternative.
+<details>
+<summary>Binding and Arabic check</summary>
+
+`label`
 
 تحقق من اسم الهوية المؤقتة واستبدلها بشعار مصرح به ووصف مناسب.
 
-[English example](components.en.md#logo-placeholder) · [المثال العربي](components.ar.md#logo-placeholder) · `label`
+[المثال العربي](components.ar.md#logo-placeholder)
 
 </details>
 
-<details>
-<summary>Menubar · شريط قوائم</summary>
+**[Menubar](components.md#menubar)** — Move between License applications and New request with arrows. Check submenu dismissal.
 
-Move between License applications and New request with arrows. Check submenu dismissal.
+<details>
+<summary>Binding and Arabic check</summary>
+
+`dga-change`, `dga-select`
 
 انتقل بين طلبات التراخيص وطلب جديد بالأسهم وراجع إغلاق القائمة الفرعية.
 
-[English example](components.en.md#menubar) · [المثال العربي](components.ar.md#menubar) · `dga-change`, `dga-select`
+[المثال العربي](components.ar.md#menubar)
 
 </details>
 
-<details>
-<summary>Metric · مؤشر أداء</summary>
+**[Metric](components.md#metric)** — Read 1,280 and Increase 12%. Direction must remain clear without the arrow.
 
-Read 1,280 and Increase 12%. Direction must remain clear without the arrow.
+<details>
+<summary>Binding and Arabic check</summary>
+
+`value`, `trend`, `data`
 
 اقرأ القيمة 1,280 وارتفاع 12% وتأكد من وضوح الاتجاه دون السهم.
 
-[English example](components.en.md#metric) · [المثال العربي](components.ar.md#metric) · `value`, `trend`, `data`
+[المثال العربي](components.ar.md#metric)
 
 </details>
 
-<details>
-<summary>Modal · نافذة حوار</summary>
+**[Modal](components.md#modal)** — Open Review request and confirm the dialog title. Escape should close it and return to the opener.
 
-Open Review request and confirm the dialog title. Escape should close it and return to the opener.
+<details>
+<summary>Binding and Arabic check</summary>
+
+`dga-open-change`
 
 افتح مراجعة الطلب وراجع عنوان الحوار ثم أغلقه وتحقّق من عودة التركيز.
 
-[English example](components.en.md#modal) · [المثال العربي](components.ar.md#modal) · `dga-open-change`
+[المثال العربي](components.ar.md#modal)
 
 </details>
 
-<details>
-<summary>Notification · إشعار</summary>
+**[Notification](components.md#notification)** — Read Application saved with the message. Reserve interruptive announcements for urgent changes.
 
-Read Application saved with the message. Reserve interruptive announcements for urgent changes.
+<details>
+<summary>Binding and Arabic check</summary>
+
+`live`, optional `dga-dismiss`
 
 اقرأ حُفظ الطلب بنجاح مع الرسالة واستخدم الإعلان الفوري للأحداث العاجلة فقط.
 
-[English example](components.en.md#notification) · [المثال العربي](components.ar.md#notification) · `live`, optional `dga-dismiss`
+[المثال العربي](components.ar.md#notification)
 
 </details>
 
-<details>
-<summary>NotificationToast · إشعار منبثق</summary>
+**[Notification toast](components.md#notification-toast)** — Find the saved message and Close button. Check timing with focus inside the toast.
 
-Find the saved message and Close button. Check timing with focus inside the toast.
+<details>
+<summary>Binding and Arabic check</summary>
+
+`send()` or `dispatchTo()`
 
 راجع رسالة الحفظ وزر الإغلاق واختبر المؤقت عند انتقال التركيز إلى الإشعار.
 
-[English example](components.en.md#notification-toast) · [المثال العربي](components.ar.md#notification-toast) · `send()` or `dispatchTo()`
+[المثال العربي](components.ar.md#notification-toast)
 
 </details>
 
-### Group 5 · المجموعة 5
+### Group 5
+
+**[Number input](components.md#number-input)** — Start at 3 branches, use arrows and both step buttons, then test the minimum.
 
 <details>
-<summary>NumberInput · حقل رقمي</summary>
+<summary>Binding and Arabic check</summary>
 
-Start at 3 branches, use arrows and both step buttons, then test the minimum.
+`wire:model`, `dga-change`
 
 ابدأ بثلاثة فروع وجرّب الأسهم وزري الزيادة والنقصان وحد القيمة الأدنى.
 
-[English example](components.en.md#number-input) · [المثال العربي](components.ar.md#number-input) · `wire:model`, `dga-change`
+[المثال العربي](components.ar.md#number-input)
 
 </details>
 
-<details>
-<summary>Pagination · ترقيم صفحات</summary>
+**[Pagination](components.md#pagination)** — Find page 3 and use Previous and Next. Confirm the new current page after navigation.
 
-Find page 3 and use Previous and Next. Confirm the new current page after navigation.
+<details>
+<summary>Binding and Arabic check</summary>
+
+`page` and `href`
 
 حدّد الصفحة الثالثة واستخدم السابق والتالي ثم تأكد من تمييز الصفحة الجديدة.
 
-[English example](components.en.md#pagination) · [المثال العربي](components.ar.md#pagination) · `page` and `href`
+[المثال العربي](components.ar.md#pagination)
 
 </details>
 
-<details>
-<summary>Popover · لوح منبثق</summary>
+**[Popover](components.md#popover)** — Open Review request. Check that Escape dismisses the panel and returns to the trigger.
 
-Open Review request. Check that Escape dismisses the panel and returns to the trigger.
+<details>
+<summary>Binding and Arabic check</summary>
+
+`dga-open-change`
 
 افتح مراجعة الطلب وتأكد من إغلاق اللوحة وعودة التركيز إلى الزر.
 
-[English example](components.en.md#popover) · [المثال العربي](components.ar.md#popover) · `dga-open-change`
+[المثال العربي](components.ar.md#popover)
 
 </details>
 
-<details>
-<summary>Progress · مؤشر تقدم</summary>
+**[Progress](components.md#progress)** — Check that License applications has a progress value of 65 out of 100. Omit the value for unknown progress.
 
-Check that License applications has a progress value of 65 out of 100. Omit the value for unknown progress.
+<details>
+<summary>Binding and Arabic check</summary>
+
+`value`, `max`
 
 راجع تقدم طلبات التراخيص بقيمة 65 من 100 واترك القيمة فارغة عند جهل النسبة.
 
-[English example](components.en.md#progress) · [المثال العربي](components.ar.md#progress) · `value`, `max`
+[المثال العربي](components.ar.md#progress)
 
 </details>
 
-<details>
-<summary>ProgressIndicator · مؤشر خطوات</summary>
+**[Progress indicator](components.md#progress-indicator)** — Read all three steps. Distinguish completed, current and upcoming steps independently of color.
 
-Read all three steps. Distinguish completed, current and upcoming steps independently of color.
+<details>
+<summary>Binding and Arabic check</summary>
+
+One-based `current`
 
 راجع الخطوات الثلاث وميّز المكتملة والحالية والقادمة دون الاعتماد على اللون.
 
-[English example](components.en.md#progress-indicator) · [المثال العربي](components.ar.md#progress-indicator) · One-based `current`
+[المثال العربي](components.ar.md#progress-indicator)
 
 </details>
 
-<details>
-<summary>Quote · اقتباس</summary>
+**[Quote](components.md#quote)** — Read the quotation before the attribution. Include the source when available.
 
-Read the quotation before the attribution. Include the source when available.
+<details>
+<summary>Binding and Arabic check</summary>
+
+Slot and `author`
 
 اقرأ الاقتباس قبل اسم صاحبه وأضف المصدر عند توفره.
 
-[English example](components.en.md#quote) · [المثال العربي](components.ar.md#quote) · Slot and `author`
+[المثال العربي](components.ar.md#quote)
 
 </details>
 
-<details>
-<summary>Radio · زر اختيار</summary>
+**[Radio](components.md#radio)** — Move from Riyadh to Jeddah in the City group using arrows. Only one choice can be checked.
 
-Move from Riyadh to Jeddah in the City group using arrows. Only one choice can be checked.
+<details>
+<summary>Binding and Arabic check</summary>
+
+`wire:model`
 
 انتقل من الرياض إلى جدة داخل مجموعة المدينة بالأسهم وتحقق من تحديد خيار واحد.
 
-[English example](components.en.md#radio) · [المثال العربي](components.ar.md#radio) · `wire:model`
+[المثال العربي](components.ar.md#radio)
 
 </details>
 
-<details>
-<summary>Rating · تقييم</summary>
+**[Rating](components.md#rating)** — Check Rate the service at 3.5 of 5 stars. Use arrows to change by half a star.
 
-Check Rate the service at 3.5 of 5 stars. Use arrows to change by half a star.
+<details>
+<summary>Binding and Arabic check</summary>
+
+`wire:model`, `dga-change`
 
 راجع تقييم الخدمة بثلاث نجوم ونصف من خمس وغيّره بنصف نجمة بالأسهم.
 
-[English example](components.en.md#rating) · [المثال العربي](components.ar.md#rating) · `wire:model`, `dga-change`
+[المثال العربي](components.ar.md#rating)
 
 </details>
 
-<details>
-<summary>SaudiRiyal · الريال السعودي</summary>
+**[Saudi riyal](components.md#saudi-riyal)** — Read 1,250.50 with the Saudi Riyal currency name, including decimals in both directions.
 
-Read 1,250.50 with the Saudi Riyal currency name, including decimals in both directions.
+<details>
+<summary>Binding and Arabic check</summary>
+
+`value` and `decimals`
 
 راجع نطق المبلغ 1,250.50 مع اسم الريال السعودي والكسور في الاتجاهين.
 
-[English example](components.en.md#saudi-riyal) · [المثال العربي](components.ar.md#saudi-riyal) · `value` and `decimals`
+[المثال العربي](components.ar.md#saudi-riyal)
 
 </details>
 
-<details>
-<summary>ScrollArea · منطقة تمرير</summary>
+**[Scroll area](components.md#scroll-area)** — Focus the License applications region and scroll it by keyboard. Tab must leave the region.
 
-Focus the License applications region and scroll it by keyboard. Tab must leave the region.
+<details>
+<summary>Binding and Arabic check</summary>
+
+Viewport content
 
 ركّز على منطقة طلبات التراخيص ومررها بلوحة المفاتيح ثم اخرج منها بمفتاح الجدولة.
 
-[English example](components.en.md#scroll-area) · [المثال العربي](components.ar.md#scroll-area) · Viewport content
+[المثال العربي](components.ar.md#scroll-area)
 
 </details>
 
-### Group 6 · المجموعة 6
+### Group 6
+
+**[Search box](components.md#search-box)** — Enter a query in License applications. Test search and clearing with the keyboard.
 
 <details>
-<summary>SearchBox · مربع بحث</summary>
+<summary>Binding and Arabic check</summary>
 
-Enter a query in License applications. Test search and clearing with the keyboard.
+`wire:model`, `dga-search`, `dga-clear`
 
 أدخل عبارة في بحث طلبات التراخيص واختبر البحث والمسح بلوحة المفاتيح.
 
-[English example](components.en.md#search-box) · [المثال العربي](components.ar.md#search-box) · `wire:model`, `dga-search`, `dga-clear`
+[المثال العربي](components.ar.md#search-box)
 
 </details>
 
-<details>
-<summary>SecondNavHeader · شريط التنقل الثانوي</summary>
+**[Secondary navigation](components.md#second-nav-header)** — Find Secondary navigation separately from the main header and check its links.
 
-Find Secondary navigation separately from the main header and check its links.
+<details>
+<summary>Binding and Arabic check</summary>
+
+`items`
 
 ميّز شريط التنقل الثانوي عن الرئيسي وراجع الروابط.
 
-[English example](components.en.md#second-nav-header) · [المثال العربي](components.ar.md#second-nav-header) · `items`
+[المثال العربي](components.ar.md#second-nav-header)
 
 </details>
 
-<details>
-<summary>Select · قائمة اختيار</summary>
+**[Select](components.md#select)** — Expand City and confirm Choose an option gives way to the selected value.
 
-Expand City and confirm Choose an option gives way to the selected value.
+<details>
+<summary>Binding and Arabic check</summary>
+
+`wire:model`, `dga-change`
 
 وسّع قائمة المدينة وتأكد من استبدال اختر خيارًا بالقيمة المحددة.
 
-[English example](components.en.md#select) · [المثال العربي](components.ar.md#select) · `wire:model`, `dga-change`
+[المثال العربي](components.ar.md#select)
 
 </details>
 
-<details>
-<summary>Sidebar · شريط جانبي</summary>
+**[Sidebar](components.md#sidebar)** — Locate the License applications navigation and verify its selected destination in the compact view.
 
-Locate the License applications navigation and verify its selected destination in the compact view.
+<details>
+<summary>Binding and Arabic check</summary>
+
+`items` and `open`
 
 حدّد قائمة طلبات التراخيص وتحقق من الوجهة الحالية في العرض المدمج.
 
-[English example](components.en.md#sidebar) · [المثال العربي](components.ar.md#sidebar) · `items` and `open`
+[المثال العربي](components.ar.md#sidebar)
 
 </details>
 
-<details>
-<summary>Skeleton · هيكل تحميل</summary>
+**[Skeleton](components.md#skeleton)** — The placeholder is hidden from assistive technology. Put a loading status in the surrounding region when needed.
 
-The placeholder is hidden from assistive technology. Put a loading status in the surrounding region when needed.
+<details>
+<summary>Binding and Arabic check</summary>
+
+Conditional rendering
 
 يتجاهل القارئ الهيكل الزخرفي. أضف حالة تحميل في المنطقة المحيطة عند الحاجة.
 
-[English example](components.en.md#skeleton) · [المثال العربي](components.ar.md#skeleton) · Conditional rendering
+[المثال العربي](components.ar.md#skeleton)
 
 </details>
 
-<details>
-<summary>SlideoutMenu · قائمة منزلقة</summary>
+**[Slideout menu](components.md#slideout-menu)** — Activate Menu and follow a link. Verify dismissal and focus return with Escape.
 
-Activate Menu and follow a link. Verify dismissal and focus return with Escape.
+<details>
+<summary>Binding and Arabic check</summary>
+
+`dga-open-change`
 
 افتح القائمة وراجع الروابط ثم تحقق من الإغلاق وعودة التركيز.
 
-[English example](components.en.md#slideout-menu) · [المثال العربي](components.ar.md#slideout-menu) · `dga-open-change`
+[المثال العربي](components.ar.md#slideout-menu)
 
 </details>
 
-<details>
-<summary>Slider · شريط تمرير</summary>
+**[Slider](components.md#slider)** — Adjust the value 40 with arrows. Check the minimum and maximum with Home and End.
 
-Adjust the value 40 with arrows. Check the minimum and maximum with Home and End.
+<details>
+<summary>Binding and Arabic check</summary>
+
+`dga-change`, `dga-commit`
 
 عدّل القيمة 40 بالأسهم واختبر الحدين بمفتاحي البداية والنهاية.
 
-[English example](components.en.md#slider) · [المثال العربي](components.ar.md#slider) · `dga-change`, `dga-commit`
+[المثال العربي](components.ar.md#slider)
 
 </details>
 
-<details>
-<summary>Spinner · مؤشر تحميل</summary>
+**[Spinner](components.md#spinner)** — Confirm a single Under review status. Hide a redundant spinner inside an already labeled busy button.
 
-Confirm a single Under review status. Hide a redundant spinner inside an already labeled busy button.
+<details>
+<summary>Binding and Arabic check</summary>
+
+`label`
 
 تحقق من حالة قيد المراجعة مرة واحدة وأخفِ المؤشر المكرر داخل زر مسمى.
 
-[English example](components.en.md#spinner) · [المثال العربي](components.ar.md#spinner) · `label`
+[المثال العربي](components.ar.md#spinner)
 
 </details>
 
-<details>
-<summary>StatusTag · وسم الحالة</summary>
+**[Status tag](components.md#status-tag)** — Read Approved without depending on the green background.
 
-Read Approved without depending on the green background.
+<details>
+<summary>Binding and Arabic check</summary>
+
+Tone and slot
 
 تأكد من ظهور معتمد نصيًا دون الاعتماد على اللون الأخضر.
 
-[English example](components.en.md#status-tag) · [المثال العربي](components.ar.md#status-tag) · Tone and slot
+[المثال العربي](components.ar.md#status-tag)
 
 </details>
 
-<details>
-<summary>StructuredList · قائمة منظمة</summary>
+**[Structured list](components.md#structured-list)** — Inspect the caption, row values and column associations for License applications.
 
-Inspect the caption, row values and column associations for License applications.
+<details>
+<summary>Binding and Arabic check</summary>
+
+`rows` and `columns`
 
 راجع عنوان جدول طلبات التراخيص وربط قيم الصفوف بالأعمدة.
 
-[English example](components.en.md#structured-list) · [المثال العربي](components.ar.md#structured-list) · `rows` and `columns`
+[المثال العربي](components.ar.md#structured-list)
 
 </details>
 
-### Group 7 · المجموعة 7
+### Group 7
+
+**[Switch](components.md#switch)** — Toggle Receive notifications with Space and verify its on or off state.
 
 <details>
-<summary>Switch · مفتاح تبديل</summary>
+<summary>Binding and Arabic check</summary>
 
-Toggle Receive notifications with Space and verify its on or off state.
+`wire:model`, `dga-change`
 
 بدّل استلام الإشعارات بالمسافة وتحقّق من التشغيل والإيقاف.
 
-[English example](components.en.md#switch) · [المثال العربي](components.ar.md#switch) · `wire:model`, `dga-change`
+[المثال العربي](components.ar.md#switch)
 
 </details>
 
-<details>
-<summary>Table · جدول</summary>
+**[Table](components.md#table)** — Navigate License applications by column. Test sort direction and selection using the keyboard.
 
-Navigate License applications by column. Test sort direction and selection using the keyboard.
+<details>
+<summary>Binding and Arabic check</summary>
+
+`dga-sort`, `dga-select`
 
 تنقّل عبر أعمدة طلبات التراخيص واختبر اتجاه الفرز والتحديد بلوحة المفاتيح.
 
-[English example](components.en.md#table) · [المثال العربي](components.ar.md#table) · `dga-sort`, `dga-select`
+[المثال العربي](components.ar.md#table)
 
 </details>
 
-<details>
-<summary>Tabs · تبويبات</summary>
+**[Tabs](components.md#tabs)** — Start on New request. Switch to Review request with arrows and verify the associated panel.
 
-Start on New request. Switch to Review request with arrows and verify the associated panel.
+<details>
+<summary>Binding and Arabic check</summary>
+
+`dga-change`
 
 ابدأ بطلب جديد وانتقل إلى مراجعة الطلب بالأسهم وتحقق من اللوحة المرتبطة.
 
-[English example](components.en.md#tabs) · [المثال العربي](components.ar.md#tabs) · `dga-change`
+[المثال العربي](components.ar.md#tabs)
 
 </details>
 
-<details>
-<summary>Tag · وسم</summary>
+**[Tag](components.md#tag)** — Read Under review. For a dismissible tag, name the close button for the specific tag.
 
-Read Under review. For a dismissible tag, name the close button for the specific tag.
+<details>
+<summary>Binding and Arabic check</summary>
+
+Optional `dga-dismiss`
 
 اقرأ قيد المراجعة وخصّص اسم زر الإزالة عندما يكون الوسم قابلًا للحذف.
 
-[English example](components.en.md#tag) · [المثال العربي](components.ar.md#tag) · Optional `dga-dismiss`
+[المثال العربي](components.ar.md#tag)
 
 </details>
 
-<details>
-<summary>TagInput · حقل الوسوم</summary>
+**[Tag input](components.md#tag-input)** — Inspect Riyadh and Jeddah. Add and remove a city, then check feedback and focus.
 
-Inspect Riyadh and Jeddah. Add and remove a city, then check feedback and focus.
+<details>
+<summary>Binding and Arabic check</summary>
+
+`wire:model`, `dga-change`
 
 راجع الرياض وجدة وأضف مدينة ثم احذفها واختبر الرسالة والتركيز.
 
-[English example](components.en.md#tag-input) · [المثال العربي](components.ar.md#tag-input) · `wire:model`, `dga-change`
+[المثال العربي](components.ar.md#tag-input)
 
 </details>
 
-<details>
-<summary>TextInput · حقل نصي</summary>
+**[Text input](components.md#text-input)** — Confirm Applicant name, required state and national ID guidance. Check a server validation message.
 
-Confirm Applicant name, required state and national ID guidance. Check a server validation message.
+<details>
+<summary>Binding and Arabic check</summary>
+
+`wire:model`
 
 تحقق من اسم المستفيد والإلزام وتعليمات الهوية ثم راجع رسالة التحقق من الخادم.
 
-[English example](components.en.md#text-input) · [المثال العربي](components.ar.md#text-input) · `wire:model`
+[المثال العربي](components.ar.md#text-input)
 
 </details>
 
-<details>
-<summary>Textarea · منطقة نصية</summary>
+**[Text area](components.md#textarea)** — Verify Request details is a required multiline control and accepts line breaks.
 
-Verify Request details is a required multiline control and accepts line breaks.
+<details>
+<summary>Binding and Arabic check</summary>
+
+`wire:model`
 
 تحقق من أن وصف الطلب حقل إلزامي متعدد الأسطر يقبل فواصل الأسطر.
 
-[English example](components.en.md#textarea) · [المثال العربي](components.ar.md#textarea) · `wire:model`
+[المثال العربي](components.ar.md#textarea)
 
 </details>
 
-<details>
-<summary>Timeline · مخطط زمني</summary>
+**[Timeline](components.md#timeline)** — Read each time with its event and status, including success at 09:15.
 
-Read each time with its event and status, including success at 09:15.
+<details>
+<summary>Binding and Arabic check</summary>
+
+`items`, optional `statusLabel`
 
 اقرأ كل وقت مع الحدث وحالته بما في ذلك النجاح في 09:15.
 
-[English example](components.en.md#timeline) · [المثال العربي](components.ar.md#timeline) · `items`, optional `statusLabel`
+[المثال العربي](components.ar.md#timeline)
 
 </details>
 
-<details>
-<summary>Toggle · زر تبديل</summary>
+**[Toggle](components.md#toggle)** — Press Receive notifications and verify the new pressed state. Keep the label stable.
 
-Press Receive notifications and verify the new pressed state. Keep the label stable.
+<details>
+<summary>Binding and Arabic check</summary>
+
+`dga-change`
 
 اضغط استلام الإشعارات وتحقق من حالة الضغط الجديدة مع ثبات الاسم.
 
-[English example](components.en.md#toggle) · [المثال العربي](components.ar.md#toggle) · `dga-change`
+[المثال العربي](components.ar.md#toggle)
 
 </details>
 
-<details>
-<summary>Tooltip · تلميح</summary>
+**[Tooltip](components.md#tooltip)** — Focus Review request, check the description and dismiss it with Escape. Keep essential information visible.
 
-Focus Review request, check the description and dismiss it with Escape. Keep essential information visible.
+<details>
+<summary>Binding and Arabic check</summary>
+
+Trigger and slot
 
 ركّز على مراجعة الطلب وتحقق من وصف التلميح وأغلقه بمفتاح الهروب. أبقِ المعلومات الأساسية ظاهرة.
 
-[English example](components.en.md#tooltip) · [المثال العربي](components.ar.md#tooltip) · Trigger and slot
+[المثال العربي](components.ar.md#tooltip)
 
 </details>
 
 <!-- catalog:end -->
+
+<details>
+<summary>العربية</summary>
+
+### نطاق الفحص
+
+فُحصت شجرة الوصول الأصلية في Safari على macOS لجميع العينات السبعين باللغتين والوضعين. تعرض القائمة التفاعل المتوقع والحدث أو حالة المضيف لكل عينة. هذا دليل قابل لإعادة التنفيذ، ولا يثبت نجاح جميع التفاعلات في Safari.
+
+### إعادة الفحص
+
+شغّل [المعرض المحلي](../CONTRIBUTING.md)، وافتح صفحة الاختبار العربية في Safari، ثم فعّل VoiceOver باستخدام Command–F5. تنقّل بالعناوين وبالمفتاح VoiceOver، وقارن الاسم والدور والقيمة والوصف والحالة المعطلة. استخدم Option–Tab وShift–Option–Tab، وسجّل اللغة والمظهر والمكوّن والتفاعل والنتيجة المنطوقة. بقي التحقق من نطق VoiceOver غير مكتمل لأن جلسة الجهاز انقطعت.
+
+لا تمثل هذه النتائج اعتمادًا من هيئة الحكومة الرقمية أو شهادة WCAG.
+
+</details>

@@ -46,7 +46,16 @@ const guides = {
     validate: 'notifications-and-tags',
 }
 
-const categories = [...new Set(Object.values(catalog).map((component) => component.category))]
+const indexGroups = [
+    ['Navigation', ['Navigation']],
+    ['Data display', ['Data display']],
+    ['Actions and buttons', ['Actions & buttons']],
+    ['Data visualization', ['Data visualization']],
+    ['Form inputs', ['Form inputs']],
+    ['Overlays', ['Overlays']],
+    ['Feedback', ['Feedback']],
+    ['App shell and utilities', ['App shell', 'Provider & utilities']],
+]
 const unmapped = []
 let rootProps = 0
 
@@ -56,6 +65,26 @@ const escapeInline = (value) =>
         .replaceAll('`', '\\`')
 
 const inlineCode = (value) => '`' + escapeInline(value) + '`'
+
+const normalizeText = (value) => String(value ?? '').replaceAll('\n', ' ').replaceAll('|', '\\|')
+
+const wrapText = (value, width = 104) => {
+    const lines = []
+    let line = ''
+
+    for (const word of normalizeText(value).split(/\s+/).filter(Boolean)) {
+        const candidate = line ? line + ' ' + word : word
+        if (line && candidate.length > width) {
+            lines.push(line)
+            line = word
+        } else {
+            line = candidate
+        }
+    }
+    if (line) lines.push(line)
+
+    return lines.join('\n  ')
+}
 
 const sourceMapping = (slug, component, inputs) => (part, prop) => {
     if (part === component.name || (slug === 'charts' && part.endsWith('Chart'))) rootProps++
@@ -94,7 +123,9 @@ const propertyLine = (property, mapping) => {
     const name = inlineCode(property.name + (property.required ? ' *' : ''))
     const type = inlineCode(property.type)
     const defaultValue = property.defaultValue ? inlineCode(property.defaultValue) : 'unspecified'
-    const behavior = property.description || 'No additional behavior is documented in the upstream declaration.'
+    const behavior = wrapText(
+        property.description || 'No additional behavior is documented in the upstream declaration.',
+    )
 
     return `- ${name} · ${type} · default ${defaultValue}\n  ${behavior}\n  Laravel mapping · ${mapping}`
 }
@@ -104,34 +135,34 @@ const sourceList = (label, values, fallback) => {
     return `- ${label}\n${list.map((value) => '  - ' + inlineCode(value)).join('\n')}`
 }
 
-let body = `# Component inventory · جرد المكوّنات
+let body = `# Component inventory
 
-[Documentation hub](README.md) · [English component guide](components.en.md) · [الدليل العربي](components.ar.md) · [Migration matrix](component-migration-matrix.md)
+[Documentation](README.md) / [Component guide](components.md)
 
-> **Unofficial community project · مشروع مستقل غير رسمي**
->
-> This inventory is an implementation aid for an independent package. Saudi Arabia’s Digital Government Authority (DGA) has not issued, maintained, endorsed or certified it. لم تصدر هيئة الحكومة الرقمية السعودية هذه الحزمة ولم تعتمدها.
+The reviewed upstream contract for all 70 families. Each entry links to the PHP class, Blade view and working examples, then keeps source properties and implementation mappings in an expandable section.
 
-## How to use this inventory
+> **Unofficial community project.** This package is independent of Saudi Arabia’s Digital Government Authority (DGA) and is not issued, maintained, endorsed or certified by it.
 
-The inventory describes the reviewed upstream source contract for all 70 families. It records component-specific and inherited properties, defaults, accessibility expectations, media rules, motion, design tokens and the Laravel mapping used by this package. An unspecified default is inherited, computed or absent from the upstream declaration.
+<details>
+<summary>Scope and attribution</summary>
 
-Use the [component guide](components.en.md) for copy-ready PHP and Blade examples. Use the [PHP API reference](php-api.md) for fluent methods. Use the [migration matrix](component-migration-matrix.md) for test and visual evidence. The [machine-readable catalog](https://github.com/JoDeveloper/filament-dga-components/blob/main/resources/catalog.json) and [upstream snapshot](upstream.json) preserve the complete source data.
+The source hub documents 65 families. The npm distribution adds Field, Footer, Header, SecondNavHeader and LogoPlaceholder, which brings this package inventory to 70. Compound exports such as TableCell, chart types and HelpIcon remain properties or convenience controls inside their family. Calendar is internal and DataTable is a Storybook recipe, so neither creates another family.
 
-The [source hub](https://github.com/DevDhaif/dev-dga-hub/tree/5d598dc8ef3e77cbca5cf2326d6a96646943de66) documents 65 families. The npm distribution adds Field, Footer, Header, SecondNavHeader and LogoPlaceholder, which brings this package inventory to 70. Compound exports such as TableCell, chart types and HelpIcon remain properties or convenience controls inside their family. Calendar is internal and DataTable is a Storybook recipe, so neither creates another family.
+This inventory records component-specific and inherited properties, defaults, accessibility expectations, media rules, motion, design tokens and Laravel mappings. An unspecified default is inherited, computed or absent from the upstream declaration. A Blade prop mapping means the root Blade view declares that input. It does not certify equivalent React types, defaults or behavior in native Filament. Compound children use arrays, slots or nested schemas. A callback needs a DOM event or server handler. Display components do not create an independent Livewire instance.
 
-The final mapping line on each property is a migration aid. Blade prop means the root Blade view declares that input. It does not certify equivalent React types, defaults or behavior in native Filament. Compound children use arrays, slots or nested schemas. A callback needs a DOM event or a server handler. Display components do not create an independent Livewire instance.
+See the [source hub](https://github.com/DevDhaif/dev-dga-hub/tree/5d598dc8ef3e77cbca5cf2326d6a96646943de66), [machine-readable catalog](https://github.com/JoDeveloper/filament-dga-components/blob/main/resources/catalog.json), [upstream snapshot](upstream.json), [migration matrix](component-migration-matrix.md), [PHP API](php-api.md) and [verification report](migration-progress.md).
+
+</details>
 
 ## Browse by category
 
 `
 
-for (const category of categories) {
-    body += `### ${category}\n\n`
-    for (const [slug, component] of Object.entries(catalog)) {
-        if (component.category === category) body += `- [${component.name} · ${component.ar}](#${slug})\n`
-    }
-    body += '\n'
+for (const [group, sourceCategories] of indexGroups) {
+    const links = Object.entries(catalog)
+        .filter(([, component]) => sourceCategories.includes(component.category))
+        .map(([slug, component]) => `[${component.name}](#${slug})`)
+    body += `**${group}** · ${links.join(' · ')}\n\n`
 }
 
 for (const [slug, component] of Object.entries(catalog)) {
@@ -161,12 +192,13 @@ for (const [slug, component] of Object.entries(catalog)) {
     )
     const nativeApi = '[PHP and Blade examples](examples.md#' + slug + ') · [View](../' + view + ') · [Class](../' + file + ')'
 
-    body += `\n<a id="${slug}"></a>\n\n## ${component.name} · ${component.ar}\n\n`
+    body += `\n<a id="${slug}"></a>\n\n## ${component.name}\n\n`
     body += `**${component.category}** · ${inlineCode(php)} · base ${inlineCode(base)} · ${strategy} API\n\n`
-    body += `${component.description}\n\n${component.descriptionAr}\n\n`
+    body += `${component.description}\n\n`
     body += `### Accessibility and behavior\n\n${component.accessibility || 'Use meaningful landmarks, a visible accessible name and native keyboard semantics.'}\n\n`
     body += `${nativeApi}\n\n`
     body += `**Declared Blade inputs** · ${declaredInputs}\n\n`
+    body += `<details>\n<summary>العربية</summary>\n\n<div lang="ar" dir="rtl">\n\n**${component.ar}**\n\n${component.descriptionAr}\n\n</div>\n\n</details>\n\n`
     body += `<details>\n<summary>Source details and API properties (${properties.length})</summary>\n\n`
     body += sourceList('Dependencies', source.dependencies, 'none declared') + '\n'
     body += sourceList('Media rules', source.media, 'inherited') + '\n'

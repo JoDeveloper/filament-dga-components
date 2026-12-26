@@ -9,11 +9,20 @@ try {
     page.setDefaultTimeout(4000)
     page.on('pageerror', (e) => errors.push(e.message))
     const base = process.env.DGA_URL || 'http://127.0.0.1:8731'
-    for (const path of ['/dga/gallery', '/specimens']) {
+    page.on('requestfailed', (request) => {
+        if (request.resourceType() === 'script') errors.push([request.url(), request.failure()?.errorText])
+    })
+    for (const path of ['/dga/gallery', '/screen-reader?batch=1', '/specimens']) {
         const response = await page.goto(base + path)
         assert.equal(response.status(), 200, path)
+        const root = page.locator(path === '/dga/gallery' ? '.library' : 'html')
+        assert.equal(await root.getAttribute('lang'), 'en', path)
+        assert.equal(await root.getAttribute('dir'), 'ltr', path)
     }
-    const modal = page.locator('#modal button').first()
+    // Wait for Alpine to bind the trigger and the local fonts to settle before clicking.
+    await page.evaluate(() => document.fonts.ready)
+    const modal = page.locator('#modal [aria-haspopup="dialog"]')
+    await page.locator('#modal [aria-expanded="false"]').waitFor()
     await modal.click()
     await page.locator('dialog[open]').waitFor()
     await page.keyboard.press('Escape')

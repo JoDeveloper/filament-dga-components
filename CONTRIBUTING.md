@@ -18,7 +18,7 @@ php workbench/artisan filament:assets
 php -S 127.0.0.1:8731 -t workbench/public
 ```
 
-In another terminal open the [component gallery](http://127.0.0.1:8731/dga/gallery) or the [Arabic service scenarios](http://127.0.0.1:8731/dga/services?screen=wizard). Set `DGA_URL` when using another port. Rebuild and publish assets after browser or template changes before starting a browser suite.
+Open the gallery in [English](http://127.0.0.1:8731/dga/gallery) or [Arabic](http://127.0.0.1:8731/dga/gallery?lang=ar). The [service scenarios](http://127.0.0.1:8731/dga/services?screen=wizard) use Arabic. Set `DGA_URL` when using another port. Rebuild and publish assets after browser or template changes before starting a browser suite.
 
 ## Test a local checkout
 
@@ -51,7 +51,7 @@ The preview uses the real Blade fixtures from the local workbench.
 node scripts/preview.mjs
 ```
 
-It writes [docs/preview.png](docs/preview.png) after the workbench is running. Review the Arabic light and English dark panels before updating the README images.
+It writes [docs/preview.png](docs/preview.png) after the workbench is running. Review the Arabic light and English dark panels before updating the installation preview.
 
 ## Screen reader review
 
@@ -125,10 +125,13 @@ Work on a branch from `main`. Keep the public package notice in English and Arab
 3. Update translations, PHP APIs, views, examples, assets and tests explicitly. Recheck official DGA guidance and attribution. The audit never updates implementation code.
 4. After approval, run `node scripts/audit.mjs --snapshot` to replace the catalog and hashes intentionally. Run the complete verification sequence, update the baseline version and commit in the documentation, then repeat consumer checks and review every changed screenshot.
 
-## المساهمة بالعربية
+<details>
+<summary>العربية</summary>
 
 ثبّت اعتماديات PHP وNode في المجلد المنفصل، ثم ابنِ الأصول وانشرها وشغّل الخادم المحلي. لكل مكوّن أضف صنف PHP ووسم Blade ومثالين بالعربية والإنجليزية واختبارات للحالة والتفاعل. راجع لوحة المفاتيح والاتجاه والتباين والحالات التفاعلية. استخدم بيانات تجريبية فقط، ولا تضع بيانات حقيقية أو أذونات في المستودع.
 
 شغّل `php scripts/component-guide.php` بعد تحديث الجرد أو أمثلة الاستخدام. يتحقق `composer dga:guides` من الملفات المولّدة والروابط الداخلية. يعيد `npm run docs` بناء الجرد ومصفوفة الترحيل والأدلة. وللتوزيع شغّل `composer dga:package` على نسخة ملتزم بها بعد مراجعة الأرشيف.
 
 استخدم [قائمة سفاري العربية والإنجليزية](docs/safari.md) لفحص قارئ الشاشة يدويًا. لا يثبت الفحص الآلي نطق VoiceOver أو ترتيب Rotor. احتفظ بهذه الحدود في التقرير.
+
+</details>

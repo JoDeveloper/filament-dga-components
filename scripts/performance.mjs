@@ -34,7 +34,7 @@ const rows = Object.entries(metrics)
     .join('\n')
 writeFileSync(
     'docs/performance.md',
-    `# Performance · الأداء
+    `# Performance
 
 [Documentation](README.md) / [Architecture](architecture.md) / [Verification](migration-progress.md)
 
@@ -85,10 +85,13 @@ node scripts/performance.mjs
 
 Inspect \`test-results/benchmark.json\` for raw samples. In production, profile authenticated flows with caches enabled. Paginate large tables, preload relationships and keep unused records out of Livewire state.
 
-## قراءة النتائج
+<details>
+<summary>العربية</summary>
 
 تحمّل اللوحة ملف تنسيق وملف برمجة واحدًا وأجزاء الخطوط المحلية التي تحتاج إليها. يقارن الجدول وسيط ${runs} محاولات لكل لوحة بعد تجربة إحماء.
 
 تتأثر الأزمنة بحمل الخادم المحلي والمتصفح. قبل تقدير السعة، اختبر مسارات المستخدم الفعلية مع تشغيل التخزين المؤقت، وقسّم الجداول الكبيرة إلى صفحات، وقلّل البيانات المرسلة عبر Livewire.
+
+</details>
 `,
 )

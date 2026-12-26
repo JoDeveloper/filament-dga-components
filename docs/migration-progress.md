@@ -1,18 +1,23 @@
-# Verification report · تقرير التحقق
+# Verification report
 
-**Unofficial community project.** This package is not issued, maintained, endorsed or certified by Saudi Arabia’s Digital Government Authority (DGA).
+[Documentation](README.md) / [Component guide](components.md)
 
-**مشروع مستقل غير رسمي.** لا تتبع الحزمة هيئة الحكومة الرقمية السعودية، ولم تصدرها الهيئة أو تعتمدها ولا تتولى صيانتها.
+> **Unofficial community project.** This package is independent of Saudi Arabia’s Digital Government Authority (DGA). It is not issued, maintained, endorsed or certified by DGA.
 
-[70-component guide](components.en.md) · [الدليل العربي](components.ar.md) · [Accessibility review](accessibility.md) · [Safari checklist](safari.md)
+[Accessibility review](accessibility.md) · [Safari checklist](safari.md)
 
-## Release status
+## Key results
 
-**70 of 70 component families are implemented and tested.** Each family has a public PHP class, a fluent `make()` API, a standalone Blade tag and bilingual examples. The ten missing root properties have APIs, Blade inputs and behavior tests. The six visual differences were reviewed against the DGA contrast requirement.
+- All 70 components have a public PHP class, a fluent `make()` API, a standalone Blade tag and bilingual examples.
+- All [ten additional properties](#property-verification) have fluent APIs, Blade inputs and behavior tests.
+- The unmodified React baseline matches 1,380 of 1,400 captures. After [six contrast adjustments](#visual-comparison), all 1,400 captures match.
+- Safari’s native accessibility tree was reviewed in Arabic and English, light and dark. VoiceOver speech remains unverified.
 
-The unmodified React rendering differs on 20 dark Command and Slider samples. After applying the measured contrast requirement, the package passes all 1,400 catalog comparisons. This report records both results so visual changes remain reviewable.
+This report records repository evidence. It does not confer DGA approval, WCAG certification or approval of a consuming application.
 
-> This report is evidence for this repository. It does not confer DGA approval, WCAG certification or approval of a host application.
+## Tested versions
+
+This release requires PHP 8.3 or later within the supported package range. Clean application checks passed on PHP 8.3.38 and 8.4.29 with Laravel 12 and 13, Filament 5.12.7 and Livewire 4.4.13.
 
 ## Baseline and authority
 
@@ -206,6 +211,11 @@ Callbacks, prior tags, rejected draft retention, paste and server submission. [P
 
 See the [local benchmark](performance.md). Its small samples come from a local development server. Use production workloads for capacity decisions.
 
-## خلاصة التحقق
+<details>
+<summary>العربية</summary>
 
 اكتُشفت سبعون عائلة، منها خمس إضافية على دليل المكونات المنشور. يتوفر لكل عائلة صنف PHP ومثال Blade واختبارات. تغطي التعديلات الخصائص العشر الناقصة. نجحت المقارنات البصرية البالغ عددها ١٤٠٠ بعد تطبيق الحد الأدنى لتباين النص في المرجع، وتطابقت ١٣٨٠ مقارنة مع المرجع الأصلي. بقي الاختلاف في نصّين بالوضع الداكن في لوحة الأوامر وشريط التمرير لضمان وضوح القراءة. رُوجعت شجرة الوصول في سفاري لكل المكونات باللغتين والوضعين. بقي التحقق من نطق VoiceOver ومحتوى الجهة ومساراتها الفعلية. لا تدّعي الحزمة اعتمادًا رسميًا من هيئة الحكومة الرقمية.
+
+يتطلب هذا الإصدار PHP 8.3 أو أحدث ضمن نطاق الحزمة، وقد اجتازت التطبيقات النظيفة الاختبار على PHP 8.3.38 و8.4.29 مع Laravel 12 و13.
+
+</details>

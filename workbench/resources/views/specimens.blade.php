@@ -1,5 +1,5 @@
 @php
-    $ar = request('lang','ar') === 'ar';
+    $ar = request('lang') === 'ar';
     app()->setLocale($ar ? 'ar' : 'en');
     $text = $ar ? 'طلب جديد' : 'New request';
     $dark = request('mode') === 'dark';
