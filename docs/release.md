@@ -39,11 +39,9 @@ Keep the version out of `composer.json`. Composer reads it from [version control
 
 ## Online demo
 
-While the repository is private, use the [offline demo](../CONTRIBUTING.md#offline-demo). The workflow skips GitHub Pages for private repositories and pull requests.
+Each push to `main` updates the [English demo](https://jodeveloper.github.io/filament-dga-components/) and [Arabic demo](https://jodeveloper.github.io/filament-dga-components/#ar/button) after all four test jobs pass. GitHub Pages serves only the tested `index.html`. Pull requests and private repositories skip deployment.
 
-After the repository becomes public, check [Pages settings](https://github.com/JoDeveloper/filament-dga-components/settings/pages). The publishing source must be **GitHub Actions**. If Pages was disabled at the visibility change, enable that source and run [Package checks](https://github.com/JoDeveloper/filament-dga-components/actions/workflows/tests.yml) on `main`.
-
-After all four test jobs pass, the workflow deploys only the tested `index.html`. Check the [English demo](https://jodeveloper.github.io/filament-dga-components/) and [Arabic demo](https://jodeveloper.github.io/filament-dga-components/#ar/button) in a signed-out browser. Subsequent successful pushes to `main` update the demo automatically.
+Open both links in a signed-out browser. If the site is out of date, confirm **GitHub Actions** is the source in [Pages settings](https://github.com/JoDeveloper/filament-dga-components/settings/pages) and run [Package checks](https://github.com/JoDeveloper/filament-dga-components/actions/workflows/tests.yml) on `main`. You can also [build the demo offline](../CONTRIBUTING.md#offline-demo).
 
 ## Recover from a regression
 

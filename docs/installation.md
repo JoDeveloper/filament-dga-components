@@ -30,7 +30,7 @@ Laravel discovers the service provider. The last command publishes the compiled 
 
 ### GitHub access
 
-For a private repository, the account running Composer needs read access. Configure [GitHub authentication for Composer](https://getcomposer.org/doc/articles/authentication-for-private-packages.md#github-oauth) outside version control. Check the deployment account as well as your local account.
+This repository is public. If Composer reaches GitHub’s API rate limit, [configure GitHub authentication](https://getcomposer.org/doc/articles/authentication-for-private-packages.md#github-oauth) on the affected machine. Keep credentials out of version control.
 
 ## Filament panel
 

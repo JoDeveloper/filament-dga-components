@@ -10,11 +10,7 @@ Use PHP 8.3 or 8.4, Composer 2, SQLite and the Node.js version supported by Vite
 
 Browse all 70 components in one HTML file. Switch languages or themes, search with `/`, try different states and copy the Filament PHP or Blade example. The demo uses the package’s compiled assets and embedded fonts. No server or internet connection is needed to open it.
 
-1. Sign in to GitHub and open [Package checks](https://github.com/JoDeveloper/filament-dga-components/actions/workflows/tests.yml).
-2. Choose a successful push to `main` and download **filament-dga-demo** under **Artifacts**.
-3. Extract the ZIP and open `index.html` in your browser.
-
-The workflow saves this download for 30 days on private repository pushes only. To rebuild it locally, run these commands from the source checkout.
+[Open the online demo](https://jodeveloper.github.io/filament-dga-components/) or build an offline copy from the repository root.
 
 ```sh
 composer install

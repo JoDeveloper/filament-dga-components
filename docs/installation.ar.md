@@ -44,7 +44,7 @@ php artisan filament:assets
 
 ### الوصول إلى GitHub
 
-عندما يكون المستودع خاصًا، يجب أن يملك الحساب الذي يشغّل Composer صلاحية القراءة. أعدّ [مصادقة GitHub في Composer](https://getcomposer.org/doc/articles/authentication-for-private-packages.md#github-oauth) خارج نظام التحكم في الإصدارات. تحقّق من حساب النشر أيضًا، وليس من حسابك المحلي فقط.
+هذا المستودع عام. إذا تجاوز Composer الحد المسموح به لطلبات GitHub، [اضبط مصادقة GitHub](https://getcomposer.org/doc/articles/authentication-for-private-packages.md#github-oauth) على الجهاز الذي ظهرت فيه المشكلة. لا تحفظ بيانات الاعتماد في المستودع.
 
 <a id="filament-panel"></a>
 

@@ -57,11 +57,9 @@ composer dga:package
 
 ## المعرض التفاعلي عبر الإنترنت
 
-استخدم [المعرض دون اتصال](../CONTRIBUTING.ar.md#offline-demo) ما دام المستودع خاصًا. يتخطّى سير العمل النشر على GitHub Pages في المستودعات الخاصة وعند تقديم طلبات السحب.
+بعد كل دفعة تغييرات إلى فرع `main`، يتحدّث المعرض [بالعربية](https://jodeveloper.github.io/filament-dga-components/#ar/button) و[بالإنجليزية](https://jodeveloper.github.io/filament-dga-components/) عند نجاح مهام الاختبار الأربع. تنشر GitHub Pages ملف `index.html` الذي اجتاز الاختبارات وحده. يتخطّى سير العمل النشر في طلبات السحب والمستودعات الخاصة.
 
-بعد إتاحة المستودع للعامة، تأكّد من اختيار **GitHub Actions** مصدرًا للنشر في [إعدادات Pages](https://github.com/JoDeveloper/filament-dga-components/settings/pages). إذا كانت الخدمة معطّلة وقت تغيير مستوى الظهور، فعّل هذا المصدر وشغّل [فحوص الحزمة](https://github.com/JoDeveloper/filament-dga-components/actions/workflows/tests.yml) على الفرع `main`.
-
-بعد نجاح مهام الاختبار الأربع، ينشر سير العمل ملف `index.html` الذي اجتاز الاختبارات وحده. افتح [المعرض بالعربية](https://jodeveloper.github.io/filament-dga-components/#ar/button) و[المعرض بالإنجليزية](https://jodeveloper.github.io/filament-dga-components/) في متصفّح دون تسجيل الدخول. يُحدّث المعرض تلقائيًا بعد كل دفعة تغييرات إلى فرع `main` تجتاز الفحوص.
+افتح الرابطين في متصفّح دون تسجيل الدخول. إذا لم تظهر آخر التغييرات، فتأكّد من اختيار **GitHub Actions** مصدرًا للنشر في [إعدادات Pages](https://github.com/JoDeveloper/filament-dga-components/settings/pages)، ثم شغّل [فحوص الحزمة](https://github.com/JoDeveloper/filament-dga-components/actions/workflows/tests.yml) على فرع `main`. يمكنك أيضًا [إنشاء نسخة تعمل دون اتصال](../CONTRIBUTING.ar.md#offline-demo).
 
 <a id="recover-from-a-regression"></a>
 
