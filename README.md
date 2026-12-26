@@ -133,12 +133,12 @@ Build English and Arabic forms, dashboards and service pages in Laravel. All **7
 
 ### Install
 
-Start in a Laravel 12 or 13 application with PHP 8.3+, Filament 5.12.7+ and Livewire 4.4.9+. Check the [version constraints](docs/installation.md#requirements) and [GitHub access](docs/installation.md#github-access) before installing.
+Use PHP 8.3 or later with Laravel 12 or 13, Filament 5.12.7+ and Livewire 4.4.9+. See the [full requirements](docs/installation.md#requirements).
+
+From your Laravel application directory, install the package from [Packagist](https://packagist.org/packages/filament-dga/filament-dga-components) and publish its assets.
 
 ```sh
-composer config repositories.filament-dga vcs \
-  https://github.com/JoDeveloper/filament-dga-components.git
-composer require 'filament-dga/filament-dga-components:^0.1.3'
+composer require filament-dga/filament-dga-components
 php artisan filament:assets
 ```
 

@@ -17,20 +17,25 @@ Deploying on PHP 8.3? Resolve your application’s lockfile on PHP 8.3 or set Co
 
 ## Install with Composer
 
-Run these commands from your Laravel application directory.
+From your Laravel application directory, install [Filament DGA Components from Packagist](https://packagist.org/packages/filament-dga/filament-dga-components) and publish its assets.
 
 ```sh
-composer config repositories.filament-dga vcs \
-  https://github.com/JoDeveloper/filament-dga-components.git
-composer require 'filament-dga/filament-dga-components:^0.1.3'
+composer require filament-dga/filament-dga-components
 php artisan filament:assets
 ```
 
 Laravel discovers the service provider. The last command publishes the compiled CSS, JavaScript and local fonts. You can skip the frontend build.
 
-### GitHub access
+<a id="github-access"></a>
 
-This repository is public. If Composer reaches GitHub’s API rate limit, [configure GitHub authentication](https://getcomposer.org/doc/articles/authentication-for-private-packages.md#github-oauth) on the affected machine. Keep credentials out of version control.
+### Switching from GitHub to Packagist
+
+If you added this package’s GitHub URL as `repositories.filament-dga` in your application’s `composer.json`, remove that entry and refresh the lock file. These commands keep your installed versions.
+
+```sh
+composer config --unset repositories.filament-dga
+composer update --lock --no-install
+```
 
 ## Filament panel
 

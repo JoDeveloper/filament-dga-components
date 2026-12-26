@@ -139,14 +139,14 @@
 
 ### التثبيت
 
-ابدأ من تطبيق يعمل بإصدار Laravel 12 أو 13. تحتاج إلى PHP 8.3 فأحدث، وFilament 5.12.7 فأحدث، وLivewire 4.4.9 فأحدث. راجع [الإصدارات المدعومة](docs/installation.ar.md#requirements) وتحقّق من [صلاحية الوصول إلى المستودع على GitHub](docs/installation.ar.md#github-access) قبل التثبيت.
+استخدم PHP 8.3 أو أحدث مع Laravel 12 أو 13 وFilament 5.12.7 فأحدث وLivewire 4.4.9 فأحدث. راجع [المتطلبات الكاملة](docs/installation.ar.md#requirements).
+
+من مجلد تطبيق Laravel، ثبّت الحزمة من [Packagist](https://packagist.org/packages/filament-dga/filament-dga-components) وانشر ملفات الواجهة.
 
 <div dir="ltr">
 
 ```sh
-composer config repositories.filament-dga vcs \
-  https://github.com/JoDeveloper/filament-dga-components.git
-composer require 'filament-dga/filament-dga-components:^0.1.3'
+composer require filament-dga/filament-dga-components
 php artisan filament:assets
 ```
 

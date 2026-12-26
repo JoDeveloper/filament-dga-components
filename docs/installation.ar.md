@@ -25,14 +25,12 @@
 
 ## التثبيت باستخدام Composer
 
-نفّذ الأوامر التالية من مجلد تطبيق Laravel.
+من مجلد تطبيق Laravel، ثبّت حزمة [Filament DGA Components من Packagist](https://packagist.org/packages/filament-dga/filament-dga-components) وانشر ملفات الواجهة.
 
 <div dir="ltr">
 
 ```sh
-composer config repositories.filament-dga vcs \
-  https://github.com/JoDeveloper/filament-dga-components.git
-composer require 'filament-dga/filament-dga-components:^0.1.3'
+composer require filament-dga/filament-dga-components
 php artisan filament:assets
 ```
 
@@ -42,9 +40,18 @@ php artisan filament:assets
 
 <a id="github-access"></a>
 
-### الوصول إلى GitHub
+### الانتقال من GitHub إلى Packagist
 
-هذا المستودع عام. إذا تجاوز Composer الحد المسموح به لطلبات GitHub، [اضبط مصادقة GitHub](https://getcomposer.org/doc/articles/authentication-for-private-packages.md#github-oauth) على الجهاز الذي ظهرت فيه المشكلة. لا تحفظ بيانات الاعتماد في المستودع.
+إذا أضفت رابط مستودع الحزمة على GitHub إلى ملف `composer.json` في تطبيقك تحت المفتاح `repositories.filament-dga`، فاحذف هذا الإدخال وحدّث ملف القفل. يُبقي الأمران التاليان على الإصدارات المثبّتة.
+
+<div dir="ltr">
+
+```sh
+composer config --unset repositories.filament-dga
+composer update --lock --no-install
+```
+
+</div>
 
 <a id="filament-panel"></a>
 
