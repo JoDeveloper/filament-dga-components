@@ -1,16 +1,131 @@
 # Filament DGA Components
 
-70 components for Filament 5, Blade and Livewire, with English and Arabic translations, RTL layouts and dark mode.
+Build English and Arabic forms, dashboards and service pages in Laravel. All **70 components** have a fluent Filament PHP API and a Blade tag, with support for Livewire, right-to-left layouts and dark mode.
 
-[Documentation](docs/README.md) · [Browse components](docs/components.md) · [Examples](docs/examples.md) · [العربية](README.ar.md)
+[Quick start](#quick-start) · [Preview](#language-and-appearance) · [All 70 components](docs/components.md) · [Documentation](docs/README.md) · [العربية](README.ar.md)
 
 **Unofficial community package.** Independent of Saudi Arabia’s Digital Government Authority (DGA).
 
+## Features
+
+| Area | What you can do |
+| --- | --- |
+| Forms | Validate fields, search records, upload files and collect one-time codes, ratings and [tags](docs/notifications-and-tags.md#validate-tags-in-filament). |
+| Dates and currency | Show Hijri or Gregorian dates, validate ranges and format [Saudi riyal amounts](docs/components.md#saudi-riyal) with Arabic or Latin digits. |
+| Search and filters | Rank [commands](docs/commands-and-sliders.md#filter-commands), filter results and configure [range sliders](docs/commands-and-sliders.md#start-with-a-range) with keyboard and touch controls. |
+| Actions and feedback | [Confirm an action](docs/examples.md#confirm-an-action), show progress or inline alerts, and send notifications to [separate toast queues](docs/notifications-and-tags.md). |
+| Navigation | Compose headers, sidebars, breadcrumbs and tabs. Open [menus, drawers and dialogs](docs/overlays.md) with keyboard navigation and focus return. |
+| Reporting | Combine metrics, timelines and [charts](docs/components.md#charts). Add status columns, filters and infolist entries to [native Filament resources](docs/php-api.md#confirm-an-action). |
+
+<details>
+<summary>Browse all 70 components by category</summary>
+
+**Form inputs**
+
+[Checkbox](docs/components.md#checkbox) ·
+[Chip](docs/components.md#chip) ·
+[Date picker](docs/components.md#date-picker) ·
+[Date range picker](docs/components.md#date-range-picker) ·
+[Dropdown](docs/components.md#dropdown) ·
+[Field](docs/components.md#field) ·
+[File upload](docs/components.md#file-upload) ·
+[One-time password (OTP)](docs/components.md#input-otp) ·
+[Number input](docs/components.md#number-input) ·
+[Radio](docs/components.md#radio) ·
+[Rating](docs/components.md#rating) ·
+[Search box](docs/components.md#search-box) ·
+[Select](docs/components.md#select) ·
+[Slider](docs/components.md#slider) ·
+[Switch](docs/components.md#switch) ·
+[Tag input](docs/components.md#tag-input) ·
+[Text input](docs/components.md#text-input) ·
+[Text area](docs/components.md#textarea)
+
+**Actions & buttons**
+
+[Button](docs/components.md#button) ·
+[Content switcher](docs/components.md#content-switcher) ·
+[Floating button](docs/components.md#floating-button) ·
+[Link](docs/components.md#link) ·
+[Toggle](docs/components.md#toggle)
+
+**Navigation**
+
+[Accordion](docs/components.md#accordion) ·
+[Breadcrumb](docs/components.md#breadcrumb) ·
+[Carousel](docs/components.md#carousel) ·
+[Collapsible](docs/components.md#collapsible) ·
+[Pagination](docs/components.md#pagination) ·
+[Progress indicator](docs/components.md#progress-indicator) ·
+[Scroll area](docs/components.md#scroll-area) ·
+[Tabs](docs/components.md#tabs)
+
+**Overlays**
+
+[Command](docs/components.md#command) ·
+[Drawer](docs/components.md#drawer) ·
+[Dropdown menu](docs/components.md#dropdown-menu) ·
+[Filtration](docs/components.md#filtration) ·
+[Menubar](docs/components.md#menubar) ·
+[Modal](docs/components.md#modal) ·
+[Popover](docs/components.md#popover) ·
+[Slideout menu](docs/components.md#slideout-menu)
+
+**Feedback**
+
+[Empty state](docs/components.md#empty-state) ·
+[Inline alert](docs/components.md#inline-alert) ·
+[Notification](docs/components.md#notification) ·
+[Notification toast](docs/components.md#notification-toast) ·
+[Progress](docs/components.md#progress) ·
+[Skeleton](docs/components.md#skeleton) ·
+[Spinner](docs/components.md#spinner) ·
+[Tooltip](docs/components.md#tooltip)
+
+**Data display**
+
+[Aspect ratio](docs/components.md#aspect-ratio) ·
+[Avatar](docs/components.md#avatar) ·
+[Card](docs/components.md#card) ·
+[Code snippet](docs/components.md#code-snippet) ·
+[Description list](docs/components.md#description-list) ·
+[Digital stamp](docs/components.md#digital-stamp) ·
+[Divider](docs/components.md#divider) ·
+[List](docs/components.md#list) ·
+[Metric](docs/components.md#metric) ·
+[Quote](docs/components.md#quote) ·
+[Saudi riyal](docs/components.md#saudi-riyal) ·
+[Status tag](docs/components.md#status-tag) ·
+[Structured list](docs/components.md#structured-list) ·
+[Table](docs/components.md#table) ·
+[Tag](docs/components.md#tag) ·
+[Timeline](docs/components.md#timeline)
+
+**Data visualization**
+
+[Charts](docs/components.md#charts)
+
+**App shell**
+
+[Footer](docs/components.md#footer) ·
+[Header](docs/components.md#header) ·
+[Logo placeholder](docs/components.md#logo-placeholder) ·
+[Secondary navigation](docs/components.md#second-nav-header) ·
+[Sidebar](docs/components.md#sidebar)
+
+**Provider & utilities**
+
+[DGA provider](docs/components.md#dga-provider)
+
+</details>
+
+## Quick start
+
 <a id="install-in-an-existing-filament-application"></a>
 
-## Install
+### Install
 
-Start in a Laravel 12 or 13 application with PHP 8.3+, Filament 5.12.7+ and Livewire 4.4.9+.
+Start in a Laravel 12 or 13 application with PHP 8.3+, Filament 5.12.7+ and Livewire 4.4.9+. Check the [version constraints](docs/installation.md#requirements) and [GitHub access](docs/installation.md#github-access) before installing.
 
 ```sh
 composer config repositories.filament-dga vcs \
@@ -19,13 +134,13 @@ composer require 'filament-dga/filament-dga-components:^0.1.3'
 php artisan filament:assets
 ```
 
-The package includes compiled CSS, JavaScript and fonts. If Composer cannot access the repository, check [GitHub authentication](docs/installation.md#github-access).
+Laravel discovers the package automatically. The package ships compiled CSS, JavaScript and local fonts, so you can skip the npm build.
 
 <a id="register-the-panel-plugin"></a>
 
-## Register the plugin
+### Register the plugin
 
-Add the plugin to your existing panel provider.
+Import the plugin in your panel provider. Call `plugin()` on the existing panel before returning it from `panel()`.
 
 ```php
 use FilamentDga\FilamentDgaPlugin;
@@ -33,25 +148,86 @@ use FilamentDga\FilamentDgaPlugin;
 $panel->plugin(FilamentDgaPlugin::make());
 ```
 
-## Add a field
+For pages outside a panel, skip registration and use the [Blade layout](docs/installation.md#blade).
 
-In a Filament resource, import `DgaTextInput` and add it to your form schema.
+<a id="add-a-field"></a>
+
+### Build a form
+
+Add these imports to a Filament resource and use the fields in its `form()` method.
 
 ```php
+use Filament\Schemas\Schema;
+use FilamentDga\Components\DgaDatePicker;
 use FilamentDga\Components\DgaTextInput;
 
-DgaTextInput::make('name')
-    ->label('Applicant name')
-    ->required()
-    ->maxLength(255);
+public static function form(Schema $schema): Schema
+{
+    return $schema->components([
+        DgaTextInput::make('name')
+            ->label('Applicant name')
+            ->required()
+            ->maxLength(255),
+
+        DgaDatePicker::make('requested_on')
+            ->label('Requested date')
+            ->calendar('hijri')
+            ->required(),
+    ]);
+}
 ```
 
-[Build a complete form](docs/examples.md#form) · [Use standalone Blade](docs/installation.md#blade) · [Bind Livewire state](docs/examples.md#livewire)
+The picker displays a Hijri date and returns a Gregorian `Y-m-d` value. Use `->calendar('gregorian')` to change the display while keeping the same storage format.
 
-<a id="updates-and-support"></a>
+Use closures to change labels and visibility as you edit a form, or [preview a field value](docs/examples.md#reactive-preview). The [PHP method index](docs/php-api.md#methods) lists the native Filament base and configuration methods for each component.
+
+## Blade and Livewire
+
+In a standalone [Blade layout](docs/installation.md#blade), include `@dgaStyles` in the head and `@dgaScripts` before `@livewireScripts`. Livewire supplies Alpine.
+
+For a live preview, declare `public string $name = '';` on the Livewire component and use this view.
+
+```blade
+<x-dga::dga-provider locale="en" dir="ltr">
+    <x-dga::text-input
+        label="Applicant name"
+        wire:model.blur="name"
+    />
+
+    <x-dga::tag>{{ $name ?: 'No name yet' }}</x-dga::tag>
+</x-dga::dga-provider>
+```
+
+Type a name and press Tab. The field sends the update when it loses focus. The tag renders inside its parent without a separate Livewire request.
+
+For a [regular HTML form](docs/examples.md#blade), use `name="name"` in place of `wire:model.blur` and validate the submitted value on the server.
+
+## Language and appearance
+
+The documentation and [component gallery](CONTRIBUTING.md#set-up-the-workbench) open in English. The package follows your Laravel locale. Match the page’s `lang` and `dir` to the content, using `en` with `ltr` for English or `ar` with `rtl` for Arabic.
+
+![License application with the same fields in English dark mode on the left and Arabic light mode on the right](docs/preview.png)
+
+### Choose how much of a panel to style
+
+- **Components only** is the default. `FilamentDgaPlugin::make()` styles DGA components on the registered panel.
+- **Theme** adds DGA styling to native Filament controls. Use `FilamentDgaPlugin::make()->theme()`.
+- **Full** extends the theme to navigation and the panel shell. Use `FilamentDgaPlugin::make()->full()`.
+
+Only panels where you register the plugin load its [assets and local fonts](docs/performance.md). The plugin adds no routes, database tables or global style reset.
+
+Panels follow Filament’s dark mode preference. Use [`->brand()`](docs/architecture.md#panel-scope-and-themes) to customize a panel’s colors. A [provider](docs/components.md#dga-provider) can override direction, palette or color mode for one section. See [design tokens and typography](docs/design-token-mapping.md) for the available settings.
+
+## Accessibility and verification
+
+The [accessibility review](docs/accessibility.md) covers keyboard use, focus, accessible names, reduced motion, contrast and narrow screens in both languages. The [verification report](docs/migration-progress.md#visual-comparison) explains the six contrast adjustments to the Dev-DGA reference.
+
+[VoiceOver speech in Safari](docs/safari.md) still needs manual verification. Test your own content, keyboard interactions and screen reader announcements before launch.
+
+The package does not confer DGA approval or WCAG certification. Use the [digital stamp](docs/components.md#digital-stamp) only with authorized branding and registration details.
 
 ## Updates and support
 
-Run `php artisan filament:assets` after each update. See the [upgrade guide](docs/installation.md#updates) for version constraints and cache refreshes.
+Run `php artisan filament:assets` after each update. The [upgrade guide](docs/installation.md#updates) covers version constraints and cache refreshes.
 
-[Changelog](CHANGELOG.md) · [Troubleshooting](docs/README.md#troubleshooting) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [MIT license](LICENSE)
+[Examples](docs/examples.md) · [Troubleshooting](docs/README.md#troubleshooting) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [MIT license](LICENSE) · [Third-party notices](docs/installation.md#licenses)
