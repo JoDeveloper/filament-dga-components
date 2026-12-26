@@ -5,6 +5,11 @@
 [![MIT license](https://img.shields.io/packagist/l/filament-dga/filament-dga-components)](https://github.com/JoDeveloper/filament-dga-components/blob/main/LICENSE)
 [![GitHub Actions package checks on main](https://github.com/JoDeveloper/filament-dga-components/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/JoDeveloper/filament-dga-components/actions/workflows/tests.yml)
 
+[![Supported PHP versions (^8.3)](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FJoDeveloper%2Ffilament-dga-components%2Fmain%2Fcomposer.json&query=%24.require%5B%22php%22%5D&label=PHP&color=535A96)](docs/installation.md#requirements)
+[![Supported Laravel versions (^12.0 or ^13.0)](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FJoDeveloper%2Ffilament-dga-components%2Fmain%2Fcomposer.json&query=%24.require%5B%22illuminate%2Fsupport%22%5D&label=Laravel&color=C63226)](docs/installation.md#requirements)
+[![Supported Filament versions (^5.12.7)](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FJoDeveloper%2Ffilament-dga-components%2Fmain%2Fcomposer.json&query=%24.require%5B%22filament%2Ffilament%22%5D&label=Filament&color=995700)](docs/installation.md#requirements)
+[![Supported Livewire versions (^4.4.9)](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FJoDeveloper%2Ffilament-dga-components%2Fmain%2Fcomposer.json&query=%24.require%5B%22livewire%2Flivewire%22%5D&label=Livewire&color=A8285C)](docs/installation.md#requirements)
+
 Build English and Arabic forms, dashboards and service pages in Laravel. All **70 components** have a fluent Filament PHP API and a Blade tag, with support for Livewire, right-to-left layouts and dark mode.
 
 **[Online demo](https://jodeveloper.github.io/filament-dga-components/)** · Explore all 70 components in English or Arabic. [Try it offline](CONTRIBUTING.md#offline-demo)
