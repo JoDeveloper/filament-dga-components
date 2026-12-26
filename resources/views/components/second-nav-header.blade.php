@@ -1,5 +1,5 @@
 @props(['items'=>[],'actions'=>null,'fullWidth'=>false,'divider'=>true,'background'=>'default'])
-<nav data-slot="second-nav-header" {{ $attributes->class(['dga ddga-second-nav-header','ddga-second-nav-header--primary'=>$background==='primary','ddga-second-nav-header--no-divider'=>!$divider,'ddga-second-nav-header--full-width'=>$fullWidth])->merge(['aria-label'=>__('dga::nav.navigation')]) }}>
+<nav data-slot="second-nav-header" {{ $attributes->class(['dga ddga-second-nav-header','ddga-second-nav-header--primary'=>$background==='primary','ddga-second-nav-header--no-divider'=>!$divider,'ddga-second-nav-header--full-width'=>$fullWidth])->merge(['aria-label'=>__('dga::nav.secondary')]) }}>
     <div class="ddga-second-nav-header__content">
         <div class="ddga-second-nav-header__items">
             @foreach($items as $item)

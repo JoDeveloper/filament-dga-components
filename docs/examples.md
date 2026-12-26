@@ -1,5 +1,11 @@
 # Component examples · أمثلة المكونات
 
+**Unofficial community project.** This package is not issued, maintained, endorsed or certified by Saudi Arabia’s Digital Government Authority (DGA).
+
+**مشروع مستقل غير رسمي.** لا تتبع الحزمة هيئة الحكومة الرقمية السعودية، ولم تصدرها الهيئة أو تعتمدها ولا تتولى صيانتها.
+
+[Complete guide for all 70 components · دليل المكونات السبعين](components.md) · [Safari and VoiceOver checks · فحص قارئ الشاشة](safari.md)
+
 Use the PHP expression in a Filament schema or the appropriate action list. Move the import to the top of the file. Give each field and action a unique name. Send a toast from a handler. The submit button expects a Livewire save method. The field example uses trusted static HTML. Standalone views require the [layout assets](architecture.md#standalone-layout). These snippets come from the same fixtures as the interactive gallery. The introductory descriptions are from the upstream catalog. Check the migration matrix for differences in PHP.
 
 ضع عبارة PHP ضمن المخطط أو قائمة الإجراءات، وانقل سطر الاستيراد إلى بداية الملف. استخدم أسماء فريدة للحقول والإجراءات. أرسِل الإشعارات داخل معالج الحدث. يفترض مثال الزر وجود دالة حفظ في مكون Livewire. أضف ملفات التنسيق والبرمجة مرة واحدة عند استخدام Blade خارج اللوحة. تصف الفقرات التعريفية المكوّن الأصلي. راجع مصفوفة الترحيل لمعرفة الفروق.

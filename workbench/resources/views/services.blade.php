@@ -11,7 +11,7 @@
 @endphp
 <div class="library" lang="ar" dir="rtl">
     <header class="library-head">
-        <div><p class="eyebrow">منصة تراخيص الأعمال · بيانات تجريبية</p><h1>{{ $this->getTitle() }}</h1></div>
+        <div><p class="eyebrow">منصة تجريبية غير رسمية لا تتبع هيئة الحكومة الرقمية · بيانات افتراضية</p><h1>{{ $this->getTitle() }}</h1></div>
         <a href="{{ url('/dga/gallery') }}">مكتبة المكونات</a>
     </header>
     <div class="catalog">

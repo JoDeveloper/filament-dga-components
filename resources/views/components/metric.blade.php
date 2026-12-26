@@ -16,7 +16,8 @@
             @if ($change !== null || $changeLabel)
                 <div class="ddga-metric__info">
                     <span class="ddga-metric__change {{ $trend ? 'ddga-metric__change--'.$trend : '' }}" data-slot="metric-change">
-                        @if ($trend)<span class="ddga-metric__change-icon"><x-dga::glyph :name="($changeType === '02' ? 'Trend' : 'Arrow').ucfirst($trend)"/></span>@endif
+                        @if ($trend)<span class="ddga-metric__change-icon" aria-hidden="true"><x-dga::glyph :name="($changeType === '02' ? 'Trend' : 'Arrow').ucfirst($trend)"/></span>@endif
+                        @if (in_array($trend, ['up', 'down'], true))<span class="ddga-sr-only">{{ __('dga::ui.trend_'.$trend) }} </span>@endif
                         {{ $change }}
                     </span>
                     @if ($changeLabel)<span class="ddga-metric__change-label">{{ $changeLabel }}</span>@endif
@@ -39,6 +40,7 @@
                 }
             @endphp
             <div class="ddga-metric__chart" data-slot="metric-chart" data-trend="{{ $trend ?? 'up' }}">
+                <span class="ddga-sr-only">{{ __('dga::ui.series') }} · {{ implode(', ', $series) }}</span>
                 <svg class="ddga-metric__chart-svg" viewBox="0 0 100 64" preserveAspectRatio="none" aria-hidden="true">
                     <defs><linearGradient id="{{ $gradient }}" x1="0" y1="0" x2="0" y2="1">
                         <stop offset="0%" stop-color="var(--ddga-metric-chart-area)" stop-opacity="0.2"/>

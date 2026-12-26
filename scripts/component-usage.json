@@ -1,0 +1,282 @@
+{
+    "accordion": {
+        "en": "Group related answers in `items`. Give each item a stable `value` and use `type=\"multiple\"` to keep several sections open.",
+        "ar": "اجمع الإجابات المترابطة في `items`. أعطِ كل عنصر قيمة `value` ثابتة، واضبط `type=\"multiple\"` للسماح بفتح عدة أقسام معًا."
+    },
+    "aspect-ratio": {
+        "en": "Reserve space for an image or video before it loads. Pass width divided by height as `ratio` and put the media in the slot.",
+        "ar": "احجز مساحة للصورة أو الفيديو قبل التحميل. مرّر حاصل قسمة العرض على الارتفاع إلى `ratio` وضع الوسائط داخل المكوّن."
+    },
+    "avatar": {
+        "en": "Identify a person with `src` and `alt`. Use `fallback` for initials and `statusLabel` to describe availability.",
+        "ar": "عرّف بالشخص عبر `src` و`alt`، واستخدم `fallback` للأحرف الأولى و`statusLabel` لوصف حالة الاتصال."
+    },
+    "breadcrumb": {
+        "en": "Order `items` from the parent section to the current page. Supply real URLs for ancestors.",
+        "ar": "رتّب عناصر `items` من القسم الأعلى إلى الصفحة الحالية، وأضف روابط صالحة للصفحات السابقة."
+    },
+    "button": {
+        "en": "Use a named Filament action for a server operation. In a standalone form, set `type=\"submit\"` to submit it.",
+        "ar": "استخدم إجراءً مسمى في Filament لتنفيذ عملية على الخادم. عيّن `type=\"submit\"` لإرسال نموذج مستقل."
+    },
+    "card": {
+        "en": "Group a heading, description and related actions. Use the body slot for content and `footer` for secondary actions.",
+        "ar": "اجمع العنوان والوصف والإجراءات المرتبطة في بطاقة. ضع المحتوى داخلها والإجراءات الثانوية في `footer`."
+    },
+    "carousel": {
+        "en": "Present a sequence of slides. `defaultIndex` starts at zero. Leave autoplay off unless the user can pause it.",
+        "ar": "اعرض شرائح متتابعة. تبدأ قيمة `defaultIndex` من الصفر. اترك التشغيل التلقائي معطلًا إن لم يتوفر زر للإيقاف."
+    },
+    "charts": {
+        "en": "Choose bar, line or pie with `type`. Supply labeled `data` points or use `series` and `categories` for comparisons.",
+        "ar": "اختر رسمًا عموديًا أو خطيًا أو دائريًا عبر `type`. مرّر القيم وتسمياتها إلى `data` أو قارن سلاسل متعددة عبر `series` و`categories`."
+    },
+    "checkbox": {
+        "en": "Record an independent yes or no choice. Use `indeterminate` to represent a partially selected group.",
+        "ar": "سجّل اختيارًا مستقلًا بنعم أو لا. استخدم `indeterminate` لتمثيل التحديد الجزئي لمجموعة."
+    },
+    "chip": {
+        "en": "Offer a compact toggle for a filter or preference. Use `defaultSelected` for the initial state.",
+        "ar": "اعرض خيارًا موجزًا للتصفية أو التفضيلات وحدّد حالته الأولية عبر `defaultSelected`."
+    },
+    "code-snippet": {
+        "en": "Pass the source as `code`. Limit long examples with `maxLines` and give the copy action a clear label.",
+        "ar": "مرّر الشيفرة إلى `code`. حدّد عدد الأسطر عبر `maxLines` وامنح إجراء النسخ تسمية واضحة."
+    },
+    "collapsible": {
+        "en": "Reveal one block of optional detail from its trigger. Use `defaultOpen` when the details should start visible.",
+        "ar": "أظهر مجموعة واحدة من التفاصيل الاختيارية بزر. استخدم `defaultOpen` لإظهارها منذ البداية."
+    },
+    "command": {
+        "en": "Search a list of commands by label and keywords. Use the selection event to execute an action after authorization.",
+        "ar": "ابحث في الأوامر بالتسمية والكلمات المفتاحية. نفّذ الإجراء عند تأكيد الاختيار بعد التحقق من الصلاحيات."
+    },
+    "content-switcher": {
+        "en": "Choose one view of the same data. Keep option values stable across languages and translate only the labels.",
+        "ar": "اختر طريقة واحدة لعرض البيانات نفسها. ثبّت قيم الخيارات بين اللغات وترجم التسميات وحدها."
+    },
+    "date-picker": {
+        "en": "Store a civil date in `YYYY-MM-DD` form. Set `calendar` to lock the display to Gregorian or Hijri.",
+        "ar": "احفظ التاريخ بصيغة `YYYY-MM-DD`. استخدم `calendar` لتثبيت العرض على التقويم الميلادي أو الهجري."
+    },
+    "date-range-picker": {
+        "en": "Store both endpoints in an array with `from` and `to`. Validate their order and allowed range on submission.",
+        "ar": "احفظ طرفي الفترة في مصفوفة بالمفتاحين `from` و`to`. تحقّق من الترتيب والحدود عند الإرسال."
+    },
+    "description-list": {
+        "en": "Pair each term with its value for a read-only summary. A keyed array works for simple values.",
+        "ar": "اربط كل مصطلح بقيمته في ملخص للقراءة. استخدم مصفوفة ترابطية للقيم البسيطة."
+    },
+    "dga-provider": {
+        "en": "Scope language, direction, theme and palette to a subtree. Set the Laravel locale separately for translated messages.",
+        "ar": "حدّد اللغة والاتجاه والمظهر والألوان لمنطقة من الصفحة. اضبط لغة Laravel أيضًا لترجمة الرسائل."
+    },
+    "digital-stamp": {
+        "en": "Explain how to verify a government domain and secure connection. Only the issuing authority can supply valid registration details.",
+        "ar": "اشرح طريقة التحقق من النطاق الحكومي والاتصال الآمن. استخدم بيانات التسجيل التي تصدرها الجهة المختصة فقط."
+    },
+    "divider": {
+        "en": "Separate related sections with an optional horizontal label. Set `decorative` for a purely visual line.",
+        "ar": "افصل الأقسام بتسمية أفقية اختيارية. فعّل `decorative` إذا كان الخط للزينة فقط."
+    },
+    "drawer": {
+        "en": "Display a secondary task beside the main content. Give the drawer a title and choose the opening side with `side`.",
+        "ar": "اعرض مهمة فرعية بجوار المحتوى الأساسي. أضف عنوانًا وحدّد جهة الفتح عبر `side`."
+    },
+    "dropdown": {
+        "en": "Offer a compact list of choices. Use `options` for keyed labels and `searchable` for longer lists.",
+        "ar": "اعرض قائمة خيارات مختصرة. اربط القيم بالتسميات في `options` وفعّل `searchable` للقوائم الطويلة."
+    },
+    "dropdown-menu": {
+        "en": "Group actions under one trigger. Nested `items` create submenus. Use stable values to distinguish actions.",
+        "ar": "اجمع الإجراءات تحت زر واحد. أنشئ القوائم الفرعية عبر `items` المتداخلة واستخدم قيمًا ثابتة لتمييز الإجراءات."
+    },
+    "empty-state": {
+        "en": "Explain why a collection is empty and offer a relevant next step. Use a separate message for a failed request.",
+        "ar": "وضّح سبب خلو القائمة واقترح خطوة تالية مناسبة. خصّص رسالة أخرى لفشل الطلب."
+    },
+    "field": {
+        "en": "Wrap one custom input so the label, hint and validation message share its identifier. Supply the control in the slot.",
+        "ar": "أحط حقلًا مخصصًا واحدًا بهذا المكوّن لربط التسمية والإرشادات ورسالة الخطأ بمعرّفه. ضع الحقل داخله."
+    },
+    "file-upload": {
+        "en": "Choose a drop zone or button. Blade `maxSize` is in bytes. In PHP use `maxBytes()` and enforce file limits on the server.",
+        "ar": "اختر منطقة إسقاط أو زرًا. تقاس `maxSize` في Blade بالبايت. استخدم `maxBytes()` في PHP وطبّق القيود على الخادم."
+    },
+    "filtration": {
+        "en": "Collect one or several filter values. Apply the selection to your query in the host and reset pagination after changes.",
+        "ar": "اجمع قيمة تصفية واحدة أو عدة قيم. طبّقها في استعلام المكوّن الأب وأعِد الترقيم إلى الصفحة الأولى بعد التغيير."
+    },
+    "floating-button": {
+        "en": "Keep the most frequent page action within reach. Give an icon-only trigger an accessible name.",
+        "ar": "ضع الإجراء الأكثر استخدامًا في متناول المستخدم، وسمِّ الزر الذي يقتصر على أيقونة تسميةً يمكن لقارئ الشاشة قراءتها."
+    },
+    "footer": {
+        "en": "Group destination links under descriptive headings and add the service caption beneath them.",
+        "ar": "اجمع روابط الوجهات تحت عناوين واضحة وأضف وصف الخدمة أسفلها."
+    },
+    "header": {
+        "en": "Provide a brand link and primary navigation. Mark the active item and keep mobile destinations consistent.",
+        "ar": "أضف رابط الهوية والتنقل الرئيسي. ميّز العنصر النشط وحافظ على الروابط نفسها في عرض الجوال."
+    },
+    "inline-alert": {
+        "en": "Place feedback beside the relevant task. Use a descriptive title and specify `live` for dynamic updates.",
+        "ar": "ضع التنبيه قرب المهمة المعنية بعنوان واضح وحدّد `live` للإعلانات المتغيرة."
+    },
+    "input-otp": {
+        "en": "Collect one code as a string to preserve leading zeros. Match `length` to the server challenge and allow paste.",
+        "ar": "استقبل الرمز كنص للحفاظ على الأصفار الأولى. طابق `length` مع طول الرمز في الخادم واسمح باللصق."
+    },
+    "link": {
+        "en": "Navigate to a real destination with `href`. Choose link text that identifies the destination without surrounding context.",
+        "ar": "انتقل إلى وجهة صالحة عبر `href`، واختر نصًا يوضح الوجهة حتى عند قراءته منفردًا."
+    },
+    "list": {
+        "en": "Use `ordered` for a sequence and `unordered` for a collection. Include the meaning of any icon in the item text.",
+        "ar": "استخدم `ordered` للتسلسل و`unordered` للمجموعات. عبّر عن معنى الأيقونة في نص العنصر."
+    },
+    "logo-placeholder": {
+        "en": "Reserve the brand area while prototyping. Set `label` to the name users should encounter.",
+        "ar": "احجز مكان الهوية أثناء إعداد النموذج الأولي. عيّن `label` إلى الاسم الذي ينبغي للمستخدم قراءته."
+    },
+    "menubar": {
+        "en": "Organize several command menus in a horizontal bar. Each top-level item owns its own list of actions.",
+        "ar": "نظّم عدة قوائم أوامر في شريط أفقي. خصّص لكل عنصر رئيسي قائمة إجراءات مستقلة."
+    },
+    "metric": {
+        "en": "Show a value and its change. Use `trend` for direction and `changeLabel` for the comparison period.",
+        "ar": "اعرض القيمة ومقدار تغيّرها. حدّد الاتجاه عبر `trend` وفترة المقارنة عبر `changeLabel`."
+    },
+    "modal": {
+        "en": "Present a focused task with a clear title, an explicit way to close and a deliberate confirmation action when needed.",
+        "ar": "اعرض مهمة محددة بعنوان واضح ووسيلة إغلاق صريحة وإجراء تأكيد عند الحاجة."
+    },
+    "notification": {
+        "en": "Show a message in the page. Supply `lead` or `title` and include recovery instructions when something fails.",
+        "ar": "اعرض رسالة داخل الصفحة. أضف مقدمة عبر `lead` أو عنوانًا عبر `title` ووضّح طريقة معالجة الخطأ."
+    },
+    "notification-toast": {
+        "en": "Send short feedback after an action. Use a named store for independent queues and keep important instructions available elsewhere.",
+        "ar": "أرسل إشعارًا موجزًا بعد الإجراء. استخدم مخزنًا مسمى لفصل قوائم الانتظار وأبقِ التعليمات المهمة متاحة في الصفحة."
+    },
+    "number-input": {
+        "en": "Collect a quantity with a lower bound, upper bound and step. Use a text field for identifiers containing leading zeros.",
+        "ar": "أدخل كمية بحدين وخطوة تغيير. استخدم حقلًا نصيًا للمعرّفات التي تبدأ بأصفار."
+    },
+    "pagination": {
+        "en": "Set `page` and `totalPages`. An optional `href` template can contain `{page}` for the destination number.",
+        "ar": "حدّد `page` و`totalPages`. يمكن تضمين `{page}` في قالب `href` لإدراج رقم الصفحة المقصودة."
+    },
+    "popover": {
+        "en": "Show a small panel anchored to a trigger. Choose its side and alignment and keep important actions reachable.",
+        "ar": "اعرض لوحة صغيرة مرتبطة بزر وحدّد جهتها ومحاذاتها وأبقِ إجراءاتها المهمة قابلة للوصول."
+    },
+    "progress": {
+        "en": "Represent work completed against `max`. Pass a null value for indeterminate progress and supply a label.",
+        "ar": "اعرض مقدار العمل المنجز بالنسبة إلى `max`. مرّر قيمة فارغة عند عدم معرفة النسبة وأضف تسمية."
+    },
+    "progress-indicator": {
+        "en": "Describe the stages of a process. Number `current` from one or supply the state of each item explicitly.",
+        "ar": "اعرض مراحل العملية. ابدأ ترقيم `current` من واحد أو حدّد حالة كل عنصر صراحة."
+    },
+    "quote": {
+        "en": "Use the slot for quoted text and `author` for attribution. Include an accurate source reference.",
+        "ar": "ضع نص الاقتباس داخل المكوّن واسم صاحبه في `author` وأضف مرجعًا دقيقًا."
+    },
+    "radio": {
+        "en": "Offer mutually exclusive choices with visible labels. Use one shared group name and distinct values.",
+        "ar": "اعرض خيارات لا يمكن الجمع بينها بتسميات ظاهرة. استخدم اسم مجموعة واحدًا وقيمًا مختلفة."
+    },
+    "rating": {
+        "en": "Collect a score out of `max`. Enable `allowHalf` for half steps or use `readOnly` to display an existing score.",
+        "ar": "استقبل تقييمًا من `max`. فعّل `allowHalf` لأنصاف الدرجات أو `readOnly` لعرض تقييم سابق."
+    },
+    "saudi-riyal": {
+        "en": "Pass a numeric amount and set `decimals` for display precision. Use `currencyLabel` for the accessible currency name.",
+        "ar": "مرّر مبلغًا رقميًا وحدّد منازل العرض عبر `decimals`. استخدم `currencyLabel` لاسم العملة المقروء."
+    },
+    "scroll-area": {
+        "en": "Constrain a long region with `height`. Name the viewport and keep all its contents keyboard reachable.",
+        "ar": "اضبط ارتفاع المنطقة الطويلة عبر `height`. سمِّ منطقة التمرير وأتح الوصول إلى محتواها بلوحة المفاتيح."
+    },
+    "search-box": {
+        "en": "Collect a search term. Use the search event for explicit submission or debounce live updates in the host.",
+        "ar": "استقبل عبارة البحث واستخدم حدث البحث للإرسال الصريح أو أخّر التحديثات المتتابعة في المكوّن الأب."
+    },
+    "second-nav-header": {
+        "en": "Offer a second level of navigation within the active service section. Preserve a distinct landmark name.",
+        "ar": "وفّر مستوى تنقل ثانيًا داخل قسم الخدمة الحالي وامنحه اسمًا مميزًا."
+    },
+    "select": {
+        "en": "Map stored option keys to translated labels. Use Filament relationships when the options come from a model.",
+        "ar": "اربط مفاتيح الخيارات المحفوظة بتسميات مترجمة. استخدم علاقات Filament للخيارات المأخوذة من نموذج بيانات."
+    },
+    "sidebar": {
+        "en": "Organize section links and actions alongside the content. Set `mobileBreakpoint` to fit the surrounding layout.",
+        "ar": "نظّم روابط الأقسام وإجراءاتها بجانب المحتوى واضبط `mobileBreakpoint` ليتناسب مع تخطيط الصفحة."
+    },
+    "skeleton": {
+        "en": "Reserve the final content's dimensions during loading. Remove the placeholder when the real content arrives.",
+        "ar": "احجز أبعاد المحتوى النهائي أثناء التحميل وأزِل الهيكل عند وصول البيانات."
+    },
+    "slideout-menu": {
+        "en": "Move navigation into a side panel on small screens. Preserve group headings and the current destination.",
+        "ar": "انقل التنقل إلى لوحة جانبية في الشاشات الصغيرة وحافظ على عناوين المجموعات والوجهة الحالية."
+    },
+    "slider": {
+        "en": "Use a scalar or ordered values for a range. Label each thumb and configure bounds, step and minimum spacing.",
+        "ar": "استخدم قيمة واحدة أو عدة قيم للنطاق. سمِّ كل مقبض وحدّد الحدود والخطوة وأقل مسافة بينها."
+    },
+    "spinner": {
+        "en": "Indicate a short wait with an accurate status label. Use a progress bar when a percentage is known.",
+        "ar": "وضّح الانتظار القصير بتسمية تصف الحالة واستخدم شريط تقدم عند معرفة النسبة."
+    },
+    "status-tag": {
+        "en": "Pair a short status with an appropriate tone. Keep the status word meaningful without surrounding text.",
+        "ar": "اربط الحالة المختصرة بلون مناسب واختر نصًا واضحًا عند قراءته منفردًا."
+    },
+    "structured-list": {
+        "en": "Present consistent rows under named columns. Use `compact` to reduce spacing and provide an empty message.",
+        "ar": "اعرض صفوفًا متناسقة تحت أعمدة مسماة. فعّل `compact` لتقليل التباعد وأضف رسالة لحالة الفراغ."
+    },
+    "switch": {
+        "en": "Offer an on or off preference. Bind it to a boolean and explain when the change takes effect.",
+        "ar": "اعرض تفضيلًا قابلًا للتشغيل والإيقاف واربطه بقيمة منطقية ووضّح متى يسري التغيير."
+    },
+    "table": {
+        "en": "Map `columns` to row keys. Use `tableColumns()` for data columns in PHP and `columns()` for the schema layout.",
+        "ar": "طابق `columns` مع مفاتيح الصفوف. استخدم `tableColumns()` لأعمدة البيانات في PHP و`columns()` لتخطيط المخطط."
+    },
+    "tabs": {
+        "en": "Switch between related panels. Each item needs a stable value, a short label and panel content.",
+        "ar": "تنقّل بين لوحات مترابطة. امنح كل عنصر قيمة ثابتة وتسمية قصيرة ومحتوى للوحة."
+    },
+    "tag": {
+        "en": "Label an item with a category or selection. Enable dismissal only when removal has a clear effect.",
+        "ar": "أضف وسمًا للفئة أو الاختيار. فعّل الإزالة عندما يكون أثرها واضحًا."
+    },
+    "tag-input": {
+        "en": "Collect an array of tags. Define delimiters, duplicate handling and maximum count, and validate submitted tags.",
+        "ar": "اجمع الوسوم في مصفوفة. حدّد الفواصل وسياسة التكرار والحد الأقصى وتحقق من الوسوم عند الإرسال."
+    },
+    "text-input": {
+        "en": "Collect a single line of text with a visible label. Keep formatting instructions in helper text.",
+        "ar": "استقبل سطرًا واحدًا بتسمية ظاهرة. ضع تعليمات التنسيق في النص الإرشادي."
+    },
+    "textarea": {
+        "en": "Collect a longer response and set an appropriate number of rows. Explain length limits before entry.",
+        "ar": "استقبل إجابة مطوّلة وحدّد عددًا مناسبًا من الأسطر ووضّح حد الطول قبل الكتابة."
+    },
+    "timeline": {
+        "en": "Order events by time. Supply `time` for display and `dateTime` for the machine-readable value.",
+        "ar": "رتّب الأحداث زمنيًا. مرّر النص الظاهر إلى `time` والقيمة القابلة للمعالجة إلى `dateTime`."
+    },
+    "toggle": {
+        "en": "Toggle a persistent pressed state on a button. Use `pressed` or `defaultPressed` for the initial state in Blade.",
+        "ar": "استخدم زرًا يحتفظ بحالة الضغط. حدّد الحالة الأولية في Blade عبر `pressed` أو `defaultPressed`."
+    },
+    "tooltip": {
+        "en": "Provide brief supporting text for a focusable control. Use a popover if the content requires interaction.",
+        "ar": "أضف شرحًا مختصرًا لعنصر يقبل التركيز. استخدم لوحة منبثقة إذا كان المحتوى يتطلب تفاعلًا."
+    }
+}

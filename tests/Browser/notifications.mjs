@@ -160,11 +160,17 @@ try {
     })
     await swipeToast.waitFor({ state: 'detached' })
     await page.mouse.move(1, 1)
+    // Keep browser scheduling and Playwright's actionability checks out of the
+    // 750 ms expiry window. Still exercise a real pointer enter and leave.
+    const now = Date.now()
+    await page.clock.install({ time: now })
+    await page.clock.pauseAt(now + 10000)
     await page.evaluate(() => window.DgaToasts.toast('Timed', { duration: 750 }))
     await global.getByText('Timed').hover()
-    await page.waitForTimeout(850)
+    await page.clock.fastForward(850)
     assert.equal(await global.locator(selector).getAttribute('data-state'), 'open')
     await page.mouse.move(1, 1)
+    await page.clock.resume()
     await global.locator(selector).waitFor({ state: 'detached' })
     await page.evaluate(() => {
         const api = window.DgaToasts

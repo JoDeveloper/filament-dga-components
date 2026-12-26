@@ -8,6 +8,7 @@ Route::redirect('/', '/dga/gallery');
 Route::view('/specimens', 'specimens');
 
 Route::view('/comparison', 'comparison');
+Route::view('/screen-reader', 'screen-reader');
 
 Route::view('/overlays', 'overlays');
 Route::view('/notifications', 'notifications');

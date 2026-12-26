@@ -1,6 +1,6 @@
 @props(['items' => [], 'variant' => 'unordered', 'tone' => 'neutral', 'icon' => null, 'level' => 1])
 @php($element = $variant === 'ordered' ? 'ol' : 'ul')
-<{{ $element }} data-slot="list" {{ $attributes->class(['dga ddga-list', 'ddga-list--'.$variant, 'ddga-list--'.$tone]) }}>
+<{{ $element }} data-slot="list" {{ $attributes->class(['dga ddga-list', 'ddga-list--'.$variant, 'ddga-list--'.$tone])->merge(['role'=>'list']) }}>
     @foreach ($items as $item)
         <li data-slot="list-item" class="ddga-list__item" data-level="{{ $item['level'] ?? $level }}">
             @if ($variant === 'with-icon')

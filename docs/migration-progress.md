@@ -1,6 +1,12 @@
 # Verification report · تقدّم الترحيل
 
-**70 of 70 component families are implemented and tested.** All ten missing root properties have fluent APIs, Blade inputs, examples and behavior tests. The six visual discrepancies were reviewed against the DGA contrast requirement. The package passes all 1,400 catalog comparisons with that requirement applied. The unmodified React rendering differs on 20 dark Command and Slider samples. See [visual evidence](#visual-comparison) and the [component matrix](component-migration-matrix.md). [Private Composer installation](../README.md#install-in-an-existing-filament-application) uses the GitHub tag `v0.1.0`.
+**Unofficial community project.** This package is not issued, maintained, endorsed or certified by Saudi Arabia’s Digital Government Authority (DGA).
+
+**مشروع مستقل غير رسمي.** لا تتبع الحزمة هيئة الحكومة الرقمية السعودية، ولم تصدرها الهيئة أو تعتمدها ولا تتولى صيانتها.
+
+[Complete guide for all 70 components · دليل المكونات السبعين](components.md) · [Safari and VoiceOver checks · فحص قارئ الشاشة](safari.md)
+
+**70 of 70 component families are implemented and tested.** All ten missing root properties have fluent APIs, Blade inputs, examples and behavior tests. The six visual discrepancies were reviewed against the DGA contrast requirement. The package passes all 1,400 catalog comparisons with that requirement applied. The unmodified React rendering differs on 20 dark Command and Slider samples. See [visual evidence](#visual-comparison) and the [component matrix](component-migration-matrix.md). [Private Composer installation](../README.md#install-in-an-existing-filament-application) uses the GitHub tag `v0.1.1`.
 
 ## Baseline and discovery
 
@@ -34,14 +40,15 @@ The primary browser run used Chromium with Playwright 1.66.1 and axe-core 4.14.1
 
 | Check | Observed result |
 |---|---|
-| PHPUnit and Orchestra Testbench | 269 tests, 1,769 assertions, passed. Includes every family, both languages, closures, validation, file constraints, form hydration, conditional fields, repeaters, SQL-backed relationships, actions, table filters, nested schemas and panel isolation. |
+| PHPUnit and Orchestra Testbench | 274 tests, 2,977 assertions, passed. Includes every family, both languages, closures, validation, file constraints, form hydration, conditional fields, repeaters, SQL-backed relationships, actions, table filters, nested schemas and panel isolation. |
 | Clean applications | Laravel 12.78.0 and 13.49.0, PHP 8.4.29, Filament 5.12.7, Livewire 4.4.13. Provider discovery, config cache, view cache, CSS, JS and nine font hashes, 140 localized factory and Blade examples per install plus all ten focused property bindings. Each clean installation mounted 138 Livewire schemas and queued two native toast notifications. |
 | Browser | Modal, Escape and return focus, accordion and select slice. 20 additional control checks and 26 service and interaction checks. All 15 service pages at 375 and 1280 px, desktop service axe scans, wizard validation, uploads, filtering, pagination, keyboard input and SPA navigation. |
 | Focused interactions | 19 dialog, tooltip and menu scenarios, local and PHP command filtering, toast lifecycle, tag candidate checks, array and scalar sliders, filter placement and event delivery. See the [test files](../tests/Browser). |
 | Gallery | 280 preview checks. Arabic light at 375 and dark at 768, English dark at 1280 and light at 1440. Both preview paths, direction, duplicate IDs, horizontal page overflow, console errors and axe violations. Each comparison panel opened with the keyboard. All 560 displayed images matched their captured PNGs. |
 | Narrow layouts | 840 observations in Chromium across 70 × 2 languages × 2 modes × 3 display settings at 320 px. No detected overflow or motion findings. Forced colors and spacing checks are structural. |
 | Resizing and relationships | Another 840 checks per engine in Chromium, Firefox and WebKit at 200% and 400% equivalent CSS viewports and 200% root text size. Checked overflow and visible controls' ARIA references. |
-| [Names, targets and tab order](../tests/Browser/semantics.mjs) | In Chromium, 652 names across 14 roles, 636 pointer targets including 120 checked for spacing, and 1,320 keyboard stops in both directions across eight catalog layouts. Firefox passed 1,368 and WebKit passed 432 stops under their platform keyboard settings. The name and target counts were the same in all three engines. The tab test starts and ends at explicit controls outside the catalog. |
+| [Names, targets and tab order](../tests/Browser/semantics.mjs) | In Chromium, 644 names across 14 roles, 628 pointer targets including 112 checked for spacing, and 1,320 keyboard stops in both directions across eight catalog layouts. Firefox passed 1,368 and WebKit passed 432 stops under their platform keyboard settings. The name and target counts were the same in all three engines. The tab test starts and ends at explicit controls outside the catalog. |
+| [Screen reader samples](safari.md) | Native Safari accessibility trees reviewed for 70 components in Arabic and English, light and dark. VoiceOver speech remains unverified. The [browser regression](../tests/Browser/screen-reader.mjs) passed 280 sample checks per engine in Chromium, Firefox and WebKit. It checks focus, decorative omissions, state changes, calendar descriptions, file announcements and keyboard recovery. |
 | Provider isolation | 90 contrast assertions for nested light/dark providers per browser. Covers both directions, base and filled fields, an active sidebar link, an action and unscoped content. |
 | Quality and build | Composer validation, Pint, PHPStan level 6, JavaScript linting and Vite production build. The CSS build validates scopes, token names and compiler warnings. No standalone Stylelint setup. |
 | Source comparison | Pinned packages match the reviewed manifest. No unassigned export, new or removed family detected. |
@@ -118,4 +125,4 @@ See the [local benchmark](performance.md). Results are small-sample observations
 
 ## خلاصة التحقق
 
-اكتُشفت سبعون عائلة، منها خمس إضافية على دليل المكونات المنشور. يتوفر لكل عائلة صنف PHP ومثال Blade واختبارات. تغطي التعديلات الخصائص العشر التي كانت ناقصة. نجحت المقارنات البصرية البالغ عددها ١٤٠٠ بعد تطبيق الحد الأدنى لتباين النص في المرجع. تطابقت ١٣٨٠ مقارنة مع المرجع الأصلي. اقتصر الاختلاف المتبقي على نصّين في الوضع الداكن في لوحة الأوامر وشريط التمرير لضمان وضوح القراءة. تبقى مراجعة قارئات الشاشة ومحتوى الجهة ومساراتها الفعلية مطلوبة. لا تدّعي الحزمة اعتماداً رسمياً من هيئة الحكومة الرقمية.
+اكتُشفت سبعون عائلة، منها خمس إضافية على دليل المكونات المنشور. يتوفر لكل عائلة صنف PHP ومثال Blade واختبارات. تغطي التعديلات الخصائص العشر التي كانت ناقصة. نجحت المقارنات البصرية البالغ عددها ١٤٠٠ بعد تطبيق الحد الأدنى لتباين النص في المرجع. تطابقت ١٣٨٠ مقارنة مع المرجع الأصلي. اقتصر الاختلاف المتبقي على نصّين في الوضع الداكن في لوحة الأوامر وشريط التمرير لضمان وضوح القراءة. رُوجعت شجرة الوصول في سفاري لكل المكونات باللغتين والوضعين. بقي التحقق من نطق VoiceOver ومحتوى الجهة ومساراتها الفعلية. لا تدّعي الحزمة اعتماداً رسمياً من هيئة الحكومة الرقمية.

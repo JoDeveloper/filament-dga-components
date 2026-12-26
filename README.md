@@ -1,10 +1,14 @@
 # Filament DGA Components
 
+**Unofficial community project.** This package is not issued, maintained, endorsed or certified by Saudi Arabia’s Digital Government Authority (DGA).
+
+[English guide](docs/components.en.md) · [الدليل العربي](docs/components.ar.md) · [All 70 components in both languages](docs/components.md) · [Safari and VoiceOver checks](docs/safari.md)
+
 [العربية](README.ar.md) · [70 component examples](docs/examples.md) · [PHP reference](docs/php-api.md) · [Coverage by component](docs/component-migration-matrix.md)
 
 An Arabic-first package for Laravel service portals. Each catalog family has a Filament PHP factory and a standalone Blade tag. Forms and actions run in the host Livewire component. The browser uses local CSS, fonts and Alpine extensions. The React reference stays in the development test project.
 
-**Private release 0.1.0.** The [verification report](docs/migration-progress.md) covers tested versions, visual differences and remaining checks. Review the [DGA accessibility matrix](docs/accessibility.md) before deployment. No official approval or complete WCAG conformance is claimed.
+**Private release 0.1.1.** The [verification report](docs/migration-progress.md) covers tested versions, visual differences and remaining checks. Review the [DGA accessibility matrix](docs/accessibility.md) before deployment. No official approval or complete WCAG conformance is claimed.
 
 ## Install in an existing Filament application
 
@@ -19,11 +23,11 @@ Install from the [private GitHub repository](https://github.com/JoDeveloper/fila
 
 ```sh
 composer config repositories.filament-dga vcs https://github.com/JoDeveloper/filament-dga-components.git
-composer require 'filament-dga/filament-dga-components:0.1.0'
+composer require 'filament-dga/filament-dga-components:0.1.1'
 php artisan filament:assets
 ```
 
-This pins the private Git tag `v0.1.0`. Commit the application's `composer.lock` so deployment uses the reviewed revision. For local development, use the [path repository setup](CONTRIBUTING.md#test-a-local-checkout).
+This pins the private Git tag `v0.1.1`. Commit the application's `composer.lock` so deployment uses the reviewed revision. For local development, use the [path repository setup](CONTRIBUTING.md#test-a-local-checkout).
 
 Laravel discovers the provider automatically. In the existing panel provider, import `FilamentDga\FilamentDgaPlugin` and add one plugin call to the panel configuration.
 

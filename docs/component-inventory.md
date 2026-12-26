@@ -1,5 +1,11 @@
 # Dev-DGA 1.9.0 component inventory
 
+**Unofficial community project.** This package is not issued, maintained, endorsed or certified by Saudi Arabia’s Digital Government Authority (DGA).
+
+**مشروع مستقل غير رسمي.** لا تتبع الحزمة هيئة الحكومة الرقمية السعودية، ولم تصدرها الهيئة أو تعتمدها ولا تتولى صيانتها.
+
+[Complete guide for all 70 components · دليل المكونات السبعين](components.md) · [Safari and VoiceOver checks · فحص قارئ الشاشة](safari.md)
+
 The [hub](https://github.com/DevDhaif/dev-dga-hub/tree/5d598dc8ef3e77cbca5cf2326d6a96646943de66) documents 65 families. The npm distribution adds Field, Footer, Header, SecondNavHeader and LogoPlaceholder. We count 70 families. The 282 capitalized exports include compound parts (for example TableCell), chart types and the HelpIcon tooltip convenience control. We group these by source directory, including both date controls in the date-picker entry point. Calendar is internal. DataTable is a Storybook recipe. No extra family is counted for an alias, function or icon.
 
 This is the **source** contract. See [migration matrix](component-migration-matrix.md) for implementation evidence. The table rows list component-specific and inherited widget props. Generic HTML, React refs and DOM events follow each element. An empty default means unspecified, inherited, or computed. DOM event mappings describe callbacks. The boolean onColor input configures styling. Content can come from children or named properties. State props indicate loading, disabled, read-only, validation, error and empty affordances where present. No independent state is implied for display components. Consult [machine-readable data](../resources/catalog.json) for Arabic notes and [per-component token lists and hashes](upstream.json) for the complete CSS dependencies.

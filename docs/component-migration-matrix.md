@@ -1,5 +1,11 @@
 # Component migration matrix · مصفوفة الترحيل
 
+**Unofficial community project.** This package is not issued, maintained, endorsed or certified by Saudi Arabia’s Digital Government Authority (DGA).
+
+**مشروع مستقل غير رسمي.** لا تتبع الحزمة هيئة الحكومة الرقمية السعودية، ولم تصدرها الهيئة أو تعتمدها ولا تتولى صيانتها.
+
+[Complete guide for all 70 components · دليل المكونات السبعين](components.md) · [Safari and VoiceOver checks · فحص قارئ الشاشة](safari.md)
+
 Each family links to its source inventory, PHP implementation example and Blade example. **Adapted** means a dedicated PHP API exists with Filament state or configuration. It does not assert equivalence for every React prop, compound child, callback or combination. [PHP methods](php-api.md) and [integration differences](migration-progress.md) describe the available interface.
 
 The two visual columns compare **Blade** defaults at five widths in Arabic and English, light and dark. The first uses the original React output. The second substitutes only foregrounds measured below 4.5:1 on the reference page. Both require equal height and zero differing pixels at pixelmatch threshold 0.1. The [contrast check](../tests/Browser/contrast.mjs) also verifies the corrected foreground and unchanged background. RTL and dark count gallery cases including both PHP and Blade previews. The tests column links to the examples exercised by the [catalog tests](../tests/Feature/GalleryExampleTest.php). Each row also passed twelve narrow-layout checks and twelve resize and ARIA checks. See the [DGA and WCAG review](accessibility.md) for manual checks.

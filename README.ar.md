@@ -1,10 +1,14 @@
 # مكونات كود المنصات لـ Filament
 
+**مشروع مستقل غير رسمي.** لا تتبع الحزمة هيئة الحكومة الرقمية السعودية، ولم تصدرها الهيئة أو تعتمدها ولا تتولى صيانتها.
+
+[الدليل العربي](docs/components.ar.md) · [English guide](docs/components.en.md) · [المكونات السبعون باللغتين](docs/components.md) · [نتائج سفاري وفحص قارئ الشاشة](docs/safari.md)
+
 [English](README.md) · [أمثلة المكونات السبعين](docs/examples.md) · [مرجع PHP](docs/php-api.md) · [جدول التحقق](docs/component-migration-matrix.md)
 
 توفر الحزمة لكل مكوّن صنف PHP مستقلاً وقالب Blade. تتولى نماذج Filament وLivewire إدارة الحالة والتحقق من المدخلات. تُحمّل الخطوط والأنماط محلياً. يقتصر استخدام React على مقارنة النسخة المرجعية في بيئة التطوير.
 
-**الإصدار الخاص 0.1.0.** راجع [نتائج الاختبارات والقيود](docs/migration-progress.md) و[مصفوفة إتاحة الوصول](docs/accessibility.md) قبل الإطلاق. لا تحمل الحزمة اعتماداً رسمياً من هيئة الحكومة الرقمية.
+**الإصدار الخاص 0.1.1.** راجع [نتائج الاختبارات والقيود](docs/migration-progress.md) و[مصفوفة إتاحة الوصول](docs/accessibility.md) قبل الإطلاق. لا تحمل الحزمة اعتماداً رسمياً من هيئة الحكومة الرقمية.
 
 ## التثبيت والتوافق
 
@@ -14,11 +18,11 @@
 
 ```sh
 composer config repositories.filament-dga vcs https://github.com/JoDeveloper/filament-dga-components.git
-composer require 'filament-dga/filament-dga-components:0.1.0'
+composer require 'filament-dga/filament-dga-components:0.1.1'
 php artisan filament:assets
 ```
 
-تشير الأوامر إلى الوسم الخاص `v0.1.0`. احفظ ملف `composer.lock` ضمن مستودع التطبيق لتثبيت النسخة نفسها عند النشر. للتطوير المحلي راجع [إعداد مسار الحزمة](CONTRIBUTING.md#test-a-local-checkout).
+تشير الأوامر إلى الوسم الخاص `v0.1.1`. احفظ ملف `composer.lock` ضمن مستودع التطبيق لتثبيت النسخة نفسها عند النشر. للتطوير المحلي راجع [إعداد مسار الحزمة](CONTRIBUTING.md#test-a-local-checkout).
 
 ## إعداد اللوحة
 

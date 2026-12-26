@@ -19,7 +19,7 @@ const modes = process.env.QUICK
           ['en', 'light', 1440],
       ]
 try {
-    for (const [lang, mode, width] of modes) {
+    async function inspectMode([lang, mode, width]) {
         const context = await browser.newContext({
             viewport: { width, height: 960 },
             locale: lang,
@@ -146,6 +146,11 @@ try {
         }
         await context.close()
         console.log(lang, mode, width, results.length)
+    }
+    if (process.env.DGA_GALLERY_PARALLEL === '1') {
+        await Promise.all(modes.map(inspectMode))
+    } else {
+        for (const mode of modes) await inspectMode(mode)
     }
 } finally {
     await browser.close()

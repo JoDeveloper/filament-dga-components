@@ -11,11 +11,11 @@
     "controls": "node tests/Browser/controls.mjs",
     "benchmark": "node tests/Browser/benchmark.mjs",
     "catalog": "node tests/Browser/catalog.mjs",
-    "accessibility": "node tests/Browser/accessibility.mjs && node tests/Browser/resize.mjs && node tests/Browser/semantics.mjs",
+    "accessibility": "node tests/Browser/accessibility.mjs && node tests/Browser/resize.mjs && node tests/Browser/semantics.mjs && node tests/Browser/screen-reader.mjs",
     "slider:reference": "node tests/Browser/slider-reference.mjs",
     "parity": "node tests/Browser/themes.mjs && node tests/Browser/field-events.mjs && node tests/Browser/control-parity.mjs && node tests/Browser/overlays.mjs && node tests/Browser/notifications.mjs",
     "browser": "node tests/Browser/slice.mjs && node tests/Browser/interaction.mjs && npm run controls && npm run parity && npm run accessibility && npm test",
-    "docs": "node scripts/inventory.mjs && php scripts/report.php",
+    "docs": "node scripts/inventory.mjs && php scripts/report.php && php scripts/component-guide.php",
     "regression": "node tests/Browser/visual.mjs --accessible && npm run slider:reference"
   },
   "devDependencies": {

@@ -1,6 +1,6 @@
 {
     "name": "filament-dga/filament-dga-components",
-    "description": "Arabic-first Dev-DGA components for Filament 5, Livewire and Laravel Blade.",
+    "description": "Unofficial Arabic-first Dev-DGA components for Filament 5, Livewire and Laravel Blade.",
     "type": "library",
     "license": "MIT",
     "keywords": ["filament", "laravel", "livewire", "blade", "dga", "rtl"],

@@ -50,7 +50,13 @@ export function preservePosition(popup, update) {
 export function follow(trigger, popup, preferred, matchWidth, align, offset) {
     const update = () => place(trigger, popup, preferred, matchWidth, align, offset)
     const controller = new AbortController()
-    const observer = new ResizeObserver(update)
+    // Updating max-height can resize the observed calendar in WebKit. Coalesce
+    // those writes outside the current ResizeObserver delivery.
+    let frame
+    const observer = new ResizeObserver(() => {
+        cancelAnimationFrame(frame)
+        frame = requestAnimationFrame(update)
+    })
     const release = preservePosition(popup, update)
     observer.observe(trigger)
     observer.observe(popup)
@@ -59,6 +65,7 @@ export function follow(trigger, popup, preferred, matchWidth, align, offset) {
     update()
     return () => {
         controller.abort()
+        cancelAnimationFrame(frame)
         release()
         observer.disconnect()
     }

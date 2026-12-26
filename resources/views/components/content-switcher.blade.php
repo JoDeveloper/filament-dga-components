@@ -8,6 +8,7 @@
     x-data="dgaTabs(@js($current),@js($orientation),false,false,@js((bool)$loop))" x-modelable="current" x-on:keydown="move($event)">
     @foreach ($choices as $option)
         <button type="button" data-slot="content-switcher-item" data-option="{{ $option['value'] }}" class="ddga-content-switcher__item"
+            aria-pressed="{{ (string) $current === (string) $option['value'] ? 'true' : 'false' }}"
             @if($rovingFocus) x-bind:tabindex="isActive($el) ? 0 : -1" @endif x-bind:aria-pressed="String(isActive($el))" x-bind:data-state="isActive($el) ? 'on' : 'off'"
             @disabled($disabled || $option['disabled']) x-on:click="activate($el)">{{ $option['label'] }}</button>
     @endforeach

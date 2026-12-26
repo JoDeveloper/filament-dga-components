@@ -2,7 +2,7 @@
 <footer data-slot="footer" {{ $attributes->class(['dga ddga-footer','ddga-footer--dark'=>$background==='dark']) }}>
     <div class="ddga-footer__content">
         @if($items)
-            <nav class="ddga-footer__nav" aria-label="{{ __('dga::nav.navigation') }}">
+            <nav class="ddga-footer__nav" aria-label="{{ __('dga::nav.footer') }}">
                 @foreach($items as $group)
                     <div class="ddga-footer__column">
                         <div class="ddga-footer__group">

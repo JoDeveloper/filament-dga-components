@@ -15,11 +15,12 @@
             $item = is_array($item) ? $item : ['label' => $key, 'content' => $item];
             $token = (string) ($item['value'] ?? $key);
             $uid = $id.'-'.$loop->index;
+            $expanded = $type === 'multiple' ? in_array($token, array_map('strval', (array) $initial), true) : (string) $initial === $token;
         @endphp
         <div class="ddga-accordion__item" data-slot="accordion-item" x-bind:data-state="state(@js($token))">
             <h3 class="ddga-accordion__header">
                 <button type="button" id="{{ $uid }}-trigger" aria-controls="{{ $uid }}-panel" class="ddga-accordion__trigger" data-slot="accordion-trigger"
-                    x-bind:aria-expanded="String(selected(@js($token)))" x-bind:data-state="state(@js($token))"
+                    aria-expanded="{{ $expanded ? 'true' : 'false' }}" x-bind:aria-expanded="String(selected(@js($token)))" x-bind:data-state="state(@js($token))"
                     x-bind:aria-disabled="!multiple && !collapsible && selected(@js($token)) ? 'true' : null"
                     @disabled($disabled || ($item['disabled'] ?? false))
                     x-on:keydown="move($event)" x-on:click="toggle(@js($token))">

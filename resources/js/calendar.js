@@ -43,6 +43,11 @@ export function calendar(current, range, system, minimum, maximum, secondary) {
                 return locale.startsWith('ar') ? label : label.slice(0,2)
             })
         },
+        describe(value) {
+            // A Mac's preferred calendar can differ from the one displayed by the field.
+            // Re-read the reactive system when a user switches calendars.
+            return this.system && valid(value) ? longDate.format(Date.parse(value)) : ''
+        },
         format(value) {
             if (!valid(value)) return []
             const p = parts(Date.parse(value))

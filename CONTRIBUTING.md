@@ -28,6 +28,10 @@ php artisan filament:assets
 
 Use the [private tagged installation](README.md#install-in-an-existing-filament-application) to test distribution from GitHub. In a consumer application use one repository definition for the package at a time. Production assets in `dist/` are committed because consumer applications load them directly. Keep the generated workbench storage, local credentials, dependency directories and raw test captures out of Git.
 
+## Screen reader review
+
+Use the [bilingual checklist](docs/safari.md) and [local reader](http://127.0.0.1:8731/screen-reader?lang=en) for manual review. The reader is a development route. Its focus walk only starts on request. Run <code>node tests/Browser/screen-reader.mjs</code> for automated checks. Keep the checklist rows and the Arabic and English usage notes in [component-usage.json](scripts/component-usage.json) in catalog order. Run <code>php scripts/component-guide.php</code> to regenerate the [combined](docs/components.md), [Arabic](docs/components.ar.md) and [English](docs/components.en.md) guides or append <code>--check</code> to detect stale output. Use <code>DGA_GALLERY_PARALLEL=1 npm run browser</code> to test the gallery in four independent contexts concurrently.
+
 ## Verify changes
 
 ```sh

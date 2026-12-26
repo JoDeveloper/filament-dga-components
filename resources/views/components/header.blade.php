@@ -6,7 +6,7 @@
         <a class="ddga-header__brand" href="{{ \FilamentDga\Support\Dga::url($href) }}">
             @if($brand){{ $brand }}@else<x-dga::logo-placeholder :label="$title" />@endif
         </a>
-        <nav class="ddga-header__nav" aria-label="{{ $label ?? __('dga::nav.navigation') }}">
+        <nav class="ddga-header__nav" aria-label="{{ $label ?? __('dga::nav.header') }}">
             <ul class="ddga-header__list">
                 @foreach($items as $item)
                     @php $child = filled($item['items']??[]); @endphp

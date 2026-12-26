@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.1](https://github.com/JoDeveloper/filament-dga-components/tree/v0.1.1) · 2026-12-26
+
+- Added an [unofficial, bilingual manual](docs/components.md) for all 70 components and a [Safari review checklist](docs/safari.md).
+- Improved navigation names, lists, timelines, step status, metrics, separators and loading indicators. Exposed pressed and expanded states before JavaScript starts.
+- Added localized date descriptions, retained calendar focus on WebKit and deferred resize writes to the next frame.
+- Added a single accessible file chooser action with localized feedback, error associations and keyboard focus recovery.
+- Added a development-only focus walk, cross-browser checks and coverage for the published examples.
+
 ## [0.1.0](https://github.com/JoDeveloper/filament-dga-components/tree/v0.1.0) · 2026-12-26
 
 - Added dedicated Filament PHP factories and standalone Blade views for the 70 families discovered in Dev-DGA 1.9.0.

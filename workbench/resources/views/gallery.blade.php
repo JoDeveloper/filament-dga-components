@@ -9,12 +9,13 @@
 <div class="library" x-data="{q:'',category:'',width:'100%',direction:@js($ar?'rtl':'ltr'),night:document.documentElement.classList.contains('dark')}" lang="{{ $ar?'ar':'en' }}" dir="{{ $ar?'rtl':'ltr' }}">
     <header class="library-head">
         <div>
-            <p class="eyebrow">FILAMENT &nbsp; / &nbsp; DGA &nbsp; 1.9.0</p>
+            <p class="eyebrow">{{ $t('مشروع مستقل غير رسمي لا يتبع هيئة الحكومة الرقمية', 'Independent, unofficial project. No affiliation with the Digital Government Authority.') }}</p>
             <h1>{{ $this->getTitle() }}</h1>
         </div>
         <nav aria-label="{{ $t('الإعدادات','Settings') }}">
             <a href="{{ url('/dga/services') }}">{{ $t('منصة الخدمات','Service demos') }}</a>
-            <a href="{{ $url(['lang'=>$ar?'en':'ar']) }}">{{ $t('English','العربية') }}</a>
+            <a href="{{ url('/screen-reader').'?lang='.($ar ? 'ar' : 'en') }}">{{ $t('اختبار قارئ الشاشة','Screen reader checks') }}</a>
+            <a href="{{ $url(['lang'=>$ar?'en':'ar']) }}" lang="{{ $ar ? 'en' : 'ar' }}">{{ $t('English','العربية') }}</a>
             <button type="button" x-on:click="direction=direction==='rtl'?'ltr':'rtl'" x-text="direction==='rtl'?'LTR':'RTL'"></button>
             <button type="button" x-on:click="night=!night;document.documentElement.classList.toggle('dark',night)" x-bind:aria-pressed="String(night)">{{ $t('الوضع الداكن','Dark mode') }}</button>
         </nav>
@@ -31,14 +32,14 @@
                     <a href="{{ $url(['item'=>$key,'state'=>'default']) }}" wire:navigate data-category="{{ $entry['category'] }}"
                        x-show="(!category || category===$el.dataset.category) && $el.textContent.toLowerCase().includes(q.toLowerCase())"
                        @if($key===$item) aria-current="page" @endif>
-                        <span>{{ $ar?$entry['ar']:$entry['name'] }}</span><small>{{ $ar?$entry['name']:$entry['ar'] }}</small>
+                        <span>{{ $ar?$entry['ar']:$entry['name'] }}</span><small lang="{{ $ar ? 'en' : 'ar' }}" dir="auto">{{ $ar?$entry['name']:$entry['ar'] }}</small>
                     </a>
                 @endforeach
             </nav>
         </aside>
         <article>
             <div class="eyebrow">{{ $ar?($names[$meta['category']]??$meta['category']):$meta['category'] }} · {{ $comparison ? $t('أمثلة مختبرة','Tested examples') : $t('مُنفّذ','Implemented') }}</div>
-            <h2>{{ $ar?$meta['ar']:$meta['name'] }} <small>{{ $ar?$meta['name']:$meta['ar'] }}</small></h2>
+            <h2>{{ $ar?$meta['ar']:$meta['name'] }} <small lang="{{ $ar ? 'en' : 'ar' }}" dir="auto">{{ $ar?$meta['name']:$meta['ar'] }}</small></h2>
             <p><strong>{{ $t('وصف المكوّن الأصلي','Upstream description') }}</strong> · {{ $ar?$meta['descriptionAr']:$meta['description'] }}</p>
             <div class="tools">
                 <select aria-label="{{ $t('عرض المعاينة','Preview width') }}" x-model="width">

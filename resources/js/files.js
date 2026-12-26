@@ -2,10 +2,30 @@ export function files(maxFiles, maxSize, initial) {
     let selected = []
     let updating = false
     return {
-        dragging: false, busy: false, errors: [],
+        dragging: false, busy: false, errors: [], announcement: '',
         rows: (initial ?? []).map(row => ({
             ...row, name: row.name ?? row.file?.name ?? row, status: row.status ?? 'success', existing: true,
         })),
+        invalid(message) {
+            this.errors = [message]
+            this.$nextTick(() => this.$refs.browse.focus())
+        },
+        announce(action, names) {
+            const template = this.$refs.live.dataset[action]
+            this.announcement = ''
+            this.$nextTick(() => {
+                this.announcement = template.replace(':files', () => names.join(', '))
+            })
+        },
+        restoreFocus(index) {
+            // An x-for removal detaches the invoking button before the next tick.
+            const { list, browse } = this.$refs
+            this.$nextTick(() => {
+                const buttons = list.querySelectorAll('.ddga-file-upload__file-remove')
+                const target = buttons[Math.min(index, buttons.length - 1)] ?? browse
+                target.focus()
+            })
+        },
         accepts(file) {
             const accept = this.$refs.input.accept.toLowerCase()
             if (!accept) return true
@@ -37,7 +57,11 @@ export function files(maxFiles, maxSize, initial) {
                 }
             }
             this.write()
-            if (accepted.length) this.$dispatch('dga-files-added', { files: accepted })
+            if (accepted.length) {
+                this.announce('added', accepted.map(file => file.name))
+                if (this.$root.dataset.variant === 'button' && !this.$refs.input.multiple) this.restoreFocus(0)
+                this.$dispatch('dga-files-added', { files: accepted })
+            }
             if (rejected.length) this.$dispatch('dga-files-rejected', { files: rejected })
         },
         write(notify = false) {
@@ -61,6 +85,8 @@ export function files(maxFiles, maxSize, initial) {
             const [row] = this.rows.splice(index,1)
             this.errors = []
             if (!row.existing) { selected.splice(fileIndex,1); this.write(true) }
+            this.announce('removed', [row.name])
+            this.restoreFocus(index)
             this.$dispatch('dga-file-remove', { id: row.id, name: row.name, index })
         },
     }

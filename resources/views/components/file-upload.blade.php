@@ -8,6 +8,10 @@
     $drop = $variant === 'dropzone';
     $limit = $multiple ? $maxFiles : 1;
     $buttonLabel ??= __('dga::ui.browse');
+    $browseId = $field->id.'-browse';
+    $labelId = $attributes->get('aria-labelledby') ?: ($label ? $field->id.'-label' : null);
+    $browseName = trim(implode(' ', array_filter([$browseId, $labelId, $required ? $field->id.'-required' : null])));
+    $browseDescription = trim($field->attributes->get('aria-describedby').' '.$field->id.'-rejections');
 @endphp
 <div data-slot="file-upload-field" data-variant="{{ $variant }}" class="dga ddga-field ddga-file-upload"
     {{ $attributes->whereStartsWith(['x-on:dga-','@dga-']) }} x-data="dgaFiles(@js($limit),@js($maxSize),@js($files))"
@@ -30,16 +34,20 @@
         @if ($description && !$field->invalid)<span id="{{ $field->id }}-helper" class="ddga-file-upload__description">{{ $description }}</span>@endif
         @if ($drop)
             </div>
-            <x-dga::button variant="secondary" class="ddga-file-upload__browse" :disabled="$disabled" x-on:click.stop="$refs.input.click()">{{ $buttonLabel }}</x-dga::button>
+            @include('dga::partials.file-browse')
         @endif
     </div>
     @unless ($drop)
-        <x-dga::button variant="black" class="ddga-file-upload__browse" :disabled="$disabled" x-show="@js((bool)$multiple) || !rows.length" x-on:click="$refs.input.click()">{{ $buttonLabel }}</x-dga::button>
+        @include('dga::partials.file-browse')
     @endunless
-    <input {{ $field->attributes->whereDoesntStartWith(['x-on:dga-','@dga-'])->class('ddga-file-upload__input')->merge(['accept'=>$accept, 'aria-label'=>$label ? null : $buttonLabel]) }}
-        data-slot="file-upload-input" x-ref="input" type="file" tabindex="-1" @if ($multiple) multiple @endif @disabled($disabled) @required($required)
-        x-on:change.capture="choose($el.files)" x-on:invalid.prevent="$root.querySelector('.ddga-file-upload__browse')?.focus()">
-    <ul class="ddga-file-upload__list" data-slot="file-upload-list" x-show="rows.length" x-cloak x-bind:aria-busy="String(busy)">
+    @if ($required)<span hidden id="{{ $field->id }}-required">{{ __('dga::ui.required') }}</span>@endif
+    {{-- The visible button provides the single accessible action. The input owns form and Livewire state. --}}
+    <input {{ $field->attributes->whereDoesntStartWith(['x-on:dga-','@dga-','aria-'])->class('ddga-file-upload__input')->merge(['accept'=>$accept]) }}
+        data-slot="file-upload-input" x-ref="input" type="file" hidden @if ($multiple) multiple @endif @disabled($disabled) @required($required)
+        x-on:change.capture="choose($el.files)" x-on:invalid.prevent="invalid($el.validationMessage)">
+    <div role="status" aria-atomic="true" class="ddga-sr-only" x-text="announcement"
+        x-ref="live" data-added="{{ __('dga::ui.file_added') }}" data-removed="{{ __('dga::ui.file_removed') }}"></div>
+    <ul role="list" class="ddga-file-upload__list" data-slot="file-upload-list" x-ref="list" x-show="rows.length" x-cloak x-bind:aria-busy="String(busy)">
         <template x-for="(row,index) in rows" x-bind:key="index">
             <li class="ddga-file-upload__file" x-bind:class="row.error && 'ddga-file-upload__file--error'" data-slot="file-upload-item">
                 <div class="ddga-file-upload__file-main">
@@ -58,6 +66,6 @@
         </template>
     </ul>
     @if ($field->invalid)@include('dga::partials.message')@endif
-    <div role="alert" class="ddga-file-upload__file-error" x-show="errors.length" x-text="errors.join(', ')" x-cloak
+    <div role="alert" id="{{ $field->id }}-rejections" class="ddga-file-upload__file-error" x-show="errors.length" x-text="errors.join(', ')" x-cloak
         x-ref="messages" data-large="{{ __('dga::ui.file_size') }}" data-type="{{ __('dga::ui.file_type') }}" data-count="{{ __('dga::ui.file_count') }}"></div>
 </div>

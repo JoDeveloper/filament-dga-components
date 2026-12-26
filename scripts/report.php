@@ -56,6 +56,18 @@ $visual = evidence('catalog/report');
 $access = evidence('accessibility');
 $resizing = evidence('resize-chromium');
 $semantics = evidence('semantics-chromium');
+$reader = evidence('screen-reader-chromium');
+$expectedReader = [];
+foreach (['en', 'ar'] as $language) {
+    foreach (['light', 'dark'] as $mode) {
+        foreach (array_keys(Examples::catalog()) as $slug) {
+            $expectedReader[] = ['lang' => $language, 'mode' => $mode, 'slug' => $slug, 'action' => $slug === 'skeleton' ? 'decorative' : 'focus'];
+        }
+    }
+}
+if ($reader['errors'] || $reader['results'] !== $expectedReader) {
+    throw new RuntimeException('The screen reader page must pass in both languages and both themes.');
+}
 $slider = evidence('slider-reference');
 if ($semantics['errors'] || ! completeSamples($semantics['results'], ['lang', 'mode', 'width'], 8)) {
     throw new RuntimeException('Incomplete or failed accessible name, pointer spacing or tab order checks.');
@@ -98,6 +110,12 @@ if ($visual['errors'] || $access['errors'] || $access['findings'] || $resizing['
 $intro = <<<'MD'
 # Component migration matrix · مصفوفة الترحيل
 
+**Unofficial community project.** This package is not issued, maintained, endorsed or certified by Saudi Arabia’s Digital Government Authority (DGA).
+
+**مشروع مستقل غير رسمي.** لا تتبع الحزمة هيئة الحكومة الرقمية السعودية، ولم تصدرها الهيئة أو تعتمدها ولا تتولى صيانتها.
+
+[Complete guide for all 70 components · دليل المكونات السبعين](components.md) · [Safari and VoiceOver checks · فحص قارئ الشاشة](safari.md)
+
 Each family links to its source inventory, PHP implementation example and Blade example. **Adapted** means a dedicated PHP API exists with Filament state or configuration. It does not assert equivalence for every React prop, compound child, callback or combination. [PHP methods](php-api.md) and [integration differences](migration-progress.md) describe the available interface.
 
 The two visual columns compare **Blade** defaults at five widths in Arabic and English, light and dark. The first uses the original React output. The second substitutes only foregrounds measured below 4.5:1 on the reference page. Both require equal height and zero differing pixels at pixelmatch threshold 0.1. The [contrast check](../tests/Browser/contrast.mjs) also verifies the corrected foreground and unchanged background. RTL and dark count gallery cases including both PHP and Blade previews. The tests column links to the examples exercised by the [catalog tests](../tests/Feature/GalleryExampleTest.php). Each row also passed twelve narrow-layout checks and twelve resize and ARIA checks. See the [DGA and WCAG review](accessibility.md) for manual checks.
@@ -109,6 +127,12 @@ The two visual columns compare **Blade** defaults at five widths in Arabic and E
 MD;
 $examples = <<<'MD'
 # Component examples · أمثلة المكونات
+
+**Unofficial community project.** This package is not issued, maintained, endorsed or certified by Saudi Arabia’s Digital Government Authority (DGA).
+
+**مشروع مستقل غير رسمي.** لا تتبع الحزمة هيئة الحكومة الرقمية السعودية، ولم تصدرها الهيئة أو تعتمدها ولا تتولى صيانتها.
+
+[Complete guide for all 70 components · دليل المكونات السبعين](components.md) · [Safari and VoiceOver checks · فحص قارئ الشاشة](safari.md)
 
 Use the PHP expression in a Filament schema or the appropriate action list. Move the import to the top of the file. Give each field and action a unique name. Send a toast from a handler. The submit button expects a Livewire save method. The field example uses trusted static HTML. Standalone views require the [layout assets](architecture.md#standalone-layout). These snippets come from the same fixtures as the interactive gallery. The introductory descriptions are from the upstream catalog. Check the migration matrix for differences in PHP.
 

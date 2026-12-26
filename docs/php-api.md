@@ -1,5 +1,11 @@
 # PHP API · مرجع واجهة PHP
 
+**Unofficial community project.** This package is not issued, maintained, endorsed or certified by Saudi Arabia’s Digital Government Authority (DGA).
+
+**مشروع مستقل غير رسمي.** لا تتبع الحزمة هيئة الحكومة الرقمية السعودية، ولم تصدرها الهيئة أو تعتمدها ولا تتولى صيانتها.
+
+[Complete guide for all 70 components · دليل المكونات السبعين](components.md) · [Safari and VoiceOver checks · فحص قارئ الشاشة](safari.md)
+
 Use the classes under `FilamentDga\Components`. All 70 catalog families have dedicated factories. The table links the PHP implementation and standalone Blade view. The extra factories below the table cover selected compound elements. Pass a unique field or action name, a display component key or the heading expected by the native layout. A notification's optional argument is its ID.
 
 Each factory accepts `->dga(['propertyName' => $value])`. A value may be a closure evaluated with Filament's dependency injection. With schema display components, use `content()` for the default slot, `schema()` for nested controls and `extraAttributes()` for trusted template attributes. Filament methods such as `visible()`, `disabled()`, `live()`, `default()`, `required()`, `relationship()` and `authorize()` remain available on the corresponding native types.
