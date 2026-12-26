@@ -1,0 +1,9 @@
+import js from '@eslint/js'
+import globals from 'globals'
+
+export default [
+    js.configs.recommended,
+    { files: ['resources/js/*.js'], languageOptions: { globals: globals.browser } },
+    { files: ['scripts/*.mjs'], languageOptions: { globals: globals.node } },
+    { files: ['tests/Browser/*.mjs'], languageOptions: { globals: { ...globals.browser, ...globals.node } } },
+]

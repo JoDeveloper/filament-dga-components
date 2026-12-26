@@ -1,0 +1,656 @@
+{
+    "accordion": {
+        "total": 20,
+        "original": 20,
+        "accessible": 20,
+        "samples": {
+            "ar": "ar-light-375",
+            "en": "en-light-375"
+        }
+    },
+    "aspect-ratio": {
+        "total": 20,
+        "original": 20,
+        "accessible": 20,
+        "samples": {
+            "ar": "ar-light-375",
+            "en": "en-light-375"
+        }
+    },
+    "avatar": {
+        "total": 20,
+        "original": 20,
+        "accessible": 20,
+        "samples": {
+            "ar": "ar-light-375",
+            "en": "en-light-375"
+        }
+    },
+    "breadcrumb": {
+        "total": 20,
+        "original": 20,
+        "accessible": 20,
+        "samples": {
+            "ar": "ar-light-375",
+            "en": "en-light-375"
+        }
+    },
+    "button": {
+        "total": 20,
+        "original": 20,
+        "accessible": 20,
+        "samples": {
+            "ar": "ar-light-375",
+            "en": "en-light-375"
+        }
+    },
+    "card": {
+        "total": 20,
+        "original": 20,
+        "accessible": 20,
+        "samples": {
+            "ar": "ar-light-375",
+            "en": "en-light-375"
+        }
+    },
+    "carousel": {
+        "total": 20,
+        "original": 20,
+        "accessible": 20,
+        "samples": {
+            "ar": "ar-light-375",
+            "en": "en-light-375"
+        }
+    },
+    "charts": {
+        "total": 20,
+        "original": 20,
+        "accessible": 20,
+        "samples": {
+            "ar": "ar-light-375",
+            "en": "en-light-375"
+        }
+    },
+    "checkbox": {
+        "total": 20,
+        "original": 20,
+        "accessible": 20,
+        "samples": {
+            "ar": "ar-light-375",
+            "en": "en-light-375"
+        }
+    },
+    "chip": {
+        "total": 20,
+        "original": 20,
+        "accessible": 20,
+        "samples": {
+            "ar": "ar-light-375",
+            "en": "en-light-375"
+        }
+    },
+    "code-snippet": {
+        "total": 20,
+        "original": 20,
+        "accessible": 20,
+        "samples": {
+            "ar": "ar-light-375",
+            "en": "en-light-375"
+        }
+    },
+    "collapsible": {
+        "total": 20,
+        "original": 20,
+        "accessible": 20,
+        "samples": {
+            "ar": "ar-light-375",
+            "en": "en-light-375"
+        }
+    },
+    "command": {
+        "total": 20,
+        "original": 10,
+        "accessible": 20,
+        "samples": {
+            "ar": "ar-dark-375",
+            "en": "en-dark-375"
+        },
+        "contrast": {
+            "reference": 3.04,
+            "actual": 5.78
+        }
+    },
+    "content-switcher": {
+        "total": 20,
+        "original": 20,
+        "accessible": 20,
+        "samples": {
+            "ar": "ar-light-375",
+            "en": "en-light-375"
+        }
+    },
+    "date-picker": {
+        "total": 20,
+        "original": 20,
+        "accessible": 20,
+        "samples": {
+            "ar": "ar-light-375",
+            "en": "en-light-375"
+        }
+    },
+    "date-range-picker": {
+        "total": 20,
+        "original": 20,
+        "accessible": 20,
+        "samples": {
+            "ar": "ar-light-375",
+            "en": "en-light-375"
+        }
+    },
+    "description-list": {
+        "total": 20,
+        "original": 20,
+        "accessible": 20,
+        "samples": {
+            "ar": "ar-light-375",
+            "en": "en-light-375"
+        }
+    },
+    "dga-provider": {
+        "total": 20,
+        "original": 20,
+        "accessible": 20,
+        "samples": {
+            "ar": "ar-light-375",
+            "en": "en-light-375"
+        }
+    },
+    "digital-stamp": {
+        "total": 20,
+        "original": 20,
+        "accessible": 20,
+        "samples": {
+            "ar": "ar-light-375",
+            "en": "en-light-375"
+        }
+    },
+    "divider": {
+        "total": 20,
+        "original": 20,
+        "accessible": 20,
+        "samples": {
+            "ar": "ar-light-375",
+            "en": "en-light-375"
+        }
+    },
+    "drawer": {
+        "total": 20,
+        "original": 20,
+        "accessible": 20,
+        "samples": {
+            "ar": "ar-light-375",
+            "en": "en-light-375"
+        }
+    },
+    "dropdown": {
+        "total": 20,
+        "original": 20,
+        "accessible": 20,
+        "samples": {
+            "ar": "ar-dark-375",
+            "en": "en-dark-375"
+        },
+        "contrast": {
+            "reference": 3.92,
+            "actual": 5.29
+        }
+    },
+    "dropdown-menu": {
+        "total": 20,
+        "original": 20,
+        "accessible": 20,
+        "samples": {
+            "ar": "ar-light-375",
+            "en": "en-light-375"
+        }
+    },
+    "empty-state": {
+        "total": 20,
+        "original": 20,
+        "accessible": 20,
+        "samples": {
+            "ar": "ar-light-375",
+            "en": "en-light-375"
+        }
+    },
+    "field": {
+        "total": 20,
+        "original": 20,
+        "accessible": 20,
+        "samples": {
+            "ar": "ar-light-375",
+            "en": "en-light-375"
+        }
+    },
+    "file-upload": {
+        "total": 20,
+        "original": 20,
+        "accessible": 20,
+        "samples": {
+            "ar": "ar-light-375",
+            "en": "en-light-375"
+        }
+    },
+    "filtration": {
+        "total": 20,
+        "original": 20,
+        "accessible": 20,
+        "samples": {
+            "ar": "ar-light-375",
+            "en": "en-light-375"
+        }
+    },
+    "floating-button": {
+        "total": 20,
+        "original": 20,
+        "accessible": 20,
+        "samples": {
+            "ar": "ar-light-375",
+            "en": "en-light-375"
+        }
+    },
+    "footer": {
+        "total": 20,
+        "original": 20,
+        "accessible": 20,
+        "samples": {
+            "ar": "ar-light-375",
+            "en": "en-light-375"
+        }
+    },
+    "header": {
+        "total": 20,
+        "original": 20,
+        "accessible": 20,
+        "samples": {
+            "ar": "ar-light-375",
+            "en": "en-light-375"
+        }
+    },
+    "inline-alert": {
+        "total": 20,
+        "original": 20,
+        "accessible": 20,
+        "samples": {
+            "ar": "ar-light-375",
+            "en": "en-light-375"
+        }
+    },
+    "input-otp": {
+        "total": 20,
+        "original": 20,
+        "accessible": 20,
+        "samples": {
+            "ar": "ar-light-375",
+            "en": "en-light-375"
+        }
+    },
+    "link": {
+        "total": 20,
+        "original": 20,
+        "accessible": 20,
+        "samples": {
+            "ar": "ar-light-375",
+            "en": "en-light-375"
+        }
+    },
+    "list": {
+        "total": 20,
+        "original": 20,
+        "accessible": 20,
+        "samples": {
+            "ar": "ar-light-375",
+            "en": "en-light-375"
+        }
+    },
+    "logo-placeholder": {
+        "total": 20,
+        "original": 20,
+        "accessible": 20,
+        "samples": {
+            "ar": "ar-light-375",
+            "en": "en-light-375"
+        }
+    },
+    "menubar": {
+        "total": 20,
+        "original": 20,
+        "accessible": 20,
+        "samples": {
+            "ar": "ar-light-375",
+            "en": "en-light-375"
+        }
+    },
+    "metric": {
+        "total": 20,
+        "original": 20,
+        "accessible": 20,
+        "samples": {
+            "ar": "ar-light-375",
+            "en": "en-light-375"
+        }
+    },
+    "modal": {
+        "total": 20,
+        "original": 20,
+        "accessible": 20,
+        "samples": {
+            "ar": "ar-light-375",
+            "en": "en-light-375"
+        }
+    },
+    "notification": {
+        "total": 20,
+        "original": 20,
+        "accessible": 20,
+        "samples": {
+            "ar": "ar-light-375",
+            "en": "en-light-375"
+        }
+    },
+    "notification-toast": {
+        "total": 20,
+        "original": 20,
+        "accessible": 20,
+        "samples": {
+            "ar": "ar-light-375",
+            "en": "en-light-375"
+        }
+    },
+    "number-input": {
+        "total": 20,
+        "original": 20,
+        "accessible": 20,
+        "samples": {
+            "ar": "ar-light-375",
+            "en": "en-light-375"
+        }
+    },
+    "pagination": {
+        "total": 20,
+        "original": 20,
+        "accessible": 20,
+        "samples": {
+            "ar": "ar-light-375",
+            "en": "en-light-375"
+        }
+    },
+    "popover": {
+        "total": 20,
+        "original": 20,
+        "accessible": 20,
+        "samples": {
+            "ar": "ar-light-375",
+            "en": "en-light-375"
+        }
+    },
+    "progress": {
+        "total": 20,
+        "original": 20,
+        "accessible": 20,
+        "samples": {
+            "ar": "ar-light-375",
+            "en": "en-light-375"
+        }
+    },
+    "progress-indicator": {
+        "total": 20,
+        "original": 20,
+        "accessible": 20,
+        "samples": {
+            "ar": "ar-light-375",
+            "en": "en-light-375"
+        }
+    },
+    "quote": {
+        "total": 20,
+        "original": 20,
+        "accessible": 20,
+        "samples": {
+            "ar": "ar-light-375",
+            "en": "en-light-375"
+        }
+    },
+    "radio": {
+        "total": 20,
+        "original": 20,
+        "accessible": 20,
+        "samples": {
+            "ar": "ar-light-375",
+            "en": "en-light-375"
+        }
+    },
+    "rating": {
+        "total": 20,
+        "original": 20,
+        "accessible": 20,
+        "samples": {
+            "ar": "ar-light-375",
+            "en": "en-light-375"
+        }
+    },
+    "saudi-riyal": {
+        "total": 20,
+        "original": 20,
+        "accessible": 20,
+        "samples": {
+            "ar": "ar-light-375",
+            "en": "en-light-375"
+        }
+    },
+    "scroll-area": {
+        "total": 20,
+        "original": 20,
+        "accessible": 20,
+        "samples": {
+            "ar": "ar-light-375",
+            "en": "en-light-375"
+        }
+    },
+    "search-box": {
+        "total": 20,
+        "original": 20,
+        "accessible": 20,
+        "samples": {
+            "ar": "ar-dark-375",
+            "en": "en-dark-375"
+        },
+        "contrast": {
+            "reference": 3.92,
+            "actual": 5.29
+        }
+    },
+    "second-nav-header": {
+        "total": 20,
+        "original": 20,
+        "accessible": 20,
+        "samples": {
+            "ar": "ar-light-375",
+            "en": "en-light-375"
+        }
+    },
+    "select": {
+        "total": 20,
+        "original": 20,
+        "accessible": 20,
+        "samples": {
+            "ar": "ar-dark-375",
+            "en": "en-dark-375"
+        },
+        "contrast": {
+            "reference": 3.92,
+            "actual": 5.29
+        }
+    },
+    "sidebar": {
+        "total": 20,
+        "original": 20,
+        "accessible": 20,
+        "samples": {
+            "ar": "ar-light-768",
+            "en": "en-light-768"
+        },
+        "contrast": {
+            "reference": 4.32,
+            "actual": 6
+        }
+    },
+    "skeleton": {
+        "total": 20,
+        "original": 20,
+        "accessible": 20,
+        "samples": {
+            "ar": "ar-light-375",
+            "en": "en-light-375"
+        }
+    },
+    "slideout-menu": {
+        "total": 20,
+        "original": 20,
+        "accessible": 20,
+        "samples": {
+            "ar": "ar-light-375",
+            "en": "en-light-375"
+        }
+    },
+    "slider": {
+        "total": 20,
+        "original": 10,
+        "accessible": 20,
+        "samples": {
+            "ar": "ar-dark-375",
+            "en": "en-dark-375"
+        },
+        "contrast": {
+            "reference": 1.84,
+            "actual": 9.48
+        }
+    },
+    "spinner": {
+        "total": 20,
+        "original": 20,
+        "accessible": 20,
+        "samples": {
+            "ar": "ar-light-375",
+            "en": "en-light-375"
+        }
+    },
+    "status-tag": {
+        "total": 20,
+        "original": 20,
+        "accessible": 20,
+        "samples": {
+            "ar": "ar-light-375",
+            "en": "en-light-375"
+        }
+    },
+    "structured-list": {
+        "total": 20,
+        "original": 20,
+        "accessible": 20,
+        "samples": {
+            "ar": "ar-light-375",
+            "en": "en-light-375"
+        }
+    },
+    "switch": {
+        "total": 20,
+        "original": 20,
+        "accessible": 20,
+        "samples": {
+            "ar": "ar-light-375",
+            "en": "en-light-375"
+        }
+    },
+    "table": {
+        "total": 20,
+        "original": 20,
+        "accessible": 20,
+        "samples": {
+            "ar": "ar-light-375",
+            "en": "en-light-375"
+        }
+    },
+    "tabs": {
+        "total": 20,
+        "original": 20,
+        "accessible": 20,
+        "samples": {
+            "ar": "ar-light-375",
+            "en": "en-light-375"
+        }
+    },
+    "tag": {
+        "total": 20,
+        "original": 20,
+        "accessible": 20,
+        "samples": {
+            "ar": "ar-light-375",
+            "en": "en-light-375"
+        }
+    },
+    "tag-input": {
+        "total": 20,
+        "original": 20,
+        "accessible": 20,
+        "samples": {
+            "ar": "ar-light-375",
+            "en": "en-light-375"
+        }
+    },
+    "text-input": {
+        "total": 20,
+        "original": 20,
+        "accessible": 20,
+        "samples": {
+            "ar": "ar-light-375",
+            "en": "en-light-375"
+        }
+    },
+    "textarea": {
+        "total": 20,
+        "original": 20,
+        "accessible": 20,
+        "samples": {
+            "ar": "ar-light-375",
+            "en": "en-light-375"
+        }
+    },
+    "timeline": {
+        "total": 20,
+        "original": 20,
+        "accessible": 20,
+        "samples": {
+            "ar": "ar-light-375",
+            "en": "en-light-375"
+        }
+    },
+    "toggle": {
+        "total": 20,
+        "original": 20,
+        "accessible": 20,
+        "samples": {
+            "ar": "ar-light-375",
+            "en": "en-light-375"
+        }
+    },
+    "tooltip": {
+        "total": 20,
+        "original": 20,
+        "accessible": 20,
+        "samples": {
+            "ar": "ar-light-375",
+            "en": "en-light-375"
+        }
+    }
+}

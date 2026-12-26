@@ -1,0 +1,3472 @@
+{
+  "versions": {
+    "@dev-dga/react": "1.9.0",
+    "@dev-dga/css": "1.9.0",
+    "@dev-dga/tokens": "1.9.0"
+  },
+  "inventory": {
+    "accordion": {
+      "parts": [
+        "Accordion",
+        "AccordionContent",
+        "AccordionItem",
+        "AccordionTrigger"
+      ],
+      "propertiesSha256": "cae63685ad4372204f0ce844ed13af9bd776f74be0c12cc8c551b9a7926a9886",
+      "source": "fff321d8e7b8a2db7b32a174dba8b2eb4d521275f5c88ad43add3c9e77432929",
+      "css": "2394a28f38670e8fee4ac8b60c4d80488b0546375ed7d8138cf6d98014fa0349",
+      "tokens": [
+        "--ddga-color-focus-ring",
+        "--ddga-color-input",
+        "--ddga-color-secondary",
+        "--ddga-color-secondary-hover",
+        "--ddga-font-size-base",
+        "--ddga-font-weight-semibold",
+        "--ddga-gray-300",
+        "--ddga-gray-400",
+        "--ddga-gray-700",
+        "--ddga-space-12",
+        "--ddga-space-2",
+        "--ddga-space-3",
+        "--ddga-space-4",
+        "--ddga-space-6",
+        "--ddga-text-primary"
+      ],
+      "media": [
+        "(prefers-reduced-motion:reduce)",
+        "(forced-colors:active)"
+      ],
+      "motion": [
+        "background-color .15s",
+        "transform .2s",
+        ".2s ease-out ddga-accordion-down",
+        ".2s ease-out ddga-accordion-up",
+        "none"
+      ],
+      "dependencies": [
+        "../../internal/icons",
+        "../../utils/cn",
+        "class-variance-authority",
+        "radix-ui"
+      ]
+    },
+    "aspect-ratio": {
+      "parts": [
+        "AspectRatio"
+      ],
+      "propertiesSha256": "ef56dd69b2e1563a4c181b6c7d4a77f32ceaef7e23865e63313ffc97be80e75f",
+      "source": "c0d0a6b7224084c0fc363cf26a59b33db7445e38082806ea89563dbcc726e058",
+      "css": "e2bb9b5ed50108717b7fb214cbcdb81020cd67f2b89114331fb22d9c091ca1c7",
+      "tokens": [
+        "--ddga-aspect-ratio"
+      ],
+      "media": [],
+      "motion": [],
+      "dependencies": [
+        "../../utils/cn",
+        "radix-ui"
+      ]
+    },
+    "avatar": {
+      "parts": [
+        "Avatar",
+        "AvatarFallback",
+        "AvatarGroup",
+        "AvatarImage"
+      ],
+      "propertiesSha256": "72f21b521b7c92ef9e50846c82d78c29e13f686354a5fa46af03f98df6f6eacb",
+      "source": "9dbb5f96aeae0c59e44e570933132697a6c36ac30e51fc2cbf09e130bcdd1381",
+      "css": "a5d7f8eab0975507b29f457ee23f0577d71c07089b4f9340607916f351f89d0d",
+      "tokens": [
+        "--ddga-alpha-black-20",
+        "--ddga-alpha-white-20",
+        "--ddga-avatar-font-size",
+        "--ddga-avatar-font-weight",
+        "--ddga-avatar-size",
+        "--ddga-color-background",
+        "--ddga-color-destructive",
+        "--ddga-color-muted",
+        "--ddga-color-success",
+        "--ddga-color-warning",
+        "--ddga-error-100",
+        "--ddga-error-200",
+        "--ddga-error-700",
+        "--ddga-error-900",
+        "--ddga-font-size-2xs",
+        "--ddga-font-size-base",
+        "--ddga-font-size-display-md",
+        "--ddga-font-size-display-sm",
+        "--ddga-font-size-sm",
+        "--ddga-font-size-xl",
+        "--ddga-font-size-xs",
+        "--ddga-font-weight-bold",
+        "--ddga-font-weight-medium",
+        "--ddga-font-weight-regular",
+        "--ddga-font-weight-semibold",
+        "--ddga-gray-100",
+        "--ddga-gray-200",
+        "--ddga-gray-400",
+        "--ddga-gray-500",
+        "--ddga-gray-700",
+        "--ddga-gray-800",
+        "--ddga-info-100",
+        "--ddga-info-200",
+        "--ddga-info-700",
+        "--ddga-info-900",
+        "--ddga-radius-full",
+        "--ddga-radius-md",
+        "--ddga-radius-sm",
+        "--ddga-sa-100",
+        "--ddga-sa-200",
+        "--ddga-sa-800",
+        "--ddga-sa-900",
+        "--ddga-success-100",
+        "--ddga-success-200",
+        "--ddga-success-700",
+        "--ddga-success-900",
+        "--ddga-warning-100",
+        "--ddga-warning-200",
+        "--ddga-warning-700",
+        "--ddga-warning-900"
+      ],
+      "media": [
+        "(forced-colors:active)"
+      ],
+      "motion": [],
+      "dependencies": [
+        "../../utils/cn",
+        "class-variance-authority",
+        "radix-ui",
+        "react"
+      ]
+    },
+    "breadcrumb": {
+      "parts": [
+        "Breadcrumb",
+        "BreadcrumbEllipsis",
+        "BreadcrumbEllipsisTrigger",
+        "BreadcrumbItem",
+        "BreadcrumbLink",
+        "BreadcrumbList",
+        "BreadcrumbPage",
+        "BreadcrumbSeparator"
+      ],
+      "propertiesSha256": "2eb9d3a6791304ed9f5ff370671ed4601e02012f46a264a88c73ceae4d604133",
+      "source": "3cc5ee07c1f5a48f1bcc9074586f2a580fec1bddc8849e7a376d44a5fe1a6e37",
+      "css": "20855915fb8aef2df675980076c84b18011a26f2fc2acd29afb46acf1999a0e7",
+      "tokens": [
+        "--ddga-alpha-white-50",
+        "--ddga-color-ring",
+        "--ddga-font-size-sm",
+        "--ddga-font-size-xs",
+        "--ddga-font-weight-regular",
+        "--ddga-gray-400",
+        "--ddga-gray-500",
+        "--ddga-radius-sm",
+        "--ddga-space-1",
+        "--ddga-text-primary",
+        "--ddga-text-secondary",
+        "--ddga-text-tertiary"
+      ],
+      "media": [
+        "(prefers-reduced-motion:reduce)",
+        "(forced-colors:active)"
+      ],
+      "motion": [
+        "color .15s",
+        "none"
+      ],
+      "dependencies": [
+        "../../internal/icons",
+        "../../utils/cn",
+        "class-variance-authority",
+        "radix-ui"
+      ]
+    },
+    "button": {
+      "parts": [
+        "Button"
+      ],
+      "propertiesSha256": "d13123a83b706f9e1fce81e8921a7d5d90a2be42bbfa40aa29414555ce7f89fa",
+      "source": "30f079cba582b5a2ab7b1afa300025b84a83e58df5313553fbc9820a78065042",
+      "css": "211fd4bed09edbf856ee1b5ad400098789e71e3b4da05563a271466968007687",
+      "tokens": [
+        "--ddga-alpha-white-20",
+        "--ddga-alpha-white-30",
+        "--ddga-alpha-white-40",
+        "--ddga-alpha-white-60",
+        "--ddga-alpha-white-70",
+        "--ddga-alpha-white-80",
+        "--ddga-color-background",
+        "--ddga-color-border",
+        "--ddga-color-destructive",
+        "--ddga-color-destructive-foreground",
+        "--ddga-color-destructive-hover",
+        "--ddga-color-focus-ring",
+        "--ddga-color-foreground",
+        "--ddga-color-input",
+        "--ddga-color-muted",
+        "--ddga-color-primary",
+        "--ddga-color-primary-active",
+        "--ddga-color-primary-foreground",
+        "--ddga-color-primary-hover",
+        "--ddga-color-secondary",
+        "--ddga-color-secondary-foreground",
+        "--ddga-color-secondary-hover",
+        "--ddga-error-100",
+        "--ddga-error-200",
+        "--ddga-error-50",
+        "--ddga-error-800",
+        "--ddga-error-900",
+        "--ddga-font-size-base",
+        "--ddga-font-size-sm",
+        "--ddga-font-size-xs",
+        "--ddga-font-weight-medium",
+        "--ddga-gray-200",
+        "--ddga-gray-400",
+        "--ddga-gray-500",
+        "--ddga-gray-600",
+        "--ddga-gray-700",
+        "--ddga-gray-800",
+        "--ddga-gray-950",
+        "--ddga-radius-sm",
+        "--ddga-sa-800",
+        "--ddga-space-1",
+        "--ddga-space-2",
+        "--ddga-space-3",
+        "--ddga-space-4",
+        "--ddga-text-error"
+      ],
+      "media": [
+        "(prefers-reduced-motion:reduce)",
+        "(forced-colors:active)"
+      ],
+      "motion": [
+        "background-color .15s,border-color .15s,color .15s,opacity .15s",
+        "none"
+      ],
+      "dependencies": [
+        "../../utils/cn",
+        "../Spinner",
+        "class-variance-authority",
+        "radix-ui",
+        "react"
+      ]
+    },
+    "card": {
+      "parts": [
+        "Card",
+        "CardContent",
+        "CardDescription",
+        "CardExpandableContent",
+        "CardFooter",
+        "CardHeader",
+        "CardIcon",
+        "CardImage",
+        "CardTitle"
+      ],
+      "propertiesSha256": "d1a682df3ecfd2c58df37df546d05e33b6d9f2b5b25aa6fd270342288cef6d34",
+      "source": "6822bc9cfee1dfd323e73cc28f5ecddfde2707b653313c21e956c4081d5645af",
+      "css": "9ebcafac26dd95c4495a8ced9db3b3fa1494bcb4eede83cecc9ab28a5baa1c35",
+      "tokens": [
+        "--ddga-card-description-clamp",
+        "--ddga-card-description-min-lines",
+        "--ddga-card-gap",
+        "--ddga-card-image-aspect",
+        "--ddga-card-image-block-size",
+        "--ddga-card-padding",
+        "--ddga-color-background",
+        "--ddga-color-border",
+        "--ddga-color-card",
+        "--ddga-color-card-foreground",
+        "--ddga-color-input",
+        "--ddga-color-muted",
+        "--ddga-color-muted-foreground",
+        "--ddga-color-primary",
+        "--ddga-color-primary-foreground",
+        "--ddga-font-size-base",
+        "--ddga-font-size-lg",
+        "--ddga-font-weight-bold",
+        "--ddga-font-weight-regular",
+        "--ddga-gray-100",
+        "--ddga-gray-200",
+        "--ddga-gray-400",
+        "--ddga-gray-50",
+        "--ddga-gray-500",
+        "--ddga-gray-800",
+        "--ddga-radius-full",
+        "--ddga-radius-lg",
+        "--ddga-radius-md",
+        "--ddga-radius-xs",
+        "--ddga-sa-50",
+        "--ddga-sa-500",
+        "--ddga-sa-600",
+        "--ddga-sa-700",
+        "--ddga-shadow-lg",
+        "--ddga-shadow-md",
+        "--ddga-space-2",
+        "--ddga-space-3",
+        "--ddga-space-4",
+        "--ddga-space-6",
+        "--ddga-success-700",
+        "--ddga-text-brand",
+        "--ddga-text-primary",
+        "--ddga-text-success"
+      ],
+      "media": [
+        "(prefers-reduced-motion:reduce)",
+        "(forced-colors:active)"
+      ],
+      "motion": [
+        "background-color .15s,box-shadow .15s,border-color .15s",
+        "transform .15s",
+        "none"
+      ],
+      "dependencies": [
+        "../../internal/icons",
+        "../../utils/cn",
+        "../Button",
+        "class-variance-authority",
+        "radix-ui",
+        "react"
+      ]
+    },
+    "carousel": {
+      "parts": [
+        "Carousel",
+        "CarouselDots",
+        "CarouselNext",
+        "CarouselPrevious",
+        "CarouselSlide",
+        "CarouselViewport"
+      ],
+      "propertiesSha256": "1133cde56142cc49758948db79f7d18bd5c4cd90ff983bfb4ade18fc56bba3fa",
+      "source": "ee131d4beea04bfa2376084510befc980b8adc054a6d6af8d90bd43ba4fe7cdd",
+      "css": "01cb7b145d046dd5aea6e99feec7fadb5da95fe901ae3935c733e6fc0385a3f1",
+      "tokens": [
+        "--ddga-carousel-arrow-gap",
+        "--ddga-carousel-index",
+        "--ddga-carousel-page-size",
+        "--ddga-carousel-per-view",
+        "--ddga-carousel-slide-gap",
+        "--ddga-carousel-slide-size",
+        "--ddga-color-border",
+        "--ddga-color-muted",
+        "--ddga-color-primary",
+        "--ddga-color-primary-active",
+        "--ddga-color-primary-foreground",
+        "--ddga-color-primary-hover",
+        "--ddga-color-secondary",
+        "--ddga-color-secondary-hover",
+        "--ddga-gray-100",
+        "--ddga-gray-200",
+        "--ddga-gray-400",
+        "--ddga-radius-full",
+        "--ddga-radius-sm",
+        "--ddga-space-3",
+        "--ddga-space-6",
+        "--ddga-space-8",
+        "--ddga-text-primary"
+      ],
+      "media": [
+        "(prefers-reduced-motion:reduce)",
+        "(forced-colors:active)"
+      ],
+      "motion": [
+        "transform .3s",
+        "background-color .15s",
+        "background-color .15s,color .15s",
+        "none"
+      ],
+      "dependencies": [
+        "../../internal/icons",
+        "../../utils/cn",
+        "class-variance-authority",
+        "radix-ui",
+        "react"
+      ]
+    },
+    "charts": {
+      "parts": [
+        "BarChart",
+        "LineChart",
+        "PieChart"
+      ],
+      "propertiesSha256": "986ffef7fc8021a05e4767f1ebca931f1e9493ab30db1b46f7e5ca9702056207",
+      "source": "c2179d63dda0dc6f53d76d8f0b241a3a4f927163138bd6af2143a1549906256a",
+      "css": "db5ec7209859e0e3ab17f755a46f18861cf2a2dd112430f323b584c6e26a3cd8",
+      "tokens": [
+        "--ddga-charts-axis",
+        "--ddga-charts-grid",
+        "--ddga-font-size-sm",
+        "--ddga-gray-100",
+        "--ddga-gray-300",
+        "--ddga-gray-700",
+        "--ddga-gray-800",
+        "--ddga-radius-full",
+        "--ddga-space-2",
+        "--ddga-space-3",
+        "--ddga-space-6"
+      ],
+      "media": [
+        "(forced-colors:active)"
+      ],
+      "motion": [],
+      "dependencies": [
+        "../../providers/DgaContext",
+        "../../utils/cn",
+        "react"
+      ]
+    },
+    "checkbox": {
+      "parts": [
+        "Checkbox"
+      ],
+      "propertiesSha256": "66aba1d23989f838ae67a57f8ad51ebf2f3f75b0da2042a35db372142ad3fc94",
+      "source": "47584ff85b3e6c8f8061689fd8319e051e23fd5dbfdac6a76b2324421d7bf97f",
+      "css": "871e49c7a8b098ff17208a77fba09ab1710aa26f1c94d9a3f246a5bdcf350df5",
+      "tokens": [
+        "--ddga-color-error",
+        "--ddga-color-focus-ring",
+        "--ddga-color-primary",
+        "--ddga-color-primary-active",
+        "--ddga-color-primary-foreground",
+        "--ddga-color-primary-hover",
+        "--ddga-font-size-base",
+        "--ddga-gray-100",
+        "--ddga-gray-200",
+        "--ddga-gray-300",
+        "--ddga-gray-400",
+        "--ddga-gray-500",
+        "--ddga-gray-600",
+        "--ddga-gray-700",
+        "--ddga-gray-950",
+        "--ddga-radius-full",
+        "--ddga-radius-xs",
+        "--ddga-space-2",
+        "--ddga-text-error",
+        "--ddga-text-primary",
+        "--ddga-text-tertiary"
+      ],
+      "media": [
+        "(prefers-reduced-motion:reduce)",
+        "(forced-colors:active)"
+      ],
+      "motion": [
+        "background-color .15s,border-color .15s,box-shadow .15s",
+        "opacity .15s",
+        "none"
+      ],
+      "dependencies": [
+        "../../field",
+        "../../internal/icons",
+        "../../utils/cn",
+        "class-variance-authority",
+        "radix-ui",
+        "react"
+      ]
+    },
+    "chip": {
+      "parts": [
+        "Chip"
+      ],
+      "propertiesSha256": "4969e03c3776c0cbcae113227cc029ef4110ac62ac7e7e4eb987278fb90bfd98",
+      "source": "024d4b3106e3a22e8d260f16204559f558b9019c47835f5342196ad7a3fcc4b2",
+      "css": "d4d961cb3efea7edff3d994c94199d524fdbf8d36aa5c9a8965064c3bc07ff1b",
+      "tokens": [
+        "--ddga-alpha-white-20",
+        "--ddga-alpha-white-40",
+        "--ddga-alpha-white-60",
+        "--ddga-alpha-white-70",
+        "--ddga-alpha-white-80",
+        "--ddga-chip-bg",
+        "--ddga-chip-fg",
+        "--ddga-color-focus-ring",
+        "--ddga-font-size-2xs",
+        "--ddga-font-size-base",
+        "--ddga-font-size-xs",
+        "--ddga-font-weight-medium",
+        "--ddga-font-weight-semibold",
+        "--ddga-gray-100",
+        "--ddga-gray-200",
+        "--ddga-gray-300",
+        "--ddga-gray-400",
+        "--ddga-gray-500",
+        "--ddga-gray-600",
+        "--ddga-gray-700",
+        "--ddga-gray-800",
+        "--ddga-gray-950",
+        "--ddga-radius-full",
+        "--ddga-radius-sm",
+        "--ddga-sa-200",
+        "--ddga-sa-400",
+        "--ddga-sa-50",
+        "--ddga-sa-600",
+        "--ddga-sa-700",
+        "--ddga-sa-800",
+        "--ddga-sa-900",
+        "--ddga-space-1",
+        "--ddga-space-3",
+        "--ddga-text-primary"
+      ],
+      "media": [
+        "(forced-colors:active)"
+      ],
+      "motion": [
+        "background-color .15s,color .15s"
+      ],
+      "dependencies": [
+        "../../utils/cn",
+        "class-variance-authority",
+        "radix-ui",
+        "react"
+      ]
+    },
+    "code-snippet": {
+      "parts": [
+        "CodeSnippet",
+        "CodeSnippetInline"
+      ],
+      "propertiesSha256": "76823f828aaab8383e1e6f104652a4f2e0d467d8c7b5f03dad1ea341608fa858",
+      "source": "1a099db4feeb400158fd7dc351825530dfd2834c91ebd243f1a735ad3427e627",
+      "css": "ae75360ee22deec4681310045ed7f12c2a4bd793fa14dafee1164db159ca4fd2",
+      "tokens": [
+        "--ddga-code-snippet-line-height",
+        "--ddga-code-snippet-max-lines",
+        "--ddga-color-border",
+        "--ddga-color-card",
+        "--ddga-color-muted",
+        "--ddga-font-mono",
+        "--ddga-font-size-sm",
+        "--ddga-gold-600",
+        "--ddga-gray-50",
+        "--ddga-gray-500",
+        "--ddga-radius-lg",
+        "--ddga-radius-sm",
+        "--ddga-space-1",
+        "--ddga-space-2",
+        "--ddga-space-3",
+        "--ddga-space-4",
+        "--ddga-space-6",
+        "--ddga-space-8",
+        "--ddga-text-brand",
+        "--ddga-text-placeholder",
+        "--ddga-text-primary",
+        "--ddga-text-tertiary"
+      ],
+      "media": [
+        "(forced-colors:active)"
+      ],
+      "motion": [
+        "background-color .15s",
+        "transform .15s"
+      ],
+      "dependencies": [
+        "../../internal/icons",
+        "../../utils/cn",
+        "../Tabs/Tabs",
+        "react"
+      ]
+    },
+    "collapsible": {
+      "parts": [
+        "Collapsible",
+        "CollapsibleContent",
+        "CollapsibleTrigger"
+      ],
+      "propertiesSha256": "40225eb09faecfd80ef92e1e2b026129319312693f349b974447296f28cc4f9a",
+      "source": "5b40740c3c1236e282c76f95eacf533228a63e70b8afcd3938ba4dca51c13256",
+      "css": "edebdc43b8a8a589333ceef309312f0895db12435fdd6e4dea82433a8bbb3455",
+      "tokens": [
+        "--ddga-color-ring",
+        "--ddga-radius-sm",
+        "--ddga-text-primary",
+        "--ddga-text-secondary"
+      ],
+      "media": [
+        "(prefers-reduced-motion:reduce)",
+        "(forced-colors:active)"
+      ],
+      "motion": [
+        ".2s ease-out ddga-collapsible-down",
+        ".2s ease-out ddga-collapsible-up",
+        "none"
+      ],
+      "dependencies": [
+        "../../utils/cn",
+        "radix-ui"
+      ]
+    },
+    "command": {
+      "parts": [
+        "Command",
+        "CommandDialog",
+        "CommandEmpty",
+        "CommandGroup",
+        "CommandInput",
+        "CommandItem",
+        "CommandList",
+        "CommandSeparator"
+      ],
+      "propertiesSha256": "0c9c4a7f9e78295c81dae2ac9b4ed8fcf3e89735890172247df259f04d6b788a",
+      "source": "b864bbd45e2ac95f6a55766093f07c0c11b0b8c40592ff6c91e3679765748c74",
+      "css": "cc48ec541c9fc47c9c924c7572dd60ef5e3bbfcfac8572e5e652ecec9928800c",
+      "tokens": [
+        "--ddga-color-border",
+        "--ddga-color-card",
+        "--ddga-color-card-foreground",
+        "--ddga-color-muted",
+        "--ddga-command-dialog-width",
+        "--ddga-font-size-sm",
+        "--ddga-font-size-xs",
+        "--ddga-font-weight-semibold",
+        "--ddga-radius-md",
+        "--ddga-radius-sm",
+        "--ddga-shadow-lg",
+        "--ddga-space-1",
+        "--ddga-space-2",
+        "--ddga-space-3",
+        "--ddga-space-5",
+        "--ddga-text-placeholder",
+        "--ddga-text-secondary",
+        "--ddga-text-tertiary",
+        "--ddga-z-modal",
+        "--ddga-z-overlay"
+      ],
+      "media": [
+        "(prefers-reduced-motion:reduce)",
+        "(forced-colors:active)"
+      ],
+      "motion": [],
+      "dependencies": [
+        "../../internal/icons",
+        "../../providers/DgaContext",
+        "../../utils/cn",
+        "class-variance-authority",
+        "cmdk",
+        "radix-ui",
+        "react"
+      ]
+    },
+    "content-switcher": {
+      "parts": [
+        "ContentSwitcher",
+        "ContentSwitcherItem"
+      ],
+      "propertiesSha256": "1eef83427a4afa7a36f013381e664638e328417f71c0356b89f68268b4544524",
+      "source": "c71ab14608ac4eea748f5439fec108431903963001c3f255c23705ed38772b81",
+      "css": "b031ec72c4c6c166ae2a789b4c77453015f740e88aa4281a0ce55c933863448c",
+      "tokens": [
+        "--ddga-alpha-white-10",
+        "--ddga-alpha-white-20",
+        "--ddga-color-background",
+        "--ddga-color-foreground",
+        "--ddga-color-input",
+        "--ddga-color-primary",
+        "--ddga-color-primary-foreground",
+        "--ddga-color-secondary",
+        "--ddga-font-size-base",
+        "--ddga-font-size-lg",
+        "--ddga-font-size-xl",
+        "--ddga-font-weight-regular",
+        "--ddga-radius-md",
+        "--ddga-space-2",
+        "--ddga-space-3",
+        "--ddga-space-4",
+        "--ddga-text-primary"
+      ],
+      "media": [
+        "(prefers-reduced-motion:reduce)",
+        "(forced-colors:active)"
+      ],
+      "motion": [
+        "background-color .15s,color .15s",
+        "none"
+      ],
+      "dependencies": [
+        "../../utils/cn",
+        "class-variance-authority",
+        "radix-ui"
+      ]
+    },
+    "date-picker": {
+      "parts": [
+        "DatePicker"
+      ],
+      "propertiesSha256": "96130a394ada978d0b2113c2fffaa0dfbeb22dcd138d2fefc182115053703bee",
+      "source": "01ac3a20447acfa94325a42da46fcbf506a8227a0bb86402c91d351eae2befa4",
+      "css": "f60d879bf29a2fec6ae257e5a7fa4cd88dc4ba8b53c729cb390a5ce28b00d764",
+      "tokens": [
+        "--ddga-color-background",
+        "--ddga-color-border",
+        "--ddga-color-input",
+        "--ddga-color-muted",
+        "--ddga-color-primary",
+        "--ddga-color-primary-foreground",
+        "--ddga-error-700",
+        "--ddga-font-size-base",
+        "--ddga-font-size-sm",
+        "--ddga-font-weight-regular",
+        "--ddga-gray-100",
+        "--ddga-gray-25",
+        "--ddga-gray-300",
+        "--ddga-gray-400",
+        "--ddga-gray-500",
+        "--ddga-gray-700",
+        "--ddga-gray-950",
+        "--ddga-radius-sm",
+        "--ddga-shadow-md",
+        "--ddga-space-1",
+        "--ddga-space-2",
+        "--ddga-space-4",
+        "--ddga-text-error",
+        "--ddga-text-placeholder",
+        "--ddga-text-primary",
+        "--ddga-text-tertiary"
+      ],
+      "media": [
+        "(prefers-reduced-motion:reduce)",
+        "(forced-colors:active)"
+      ],
+      "motion": [
+        "border-color .15s,box-shadow .15s,background-color .15s",
+        "clip-path .4s ease-out",
+        "none"
+      ],
+      "dependencies": [
+        "../../internal/calendar",
+        "../../internal/nested-layer",
+        "../../utils/cn",
+        "@internationalized/date",
+        "class-variance-authority",
+        "react",
+        "react-aria-components"
+      ]
+    },
+    "date-range-picker": {
+      "parts": [
+        "DateRangePicker"
+      ],
+      "propertiesSha256": "20425de9835e9cbd17bfb71c31660293734f57b13cb2f74a1dd5cd75c2191dfc",
+      "source": "50798ea1b6ea2ad32f6873be4f757c763d7423e44f5c503bbffc92314d9ecb29",
+      "css": "34e2f28401fb6641c3aff03b6d97f2b59c36749aeb55a44f59fc51ab340e5b3b",
+      "tokens": [
+        "--ddga-color-background",
+        "--ddga-color-border",
+        "--ddga-color-foreground",
+        "--ddga-color-input",
+        "--ddga-color-muted",
+        "--ddga-color-primary",
+        "--ddga-color-primary-foreground",
+        "--ddga-error-700",
+        "--ddga-font-size-base",
+        "--ddga-font-size-sm",
+        "--ddga-font-weight-regular",
+        "--ddga-gray-100",
+        "--ddga-gray-25",
+        "--ddga-gray-300",
+        "--ddga-gray-400",
+        "--ddga-gray-500",
+        "--ddga-gray-700",
+        "--ddga-gray-950",
+        "--ddga-radius-full",
+        "--ddga-radius-sm",
+        "--ddga-sa-100",
+        "--ddga-shadow-md",
+        "--ddga-space-1",
+        "--ddga-space-2",
+        "--ddga-space-4",
+        "--ddga-text-error",
+        "--ddga-text-placeholder",
+        "--ddga-text-primary",
+        "--ddga-text-tertiary"
+      ],
+      "media": [
+        "(prefers-reduced-motion:reduce)",
+        "(forced-colors:active)"
+      ],
+      "motion": [
+        "border-color .15s,box-shadow .15s,background-color .15s",
+        "clip-path .4s ease-out",
+        "none"
+      ],
+      "dependencies": [
+        "../../internal/calendar",
+        "../../internal/nested-layer",
+        "../../utils/cn",
+        "@internationalized/date",
+        "class-variance-authority",
+        "react",
+        "react-aria-components"
+      ]
+    },
+    "description-list": {
+      "parts": [
+        "DescriptionDetails",
+        "DescriptionItem",
+        "DescriptionList",
+        "DescriptionTerm"
+      ],
+      "propertiesSha256": "63203755393e426fad677d6b00ecf38b3a119b37706d6688e669f7e0c6204187",
+      "source": "2af26b02d41a68fa0ea515df8b1456bff17774a266caa1db8a3da096d59c6c22",
+      "css": "4e947a53a01743416a2d7452e2fc2917b9db322b982c149fd1be071b6f031e3c",
+      "tokens": [
+        "--ddga-color-border",
+        "--ddga-dl-term-width",
+        "--ddga-font-size-base",
+        "--ddga-font-weight-medium",
+        "--ddga-space-1",
+        "--ddga-space-2",
+        "--ddga-space-4",
+        "--ddga-text-primary",
+        "--ddga-text-secondary"
+      ],
+      "media": [
+        "(max-width:480px)",
+        "(forced-colors:active)"
+      ],
+      "motion": [],
+      "dependencies": [
+        "../../utils/cn",
+        "class-variance-authority"
+      ]
+    },
+    "dga-provider": {
+      "parts": [
+        "DgaProvider"
+      ],
+      "propertiesSha256": "75acf1f4333790d3829ceb06fa09f4d7dab640a9ea1a305df019a0c75f4175e9",
+      "source": "e43706fd3bc640569877e187f9e28637569e398cf95e7e89d04acbb0cc7b77ac",
+      "css": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tokens": [],
+      "media": [],
+      "motion": [],
+      "dependencies": [
+        "./DgaContext",
+        "./theme-contrast",
+        "@dev-dga/tokens",
+        "radix-ui",
+        "react"
+      ]
+    },
+    "digital-stamp": {
+      "parts": [
+        "DigitalStamp"
+      ],
+      "propertiesSha256": "b2756a228291cee7d5f7447c29429a4fa72436ef44ea43eb24aea11d546a17be",
+      "source": "cfec57732df2759e9025a48108e6fce62c717cfa5c9cc7a1b097c91d68069e06",
+      "css": "bbf82dbdf6c2ab5aef002ca9b59d9d8324a7c87e008b441162cde08bf3ee7a0f",
+      "tokens": [
+        "--ddga-color-background",
+        "--ddga-color-muted",
+        "--ddga-font-size-base",
+        "--ddga-font-size-lg",
+        "--ddga-font-size-sm",
+        "--ddga-font-weight-medium",
+        "--ddga-font-weight-regular",
+        "--ddga-font-weight-semibold",
+        "--ddga-gray-300",
+        "--ddga-gray-700",
+        "--ddga-radius-full",
+        "--ddga-radius-md",
+        "--ddga-radius-sm",
+        "--ddga-sa-700",
+        "--ddga-shadow-xs",
+        "--ddga-space-1",
+        "--ddga-space-1-5",
+        "--ddga-space-10",
+        "--ddga-space-2",
+        "--ddga-space-3",
+        "--ddga-space-4",
+        "--ddga-space-6",
+        "--ddga-space-8",
+        "--ddga-success-700",
+        "--ddga-text-brand",
+        "--ddga-text-primary"
+      ],
+      "media": [
+        "(forced-colors:active)"
+      ],
+      "motion": [
+        "transform .15s"
+      ],
+      "dependencies": [
+        "../../internal/icons",
+        "../../utils/cn",
+        "class-variance-authority",
+        "react"
+      ]
+    },
+    "divider": {
+      "parts": [
+        "Divider"
+      ],
+      "propertiesSha256": "43d5bd14cdf072e2cf98b2eee1dac17e96d5a467f780dd962cb4d04e706ed8f4",
+      "source": "d021319168793127f0a3709611654539260917e8e39908084316e9420211fbc8",
+      "css": "1f4b2006a5ec19da4da1e6f9a41b34dacc6a6390448d2e9e5a17bc8a69987730",
+      "tokens": [
+        "--ddga-alpha-white-30",
+        "--ddga-color-input",
+        "--ddga-color-primary",
+        "--ddga-divider-color",
+        "--ddga-font-size-sm",
+        "--ddga-space-3",
+        "--ddga-space-6",
+        "--ddga-text-secondary"
+      ],
+      "media": [
+        "(forced-colors:active)"
+      ],
+      "motion": [],
+      "dependencies": [
+        "../../utils/cn",
+        "class-variance-authority"
+      ]
+    },
+    "drawer": {
+      "parts": [
+        "Drawer",
+        "DrawerBody",
+        "DrawerClose",
+        "DrawerContent",
+        "DrawerDescription",
+        "DrawerFooter",
+        "DrawerHeader",
+        "DrawerTitle",
+        "DrawerTrigger"
+      ],
+      "propertiesSha256": "d136393b3ad4e567e8cad9e7bbd965ece2c2f0812bc386bb9676d57fe0315756",
+      "source": "834ea04b6ad4277d0bd91b80d38a5b5cc0fda8c00f80d57d0d3cf1ef126c3f75",
+      "css": "f075b75be55ad6189a481f2e8a94e4ca0c98797b3a4bf717bcb478ee7dcfc5e6",
+      "tokens": [
+        "--ddga-color-border",
+        "--ddga-color-card",
+        "--ddga-color-card-foreground",
+        "--ddga-color-foreground",
+        "--ddga-color-muted",
+        "--ddga-color-ring",
+        "--ddga-font-size-lg",
+        "--ddga-font-size-sm",
+        "--ddga-font-weight-semibold",
+        "--ddga-radius-md",
+        "--ddga-shadow-lg",
+        "--ddga-space-1",
+        "--ddga-space-2",
+        "--ddga-space-3",
+        "--ddga-space-4",
+        "--ddga-text-secondary",
+        "--ddga-z-modal",
+        "--ddga-z-overlay"
+      ],
+      "media": [
+        "(prefers-reduced-motion:reduce)",
+        "(forced-colors:active)"
+      ],
+      "motion": [
+        "none"
+      ],
+      "dependencies": [
+        "../../internal/default-labels",
+        "../../internal/icons",
+        "../../internal/nested-layer",
+        "../../providers/DgaContext",
+        "../../utils/cn",
+        "class-variance-authority",
+        "radix-ui",
+        "react"
+      ]
+    },
+    "dropdown": {
+      "parts": [
+        "Dropdown",
+        "DropdownGroup",
+        "DropdownItem",
+        "DropdownSeparator"
+      ],
+      "propertiesSha256": "02fe169d302e9492f810b93b6500e3c23294f5bac388f43a819b3ca0aa3d9cce",
+      "source": "cc579020eac1701c23b33c280e879d0329418a8165aa4204bf63cbcf66ca7424",
+      "css": "dcfa1a0ee87f0e2550d38008f0942c6959f5cb007110a64b55cce66300ca0e06",
+      "tokens": [
+        "--ddga-color-background",
+        "--ddga-color-border",
+        "--ddga-color-input",
+        "--ddga-color-muted",
+        "--ddga-error-700",
+        "--ddga-font-size-base",
+        "--ddga-font-size-sm",
+        "--ddga-font-weight-regular",
+        "--ddga-font-weight-semibold",
+        "--ddga-gray-100",
+        "--ddga-gray-200",
+        "--ddga-gray-25",
+        "--ddga-gray-300",
+        "--ddga-gray-400",
+        "--ddga-gray-500",
+        "--ddga-gray-700",
+        "--ddga-gray-950",
+        "--ddga-radius-md",
+        "--ddga-radius-sm",
+        "--ddga-radius-xs",
+        "--ddga-shadow-2xl",
+        "--ddga-shadow-md",
+        "--ddga-space-1",
+        "--ddga-space-2",
+        "--ddga-space-3",
+        "--ddga-space-4",
+        "--ddga-text-error",
+        "--ddga-text-placeholder",
+        "--ddga-text-primary",
+        "--ddga-text-secondary",
+        "--ddga-text-tertiary",
+        "--ddga-z-popover"
+      ],
+      "media": [
+        "(prefers-reduced-motion:reduce)",
+        "(forced-colors:active)"
+      ],
+      "motion": [
+        "border-color .15s,box-shadow .15s,background-color .15s",
+        "clip-path .4s ease-out",
+        ".12s cubic-bezier(.16,1,.3,1) ddga-dropdown-in",
+        "80ms ease-in ddga-dropdown-out",
+        "none"
+      ],
+      "dependencies": [
+        "../../field",
+        "../../hooks/useFormReset",
+        "../../internal/icons",
+        "../../providers/DgaContext",
+        "../../utils/cn",
+        "class-variance-authority",
+        "cmdk",
+        "radix-ui",
+        "react"
+      ]
+    },
+    "dropdown-menu": {
+      "parts": [
+        "DropdownMenu",
+        "DropdownMenuCheckboxItem",
+        "DropdownMenuContent",
+        "DropdownMenuGroup",
+        "DropdownMenuItem",
+        "DropdownMenuLabel",
+        "DropdownMenuRadioGroup",
+        "DropdownMenuRadioItem",
+        "DropdownMenuSeparator",
+        "DropdownMenuSub",
+        "DropdownMenuSubContent",
+        "DropdownMenuSubTrigger",
+        "DropdownMenuTrigger"
+      ],
+      "propertiesSha256": "a0a89a09a4eadb85a6d5842554e4ffb434b7a743f655221c5d08f72d370ea087",
+      "source": "71e71633cacc0d11a7220028dc5a6a72741df4bfdc1bd75bcea2e57300350501",
+      "css": "205e442c7f9014742aa509c46adac057baaf3712677d83622cb2ffce568d68b0",
+      "tokens": [
+        "--ddga-color-background",
+        "--ddga-color-border",
+        "--ddga-color-input",
+        "--ddga-color-muted",
+        "--ddga-error-200",
+        "--ddga-error-50",
+        "--ddga-font-size-base",
+        "--ddga-font-size-xs",
+        "--ddga-font-weight-bold",
+        "--ddga-font-weight-regular",
+        "--ddga-gray-100",
+        "--ddga-gray-200",
+        "--ddga-gray-400",
+        "--ddga-gray-800",
+        "--ddga-radius-md",
+        "--ddga-radius-sm",
+        "--ddga-sa-400",
+        "--ddga-sa-50",
+        "--ddga-shadow-2xl",
+        "--ddga-space-2",
+        "--ddga-space-3",
+        "--ddga-space-4",
+        "--ddga-text-brand",
+        "--ddga-text-error",
+        "--ddga-text-primary",
+        "--ddga-z-popover"
+      ],
+      "media": [
+        "(forced-colors:active)",
+        "(prefers-reduced-motion:reduce)"
+      ],
+      "motion": [
+        ".12s cubic-bezier(.16,1,.3,1) ddga-dropdown-menu-in",
+        "80ms ease-in ddga-dropdown-menu-out",
+        "none"
+      ],
+      "dependencies": [
+        "../../internal/icons",
+        "../../providers/DgaContext",
+        "../../utils/cn",
+        "class-variance-authority",
+        "radix-ui",
+        "react"
+      ]
+    },
+    "empty-state": {
+      "parts": [
+        "EmptyState",
+        "EmptyStateActions",
+        "EmptyStateDescription",
+        "EmptyStateMedia",
+        "EmptyStateTitle"
+      ],
+      "propertiesSha256": "061339a30f0988572517af537ed9fb7b70c1a48b2fb1b806bddcb86b8a48dfc7",
+      "source": "d8e91c8bf7034ad886767400740e1b4fc93a58c9b75053c88c92bdf1036ad78b",
+      "css": "a7a202d8d50824310c48eb759c52d4e4879a702b95674b78557c60c42291eadc",
+      "tokens": [
+        "--ddga-empty-state-icon-size",
+        "--ddga-empty-state-media-size",
+        "--ddga-empty-state-tint-bg",
+        "--ddga-empty-state-tint-fg",
+        "--ddga-error-200",
+        "--ddga-error-50",
+        "--ddga-error-600",
+        "--ddga-font-size-base",
+        "--ddga-font-size-lg",
+        "--ddga-font-size-sm",
+        "--ddga-font-size-xl",
+        "--ddga-font-weight-semibold",
+        "--ddga-gray-100",
+        "--ddga-gray-300",
+        "--ddga-gray-600",
+        "--ddga-radius-full",
+        "--ddga-space-12",
+        "--ddga-space-2",
+        "--ddga-space-3",
+        "--ddga-space-4",
+        "--ddga-space-5",
+        "--ddga-space-6",
+        "--ddga-space-8",
+        "--ddga-success-200",
+        "--ddga-success-50",
+        "--ddga-success-600",
+        "--ddga-text-primary",
+        "--ddga-text-secondary"
+      ],
+      "media": [
+        "(forced-colors:active)"
+      ],
+      "motion": [],
+      "dependencies": [
+        "../../internal/icons",
+        "../../utils/cn",
+        "class-variance-authority",
+        "radix-ui",
+        "react"
+      ]
+    },
+    "field": {
+      "parts": [
+        "Field",
+        "FieldControl",
+        "FieldError",
+        "FieldHelper",
+        "FieldLabel",
+        "FieldMessage"
+      ],
+      "propertiesSha256": "3d4bc0a6ff4654aae9adcde16a0c0aa3e5b4f396835efaaed0b2e19bbc1be48f",
+      "source": "7dc110715f020add1c77a7057de5c59a4fd8bcacbc71ee51938a46eb1394dc9e",
+      "css": "afd14781ae23673b3438c4ff56aab6ecdc766cc26c6866f0660a9ebddf02ab9f",
+      "tokens": [
+        "--ddga-font-size-sm",
+        "--ddga-font-weight-regular",
+        "--ddga-space-1",
+        "--ddga-space-2",
+        "--ddga-text-error",
+        "--ddga-text-primary",
+        "--ddga-text-secondary"
+      ],
+      "media": [],
+      "motion": [],
+      "dependencies": [
+        "../internal/icons",
+        "../utils/cn",
+        "./FieldMessage",
+        "./use-field-a11y",
+        "radix-ui",
+        "react"
+      ]
+    },
+    "file-upload": {
+      "parts": [
+        "FileUpload"
+      ],
+      "propertiesSha256": "4f7c984c64eecfe5eb300fd2239168b41db9b0643fa3d6821537251fa3b8871c",
+      "source": "386f2da3ff90e7a372ba9b308dea5ea792d2682b6cf8d5bf4563fea198a331a1",
+      "css": "2c1268776c01e826dfa7c90cedb82158b73e6db72eb0917f6d3060fc5ecf3f7f",
+      "tokens": [
+        "--ddga-color-error",
+        "--ddga-color-error-foreground",
+        "--ddga-color-input",
+        "--ddga-color-muted",
+        "--ddga-color-ring",
+        "--ddga-color-secondary-hover",
+        "--ddga-color-success",
+        "--ddga-color-success-foreground",
+        "--ddga-error-700",
+        "--ddga-font-size-base",
+        "--ddga-font-size-sm",
+        "--ddga-font-size-xs",
+        "--ddga-font-weight-medium",
+        "--ddga-font-weight-regular",
+        "--ddga-gray-200",
+        "--ddga-gray-400",
+        "--ddga-radius-full",
+        "--ddga-radius-sm",
+        "--ddga-space-2",
+        "--ddga-space-4",
+        "--ddga-space-6",
+        "--ddga-success-25",
+        "--ddga-success-700",
+        "--ddga-text-error",
+        "--ddga-text-primary",
+        "--ddga-text-secondary"
+      ],
+      "media": [
+        "(forced-colors:active)"
+      ],
+      "motion": [
+        "background-color .15s,color .15s",
+        "color .15s"
+      ],
+      "dependencies": [
+        "../../field",
+        "../../hooks/useFormReset",
+        "../../internal/icons",
+        "../../utils/cn",
+        "../Button",
+        "../Spinner",
+        "react"
+      ]
+    },
+    "filtration": {
+      "parts": [
+        "Filtration",
+        "FiltrationCheckboxFilter",
+        "FiltrationFooter",
+        "FiltrationOption",
+        "FiltrationOptionList",
+        "FiltrationPanel",
+        "FiltrationResults",
+        "FiltrationSection",
+        "FiltrationTrigger"
+      ],
+      "propertiesSha256": "924acd92a85ff641c57baa9d6869cd54a08ef354e2dbbed1efb23a68c248cdd6",
+      "source": "e146839f0552004e1d3c2213ad20f1fe18335d409c3433a861f35c397001cf75",
+      "css": "9976a65e8ce24ce5626ac52f736d299586a7940cd8a4c6082a1b7529fc0a2b86",
+      "tokens": [
+        "--ddga-color-background",
+        "--ddga-color-border",
+        "--ddga-color-foreground",
+        "--ddga-color-input",
+        "--ddga-color-muted",
+        "--ddga-color-ring",
+        "--ddga-font-size-sm",
+        "--ddga-font-weight-medium",
+        "--ddga-font-weight-regular",
+        "--ddga-font-weight-semibold",
+        "--ddga-radius-sm",
+        "--ddga-space-1",
+        "--ddga-space-2",
+        "--ddga-space-3",
+        "--ddga-space-4",
+        "--ddga-space-5",
+        "--ddga-text-brand",
+        "--ddga-text-primary",
+        "--ddga-text-tertiary"
+      ],
+      "media": [
+        "(prefers-reduced-motion:reduce)",
+        "(forced-colors:active)"
+      ],
+      "motion": [
+        "transform .15s"
+      ],
+      "dependencies": [
+        "../../internal/icons",
+        "../../utils/cn",
+        "../Button",
+        "../Checkbox",
+        "../Popover",
+        "../SearchBox",
+        "class-variance-authority",
+        "radix-ui",
+        "react"
+      ]
+    },
+    "floating-button": {
+      "parts": [
+        "FloatingButton"
+      ],
+      "propertiesSha256": "a8e8c4b868b6d5bfd613cd6ae30d82eb8e11c7756529c76056171faf76d097e6",
+      "source": "c33114fdad4dd747e542ccde320092e437c4ce225944d537a72797246c862288",
+      "css": "02e3870af68068ac706ea888c01f755e0364850d6d92b3ef26a72ea056d41fa0",
+      "tokens": [
+        "--ddga-alpha-white-20",
+        "--ddga-alpha-white-30",
+        "--ddga-alpha-white-40",
+        "--ddga-alpha-white-60",
+        "--ddga-alpha-white-70",
+        "--ddga-alpha-white-80",
+        "--ddga-color-primary",
+        "--ddga-color-primary-active",
+        "--ddga-color-primary-foreground",
+        "--ddga-color-primary-hover",
+        "--ddga-color-secondary",
+        "--ddga-color-secondary-hover",
+        "--ddga-font-size-base",
+        "--ddga-font-weight-medium",
+        "--ddga-gray-200",
+        "--ddga-gray-400",
+        "--ddga-gray-500",
+        "--ddga-gray-600",
+        "--ddga-gray-700",
+        "--ddga-gray-800",
+        "--ddga-gray-950",
+        "--ddga-radius-full",
+        "--ddga-sa-800",
+        "--ddga-space-2",
+        "--ddga-space-4",
+        "--ddga-space-5",
+        "--ddga-text-primary"
+      ],
+      "media": [
+        "(prefers-reduced-motion:reduce)",
+        "(forced-colors:active)"
+      ],
+      "motion": [
+        "background-color .15s,color .15s",
+        "none"
+      ],
+      "dependencies": [
+        "../../utils/cn",
+        "class-variance-authority",
+        "radix-ui",
+        "react"
+      ]
+    },
+    "footer": {
+      "parts": [
+        "Footer",
+        "FooterCaption",
+        "FooterColumn",
+        "FooterGroup",
+        "FooterIcons",
+        "FooterLegal",
+        "FooterLegalInfo",
+        "FooterLegalLinks",
+        "FooterLink",
+        "FooterLinks",
+        "FooterLogos",
+        "FooterMeta",
+        "FooterNav"
+      ],
+      "propertiesSha256": "d98ed0a29694a7de4cb31ac1a5ebfce4bed4b58fb2db92d2fe885113e41ab09d",
+      "source": "6a5ac6a4e13a9d2864a5bae1091f0091321e2a137cfb399e65599caf102d41ef",
+      "css": "63eb2729a50032a07d5298d99646a69db85934f1394f163c4624773f28ed8ae9",
+      "tokens": [
+        "--ddga-alpha-white-30",
+        "--ddga-color-input",
+        "--ddga-color-muted",
+        "--ddga-font-size-base",
+        "--ddga-font-size-sm",
+        "--ddga-font-weight-medium",
+        "--ddga-font-weight-semibold",
+        "--ddga-footer-legal-gap",
+        "--ddga-footer-logo-opacity",
+        "--ddga-layout-container-max",
+        "--ddga-layout-container-padding",
+        "--ddga-radius-xs",
+        "--ddga-sa-flag",
+        "--ddga-space-10",
+        "--ddga-space-12",
+        "--ddga-space-2",
+        "--ddga-space-4",
+        "--ddga-space-6",
+        "--ddga-space-8",
+        "--ddga-text-primary",
+        "--ddga-text-secondary"
+      ],
+      "media": [
+        "(forced-colors:active)"
+      ],
+      "motion": [],
+      "dependencies": [
+        "../../utils/cn",
+        "class-variance-authority",
+        "radix-ui",
+        "react"
+      ]
+    },
+    "header": {
+      "parts": [
+        "Header",
+        "HeaderAction",
+        "HeaderActions",
+        "HeaderBrand",
+        "HeaderMenuButton",
+        "HeaderMenuItem",
+        "HeaderNav",
+        "HeaderSubMenu",
+        "HeaderSubMenuGroup",
+        "HeaderSubMenuItem",
+        "HeaderUtilityButton"
+      ],
+      "propertiesSha256": "9998799a2a2ecde0237fad89c298929661e705934b7cd3cccd46301cdc145d10",
+      "source": "74f1e47aa420d79b9c51a6641243cccb1b3d375db40af646a7d90f13d3ac9152",
+      "css": "f7d4d22959a7f0b6dc4d49b06233f9ccc1825705fef1eea967ab581159dfe3fe",
+      "tokens": [
+        "--ddga-alpha-white-10",
+        "--ddga-color-background",
+        "--ddga-color-border",
+        "--ddga-color-foreground",
+        "--ddga-color-input",
+        "--ddga-color-muted",
+        "--ddga-color-muted-foreground",
+        "--ddga-color-primary",
+        "--ddga-color-primary-active",
+        "--ddga-color-primary-foreground",
+        "--ddga-color-primary-hover",
+        "--ddga-font-size-base",
+        "--ddga-font-size-lg",
+        "--ddga-font-size-sm",
+        "--ddga-font-size-xs",
+        "--ddga-font-weight-bold",
+        "--ddga-font-weight-medium",
+        "--ddga-font-weight-semibold",
+        "--ddga-gray-100",
+        "--ddga-gray-200",
+        "--ddga-gray-400",
+        "--ddga-gray-50",
+        "--ddga-gray-800",
+        "--ddga-layout-container-max",
+        "--ddga-layout-container-padding",
+        "--ddga-layout-container-padding-mobile",
+        "--ddga-radius-full",
+        "--ddga-radius-lg",
+        "--ddga-radius-md",
+        "--ddga-radius-sm",
+        "--ddga-sa-400",
+        "--ddga-sa-50",
+        "--ddga-sa-flag",
+        "--ddga-shadow-lg",
+        "--ddga-space-1",
+        "--ddga-space-10",
+        "--ddga-space-2",
+        "--ddga-space-3",
+        "--ddga-space-4",
+        "--ddga-space-6",
+        "--ddga-space-8",
+        "--ddga-text-brand",
+        "--ddga-text-primary",
+        "--ddga-text-secondary"
+      ],
+      "media": [
+        "(prefers-reduced-motion:reduce)",
+        "(forced-colors:active)"
+      ],
+      "motion": [
+        "background-color .15s,color .15s",
+        "transform .15s",
+        "background-color .15s",
+        "none"
+      ],
+      "dependencies": [
+        "../../internal/default-labels",
+        "../../internal/icons",
+        "../../utils/cn",
+        "../Button",
+        "class-variance-authority",
+        "radix-ui",
+        "react"
+      ]
+    },
+    "inline-alert": {
+      "parts": [
+        "InlineAlert",
+        "InlineAlertAction"
+      ],
+      "propertiesSha256": "3544dd17afff4d496283a93a311834e2d1bb9c53bc982a180104243d229bdf06",
+      "source": "f7391adcab6efa9289ccdedf8e18bfc08e6c74ccbd874c668875c3a660bdb91f",
+      "css": "23dde3961cdd60ee61a9a3422f61ce0aa94988ecb812f8594bf548c41a3a0aed",
+      "tokens": [
+        "--ddga-color-input",
+        "--ddga-error-200",
+        "--ddga-error-25",
+        "--ddga-error-50",
+        "--ddga-error-600",
+        "--ddga-error-700",
+        "--ddga-font-size-base",
+        "--ddga-font-size-sm",
+        "--ddga-font-weight-medium",
+        "--ddga-font-weight-semibold",
+        "--ddga-gray-100",
+        "--ddga-gray-200",
+        "--ddga-gray-25",
+        "--ddga-gray-300",
+        "--ddga-gray-50",
+        "--ddga-gray-700",
+        "--ddga-gray-800",
+        "--ddga-gray-900",
+        "--ddga-info-200",
+        "--ddga-info-25",
+        "--ddga-info-50",
+        "--ddga-info-600",
+        "--ddga-info-700",
+        "--ddga-inline-alert-icon-bg",
+        "--ddga-inline-alert-icon-fg",
+        "--ddga-inline-alert-stripe",
+        "--ddga-inline-alert-tint-bg",
+        "--ddga-inline-alert-tint-border",
+        "--ddga-inline-alert-tint-title",
+        "--ddga-radius-full",
+        "--ddga-radius-md",
+        "--ddga-radius-sm",
+        "--ddga-space-1",
+        "--ddga-space-10",
+        "--ddga-space-2",
+        "--ddga-space-3",
+        "--ddga-space-4",
+        "--ddga-space-6",
+        "--ddga-success-200",
+        "--ddga-success-25",
+        "--ddga-success-50",
+        "--ddga-success-600",
+        "--ddga-success-700",
+        "--ddga-text-primary",
+        "--ddga-warning-200",
+        "--ddga-warning-25",
+        "--ddga-warning-50",
+        "--ddga-warning-600",
+        "--ddga-warning-700"
+      ],
+      "media": [
+        "(forced-colors:active)"
+      ],
+      "motion": [
+        "background-color .15s"
+      ],
+      "dependencies": [
+        "../../internal/default-labels",
+        "../../internal/icons",
+        "../../utils/cn",
+        "class-variance-authority",
+        "radix-ui",
+        "react"
+      ]
+    },
+    "input-otp": {
+      "parts": [
+        "InputOTP"
+      ],
+      "propertiesSha256": "90d9c9d4d30496329f923be1fcfab35ffd9192bc6fec643e3f543e937e72a30b",
+      "source": "9717f811c7df00ecf4670b1b89510e4cd3969ec6d373e059703a3eda7145189c",
+      "css": "27a0cb0265e82eba9d877844c2f5adb9277a62550c8f29959e57c7c7c47316b9",
+      "tokens": [
+        "--ddga-color-background",
+        "--ddga-color-border",
+        "--ddga-color-error",
+        "--ddga-color-input",
+        "--ddga-color-muted",
+        "--ddga-color-ring",
+        "--ddga-font-size-base",
+        "--ddga-font-size-lg",
+        "--ddga-font-size-sm",
+        "--ddga-font-size-xl",
+        "--ddga-font-weight-medium",
+        "--ddga-radius-full",
+        "--ddga-radius-md",
+        "--ddga-text-error",
+        "--ddga-text-primary",
+        "--ddga-text-tertiary"
+      ],
+      "media": [
+        "(prefers-reduced-motion:reduce)",
+        "(forced-colors:active)"
+      ],
+      "motion": [
+        "border-color .15s,box-shadow .15s",
+        "1s step-end infinite ddga-input-otp-caret",
+        "none"
+      ],
+      "dependencies": [
+        "../../field",
+        "../../hooks/useFormReset",
+        "../../utils/cn",
+        "class-variance-authority",
+        "react"
+      ]
+    },
+    "link": {
+      "parts": [
+        "Link"
+      ],
+      "propertiesSha256": "24765b7b5324ddfa15d1caaf36b102263f20e8501c3063f2d225f875a445465d",
+      "source": "d11d5b565c24a3d40bebf5c37259cb10837966c45bc4ef01185a37e00d34da4d",
+      "css": "e7420253c7e28b40c1ffd745ff42a49b475633ac5d6183aa9bee37314fe82a4e",
+      "tokens": [
+        "--ddga-alpha-white-30",
+        "--ddga-alpha-white-60",
+        "--ddga-alpha-white-80",
+        "--ddga-alpha-white-90",
+        "--ddga-font-size-base",
+        "--ddga-font-size-sm",
+        "--ddga-gray-100",
+        "--ddga-gray-200",
+        "--ddga-gray-300",
+        "--ddga-gray-400",
+        "--ddga-gray-500",
+        "--ddga-gray-700",
+        "--ddga-link-color",
+        "--ddga-link-color-disabled",
+        "--ddga-link-color-hover",
+        "--ddga-link-color-pressed",
+        "--ddga-link-color-visited",
+        "--ddga-link-focus-ring",
+        "--ddga-sa-200",
+        "--ddga-sa-300",
+        "--ddga-sa-400",
+        "--ddga-sa-500",
+        "--ddga-sa-800",
+        "--ddga-space-1",
+        "--ddga-space-2",
+        "--ddga-text-brand",
+        "--ddga-text-primary"
+      ],
+      "media": [
+        "(prefers-reduced-motion:reduce)",
+        "(forced-colors:active)"
+      ],
+      "motion": [
+        "color .15s,text-decoration-color .15s",
+        "none"
+      ],
+      "dependencies": [
+        "../../internal/icons",
+        "../../utils/cn",
+        "class-variance-authority",
+        "radix-ui",
+        "react"
+      ]
+    },
+    "list": {
+      "parts": [
+        "List",
+        "ListItem"
+      ],
+      "propertiesSha256": "8f99a8c1e5594b0115edc5f2a6d9577dc2e1e8fdf7c2de8ee9c710053f7b69d2",
+      "source": "ca046b38416bf89a47c2fa0c5c3e576f4cf78e6648033f0d1417a1b49f012c24",
+      "css": "51094d0ad4abe695299ae83dcc5e7b480b10484e2e9f708689fbc26906da97e0",
+      "tokens": [
+        "--ddga-font-size-base",
+        "--ddga-font-weight-regular",
+        "--ddga-space-2",
+        "--ddga-space-6",
+        "--ddga-text-brand",
+        "--ddga-text-primary"
+      ],
+      "media": [],
+      "motion": [],
+      "dependencies": [
+        "../../utils/cn",
+        "class-variance-authority",
+        "react"
+      ]
+    },
+    "logo-placeholder": {
+      "parts": [
+        "LogoPlaceholder"
+      ],
+      "propertiesSha256": "5ca1a07ab24b38b727f7d4869a3e30d1b5810768e5a82d1de5cdc002f457fd0e",
+      "source": "248b63492a6b19fae8ffaaafbada76ddb230a5e0496792f436402e01e3120135",
+      "css": "12bbb1fad65ea0bc44d70d60bd5c71eadedb28046d54ccd6519308abc4e2e5f7",
+      "tokens": [
+        "--ddga-color-background",
+        "--ddga-color-muted-foreground",
+        "--ddga-font-size-base",
+        "--ddga-font-size-sm",
+        "--ddga-font-size-xs",
+        "--ddga-font-weight-medium",
+        "--ddga-gray-400",
+        "--ddga-gray-500",
+        "--ddga-radius-xs",
+        "--ddga-space-1",
+        "--ddga-space-2",
+        "--ddga-text-primary"
+      ],
+      "media": [
+        "(forced-colors:active)"
+      ],
+      "motion": [],
+      "dependencies": [
+        "../../internal/icons",
+        "../../utils/cn",
+        "class-variance-authority",
+        "radix-ui",
+        "react"
+      ]
+    },
+    "menubar": {
+      "parts": [
+        "Menubar",
+        "MenubarCheckboxItem",
+        "MenubarContent",
+        "MenubarGroup",
+        "MenubarItem",
+        "MenubarLabel",
+        "MenubarMenu",
+        "MenubarRadioGroup",
+        "MenubarRadioItem",
+        "MenubarSeparator",
+        "MenubarSub",
+        "MenubarSubContent",
+        "MenubarSubTrigger",
+        "MenubarTrigger"
+      ],
+      "propertiesSha256": "e4ca8a8f4357030fe01b65afd093ac5659779afb75904b3e8dbb743626d515cd",
+      "source": "c0af0369e4dd14bbba5c423a6eda21ec7d8139014e7016c415b8ff6f01ae5f3c",
+      "css": "c6e162b21207157ffa4c52803f41baa66850b8fa45863266ecf26d1f89d2d1e8",
+      "tokens": [
+        "--ddga-color-background",
+        "--ddga-color-border",
+        "--ddga-color-foreground",
+        "--ddga-color-muted",
+        "--ddga-color-primary",
+        "--ddga-color-ring",
+        "--ddga-error-200",
+        "--ddga-error-50",
+        "--ddga-font-size-base",
+        "--ddga-font-size-sm",
+        "--ddga-font-size-xs",
+        "--ddga-font-weight-medium",
+        "--ddga-font-weight-semibold",
+        "--ddga-radius-full",
+        "--ddga-radius-md",
+        "--ddga-radius-sm",
+        "--ddga-shadow-md",
+        "--ddga-space-1",
+        "--ddga-space-2",
+        "--ddga-text-brand",
+        "--ddga-text-error",
+        "--ddga-text-secondary",
+        "--ddga-text-tertiary",
+        "--ddga-z-popover"
+      ],
+      "media": [
+        "(forced-colors:active)",
+        "(prefers-reduced-motion:reduce)"
+      ],
+      "motion": [
+        "background-color .12s,border-color .12s,color .12s",
+        "background-color .12s",
+        ".12s cubic-bezier(.16,1,.3,1) ddga-menubar-menu-in",
+        "80ms ease-in ddga-menubar-menu-out",
+        "none"
+      ],
+      "dependencies": [
+        "../../internal/icons",
+        "../../providers/DgaContext",
+        "../../utils/cn",
+        "class-variance-authority",
+        "radix-ui",
+        "react"
+      ]
+    },
+    "metric": {
+      "parts": [
+        "Metric",
+        "MetricChange",
+        "MetricChart",
+        "MetricGroup"
+      ],
+      "propertiesSha256": "64a0f5e650c4d0536566ea4d9bdcf785ce7fbb52d86bfca9a1686a1efa7f7d1c",
+      "source": "9521921189d432d78cf87c3c486bb2ec1d15729b6a0ec2679fe1a20cbc1de6e6",
+      "css": "d7fdedf2f6ff16f2e18cbafccb1cee4fe2a825d85b4209bb04a3eeb2192adc8d",
+      "tokens": [
+        "--ddga-color-card",
+        "--ddga-color-card-foreground",
+        "--ddga-color-input",
+        "--ddga-error-400",
+        "--ddga-error-600",
+        "--ddga-error-700",
+        "--ddga-font-line-height-display-md",
+        "--ddga-font-size-display-md",
+        "--ddga-font-size-sm",
+        "--ddga-font-tracking-display",
+        "--ddga-font-weight-bold",
+        "--ddga-font-weight-medium",
+        "--ddga-gray-100",
+        "--ddga-gray-800",
+        "--ddga-metric-change-color",
+        "--ddga-metric-chart-area",
+        "--ddga-metric-chart-line",
+        "--ddga-metric-group-columns",
+        "--ddga-metric-group-gap",
+        "--ddga-metric-ink",
+        "--ddga-radius-full",
+        "--ddga-radius-lg",
+        "--ddga-sa-50",
+        "--ddga-shadow-md",
+        "--ddga-space-1",
+        "--ddga-space-2",
+        "--ddga-space-3",
+        "--ddga-space-4",
+        "--ddga-space-6",
+        "--ddga-success-400",
+        "--ddga-success-600",
+        "--ddga-success-700",
+        "--ddga-text-error",
+        "--ddga-text-primary",
+        "--ddga-text-secondary",
+        "--ddga-text-success",
+        "--ddga-text-tertiary"
+      ],
+      "media": [
+        "(forced-colors:active)"
+      ],
+      "motion": [],
+      "dependencies": [
+        "../../internal/icons",
+        "../../utils/cn",
+        "class-variance-authority",
+        "radix-ui",
+        "react"
+      ]
+    },
+    "modal": {
+      "parts": [
+        "Modal",
+        "ModalBody",
+        "ModalClose",
+        "ModalContent",
+        "ModalDescription",
+        "ModalFooter",
+        "ModalHeader",
+        "ModalTitle",
+        "ModalTrigger"
+      ],
+      "propertiesSha256": "67c68f09e5c233ca0baeb1a8250147f14f5450e876001917d23d0a3677f1baaa",
+      "source": "df49992a9a49ca47827cc878eec611a798827adce5f9aa44cae897449e8cdd05",
+      "css": "c464d60d928fe93d50b71a61bd80d5d323566725572dd4d2639e26f37d53e602",
+      "tokens": [
+        "--ddga-alpha-white-10",
+        "--ddga-color-card",
+        "--ddga-color-card-foreground",
+        "--ddga-color-muted",
+        "--ddga-color-ring",
+        "--ddga-font-size-lg",
+        "--ddga-font-size-sm",
+        "--ddga-font-weight-regular",
+        "--ddga-font-weight-semibold",
+        "--ddga-gray-50",
+        "--ddga-gray-700",
+        "--ddga-gray-800",
+        "--ddga-radius-full",
+        "--ddga-radius-md",
+        "--ddga-radius-sm",
+        "--ddga-shadow-3xl",
+        "--ddga-space-2",
+        "--ddga-space-4",
+        "--ddga-space-6",
+        "--ddga-space-8",
+        "--ddga-text-primary",
+        "--ddga-text-secondary",
+        "--ddga-z-modal",
+        "--ddga-z-overlay"
+      ],
+      "media": [
+        "(max-width:480px)",
+        "(prefers-reduced-motion:reduce)",
+        "(forced-colors:active)"
+      ],
+      "motion": [
+        "background-color .15s,color .15s"
+      ],
+      "dependencies": [
+        "../../internal/default-labels",
+        "../../internal/icons",
+        "../../internal/nested-layer",
+        "../../providers/DgaContext",
+        "../../utils/cn",
+        "class-variance-authority",
+        "radix-ui",
+        "react"
+      ]
+    },
+    "notification": {
+      "parts": [
+        "Notification"
+      ],
+      "propertiesSha256": "31186747ef92158fc056b259c2c7961037b246387302f8c794e27306f9179a1b",
+      "source": "1cc739d14393e1a68a2f39eddcbe2b4b28b72b3ea415c8060998f775a961f2e6",
+      "css": "2c9c0e6ac111df96f0d8975371889f2dd949b07cde7fbf48bcbc71e417724881",
+      "tokens": [
+        "--ddga-error-300",
+        "--ddga-error-400",
+        "--ddga-error-50",
+        "--ddga-error-600",
+        "--ddga-error-700",
+        "--ddga-font-size-base",
+        "--ddga-font-weight-bold",
+        "--ddga-gray-100",
+        "--ddga-gray-400",
+        "--ddga-gray-50",
+        "--ddga-gray-700",
+        "--ddga-gray-800",
+        "--ddga-gray-900",
+        "--ddga-info-300",
+        "--ddga-info-400",
+        "--ddga-info-50",
+        "--ddga-info-600",
+        "--ddga-info-700",
+        "--ddga-notification-accent",
+        "--ddga-notification-fill",
+        "--ddga-notification-line-opacity",
+        "--ddga-notification-text",
+        "--ddga-radius-sm",
+        "--ddga-radius-xs",
+        "--ddga-space-2",
+        "--ddga-space-3",
+        "--ddga-space-4",
+        "--ddga-space-6",
+        "--ddga-success-300",
+        "--ddga-success-400",
+        "--ddga-success-50",
+        "--ddga-success-600",
+        "--ddga-success-700",
+        "--ddga-text-primary",
+        "--ddga-warning-300",
+        "--ddga-warning-400",
+        "--ddga-warning-50",
+        "--ddga-warning-600",
+        "--ddga-warning-700"
+      ],
+      "media": [
+        "(forced-colors:active)"
+      ],
+      "motion": [
+        "background-color .15s"
+      ],
+      "dependencies": [
+        "../../internal/default-labels",
+        "../../internal/icons",
+        "../../utils/cn",
+        "class-variance-authority",
+        "react"
+      ]
+    },
+    "notification-toast": {
+      "parts": [
+        "NotificationToast"
+      ],
+      "propertiesSha256": "e32ebf02c7334cb22fb0a2c4c46f43abc3764b05e121638e00137b85835be563",
+      "source": "6b4568feef5dfb51d8728a2bc4094c08d9039467481a6fb03322001c288027fb",
+      "css": "2ae75f59b3ff9e39e966af5b6eebef42dc250d5bfaf9a99f4ab56b6ed867bd32",
+      "tokens": [
+        "--ddga-error-50",
+        "--ddga-error-600",
+        "--ddga-error-700",
+        "--ddga-font-size-base",
+        "--ddga-font-size-sm",
+        "--ddga-font-weight-medium",
+        "--ddga-font-weight-semibold",
+        "--ddga-gray-100",
+        "--ddga-gray-200",
+        "--ddga-gray-300",
+        "--ddga-gray-50",
+        "--ddga-gray-700",
+        "--ddga-gray-800",
+        "--ddga-gray-900",
+        "--ddga-info-50",
+        "--ddga-info-600",
+        "--ddga-info-700",
+        "--ddga-notification-toast-icon-bg",
+        "--ddga-notification-toast-icon-fg",
+        "--ddga-notification-toast-stripe",
+        "--ddga-radius-full",
+        "--ddga-radius-md",
+        "--ddga-radius-sm",
+        "--ddga-shadow-3xl",
+        "--ddga-space-1",
+        "--ddga-space-10",
+        "--ddga-space-2",
+        "--ddga-space-3",
+        "--ddga-space-4",
+        "--ddga-space-6",
+        "--ddga-success-50",
+        "--ddga-success-600",
+        "--ddga-success-700",
+        "--ddga-text-primary",
+        "--ddga-warning-50",
+        "--ddga-warning-600",
+        "--ddga-warning-700",
+        "--ddga-z-toast"
+      ],
+      "media": [
+        "(prefers-reduced-motion:reduce)",
+        "(forced-colors:active)"
+      ],
+      "motion": [
+        "background-color .15s",
+        ".22s cubic-bezier(.16,1,.3,1) ddga-notification-toast-in",
+        ".18s forwards ddga-notification-toast-out",
+        "transform .2s ease-out"
+      ],
+      "dependencies": [
+        "../../internal/default-labels",
+        "../../internal/icons",
+        "../../utils/cn",
+        "./toast-store",
+        "class-variance-authority",
+        "radix-ui",
+        "react"
+      ]
+    },
+    "number-input": {
+      "parts": [
+        "NumberInput"
+      ],
+      "propertiesSha256": "99ea5d3872185d9f00ac2e340081a743d42c2ae77fb327fe2fd75429c9eaf88e",
+      "source": "65671e77fbd06d7a3516bf381ef40a8a22190d09502efedd45a357e943864138",
+      "css": "5a747342e5740fc585497871a38afa69654c930e3226342ef21a6965423f4dbc",
+      "tokens": [
+        "--ddga-color-background",
+        "--ddga-color-border",
+        "--ddga-color-input",
+        "--ddga-color-muted",
+        "--ddga-error-700",
+        "--ddga-font-size-base",
+        "--ddga-font-size-sm",
+        "--ddga-font-weight-regular",
+        "--ddga-gray-100",
+        "--ddga-gray-200",
+        "--ddga-gray-25",
+        "--ddga-gray-300",
+        "--ddga-gray-400",
+        "--ddga-gray-500",
+        "--ddga-gray-700",
+        "--ddga-gray-950",
+        "--ddga-radius-sm",
+        "--ddga-shadow-md",
+        "--ddga-space-1",
+        "--ddga-space-2",
+        "--ddga-space-3",
+        "--ddga-space-4",
+        "--ddga-text-error",
+        "--ddga-text-placeholder",
+        "--ddga-text-primary",
+        "--ddga-text-secondary",
+        "--ddga-text-tertiary"
+      ],
+      "media": [
+        "(prefers-reduced-motion:reduce)",
+        "(forced-colors:active)"
+      ],
+      "motion": [
+        "border-color .15s,box-shadow .15s,background-color .15s",
+        "background-color .15s",
+        "clip-path .4s ease-out",
+        "none"
+      ],
+      "dependencies": [
+        "../../field",
+        "../../hooks/useFormReset",
+        "../../internal/icons",
+        "../../utils/cn",
+        "../../utils/compose-refs",
+        "class-variance-authority",
+        "react"
+      ]
+    },
+    "pagination": {
+      "parts": [
+        "Pagination",
+        "PaginationContent",
+        "PaginationEllipsis",
+        "PaginationItem",
+        "PaginationLink",
+        "PaginationNext",
+        "PaginationOverflow",
+        "PaginationPrevious"
+      ],
+      "propertiesSha256": "064b73775caa5cbff9fd4c73458435dcc3cdacef308a1f21b168d93c48629bee",
+      "source": "99ef2223134d9407a51a77de7d7e7e9e3bad5ae13542fa8259f2b5ff1425bda6",
+      "css": "f416fcd85ce9f9942a66746446e1814e75bff4c51689a9ba6902a50fc930818e",
+      "tokens": [
+        "--ddga-color-background",
+        "--ddga-color-input",
+        "--ddga-color-muted",
+        "--ddga-color-primary",
+        "--ddga-font-size-base",
+        "--ddga-font-size-sm",
+        "--ddga-gray-400",
+        "--ddga-radius-full",
+        "--ddga-radius-sm",
+        "--ddga-shadow-xl",
+        "--ddga-space-1",
+        "--ddga-space-2",
+        "--ddga-text-primary",
+        "--ddga-z-popover"
+      ],
+      "media": [
+        "(forced-colors:active)",
+        "(prefers-reduced-motion:reduce)"
+      ],
+      "motion": [
+        "background-color .15s,border-color .15s",
+        "none"
+      ],
+      "dependencies": [
+        "../../internal/icons",
+        "../../providers/DgaContext",
+        "../../utils/cn",
+        "class-variance-authority",
+        "radix-ui",
+        "react"
+      ]
+    },
+    "popover": {
+      "parts": [
+        "Popover",
+        "PopoverAnchor",
+        "PopoverClose",
+        "PopoverContent",
+        "PopoverTrigger"
+      ],
+      "propertiesSha256": "b5f5dce35b8feafebd07293a9c298edcb8fa4a38fabd4dbeb8f95a6c3e59141d",
+      "source": "5609326adb680c95d5c72438a7284bcf0639b69d9f5856ef374e90ca3cbecb35",
+      "css": "7e19dd967417365797a1ad98c1aafa7fc3ce0acfdf62628c4c04a14af3c1e9bf",
+      "tokens": [
+        "--ddga-color-background",
+        "--ddga-color-border",
+        "--ddga-color-foreground",
+        "--ddga-color-muted",
+        "--ddga-color-ring",
+        "--ddga-font-size-base",
+        "--ddga-font-size-sm",
+        "--ddga-radius-md",
+        "--ddga-radius-sm",
+        "--ddga-shadow-md",
+        "--ddga-space-2",
+        "--ddga-space-3",
+        "--ddga-space-4",
+        "--ddga-text-primary",
+        "--ddga-text-secondary",
+        "--ddga-z-popover"
+      ],
+      "media": [
+        "(prefers-reduced-motion:reduce)",
+        "(forced-colors:active)"
+      ],
+      "motion": [
+        "background-color .15s,color .15s",
+        ".12s cubic-bezier(.16,1,.3,1) ddga-popover-in",
+        "80ms ease-in ddga-popover-out"
+      ],
+      "dependencies": [
+        "../../internal/default-labels",
+        "../../internal/icons",
+        "../../providers/DgaContext",
+        "../../utils/cn",
+        "class-variance-authority",
+        "radix-ui",
+        "react"
+      ]
+    },
+    "progress": {
+      "parts": [
+        "CircularProgress",
+        "Progress"
+      ],
+      "propertiesSha256": "5761dadd4c4b100e22ac4ff7295f7a14804fa057a15f9295f98b1a4edacbbca2",
+      "source": "a4738f9c257107f876547cdda3ac940e35c206d941b00b64b0a16c02ce7770aa",
+      "css": "9a0f8549182e059996119369a4bcd26d6bc71031286732a6ef8e619a4a9d8080",
+      "tokens": [
+        "--ddga-color-border",
+        "--ddga-color-destructive",
+        "--ddga-color-primary",
+        "--ddga-color-success",
+        "--ddga-error-700",
+        "--ddga-font-size-2xl",
+        "--ddga-font-size-base",
+        "--ddga-font-size-lg",
+        "--ddga-font-size-sm",
+        "--ddga-font-size-xl",
+        "--ddga-font-size-xs",
+        "--ddga-font-weight-bold",
+        "--ddga-font-weight-regular",
+        "--ddga-gray-100",
+        "--ddga-gray-300",
+        "--ddga-gray-700",
+        "--ddga-progress-fill",
+        "--ddga-radius-full",
+        "--ddga-radius-md",
+        "--ddga-radius-sm",
+        "--ddga-space-0-5",
+        "--ddga-space-1",
+        "--ddga-space-2",
+        "--ddga-success-700",
+        "--ddga-text-error",
+        "--ddga-text-primary",
+        "--ddga-text-secondary",
+        "--ddga-text-success"
+      ],
+      "media": [
+        "(prefers-reduced-motion:reduce)",
+        "(forced-colors:active)"
+      ],
+      "motion": [
+        "inline-size .2s ease-out",
+        "none",
+        "1.4s cubic-bezier(.65,.05,.36,1) infinite ddga-progress-slide",
+        "stroke-dashoffset .2s ease-out",
+        "stroke .2s",
+        "1.4s linear infinite ddga-circular-progress-spin"
+      ],
+      "dependencies": [
+        "../../internal/icons",
+        "../../utils/cn",
+        "class-variance-authority",
+        "radix-ui",
+        "react"
+      ]
+    },
+    "progress-indicator": {
+      "parts": [
+        "ProgressIndicator",
+        "Step",
+        "StepContent",
+        "StepDescription",
+        "StepIndicator",
+        "StepTitle"
+      ],
+      "propertiesSha256": "97c7861a3883cd3cc08897359ed133597b4a9c7969e9501450d389d143a97656",
+      "source": "ae71b0fa00bd2b59526fcb08dfe2ffd2810c03308014575c76c0948ca3f9b45d",
+      "css": "105c07b551067dbc6642d2699b8dfec375838b4f23110322e933eef242e3dfe7",
+      "tokens": [
+        "--ddga-color-background",
+        "--ddga-color-input",
+        "--ddga-color-primary",
+        "--ddga-color-primary-foreground",
+        "--ddga-color-primary-hover",
+        "--ddga-font-size-base",
+        "--ddga-font-size-sm",
+        "--ddga-gray-400",
+        "--ddga-gray-500",
+        "--ddga-gray-700",
+        "--ddga-gray-800",
+        "--ddga-radius-full",
+        "--ddga-space-1",
+        "--ddga-space-2",
+        "--ddga-space-4",
+        "--ddga-space-8",
+        "--ddga-text-brand",
+        "--ddga-text-primary",
+        "--ddga-text-secondary",
+        "--ddga-text-tertiary"
+      ],
+      "media": [
+        "(prefers-reduced-motion:reduce)",
+        "(forced-colors:active)"
+      ],
+      "motion": [
+        "background-color .15s,border-color .15s,color .15s,box-shadow .15s",
+        "none"
+      ],
+      "dependencies": [
+        "../../internal/icons",
+        "../../utils/cn",
+        "class-variance-authority"
+      ]
+    },
+    "quote": {
+      "parts": [
+        "Quote"
+      ],
+      "propertiesSha256": "b1ba8100a0708e3ca144f75c2050458397758305b536e3029d700f9707b1d1de",
+      "source": "122befa550f5f8380c38607cdf54e18e0211f87d9d93ca1a2eafae01310fd52c",
+      "css": "7f409538232ca1941e2329f8e8b1fc04d0d89068a5673755cefc11bfa2cad916",
+      "tokens": [
+        "--ddga-color-background",
+        "--ddga-color-muted",
+        "--ddga-font-size-2xl",
+        "--ddga-font-size-lg",
+        "--ddga-font-size-xl",
+        "--ddga-font-weight-medium",
+        "--ddga-font-weight-regular",
+        "--ddga-gray-50",
+        "--ddga-gray-700",
+        "--ddga-quote-mark",
+        "--ddga-quote-paragraph",
+        "--ddga-quote-tint",
+        "--ddga-radius-full",
+        "--ddga-radius-lg",
+        "--ddga-sa-800",
+        "--ddga-space-12",
+        "--ddga-space-16",
+        "--ddga-space-2",
+        "--ddga-space-4",
+        "--ddga-space-5",
+        "--ddga-text-primary",
+        "--ddga-text-secondary"
+      ],
+      "media": [
+        "(forced-colors:active)"
+      ],
+      "motion": [],
+      "dependencies": [
+        "../../utils/cn",
+        "class-variance-authority",
+        "react"
+      ]
+    },
+    "radio": {
+      "parts": [
+        "Radio",
+        "RadioGroup"
+      ],
+      "propertiesSha256": "639990855b7b156c21c43a95e986b876418a96be9b03548b94c1e9af0e457a98",
+      "source": "374a58215feb8399212c601fece16d8b6e72e990741d8093a2d97512c2dbbb99",
+      "css": "6d1dd768200bfc87163c1c271ba7fa6dcdbf4439a7790521787691c2a8672efe",
+      "tokens": [
+        "--ddga-color-background",
+        "--ddga-color-error",
+        "--ddga-color-focus-ring",
+        "--ddga-color-primary",
+        "--ddga-color-primary-active",
+        "--ddga-font-size-base",
+        "--ddga-font-size-sm",
+        "--ddga-font-weight-medium",
+        "--ddga-gray-100",
+        "--ddga-gray-300",
+        "--ddga-gray-400",
+        "--ddga-gray-500",
+        "--ddga-gray-600",
+        "--ddga-gray-700",
+        "--ddga-gray-950",
+        "--ddga-radius-full",
+        "--ddga-sa-800",
+        "--ddga-space-1",
+        "--ddga-space-3",
+        "--ddga-space-4",
+        "--ddga-text-error",
+        "--ddga-text-primary",
+        "--ddga-text-tertiary"
+      ],
+      "media": [
+        "(prefers-reduced-motion:reduce)",
+        "(forced-colors:active)"
+      ],
+      "motion": [
+        "border-color .15s,color .15s,background-color .15s",
+        "opacity .15s",
+        "none"
+      ],
+      "dependencies": [
+        "../../field",
+        "../../utils/cn",
+        "class-variance-authority",
+        "radix-ui",
+        "react"
+      ]
+    },
+    "rating": {
+      "parts": [
+        "Rating"
+      ],
+      "propertiesSha256": "199dacae29f7f7a7023ab68c9256bab17a7b3339989628f95acfd94133a3c23f",
+      "source": "9d02ea45edafa9ad7caa480dace5c29ce68e730b19099325ae94a443bf03aa2f",
+      "css": "b7bcb13bedb5dabebcc28d6b42eac3ff9600e7127732b4a686b579def2e4fc8d",
+      "tokens": [
+        "--ddga-color-border",
+        "--ddga-color-error",
+        "--ddga-color-muted",
+        "--ddga-color-primary",
+        "--ddga-color-ring",
+        "--ddga-font-size-sm",
+        "--ddga-font-weight-medium",
+        "--ddga-gold-600",
+        "--ddga-radius-full",
+        "--ddga-radius-sm",
+        "--ddga-rating-color",
+        "--ddga-rating-disc",
+        "--ddga-rating-empty",
+        "--ddga-space-1",
+        "--ddga-text-primary"
+      ],
+      "media": [
+        "(forced-colors:active)"
+      ],
+      "motion": [],
+      "dependencies": [
+        "../../field",
+        "../../hooks/useFormReset",
+        "../../internal/icons",
+        "../../utils/cn",
+        "class-variance-authority",
+        "react"
+      ]
+    },
+    "saudi-riyal": {
+      "parts": [
+        "SaudiRiyal",
+        "SaudiRiyalSymbol"
+      ],
+      "propertiesSha256": "f562e5dba4abd246603436e7b260598e5b7f829a3c5591aba39f4bfca9ba0b9b",
+      "source": "cef9e8fd3d9cc210f9fd6c8f02df52b9ae413cff846a1860db6858e5e02a0ef7",
+      "css": "db705278c04ef61643f5173a46835d771510a651ff2e95643391b1b354329419",
+      "tokens": [
+        "--ddga-alpha-white-90",
+        "--ddga-color-background",
+        "--ddga-color-error",
+        "--ddga-color-error-foreground",
+        "--ddga-color-primary",
+        "--ddga-color-primary-foreground",
+        "--ddga-color-success-foreground",
+        "--ddga-font-size-2xl",
+        "--ddga-font-size-2xs",
+        "--ddga-font-size-base",
+        "--ddga-font-size-display-sm",
+        "--ddga-font-size-lg",
+        "--ddga-font-size-sm",
+        "--ddga-font-size-xl",
+        "--ddga-font-size-xs",
+        "--ddga-radius-full",
+        "--ddga-success-700",
+        "--ddga-text-brand",
+        "--ddga-text-error",
+        "--ddga-text-secondary",
+        "--ddga-text-success"
+      ],
+      "media": [
+        "(forced-colors:active)"
+      ],
+      "motion": [],
+      "dependencies": [
+        "../../providers/DgaContext",
+        "../../utils/cn",
+        "class-variance-authority",
+        "radix-ui",
+        "react"
+      ]
+    },
+    "scroll-area": {
+      "parts": [
+        "ScrollArea"
+      ],
+      "propertiesSha256": "1b13cafb2e2cdc73f0659941b2290afff1ccab1a8332a7d67af3ea25ab7723d1",
+      "source": "9e3dc0a9f23a96bef81e53848cf80fa02ba71a2d47800093915099a72662050f",
+      "css": "d2df275deff9332e6142711410b39c2fbc2af06af6e1275dab0693b646e555d7",
+      "tokens": [
+        "--ddga-color-ring",
+        "--ddga-gray-400",
+        "--ddga-gray-500",
+        "--ddga-radius-full",
+        "--ddga-scroll-area-size",
+        "--ddga-scroll-area-thumb",
+        "--ddga-scroll-area-thumb-hover",
+        "--ddga-space-0-5"
+      ],
+      "media": [
+        "(forced-colors:active)",
+        "(prefers-reduced-motion:reduce)"
+      ],
+      "motion": [
+        "opacity .16s",
+        "none"
+      ],
+      "dependencies": [
+        "../../utils/cn",
+        "class-variance-authority",
+        "radix-ui"
+      ]
+    },
+    "search-box": {
+      "parts": [
+        "SearchBox"
+      ],
+      "propertiesSha256": "dc148cbdb5b1655ad5d7f9ab27d9d9b82d2ebbc74f514d0d98e3ee7726177223",
+      "source": "34760ee561a2501cff4b2b20dec534a874ef924bbbdcef611cd918f247649786",
+      "css": "0e14650d6e5eea92290b07e3882c9c2a4b9f8199de4b69c67ea8a3a42105023b",
+      "tokens": [
+        "--ddga-font-size-base",
+        "--ddga-gray-700",
+        "--ddga-text-tertiary"
+      ],
+      "media": [],
+      "motion": [],
+      "dependencies": [
+        "../../internal/icons",
+        "../../utils/cn",
+        "../Button",
+        "../TextInput",
+        "react"
+      ]
+    },
+    "second-nav-header": {
+      "parts": [
+        "SecondNavHeader",
+        "SecondNavHeaderActions",
+        "SecondNavHeaderItem",
+        "SecondNavHeaderItems"
+      ],
+      "propertiesSha256": "d57701186452029bfaef69fce4f94fd2cffcb6665439f70f036fd452bbe3d363",
+      "source": "e90662662060a706f66c5e75915e47e91f0396aeb63b064d339c1bf8a6a83cfb",
+      "css": "09a4cb2960179db79d806093dc2ddea12001b59ec8ef06ce58ba756e483a4495",
+      "tokens": [
+        "--ddga-color-input",
+        "--ddga-color-muted",
+        "--ddga-color-primary",
+        "--ddga-color-primary-foreground",
+        "--ddga-font-size-base",
+        "--ddga-font-weight-regular",
+        "--ddga-layout-container-max",
+        "--ddga-layout-container-padding",
+        "--ddga-space-1",
+        "--ddga-space-1-5",
+        "--ddga-space-4",
+        "--ddga-text-secondary"
+      ],
+      "media": [
+        "(forced-colors:active)"
+      ],
+      "motion": [],
+      "dependencies": [
+        "../../utils/cn",
+        "class-variance-authority",
+        "react"
+      ]
+    },
+    "select": {
+      "parts": [
+        "Select",
+        "SelectItem"
+      ],
+      "propertiesSha256": "0c7f05535190c00b69718aa190600dc7b053d5671b3238df664c32004c9507f8",
+      "source": "f49d7144e885ae17973ba9ca3daeebd48a88bc8fa1783e780800a1b6876a41fc",
+      "css": "bebfdea54d3ea0da2dd52f3dbe3fa7e42faac406277515f5e7ff2920c5e5fdbd",
+      "tokens": [
+        "--ddga-color-background",
+        "--ddga-color-border",
+        "--ddga-color-error",
+        "--ddga-color-input",
+        "--ddga-color-muted",
+        "--ddga-color-ring",
+        "--ddga-font-size-base",
+        "--ddga-font-size-sm",
+        "--ddga-font-weight-medium",
+        "--ddga-radius-md",
+        "--ddga-radius-sm",
+        "--ddga-shadow-md",
+        "--ddga-space-1",
+        "--ddga-space-2",
+        "--ddga-space-3",
+        "--ddga-space-4",
+        "--ddga-space-8",
+        "--ddga-text-brand",
+        "--ddga-text-error",
+        "--ddga-text-placeholder",
+        "--ddga-text-primary",
+        "--ddga-text-tertiary",
+        "--ddga-z-popover"
+      ],
+      "media": [
+        "(prefers-reduced-motion:reduce)",
+        "(forced-colors:active)"
+      ],
+      "motion": [
+        "border-color .15s,box-shadow .15s",
+        "rotate .15s",
+        "none"
+      ],
+      "dependencies": [
+        "../../field",
+        "../../internal/icons",
+        "../../providers/DgaContext",
+        "../../utils/cn",
+        "class-variance-authority",
+        "radix-ui",
+        "react"
+      ]
+    },
+    "sidebar": {
+      "parts": [
+        "Sidebar",
+        "SidebarContent",
+        "SidebarFooter",
+        "SidebarGroup",
+        "SidebarGroupAction",
+        "SidebarGroupContent",
+        "SidebarGroupLabel",
+        "SidebarHeader",
+        "SidebarInset",
+        "SidebarMenu",
+        "SidebarMenuAction",
+        "SidebarMenuBadge",
+        "SidebarMenuButton",
+        "SidebarMenuItem",
+        "SidebarMenuSkeleton",
+        "SidebarMenuSub",
+        "SidebarMenuSubButton",
+        "SidebarMenuSubItem",
+        "SidebarProvider",
+        "SidebarRail",
+        "SidebarSeparator",
+        "SidebarTrigger"
+      ],
+      "propertiesSha256": "0c500f8e2294c4e290c5cf7587f3710ad7ba68a5db655e0dffcb929ef5104ac1",
+      "source": "795404ee73f52fe9af29f9c6f4ea70d1cdf1997c991ac266b1627378fc6a0dd6",
+      "css": "f81492ce960e1cf6c3cc625e7ce4ece16ac078627d3000a3a742f23d216c3dc7",
+      "tokens": [
+        "--ddga-color-background",
+        "--ddga-color-border",
+        "--ddga-color-muted",
+        "--ddga-color-ring",
+        "--ddga-font-size-base",
+        "--ddga-font-size-sm",
+        "--ddga-font-size-xs",
+        "--ddga-font-weight-medium",
+        "--ddga-font-weight-semibold",
+        "--ddga-radius-full",
+        "--ddga-radius-md",
+        "--ddga-radius-sm",
+        "--ddga-shadow-md",
+        "--ddga-shadow-sm",
+        "--ddga-sidebar-width",
+        "--ddga-sidebar-width-icon",
+        "--ddga-space-1",
+        "--ddga-space-2",
+        "--ddga-space-3",
+        "--ddga-text-brand",
+        "--ddga-text-primary",
+        "--ddga-text-secondary",
+        "--ddga-text-tertiary"
+      ],
+      "media": [
+        "(forced-colors:active)",
+        "(prefers-reduced-motion:reduce)"
+      ],
+      "motion": [
+        "inline-size .25s cubic-bezier(.4,0,.2,1)",
+        "padding-inline .25s cubic-bezier(.4,0,.2,1)",
+        "block-size .25s cubic-bezier(.4,0,.2,1),opacity .15s",
+        "opacity .15s",
+        "background-color .12s,color .12s,padding-inline .25s cubic-bezier(.4,0,.2,1)",
+        "color .12s",
+        "background-color .12s,color .12s",
+        "none"
+      ],
+      "dependencies": [
+        "../../hooks/useDir",
+        "../../internal/default-labels",
+        "../../internal/icons",
+        "../../utils/cn",
+        "../Drawer",
+        "../Skeleton",
+        "../Tooltip",
+        "./SidebarContext",
+        "./useIsMobile",
+        "class-variance-authority",
+        "radix-ui",
+        "react"
+      ]
+    },
+    "skeleton": {
+      "parts": [
+        "Skeleton"
+      ],
+      "propertiesSha256": "b77513440eae6783859646d43441bb528e3677651abbf9d3e117f68ddfd9dd3e",
+      "source": "99fbdf10792ecbde8f212b8d90d2b5e2c165c49c931dc6092e963d0fb347b5b5",
+      "css": "321697eecbdd4d824c9ded7cb168b244adda2803ce0fa5296bef009d71d13aa6",
+      "tokens": [
+        "--ddga-gray-200",
+        "--ddga-gray-300",
+        "--ddga-gray-400",
+        "--ddga-radius-full",
+        "--ddga-radius-lg",
+        "--ddga-radius-md",
+        "--ddga-radius-sm"
+      ],
+      "media": [
+        "(prefers-reduced-motion:reduce)",
+        "(forced-colors:active)"
+      ],
+      "motion": [
+        "1.6s ease-in-out infinite alternate ddga-skeleton-shimmer",
+        "none"
+      ],
+      "dependencies": [
+        "../../utils/cn",
+        "class-variance-authority"
+      ]
+    },
+    "slideout-menu": {
+      "parts": [
+        "SlideoutMenu",
+        "SlideoutMenuBody",
+        "SlideoutMenuClose",
+        "SlideoutMenuContent",
+        "SlideoutMenuDescription",
+        "SlideoutMenuFooter",
+        "SlideoutMenuGroup",
+        "SlideoutMenuHeader",
+        "SlideoutMenuItem",
+        "SlideoutMenuSeparator",
+        "SlideoutMenuTitle",
+        "SlideoutMenuTrigger"
+      ],
+      "propertiesSha256": "61f00634ec32f31c369c96eb57f9f10e61144c49ec2e4b4e8b3d731bb483e05c",
+      "source": "a803f094565fdef4ea85ebb446cbfb847bbff220870a5340e3c27a6004841a12",
+      "css": "389fb309bfc0ad3a0292e445367092870c557b747c239f20baac1ed19ca79f6b",
+      "tokens": [
+        "--ddga-alpha-white-10",
+        "--ddga-color-background",
+        "--ddga-color-input",
+        "--ddga-color-muted",
+        "--ddga-font-size-base",
+        "--ddga-font-size-xs",
+        "--ddga-font-weight-bold",
+        "--ddga-font-weight-regular",
+        "--ddga-font-weight-semibold",
+        "--ddga-gray-100",
+        "--ddga-gray-200",
+        "--ddga-gray-300",
+        "--ddga-gray-50",
+        "--ddga-gray-700",
+        "--ddga-gray-800",
+        "--ddga-radius-full",
+        "--ddga-radius-sm",
+        "--ddga-sa-400",
+        "--ddga-sa-50",
+        "--ddga-space-1",
+        "--ddga-space-10",
+        "--ddga-space-2",
+        "--ddga-space-3",
+        "--ddga-space-4",
+        "--ddga-text-brand",
+        "--ddga-text-primary",
+        "--ddga-text-tertiary",
+        "--ddga-z-modal",
+        "--ddga-z-overlay"
+      ],
+      "media": [
+        "(prefers-reduced-motion:reduce)",
+        "(forced-colors:active)"
+      ],
+      "motion": [
+        "transform .15s",
+        "none"
+      ],
+      "dependencies": [
+        "../../internal/default-labels",
+        "../../internal/icons",
+        "../../internal/nested-layer",
+        "../../providers/DgaContext",
+        "../../utils/cn",
+        "class-variance-authority",
+        "radix-ui",
+        "react"
+      ]
+    },
+    "slider": {
+      "parts": [
+        "Slider"
+      ],
+      "propertiesSha256": "1f9bda2e329282bb50e96a131d4a800f12a9170d9725f837544287f2a9403cc7",
+      "source": "82997def17d0985da03fad4f44a43d2f3e0fd305d24340bb87a90cad228aed49",
+      "css": "ba32810cf2c4ddf9d42ec61a080513c85d9a39119083a0f174e27dcc3f33d592",
+      "tokens": [
+        "--ddga-color-background",
+        "--ddga-color-error",
+        "--ddga-color-muted",
+        "--ddga-color-primary",
+        "--ddga-color-ring",
+        "--ddga-font-size-base",
+        "--ddga-font-size-sm",
+        "--ddga-font-size-xs",
+        "--ddga-font-weight-regular",
+        "--ddga-gray-700",
+        "--ddga-radius-full",
+        "--ddga-radius-sm",
+        "--ddga-slider-rail",
+        "--ddga-slider-thumb",
+        "--ddga-space-1",
+        "--ddga-space-2",
+        "--ddga-space-3",
+        "--ddga-space-4",
+        "--ddga-success-700",
+        "--ddga-text-primary"
+      ],
+      "media": [
+        "(prefers-reduced-motion:reduce)",
+        "(forced-colors:active)"
+      ],
+      "motion": [
+        "box-shadow .15s",
+        "none"
+      ],
+      "dependencies": [
+        "../../field",
+        "../../utils/cn",
+        "class-variance-authority",
+        "radix-ui",
+        "react"
+      ]
+    },
+    "spinner": {
+      "parts": [
+        "Spinner"
+      ],
+      "propertiesSha256": "8d481698ca8759f854dacb3d3e83ae12faf52d1db58ec30a80480e5b696a96a3",
+      "source": "ba474d7b0753a3a7adafad9aa73c29fc8505743fa1524bbc8d7dccf70a35c43f",
+      "css": "f636a7937e351e18196231da38bf38155cee4c286b03c48342a148b2a63dbac3",
+      "tokens": [
+        "--ddga-alpha-white-30",
+        "--ddga-color-muted",
+        "--ddga-color-primary",
+        "--ddga-text-primary"
+      ],
+      "media": [
+        "(prefers-reduced-motion:reduce)",
+        "(forced-colors:active)"
+      ],
+      "motion": [
+        ".6s linear infinite ddga-spin"
+      ],
+      "dependencies": [
+        "../../internal/default-labels",
+        "../../utils/cn",
+        "class-variance-authority"
+      ]
+    },
+    "status-tag": {
+      "parts": [
+        "StatusTag"
+      ],
+      "propertiesSha256": "27764f4dfe2530e7a3d4d916655be42b6de1d4b07a5ac47663501c2caa79ebf5",
+      "source": "613625a96421709dce32a9e8886341e816e3f8b01baccbd0d3aeb8136351dfa0",
+      "css": "141c99dbd24bbedd400b46a215a3917a5e514a142df4ed176a9c51148f7454aa",
+      "tokens": [
+        "--ddga-alpha-white-10",
+        "--ddga-alpha-white-60",
+        "--ddga-error-200",
+        "--ddga-error-50",
+        "--ddga-error-600",
+        "--ddga-error-800",
+        "--ddga-font-size-2xs",
+        "--ddga-font-size-base",
+        "--ddga-font-size-xs",
+        "--ddga-font-weight-medium",
+        "--ddga-font-weight-semibold",
+        "--ddga-gray-200",
+        "--ddga-gray-50",
+        "--ddga-gray-600",
+        "--ddga-gray-800",
+        "--ddga-info-200",
+        "--ddga-info-50",
+        "--ddga-info-600",
+        "--ddga-info-800",
+        "--ddga-radius-full",
+        "--ddga-space-2",
+        "--ddga-space-4",
+        "--ddga-status-tag-dot",
+        "--ddga-success-200",
+        "--ddga-success-50",
+        "--ddga-success-700",
+        "--ddga-success-800",
+        "--ddga-warning-200",
+        "--ddga-warning-50",
+        "--ddga-warning-700",
+        "--ddga-warning-800"
+      ],
+      "media": [
+        "(forced-colors:active)"
+      ],
+      "motion": [],
+      "dependencies": [
+        "../../utils/cn",
+        "class-variance-authority"
+      ]
+    },
+    "structured-list": {
+      "parts": [
+        "StructuredList",
+        "StructuredListBody",
+        "StructuredListCell",
+        "StructuredListHead",
+        "StructuredListHeader",
+        "StructuredListRow"
+      ],
+      "propertiesSha256": "c1ccc0a8cb19b267a8449fa0567346f4e250ee6f787f587079271c545eec31f8",
+      "source": "139d92c8ce4e81168f762c0453fa8d51c918625a693142b88a146ffcd95d9dcc",
+      "css": "865773990e1a6d4c3718ef5fdd920522007b734f8e32047158cfb555f37f264f",
+      "tokens": [
+        "--ddga-color-background",
+        "--ddga-color-card",
+        "--ddga-color-input",
+        "--ddga-color-muted-foreground",
+        "--ddga-font-size-base",
+        "--ddga-font-size-xs",
+        "--ddga-font-weight-medium",
+        "--ddga-font-weight-regular",
+        "--ddga-gray-200",
+        "--ddga-gray-400",
+        "--ddga-gray-50",
+        "--ddga-gray-700",
+        "--ddga-radius-md",
+        "--ddga-sl-divider",
+        "--ddga-space-2",
+        "--ddga-space-4",
+        "--ddga-text-primary",
+        "--ddga-text-secondary"
+      ],
+      "media": [
+        "(forced-colors:active)"
+      ],
+      "motion": [
+        "background-color .12s"
+      ],
+      "dependencies": [
+        "../../utils/cn",
+        "../Checkbox",
+        "class-variance-authority",
+        "react"
+      ]
+    },
+    "switch": {
+      "parts": [
+        "Switch"
+      ],
+      "propertiesSha256": "7ebf37877f2b0a8b5347eb4c6311190d932c7071a4c5b19e726c804b2d08cd6a",
+      "source": "18b0cb05aef1afb0b6fb343958c9e0fbe97341a355b0a2e0788abdee1f85ad58",
+      "css": "9aaa93d5d4d375dffe1f6da3721dbfafeda44aea2d7446c9e20b59eeb04f8d71",
+      "tokens": [
+        "--ddga-color-background",
+        "--ddga-color-error",
+        "--ddga-color-foreground",
+        "--ddga-color-muted",
+        "--ddga-color-primary",
+        "--ddga-color-primary-active",
+        "--ddga-font-size-base",
+        "--ddga-font-weight-medium",
+        "--ddga-gray-100",
+        "--ddga-gray-200",
+        "--ddga-gray-300",
+        "--ddga-gray-400",
+        "--ddga-gray-500",
+        "--ddga-gray-600",
+        "--ddga-gray-700",
+        "--ddga-gray-800",
+        "--ddga-gray-950",
+        "--ddga-radius-full",
+        "--ddga-radius-xs",
+        "--ddga-sa-800",
+        "--ddga-shadow-sm",
+        "--ddga-space-2",
+        "--ddga-space-4",
+        "--ddga-switch-off",
+        "--ddga-switch-on",
+        "--ddga-switch-ring",
+        "--ddga-text-error",
+        "--ddga-text-primary",
+        "--ddga-text-tertiary"
+      ],
+      "media": [
+        "(prefers-reduced-motion:reduce)",
+        "(forced-colors:active)"
+      ],
+      "motion": [
+        "background-color .15s,box-shadow .15s",
+        "opacity .15s",
+        "translate .15s,background-color .15s",
+        "none"
+      ],
+      "dependencies": [
+        "../../field",
+        "../../internal/icons",
+        "../../utils/cn",
+        "class-variance-authority",
+        "radix-ui",
+        "react"
+      ]
+    },
+    "table": {
+      "parts": [
+        "Table",
+        "TableBody",
+        "TableCaption",
+        "TableCell",
+        "TableFooter",
+        "TableHead",
+        "TableHeader",
+        "TableRow",
+        "TableRowLink"
+      ],
+      "propertiesSha256": "7b85fc66c220e816add3ccef98df04715445ec4d204f577e234483e7a579c179",
+      "source": "c2497b476b12fecfc791f5a7a5e4984a91482944b3d9cd2e5b95628fd0b704ea",
+      "css": "cd03a90ea9d9bf61fdc548eaf68a910bca4513615286b861ae8709a395ff1269",
+      "tokens": [
+        "--ddga-color-card",
+        "--ddga-color-focus-ring",
+        "--ddga-color-input",
+        "--ddga-color-muted",
+        "--ddga-color-primary",
+        "--ddga-color-ring",
+        "--ddga-font-size-base",
+        "--ddga-font-size-sm",
+        "--ddga-font-size-xs",
+        "--ddga-font-weight-medium",
+        "--ddga-gray-200",
+        "--ddga-gray-400",
+        "--ddga-gray-50",
+        "--ddga-gray-600",
+        "--ddga-gray-700",
+        "--ddga-gray-800",
+        "--ddga-gray-950",
+        "--ddga-radius-sm",
+        "--ddga-sa-50",
+        "--ddga-space-2",
+        "--ddga-space-4",
+        "--ddga-table-pad-block",
+        "--ddga-table-pad-inline",
+        "--ddga-table-row-h",
+        "--ddga-text-primary",
+        "--ddga-text-secondary",
+        "--ddga-text-tertiary"
+      ],
+      "media": [
+        "(forced-colors:active)"
+      ],
+      "motion": [
+        "background-color .12s",
+        "background-color .12s,color .12s"
+      ],
+      "dependencies": [
+        "../../internal/icons",
+        "../../utils/cn",
+        "../../utils/compose-refs",
+        "class-variance-authority",
+        "radix-ui",
+        "react"
+      ]
+    },
+    "tabs": {
+      "parts": [
+        "Tabs",
+        "TabsContent",
+        "TabsList",
+        "TabsTrigger"
+      ],
+      "propertiesSha256": "54e18556ed9a1f6505e2091d564c5b55c4af82f381f6f43eee5adda30e218b82",
+      "source": "033b6c3cc8b700dd6acd01a5c5577de0fdecb13ac7cca2a2e9301aabe788ac8c",
+      "css": "d7a15c3eaf9d045489ca5c2c7dbff32229db88a0ab2a196c8b00e32e76332a8a",
+      "tokens": [
+        "--ddga-color-background",
+        "--ddga-color-border",
+        "--ddga-color-input",
+        "--ddga-color-muted",
+        "--ddga-color-primary",
+        "--ddga-color-ring",
+        "--ddga-font-size-base",
+        "--ddga-font-size-sm",
+        "--ddga-gray-400",
+        "--ddga-gray-700",
+        "--ddga-radius-full",
+        "--ddga-radius-sm",
+        "--ddga-radius-xs",
+        "--ddga-space-0-5",
+        "--ddga-space-1",
+        "--ddga-space-1-5",
+        "--ddga-space-2",
+        "--ddga-space-3",
+        "--ddga-space-4",
+        "--ddga-tabs-indicator-thickness",
+        "--ddga-tabs-pad-inline",
+        "--ddga-text-primary",
+        "--ddga-text-secondary"
+      ],
+      "media": [
+        "(prefers-reduced-motion:reduce)",
+        "(forced-colors:active)"
+      ],
+      "motion": [
+        "color .15s,background-color .15s,box-shadow .15s",
+        "color .15s,background-color .15s",
+        "none"
+      ],
+      "dependencies": [
+        "../../internal/icons",
+        "../../utils/cn",
+        "../DropdownMenu/DropdownMenu",
+        "class-variance-authority",
+        "radix-ui",
+        "react"
+      ]
+    },
+    "tag": {
+      "parts": [
+        "Tag"
+      ],
+      "propertiesSha256": "dfd433c20a61d00b169f5fe6a0a612a835b23a01853eb39112df98a0028356fd",
+      "source": "a9c9277bcd8c7a51c5072dd79eca913d1eb403d7f3b2c5843bbb27b1acf10802",
+      "css": "064803653090983f34384f556b2408be7c624f94471b844188229e4d4210b92a",
+      "tokens": [
+        "--ddga-alpha-white-10",
+        "--ddga-alpha-white-20",
+        "--ddga-alpha-white-60",
+        "--ddga-color-border",
+        "--ddga-color-destructive",
+        "--ddga-color-destructive-foreground",
+        "--ddga-color-foreground",
+        "--ddga-color-info",
+        "--ddga-color-info-foreground",
+        "--ddga-color-primary",
+        "--ddga-color-primary-foreground",
+        "--ddga-color-ring",
+        "--ddga-color-secondary",
+        "--ddga-color-secondary-foreground",
+        "--ddga-color-success-foreground",
+        "--ddga-color-warning-foreground",
+        "--ddga-error-200",
+        "--ddga-error-50",
+        "--ddga-error-700",
+        "--ddga-error-800",
+        "--ddga-font-size-2xs",
+        "--ddga-font-size-base",
+        "--ddga-font-size-xs",
+        "--ddga-font-weight-medium",
+        "--ddga-font-weight-semibold",
+        "--ddga-gray-100",
+        "--ddga-gray-200",
+        "--ddga-gray-50",
+        "--ddga-gray-600",
+        "--ddga-gray-700",
+        "--ddga-gray-800",
+        "--ddga-info-200",
+        "--ddga-info-50",
+        "--ddga-info-700",
+        "--ddga-info-800",
+        "--ddga-radius-full",
+        "--ddga-radius-sm",
+        "--ddga-sa-200",
+        "--ddga-sa-50",
+        "--ddga-sa-700",
+        "--ddga-sa-800",
+        "--ddga-space-1",
+        "--ddga-space-2",
+        "--ddga-space-3",
+        "--ddga-success-200",
+        "--ddga-success-50",
+        "--ddga-success-700",
+        "--ddga-success-800",
+        "--ddga-warning-200",
+        "--ddga-warning-50",
+        "--ddga-warning-700",
+        "--ddga-warning-800"
+      ],
+      "media": [
+        "(forced-colors:active)"
+      ],
+      "motion": [],
+      "dependencies": [
+        "../../internal/default-labels",
+        "../../internal/icons",
+        "../../utils/cn",
+        "class-variance-authority",
+        "radix-ui",
+        "react"
+      ]
+    },
+    "tag-input": {
+      "parts": [
+        "TagInput"
+      ],
+      "propertiesSha256": "2eac130bd2f4b36819699bff5f6a5aa8baaae91b64ade7d553ac2f7e519bf737",
+      "source": "50b1213c8c2be50d5c729a10c3649904de33c4fb7c71ee49b80801f3a055f213",
+      "css": "dd9bc4f931c5014bbfa80533f302df3f5af250b013ad14e217c9c53dca588828",
+      "tokens": [
+        "--ddga-color-background",
+        "--ddga-color-error",
+        "--ddga-color-input",
+        "--ddga-color-muted",
+        "--ddga-color-ring",
+        "--ddga-font-size-base",
+        "--ddga-font-size-lg",
+        "--ddga-font-size-sm",
+        "--ddga-font-weight-medium",
+        "--ddga-radius-sm",
+        "--ddga-space-1",
+        "--ddga-space-2",
+        "--ddga-space-3",
+        "--ddga-text-error",
+        "--ddga-text-placeholder",
+        "--ddga-text-primary"
+      ],
+      "media": [
+        "(prefers-reduced-motion:reduce)",
+        "(forced-colors:active)"
+      ],
+      "motion": [
+        "border-color .15s,box-shadow .15s",
+        "none"
+      ],
+      "dependencies": [
+        "../../field",
+        "../../hooks/useFormReset",
+        "../../utils/cn",
+        "../Tag",
+        "class-variance-authority",
+        "react"
+      ]
+    },
+    "text-input": {
+      "parts": [
+        "TextInput",
+        "TextInputAffix",
+        "TextInputDropdown"
+      ],
+      "propertiesSha256": "46ae45ae0c6e25df5a14758a5b5ba980c2efe88287a58f43d87f7e26d2bc14b1",
+      "source": "a13408a1382225b06810fdd93cd212888ca944ccd827ac28f04adcb9801f20e0",
+      "css": "a7ad4348f4f4f887e0a8a9ccfc4b4a8b38203fd8c8b023d99e39f1b00878600e",
+      "tokens": [
+        "--ddga-color-background",
+        "--ddga-color-border",
+        "--ddga-color-input",
+        "--ddga-color-muted",
+        "--ddga-error-700",
+        "--ddga-font-size-base",
+        "--ddga-font-size-sm",
+        "--ddga-font-weight-regular",
+        "--ddga-gray-100",
+        "--ddga-gray-200",
+        "--ddga-gray-25",
+        "--ddga-gray-300",
+        "--ddga-gray-400",
+        "--ddga-gray-500",
+        "--ddga-gray-600",
+        "--ddga-gray-700",
+        "--ddga-gray-950",
+        "--ddga-radius-sm",
+        "--ddga-shadow-md",
+        "--ddga-space-1",
+        "--ddga-space-2",
+        "--ddga-space-3",
+        "--ddga-space-4",
+        "--ddga-text-error",
+        "--ddga-text-placeholder",
+        "--ddga-text-primary",
+        "--ddga-text-secondary",
+        "--ddga-text-tertiary"
+      ],
+      "media": [
+        "(prefers-reduced-motion:reduce)",
+        "(forced-colors:active)"
+      ],
+      "motion": [
+        "border-color .15s,box-shadow .15s,background-color .15s",
+        "background-color .15s",
+        "clip-path .4s ease-out",
+        "none"
+      ],
+      "dependencies": [
+        "../../field",
+        "../../internal/icons",
+        "../../utils/cn",
+        "class-variance-authority",
+        "react"
+      ]
+    },
+    "textarea": {
+      "parts": [
+        "Textarea"
+      ],
+      "propertiesSha256": "632f0339189c7dbebd6426c7ea4ddfc34b7850b01c226632c480bfc10fd68585",
+      "source": "e7c267cee9980bf2915b5e7ac40c3a0bc8db2825c07d19338406ffc68b189528",
+      "css": "a55e879cda3f44a1e2edc5c9009d298a04e2fa1b60cb761a0ab8f3112e642a5d",
+      "tokens": [
+        "--ddga-color-background",
+        "--ddga-color-border",
+        "--ddga-color-input",
+        "--ddga-color-muted",
+        "--ddga-error-700",
+        "--ddga-font-size-base",
+        "--ddga-font-size-sm",
+        "--ddga-font-weight-regular",
+        "--ddga-gray-100",
+        "--ddga-gray-25",
+        "--ddga-gray-300",
+        "--ddga-gray-400",
+        "--ddga-gray-500",
+        "--ddga-gray-700",
+        "--ddga-gray-950",
+        "--ddga-radius-sm",
+        "--ddga-shadow-md",
+        "--ddga-space-1",
+        "--ddga-space-2",
+        "--ddga-space-3",
+        "--ddga-space-4",
+        "--ddga-text-error",
+        "--ddga-text-placeholder",
+        "--ddga-text-primary",
+        "--ddga-text-secondary",
+        "--ddga-text-tertiary"
+      ],
+      "media": [
+        "(prefers-reduced-motion:reduce)",
+        "(forced-colors:active)"
+      ],
+      "motion": [
+        "border-color .15s,box-shadow .15s,background-color .15s",
+        "clip-path .4s ease-out",
+        "none"
+      ],
+      "dependencies": [
+        "../../field",
+        "../../internal/icons",
+        "../../utils/cn",
+        "class-variance-authority",
+        "react"
+      ]
+    },
+    "timeline": {
+      "parts": [
+        "Timeline",
+        "TimelineContent",
+        "TimelineDescription",
+        "TimelineItem",
+        "TimelineMarker",
+        "TimelineTime",
+        "TimelineTitle"
+      ],
+      "propertiesSha256": "57ae842f37f9baa574e23bee513fa80709191bb728f95772d12ac9c28e7de275",
+      "source": "bdeeed2848b7f7a57da43776753a4c3a335828bcfb832eb01e80be1d8315bfce",
+      "css": "9b3dd6e8134d331422ee051dc2202098b3e9bc6421a3e7f5f6404cabcbead496",
+      "tokens": [
+        "--ddga-color-border",
+        "--ddga-color-error",
+        "--ddga-color-info",
+        "--ddga-color-success",
+        "--ddga-color-warning",
+        "--ddga-font-size-sm",
+        "--ddga-font-size-xs",
+        "--ddga-radius-full",
+        "--ddga-space-1",
+        "--ddga-space-2",
+        "--ddga-space-3",
+        "--ddga-space-4",
+        "--ddga-space-5",
+        "--ddga-text-primary",
+        "--ddga-text-tertiary",
+        "--ddga-timeline-dot-size",
+        "--ddga-timeline-gap",
+        "--ddga-timeline-node-color",
+        "--ddga-timeline-node-size",
+        "--ddga-timeline-rail-gap"
+      ],
+      "media": [
+        "(forced-colors:active)"
+      ],
+      "motion": [],
+      "dependencies": [
+        "../../utils/cn",
+        "class-variance-authority"
+      ]
+    },
+    "toggle": {
+      "parts": [
+        "Toggle"
+      ],
+      "propertiesSha256": "df5fd65ac8ab492bea83c3982176aa818429b0be371bf5db284434d8ae7c3bf0",
+      "source": "08214c385867881b1d54607298d21f49b85a17079fe73f244fe42a4f5bdb83e7",
+      "css": "5b4f1e944b95f152181ed5dbaf2a99c0ec10315be0c7565c0cdd8a31b2b34fdc",
+      "tokens": [
+        "--ddga-color-input",
+        "--ddga-color-muted",
+        "--ddga-color-primary",
+        "--ddga-color-primary-foreground",
+        "--ddga-color-primary-hover",
+        "--ddga-color-ring",
+        "--ddga-font-size-base",
+        "--ddga-font-size-lg",
+        "--ddga-font-size-sm",
+        "--ddga-font-weight-medium",
+        "--ddga-radius-sm",
+        "--ddga-space-2",
+        "--ddga-space-3",
+        "--ddga-space-4",
+        "--ddga-text-primary"
+      ],
+      "media": [
+        "(prefers-reduced-motion:reduce)",
+        "(forced-colors:active)"
+      ],
+      "motion": [
+        "background-color .15s,border-color .15s,color .15s",
+        "none"
+      ],
+      "dependencies": [
+        "../../utils/cn",
+        "class-variance-authority",
+        "radix-ui"
+      ]
+    },
+    "tooltip": {
+      "parts": [
+        "HelpIcon",
+        "Tooltip",
+        "TooltipContent",
+        "TooltipTrigger"
+      ],
+      "propertiesSha256": "c098d6218170b1b684207625b7a1f31853f1273800d2351f32fc7913938ef416",
+      "source": "f80d187d7483e1a32a7f8cd91a7709141349497ce199e2b2e9ba7442565dd183",
+      "css": "d71377d285f9fc38ecc1b3af21870dbded0bc24cb24364196ef29453132145fb",
+      "tokens": [
+        "--ddga-font-size-xs",
+        "--ddga-font-weight-regular",
+        "--ddga-font-weight-semibold",
+        "--ddga-gray-100",
+        "--ddga-gray-50",
+        "--ddga-gray-700",
+        "--ddga-gray-800",
+        "--ddga-radius-full",
+        "--ddga-radius-sm",
+        "--ddga-shadow-lg",
+        "--ddga-space-1",
+        "--ddga-space-2",
+        "--ddga-text-primary",
+        "--ddga-tooltip-heading",
+        "--ddga-tooltip-paragraph",
+        "--ddga-tooltip-surface",
+        "--ddga-z-popover"
+      ],
+      "media": [
+        "(prefers-reduced-motion:reduce)",
+        "(forced-colors:active)"
+      ],
+      "motion": [],
+      "dependencies": [
+        "../../providers/DgaContext",
+        "../../utils/cn",
+        "class-variance-authority",
+        "radix-ui",
+        "react"
+      ]
+    }
+  },
+  "unassignedExports": [],
+  "designTypesSha256": "126306b6f2a49003fea398cc6c3dda4ad040eabc2cbdc1de0f1724bcb55b1601",
+  "styles": {
+    "dark.css": "039687e7e34bb2103516beb4260dafc89061980170745d7bd93138f7d0876f76",
+    "index.css": "2caedfcbdf0af4811bd753287b7001bf6ffeb44b977334aa3049006055568c68",
+    "reset.css": "af61ae925a3b6689f1a75a68be3396c1e5d843a34a9c4f18551f54688c3a615d",
+    "tailwind.css": "ec6ccd24f8fb92b770649c653c7bfcb969da29981bd812aea92afe79fa3eeb58",
+    "themes.css": "f2d299c26b8e564cb95d2f56c53f6cbd47aa5690508a0f46de054a5185b88a35",
+    "variables.css": "1f32bdeed624c49b4649533c7212257e9e8d299f04220fb2b65c760291dfc847"
+  }
+}

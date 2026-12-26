@@ -1,0 +1,7 @@
+<?php
+
+declare(strict_types=1);
+
+use Symfony\Component\Console\Input\ArgvInput;
+
+exit((require __DIR__.'/bootstrap/app.php')->handleCommand(new ArgvInput));
