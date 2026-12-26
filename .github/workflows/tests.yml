@@ -75,7 +75,8 @@ jobs:
         run: |
           node_modules/.bin/playwright install --with-deps chromium --only-shell
           php workbench/artisan filament:assets
-          php -S 127.0.0.1:8731 -t workbench/public > "$RUNNER_TEMP/workbench.log" 2>&1 &
+          php workbench/artisan serve --host=127.0.0.1 --port=8731 --no-reload --tries=1 \
+            > "$RUNNER_TEMP/workbench.log" 2>&1 &
           server=$!
           trap 'kill "$server"' EXIT
           curl -fsS --retry 5 --retry-connrefused http://127.0.0.1:8731/specimens -o /dev/null

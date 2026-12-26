@@ -6,7 +6,7 @@ Use PHP 8.3 or 8.4, Composer 2, SQLite and the Node.js version supported by Vite
 
 ## Set up the workbench
 
-Run these commands from the repository root.
+Run these commands from the repository root. Use Artisan’s server so that Laravel can serve Livewire’s JavaScript route on PHP 8.3.
 
 ```sh
 composer install
@@ -15,7 +15,7 @@ npm ci --prefix tests/Visual
 node_modules/.bin/playwright install chromium --only-shell
 npm run build
 php workbench/artisan filament:assets
-php -S 127.0.0.1:8731 -t workbench/public
+php workbench/artisan serve --host=127.0.0.1 --port=8731 --no-reload --tries=1
 ```
 
 Open the gallery in [English](http://127.0.0.1:8731/dga/gallery) or [Arabic](http://127.0.0.1:8731/dga/gallery?lang=ar). The [service scenarios](http://127.0.0.1:8731/dga/services?screen=wizard) use Arabic. Set `DGA_URL` when using another port. Rebuild and publish assets after browser or template changes before starting a browser suite.
