@@ -53,6 +53,16 @@ composer dga:package
 - بعد موافقة المالك على الإتاحة العامة، تحقّق من إمكانية الاستنساخ دون مصادقة ومن تثبيت Composer جديد. اتبع [إرشادات الإرسال إلى Packagist](https://packagist.org/about) للمستودع واسم حزمة Composer.
 - تحقّق من التثبيت النظيف **من دون مصدر VCS مخصص** قبل تبسيط أوامر التثبيت في README.
 
+<a id="online-demo"></a>
+
+## المعرض التفاعلي عبر الإنترنت
+
+استخدم [المعرض دون اتصال](../CONTRIBUTING.ar.md#offline-demo) ما دام المستودع خاصًا. يتخطّى سير العمل النشر على GitHub Pages في المستودعات الخاصة وعند تقديم طلبات السحب.
+
+بعد إتاحة المستودع للعامة، تأكّد من اختيار **GitHub Actions** مصدرًا للنشر في [إعدادات Pages](https://github.com/JoDeveloper/filament-dga-components/settings/pages). إذا كانت الخدمة معطّلة وقت تغيير مستوى الظهور، فعّل هذا المصدر وشغّل [فحوص الحزمة](https://github.com/JoDeveloper/filament-dga-components/actions/workflows/tests.yml) على الفرع `main`.
+
+بعد نجاح مهام الاختبار الأربع، ينشر سير العمل ملف `index.html` الذي اجتاز الاختبارات وحده. افتح [المعرض بالعربية](https://jodeveloper.github.io/filament-dga-components/#ar/button) و[المعرض بالإنجليزية](https://jodeveloper.github.io/filament-dga-components/) في متصفّح دون تسجيل الدخول. يُحدّث المعرض تلقائيًا بعد كل دفعة تغييرات إلى فرع `main` تجتاز الفحوص.
+
 <a id="recover-from-a-regression"></a>
 
 ## استعادة الإصدار بعد تراجع

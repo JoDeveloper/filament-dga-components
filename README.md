@@ -2,7 +2,9 @@
 
 Build English and Arabic forms, dashboards and service pages in Laravel. All **70 components** have a fluent Filament PHP API and a Blade tag, with support for Livewire, right-to-left layouts and dark mode.
 
-[Quick start](#quick-start) · [Interactive demo](CONTRIBUTING.md#offline-demo) · [All 70 components](docs/components.md) · [Documentation](docs/README.md) · [Official sources](#official-sources) · [العربية](README.ar.md)
+**[Online demo](https://jodeveloper.github.io/filament-dga-components/)** · Available after the first public GitHub Pages deployment. [Try it offline](CONTRIBUTING.md#offline-demo)
+
+[Quick start](#quick-start) · [All 70 components](docs/components.md) · [Documentation](docs/README.md) · [Official sources](#official-sources) · [العربية](README.ar.md)
 
 **Unofficial community package.** Independent of Saudi Arabia’s Digital Government Authority (DGA).
 
