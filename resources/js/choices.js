@@ -40,18 +40,24 @@ export function choices(current, multiple, initialOpen) {
             clearTimeout(timer)
         },
         refresh() {
+            const activeValue = this.options.find((option) => option.index === this.active)?.value
             this.options = [...this.$refs.native.options]
                 .map((option, index) => ({
                     index,
                     value: option.value,
                     label: option.label,
-                    disabled: option.disabled,
+                    disabled: option.matches(':disabled'),
                     terms: [option.label, option.value, option.dataset.keywords]
                         .join(' ')
                         .toLocaleLowerCase(),
                 }))
                 .filter((option) => !(option.disabled && !option.value && !option.label))
             this.write()
+            if (this.expanded) {
+                // Livewire can reorder or replace the options while the popup has focus.
+                const enabled = this.enabled
+                this.highlight(enabled.find((option) => option.value === activeValue) ?? enabled[0])
+            }
         },
         read() {
             const native = this.$refs.native

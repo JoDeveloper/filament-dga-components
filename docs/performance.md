@@ -9,7 +9,7 @@ An enabled panel requests one stylesheet, one Alpine extension bundle and the lo
 | Asset | Bytes | gzip bytes |
 | --- | ---: | ---: |
 | Scoped CSS | 373577 | 47678 |
-| Alpine extensions | 43961 | 14610 |
+| Alpine extensions | 44199 | 14667 |
 | 9 WOFF2 subsets | 272076 | — |
 
 WOFF2 files are already compressed and cached separately. Alpine initializes controls when their markup mounts. All interactive controls share one script.
@@ -22,14 +22,14 @@ Values are medians of 5 runs per panel. **Δ** is the DGA median minus the nativ
 
 | Metric | Native | DGA | Δ |
 | --- | ---: | ---: | ---: |
-| Load (ms) | 364 | 285 | -79 |
-| TTFB (ms) | 149 | 119 | -30 |
-| DOM interval (ms) | 184 | 115 | -69 |
-| HTML (bytes) | 26135 | 25746 | -389 |
+| Load (ms) | 171 | 160 | -11 |
+| TTFB (ms) | 61 | 51 | -10 |
+| DOM interval (ms) | 102 | 96 | -6 |
+| HTML (bytes) | 26135 | 25860 | -275 |
 | DOM elements | 71 | 74 | 3 |
 | Requests | 12 | 19 | 7 |
 | POST (bytes) | 1469 | 1462 | -7 |
-| Update (ms) | 272 | 219 | -53 |
+| Update (ms) | 230 | 110 | -120 |
 
 > Use these figures to investigate a change in your environment. Local server load and browser scheduling affect every run. The results cannot predict production capacity.
 
@@ -38,8 +38,8 @@ Values are medians of 5 runs per panel. **Δ** is the DGA median minus the nativ
 
 After one warm-up per panel, the test alternates panels in fresh Chromium contexts at 1280 × 960.
 
-- **Page load** ranged from 189–428 ms for native and 212–520 ms for DGA.
-- **Click latency** ranged from 245–375 ms for native and 128–318 ms for DGA.
+- **Page load** ranged from 147–174 ms for native and 138–214 ms for DGA.
+- **Click latency** ranged from 220–281 ms for native and 103–153 ms for DGA.
 - **Time to first byte** includes server processing, queueing and transport. The DOM interval includes parsing and initialization. Neither isolates template rendering.
 - **JavaScript heap** was 10000000 bytes for native and 10000000 bytes for DGA. This coarse Chromium reading cannot rule out memory leaks.
 

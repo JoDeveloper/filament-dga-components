@@ -15,6 +15,29 @@ use Illuminate\Support\Facades\Blade;
 
 class AccessibilityTest extends TestCase
 {
+    public function test_disabled_pagination_cannot_open_a_jump_menu_or_emit_page_changes(): void
+    {
+        $html = Blade::render('<x-dga::pagination :total-pages="250" disabled />');
+        self::assertStringContainsString('aria-disabled="true"', $html);
+        self::assertStringNotContainsString('href=', $html);
+        self::assertStringNotContainsString('<details', $html);
+        self::assertStringNotContainsString('x-on:click', $html);
+
+        $first = Blade::render('<x-dga::pagination :total-pages="3" />');
+        self::assertSame(1, substr_count($first, 'aria-disabled="true"'));
+        self::assertSame(4, substr_count($first, 'x-on:click='));
+    }
+
+    public function test_pagination_resolves_a_lazy_url_template_without_replacing_existing_numbers(): void
+    {
+        $html = Blade::render('<x-dga::pagination :total-pages="250" :href="$url" />', [
+            'url' => fn () => '/requests/999999991?page={page}',
+        ]);
+        self::assertStringContainsString('href="/requests/999999991?page=2"', $html);
+        self::assertMatchesRegularExpression('~data-url="/requests/999999991\\?page=[a-zA-Z0-9_-]+"~', $html);
+        self::assertStringNotContainsString("replace('999999991'", $html);
+    }
+
     public function test_native_slider_uses_dynamic_orientation_and_minimum_spacing(): void
     {
         $slider = DgaSlider::make('cost')->orientation(fn () => 'vertical')

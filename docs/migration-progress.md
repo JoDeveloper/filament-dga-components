@@ -53,7 +53,7 @@ The primary browser run used Chromium with Playwright 1.66.1 and axe-core 4.14.1
 
 | Check | Observed result |
 | --- | --- |
-| PHPUnit and Orchestra Testbench | 274 tests and 2,977 assertions passed on each of Laravel 12 and 13. Includes every family, both languages, closures, validation, file constraints and notification delivery. |
+| PHPUnit and Orchestra Testbench | 276 tests and 2,986 assertions passed on each of Laravel 12 and 13. Includes every family, both languages, closures, validation, file constraints and notification delivery. |
 | Clean applications | Laravel 12.78.0 and 13.49.0, PHP 8.3.38 and 8.4.29, Filament 5.12.7 and Livewire 4.4.13. Provider discovery, config cache, view cache, CSS, JS and fonts matched. |
 | Interaction | 26 service and interaction checks, 20 control checks and 19 overlay scenarios. [Local service examples](http://127.0.0.1:8731/dga/services) cover 15 Arabic workflows. |
 | [Browser gallery](http://127.0.0.1:8731/dga/gallery) | 280 preview checks. Arabic light at 375 and dark at 768, English dark at 1280 and light at 1440. Both preview paths, direction and duplicate IDs passed. |

@@ -39,7 +39,7 @@ composer dga:package
 ## 3. تحقّق من وسم الإصدار
 
 1. تأكّد من تطابق الفرع البعيد مع الالتزام الذي اجتاز الاختبارات ومن عدم استخدام الوسم المقترح. أنشئ الوسم لذلك الالتزام وادفعه بعد المراجعة فقط.
-2. ثبّت الوسم باستخدام Composer في تطبيقين نظيفين على Laravel 12 و13 عبر [مصدر VCS الموثق](../README.ar.md#install-in-an-existing-filament-application). أضف الخيار `--prefer-dist`.
+2. ثبّت الوسم باستخدام Composer في تطبيقين نظيفين على Laravel 12 و13 عبر [دليل التثبيت باستخدام Composer](installation.ar.md#install-with-composer). أضف الخيار `--prefer-dist`.
 3. انشر الأصول، وخزّن الإعدادات والقوالب مؤقتًا، ثم نفّذ [فحوصات التطبيق المستهلك](../CONTRIBUTING.ar.md#consumer-checks). تأكّد من عمل المكوّنات السبعين واللغتين مع استبعاد اعتماديات التطوير.
 
 أبقِ الإصدار خارج `composer.json`. يقرأ Composer الإصدار من [وسوم نظام التحكم في الإصدارات](https://getcomposer.org/doc/04-schema.md#version).

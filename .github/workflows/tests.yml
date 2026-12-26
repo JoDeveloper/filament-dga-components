@@ -47,6 +47,8 @@ jobs:
       - run: composer audit --locked
       - run: composer dga:test
       - run: composer dga:guides
+      - name: Install the archive in a fresh Laravel app without dev dependencies
+        run: bash tests/Installation/consumer.sh ${{ matrix.laravel }}
       - name: Check PHP and the distribution
         if: matrix.laravel == 13
         run: |

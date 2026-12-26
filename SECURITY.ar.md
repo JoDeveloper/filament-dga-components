@@ -22,7 +22,7 @@
 
 ## الإصدارات المدعومة
 
-تستهدف الإصلاحات أحدث إصدار تصحيحي من سلسلة `0.1.x`. راجع [إصدارات الأطر المدعومة](README.ar.md#install-in-an-existing-filament-application) و[سجل التغييرات](CHANGELOG.ar.md) قبل الإبلاغ عن المشكلة.
+تستهدف الإصلاحات أحدث إصدار تصحيحي من سلسلة `0.1.x`. راجع [إصدارات الأطر المدعومة](docs/installation.ar.md#requirements) و[سجل التغييرات](CHANGELOG.ar.md) قبل الإبلاغ عن المشكلة.
 
 <a id="secure-integration"></a>
 

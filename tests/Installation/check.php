@@ -26,8 +26,11 @@ set_exception_handler(static function (Throwable $error): never {
 if (! $app->configurationIsCached() || ! $app->providerIsLoaded(FilamentDgaServiceProvider::class) || config('filament-dga.brand') !== []) {
     throw new Exception('missing provider or cached config');
 }
-if (class_exists(Gallery::class)) {
-    throw new Exception('workbench exposed');
+if (class_exists(Gallery::class) || class_exists(CatalogForm::class)) {
+    throw new Exception('Package development classes were autoloaded.');
+}
+if (InstalledVersions::isInstalled('orchestra/testbench') || InstalledVersions::isInstalled('phpunit/phpunit')) {
+    throw new Exception('Run the consumer check without development dependencies.');
 }
 $html = Blade::render('@dgaStyles <x-dga::tag>جديد</x-dga::tag> @dgaScripts');
 foreach (['جديد', 'filament-dga.css', 'filament-dga.js'] as $expected) {

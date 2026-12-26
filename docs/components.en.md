@@ -1525,7 +1525,7 @@ DgaCollapsible::make('example')
 
 ## Pagination
 
-Set `page` and `totalPages`. An optional `href` template can contain `{page}` for the destination number.
+Set `page` and `totalPages`. Pass an `href` template such as `/requests?page={page}` or a closure that returns it. To handle navigation yourself, listen for `dga-page`, call `event.preventDefault()` and read `event.detail.page`.
 
 **Filament**
 

@@ -161,7 +161,13 @@ export function navigation() {
                 el.querySelector('[data-active]').dataset.active = String(el === cell)
             })
             const body = table.tBodies[0]
-            const collator = new Intl.Collator(document.documentElement.lang, { numeric: true })
+            const lang = table.closest('[lang]')?.lang?.replaceAll('_', '-')
+            let collator
+            try {
+                collator = new Intl.Collator(lang || undefined, { numeric: true })
+            } catch {
+                collator = new Intl.Collator(undefined, { numeric: true })
+            }
             const value = (row) => row.cells[cell.cellIndex].textContent.trim()
             const rows = [...body.rows].filter((row) => row.cells.length > cell.cellIndex)
             rows.sort((a, b) => collator.compare(value(a), value(b)) * (ascending ? 1 : -1))

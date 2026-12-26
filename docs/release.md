@@ -25,7 +25,7 @@ Use `php scripts/check-archive.php path/to/package.zip` to check a downloaded ZI
 ## 3. Verify a release tag
 
 1. Confirm that the remote branch matches the tested commit and the proposed tag is unused. Tag the tested commit and push that tag only after review.
-2. Install the tag with Composer in clean Laravel 12 and 13 applications using [the documented VCS source](../README.md#install-in-an-existing-filament-application). Request `--prefer-dist`.
+2. Install the tag with Composer in clean Laravel 12 and 13 applications using the [Composer installation guide](installation.md#install-with-composer). Request `--prefer-dist`.
 3. Publish assets, cache configuration and views, then run the [consumer checks](../CONTRIBUTING.md#consumer-checks). Confirm all 70 components and both languages work with development dependencies excluded.
 
 Keep the version out of `composer.json`. Composer reads it from [version control tags](https://getcomposer.org/doc/04-schema.md#version).

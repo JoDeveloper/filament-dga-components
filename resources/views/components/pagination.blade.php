@@ -5,6 +5,7 @@
     $radius = max(0,min((int)$siblings,10));
     $numbers = array_unique([1,...range(max(1,$page-$radius),min($last,$page+$radius)),$last]);
     $previous = 0;
+    $href = value($href);
     $url = fn ($n) => \FilamentDga\Support\Dga::url($href ? str_replace('{page}',(string)$n,$href) : request()->fullUrlWithQuery(['page'=>$n]));
 @endphp
 <nav data-slot="pagination" {{ $attributes->class(['dga ddga-pagination','ddga-pagination--'.$size])->merge(['aria-label'=>$label ?? __('dga::nav.page')]) }} x-data="{}">
@@ -17,19 +18,26 @@
             @endphp
             @if(!$nav && $n > $previous+1)
                 <li class="ddga-pagination__item">
-                    <details class="dga-page-jump">
-                        <summary class="ddga-pagination__link ddga-pagination__overflow" aria-label="{{ __('dga::nav.more') }}"><x-dga::glyph name="MoreHorizontal" class="ddga-pagination__ellipsis-icon"/></summary>
-                        <div class="ddga-pagination__menu">
-                            @if($n-$previous<=100)
-                                @for($i=$previous+1;$i<$n;$i++)
-                                    <a class="ddga-pagination__menu-item" @unless($disabled) href="{{ $url($i) }}" @endunless>{{ $i }}</a>
-                                @endfor
-                            @else
-                                <input type="number" min="{{ $previous+1 }}" max="{{ $n-1 }}" aria-label="{{ __('dga::nav.page') }}" @disabled($disabled)
-                                    data-url="{{ $url(999999991) }}" x-on:keydown.enter.prevent="if($el.value && $el.checkValidity()) location.assign($el.dataset.url.replace('999999991',$el.valueAsNumber))" />
-                            @endif
-                        </div>
-                    </details>
+                    @if($disabled)
+                        <span class="ddga-pagination__link ddga-pagination__overflow" aria-hidden="true"><x-dga::glyph name="MoreHorizontal" class="ddga-pagination__ellipsis-icon"/></span>
+                    @else
+                        <details class="dga-page-jump">
+                            <summary class="ddga-pagination__link ddga-pagination__overflow" aria-label="{{ __('dga::nav.more') }}"><x-dga::glyph name="MoreHorizontal" class="ddga-pagination__ellipsis-icon"/></summary>
+                            <div class="ddga-pagination__menu">
+                                @if($n-$previous<=100)
+                                    @for($i=$previous+1;$i<$n;$i++)
+                                        <a class="ddga-pagination__menu-item" href="{{ $url($i) }}" data-page="{{ $i }}"
+                                            x-on:click="if (!$dispatch('dga-page', { page: Number($el.dataset.page) })) $event.preventDefault()">{{ $i }}</a>
+                                    @endfor
+                                @else
+                                    @php $marker = \Illuminate\Support\Str::random(16); @endphp
+                                    <input type="number" min="{{ $previous+1 }}" max="{{ $n-1 }}" aria-label="{{ __('dga::nav.page') }}"
+                                        data-url="{{ $url($marker) }}" data-marker="{{ $marker }}"
+                                        x-on:keydown.enter.prevent="if ($el.value && $el.checkValidity() && $dispatch('dga-page', { page: $el.valueAsNumber })) location.assign($el.dataset.url.replaceAll($el.dataset.marker, $el.valueAsNumber))" />
+                                @endif
+                            </div>
+                        </details>
+                    @endif
                 </li>
             @endif
             <li class="ddga-pagination__item">
@@ -37,7 +45,8 @@
                     @if($inactive) role="link" aria-disabled="true" @else href="{{ $url($n) }}" @endif
                     @if(!$nav && $n===$page) aria-current="page" data-active="" @endif
                     aria-label="{{ $nav ? __('dga::nav.'.$entry) : __('dga::nav.page').' '.$n }}"
-                    data-page="{{ $n }}" x-on:click="if(!$el.dispatchEvent(new CustomEvent('dga-page',{detail:{page:Number($el.dataset.page)},bubbles:true,cancelable:true}))) $event.preventDefault()">
+                    data-page="{{ $n }}"
+                    @unless($inactive) x-on:click="if (!$dispatch('dga-page', { page: Number($el.dataset.page) })) $event.preventDefault()" @endunless>
                     @if($nav)<x-dga::glyph :name="$entry==='next'?'ArrowRight':'ArrowLeft'" class="ddga-pagination__nav-icon"/>
                     @else{{ $n }}@endif
                 </a>

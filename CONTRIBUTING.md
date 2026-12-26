@@ -104,6 +104,15 @@ The benchmark must run on an idle server before `node scripts/performance.mjs`. 
 
 ## Consumer checks
 
+From a clean, committed checkout, run the same checks as CI. Each command verifies the ZIP from `HEAD`, installs it in a temporary Laravel application without development dependencies, and removes the application on exit. You’ll need Bash, Composer, Git and `unzip`.
+
+```sh
+bash tests/Installation/consumer.sh 12
+bash tests/Installation/consumer.sh 13
+```
+
+### Test a specific checkout or tag
+
 Create fresh Laravel 12 and Laravel 13 applications outside this repository. Install the same local checkout or Git tag with `--update-no-dev`, publish assets and cache configuration and views.
 
 ```sh

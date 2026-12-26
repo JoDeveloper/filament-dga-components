@@ -1733,7 +1733,7 @@ DgaCollapsible::make('example')
 
 ## ترقيم صفحات
 
-حدّد `page` و`totalPages`. يمكن تضمين `{page}` في قالب `href` لإدراج رقم الصفحة المقصودة.
+حدّد `page` و`totalPages`. مرّر إلى `href` قالبًا مثل `/requests?page={page}` أو دالة تعيد القالب. للتحكّم في الانتقال، استمع إلى الحدث `dga-page`، ثم استدعِ `event.preventDefault()` واقرأ رقم الصفحة من `event.detail.page`.
 
 **Filament**
 

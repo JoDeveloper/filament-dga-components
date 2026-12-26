@@ -14,7 +14,7 @@ Include the affected version, component name, environment, impact and a minimal 
 
 ## Supported versions
 
-Fixes target the latest patch of the `0.1.x` line. Check [supported framework versions](README.md#install-in-an-existing-filament-application) and the [changelog](CHANGELOG.md) before reporting a problem.
+Fixes target the latest patch of the `0.1.x` line. Check [supported framework versions](docs/installation.md#requirements) and the [changelog](CHANGELOG.md) before reporting a problem.
 
 ## Secure integration
 

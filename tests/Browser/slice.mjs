@@ -32,6 +32,29 @@ try {
     await page.locator('#accordion [data-slot=accordion-content]').waitFor()
     await page.locator('[data-slot=select-trigger]').click()
     await page.locator('[data-slot=select-item]').first().waitFor()
+    // Simulate a Livewire refresh while the listbox is open.
+    const select = page.locator('#select select')
+    const trigger = page.locator('#select [role=combobox]')
+    const activeValue = () =>
+        trigger.evaluate((el) => document.getElementById(el.getAttribute('aria-activedescendant'))?.textContent.trim())
+    const highlighted = await activeValue()
+    assert.ok(highlighted)
+    await select.evaluate((el) => el.prepend(new Option('Another request', '2')))
+    await page.getByRole('option', { name: 'Another request' }).waitFor()
+    assert.equal(await activeValue(), highlighted)
+    await select.evaluate((el) => {
+        el.querySelector('option[value="1"]').remove()
+    })
+    await page.getByRole('option', { name: highlighted }).waitFor({ state: 'detached' })
+    assert.equal(await activeValue(), 'Another request')
+    await select.evaluate((el) => {
+        const group = document.createElement('optgroup')
+        group.disabled = true
+        group.append(el.options[0])
+        el.append(group)
+    })
+    await page.locator('#select [role=option][aria-disabled=true]').waitFor()
+    assert.equal(await trigger.getAttribute('aria-activedescendant'), null)
     await page.keyboard.press('Escape')
     const { violations } = await new AxeBuilder({ page })
         .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
@@ -41,6 +64,32 @@ try {
         violations.map((v) => v.id),
         [],
     )
+    await page.goto(base + '/dga/gallery?lang=ar&item=table')
+    const table = page.locator('[data-preview=blade] table')
+    const sort = table.locator('th[aria-sort] button').first()
+    await sort.waitFor()
+    // Standalone pages may omit lang or use Laravel's underscore locale format.
+    for (const lang of ['', 'ar_SA', 'en-US', 'invalid-locale!']) {
+        await table.evaluate((el, lang) => {
+            document.querySelectorAll('[lang]').forEach((node) => node.removeAttribute('lang'))
+            if (lang) el.lang = lang
+        }, lang)
+        await sort.click()
+        const direction = await table.locator('th[aria-sort]').first().getAttribute('aria-sort')
+        const ids = await table.locator('tbody tr td:first-child').allTextContents()
+        assert.deepEqual(ids.map(Number), direction === 'ascending' ? [1024, 2048] : [2048, 1024])
+    }
+    await page.goto(base + '/dga/gallery?lang=en&item=pagination')
+    const pagination = page.locator('[data-preview=blade] [data-slot=pagination]')
+    await pagination.evaluate((el) => {
+        el.addEventListener('dga-page', (event) => {
+            event.preventDefault()
+            el.dataset.requested = event.detail.page
+        })
+    })
+    await pagination.locator('summary').click()
+    await pagination.locator('.ddga-pagination__menu-item').first().press('Enter')
+    assert.equal(await pagination.getAttribute('data-requested'), '5')
     assert.deepEqual(errors, [])
 } finally {
     console.log(errors)

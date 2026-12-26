@@ -146,6 +146,21 @@ npm run docs
 
 ## فحوص التطبيق المستفيد
 
+لتشغيل الفحوص نفسها التي يجريها CI، احفظ التغييرات في Git أولًا وتأكد من أن نسخة العمل نظيفة. يتحقّق كل أمر من أرشيف ZIP للمراجعة `HEAD`، ثم يثبّت الحزمة في تطبيق Laravel مؤقت من دون اعتماديات التطوير ويحذف التطبيق عند انتهاء الفحص. ستحتاج إلى Bash وComposer وGit وأداة `unzip`.
+
+<div dir="ltr">
+
+```sh
+bash tests/Installation/consumer.sh 12
+bash tests/Installation/consumer.sh 13
+```
+
+</div>
+
+<a id="test-a-specific-checkout-or-tag"></a>
+
+### اختبار نسخة محلية أو وسم محدّد
+
 أنشئ تطبيقات Laravel 12 وLaravel 13 جديدة خارج هذا المستودع. ثبّت النسخة المحلية نفسها أو وسم Git باستخدام `--update-no-dev`، ثم انشر الأصول وخزّن الإعدادات والقوالب مؤقتًا.
 
 <div dir="ltr">
