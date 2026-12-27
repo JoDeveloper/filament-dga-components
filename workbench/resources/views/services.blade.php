@@ -74,7 +74,7 @@
                     <x-slot:footer><x-dga::button wire:click="submit" x-on:click="$dispatch('dga-close')">تأكيد الاعتماد</x-dga::button></x-slot:footer>
                 </x-dga::modal>
             @elseif($screen==='users')
-                <x-dga::structured-list :columns="['name'=>'المستخدم','role'=>'الصلاحية']" :rows="[['name'=>'سارة القحطاني','role'=>'مسؤول'],['name'=>'خالد العتيبي','role'=>'مراجع']]" />
+                <x-dga::structured-list :columns="['name'=>'المستخدم','role'=>'الصلاحية']" :rows="[['name'=>\Workbench\ThemeSamples::accountName(true),'role'=>'مسؤول'],['name'=>'مستخدم تجريبي ٢','role'=>'مراجع']]" />
                 <x-dga::switch wire:model="active" label="تفعيل حساب المراجع" />
                 <x-dga::button wire:click="submit">حفظ الصلاحيات</x-dga::button>
             @elseif($screen==='settings')

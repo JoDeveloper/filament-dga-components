@@ -55,7 +55,7 @@ final class ThemeShowcase extends Page implements HasSchemas, HasTable
         $this->lang = request('lang') === 'ar' ? 'ar' : 'en';
         app()->setLocale($this->lang);
         $this->form->fill([
-            'applicant' => $this->lang === 'ar' ? 'سارة محمد القحطاني' : 'Sara Al-Qahtani',
+            'applicant' => ThemeSamples::accountName($this->lang === 'ar'),
             'service' => 'licence',
             'submitted_at' => today()->toDateString(),
             'notes' => $this->lang === 'ar' ? 'مراجعة المستندات المرفقة قبل الاعتماد.' : 'Review the attached documents before approval.',

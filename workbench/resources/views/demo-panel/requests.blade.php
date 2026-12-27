@@ -82,7 +82,7 @@
         <div class="field">
             <label class="fi-fo-field-label" for="applicant">{{ $ar ? 'اسم المستفيد' : 'Applicant name' }}</label>
             <x-filament::input.wrapper>
-                <x-filament::input id="applicant" :value="$ar ? 'سارة محمد القحطاني' : 'Sara Al-Qahtani'" required maxlength="100" />
+                <x-filament::input id="applicant" :value="$account" required maxlength="100" />
             </x-filament::input.wrapper>
         </div>
         <div class="field">

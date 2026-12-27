@@ -57,7 +57,7 @@ class Services extends Page
         $this->page = max(1, min(3, (int) request('page', 1)));
         $this->record = max(2040, min(2048, (int) request('id', 2048)));
         if ($this->screen === 'profile') {
-            $this->applicant = 'سارة محمد القحطاني';
+            $this->applicant = ThemeSamples::accountName(true);
             $this->city = 'riyadh';
         }
     }

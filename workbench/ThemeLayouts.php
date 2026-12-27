@@ -72,7 +72,7 @@ final class ThemeLayouts extends Page implements HasSchemas
         $this->lang = request('lang') === 'ar' ? 'ar' : 'en';
         app()->setLocale($this->lang);
         $this->content->fill([
-            'applicant' => $this->lang === 'ar' ? 'نورة العتيبي' : 'Noura Al-Otaibi',
+            'applicant' => ThemeSamples::accountName($this->lang === 'ar'),
             'service' => 'licence',
             'submitted_at' => today()->toDateString(),
             'notify' => true,
@@ -236,7 +236,7 @@ final class ThemeLayouts extends Page implements HasSchemas
                                     ->schema([
                                         TextEntry::make('owner')
                                             ->label($ar ? 'المالك' : 'Owner')
-                                            ->state($ar ? 'نورة العتيبي' : 'Noura Al-Otaibi'),
+                                            ->state(ThemeSamples::accountName($ar)),
                                     ]),
                                 Tab::make($ar ? 'الإعدادات' : 'Settings')
                                     ->icon('heroicon-o-adjustments-horizontal')

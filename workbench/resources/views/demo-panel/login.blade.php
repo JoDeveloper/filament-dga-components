@@ -8,7 +8,7 @@
         <div class="sample-field">
             <label class="fi-fo-field-label" for="sample-email">{{ $ar ? 'البريد الإلكتروني' : 'Email address' }}</label>
             <x-filament::input.wrapper>
-                <x-filament::input id="sample-email" type="email" value="sara@example.test" readonly dir="ltr" autocomplete="off" />
+                <x-filament::input id="sample-email" type="email" :value="$accountEmail" readonly dir="ltr" autocomplete="off" />
             </x-filament::input.wrapper>
         </div>
         <div class="sample-field" data-native="Password" data-keywords="كلمة المرور">

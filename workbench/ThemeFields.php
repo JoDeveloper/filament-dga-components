@@ -414,8 +414,8 @@ final class ThemeFields extends Page implements HasSchemas
 
         return [
             'reference' => '2048',
-            'applicant' => $ar ? 'سارة محمد القحطاني' : 'Sara Al-Qahtani',
-            'email' => 'sara@example.test',
+            'applicant' => ThemeSamples::accountName($ar),
+            'email' => ThemeSamples::ACCOUNT_EMAIL,
             'phone' => '501234567',
             'case_value' => 12500,
             'reference_url' => 'https://example.test/requests/2048',
@@ -444,10 +444,7 @@ final class ThemeFields extends Page implements HasSchemas
                 $ar ? 'المالك' : 'owner' => $ar ? 'إدارة الخدمات' : 'Service operations',
                 $ar ? 'القناة' : 'channel' => $ar ? 'البوابة الرقمية' : 'Digital portal',
             ],
-            'contacts' => [
-                ['name' => $ar ? 'محمد العتيبي' : 'Mohammed Al-Otaibi', 'role' => $ar ? 'مالك الخدمة' : 'Service owner', 'email' => 'owner@example.test'],
-                ['name' => $ar ? 'نورة الحربي' : 'Noura Al-Harbi', 'role' => $ar ? 'مراجع' : 'Reviewer', 'email' => 'reviewer@example.test'],
-            ],
+            'contacts' => ThemeSamples::contacts($ar),
             'workflow' => [
                 ['type' => 'review', 'title' => $ar ? 'مراجعة المستندات' : 'Review documents', 'instruction' => $ar ? 'تحقق من اكتمال الملفات.' : 'Check that all files are complete.'],
                 ['type' => 'approval', 'approver' => 'owner'],

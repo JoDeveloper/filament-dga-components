@@ -20,6 +20,9 @@ foreach (['en', 'ar'] as $lang) {
     $panels[$lang] = demoStripLivewire(view('demo-panel', compact('ar', 'lang', 'pages'))->render());
     $data = [
         'ar' => $ar, 'lang' => $lang, 'schema' => $schema,
+        'account' => ThemeSamples::accountName($ar),
+        'accountEmail' => ThemeSamples::ACCOUNT_EMAIL,
+        'contacts' => ThemeSamples::contacts($ar),
         'stats' => ThemeSamples::stats($ar),
         'rows' => ThemeSamples::requestRecords($ar),
         'services' => ThemeSamples::services($ar),

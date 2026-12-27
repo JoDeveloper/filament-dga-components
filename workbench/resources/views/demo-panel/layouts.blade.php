@@ -133,7 +133,7 @@
                         </div>
                         <div class="fi-tabs-content">
                             <div id="layout-panel-info" role="tabpanel" tabindex="0" aria-labelledby="layout-tab-info" data-layout-panel="info">
-                                <strong>{{ $ar ? 'نورة العتيبي' : 'Noura Al-Otaibi' }}</strong>
+                                <strong>{{ $account }}</strong>
                                 <p>{{ $ar ? 'صاحب الطلب' : 'Applicant' }}</p>
                             </div>
                             <div id="layout-panel-settings" role="tabpanel" tabindex="0" aria-labelledby="layout-tab-settings" data-layout-panel="settings" hidden>

@@ -32,6 +32,7 @@ async function checkControls(page, lang, width) {
     })
     await heading.waitFor()
     const field = page.locator('[id="form.applicant"]')
+    assert.equal(await field.inputValue(), ar ? 'فو بار' : 'Foo Bar')
     await field.focus()
     const focus = await field.evaluate((input) => {
         const wrapper = input.closest('.fi-input-wrp')
@@ -41,7 +42,7 @@ async function checkControls(page, lang, width) {
         )
     })
     assert(focus, 'The focused field must have a visible indicator')
-    await field.fill(ar ? 'سارة' : 'Sara')
+    await field.fill(ar ? 'فو' : 'Foo')
     const toggle = page.getByRole('switch')
     await page.getByRole('switch', { checked: true }).waitFor()
     await toggle.press('Space')
@@ -62,7 +63,7 @@ async function checkControls(page, lang, width) {
         .locator('.fi-modal-window')
         .filter({ hasText: ar ? 'عن هذه المعاينة' : 'About this preview' })
         .waitFor({ state: 'detached' })
-    assert.equal(await field.inputValue(), ar ? 'سارة' : 'Sara')
+    assert.equal(await field.inputValue(), ar ? 'فو' : 'Foo')
     assert.equal(await toggle.getAttribute('aria-checked'), 'false')
 
     await page.getByRole('button', { name: ar ? 'حفظ الطلب' : 'Save request' }).press('Enter')

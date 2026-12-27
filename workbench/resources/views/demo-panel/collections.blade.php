@@ -81,10 +81,10 @@
         <div class="fi-section-content-ctn"><div class="fi-section-content sample-grid">
             <div class="sample-field sample-wide" data-native="Repeater RelationshipRepeater Sortable">
                 <div class="fi-fo-repeater" data-repeater><div class="fi-fo-repeater-items" data-repeater-items>
-                    @foreach (($ar ? [['نورة الحربي', 'مراجع'], ['محمد العتيبي', 'مالك الخدمة']] : [['Noura Al-Harbi', 'Reviewer'], ['Mohammed Al-Otaibi', 'Service owner']]) as $contact)
+                    @foreach ($contacts as $contact)
                         <article class="fi-fo-repeater-item" data-repeater-item>
                             <header class="fi-fo-repeater-item-header">
-                                <strong class="fi-fo-repeater-item-label">{{ $contact[0] }}</strong>
+                                <strong class="fi-fo-repeater-item-label">{{ $contact['name'] }}</strong>
                                 <div class="fi-fo-repeater-item-header-actions">
                                     <button type="button" class="fi-icon-btn" data-move-up aria-label="{{ $ar ? 'تحريك لأعلى' : 'Move up' }}">↑</button>
                                     <button type="button" class="fi-icon-btn" data-move-down aria-label="{{ $ar ? 'تحريك لأسفل' : 'Move down' }}">↓</button>
@@ -95,11 +95,11 @@
                             <div class="fi-fo-repeater-item-content sample-grid">
                                 <label class="sample-field">
                                     <span class="fi-fo-field-label">{{ $ar ? 'الاسم' : 'Name' }}</span>
-                                    <input class="fi-input" data-repeater-name value="{{ $contact[0] }}" />
+                                    <input class="fi-input" data-repeater-name value="{{ $contact['name'] }}" />
                                 </label>
                                 <label class="sample-field">
                                     <span class="fi-fo-field-label">{{ $ar ? 'الدور' : 'Role' }}</span>
-                                    <input class="fi-input" value="{{ $contact[1] }}" />
+                                    <input class="fi-input" value="{{ $contact['role'] }}" />
                                 </label>
                             </div>
                         </article>

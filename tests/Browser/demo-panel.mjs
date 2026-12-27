@@ -134,7 +134,7 @@ async function assertPanelState(page, locale, width) {
     await page.locator('#new-request').click()
     const requestDialog = page.locator('#request-dialog')
     await requestDialog.waitFor()
-    assert.ok(await page.locator('#applicant').inputValue(), `${state} request form is not prefilled`)
+    assert.equal(await page.locator('#applicant').inputValue(), arabic ? 'فو بار' : 'Foo Bar', state)
     await assertAccessible(page, state + ' form')
     await page.locator('#service').selectOption('permit')
     await page.locator('#save-request').click()

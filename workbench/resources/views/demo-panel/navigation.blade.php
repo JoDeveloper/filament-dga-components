@@ -1,6 +1,5 @@
 @php
     $prefix = $ar ? '#ar/' : '#';
-    $account = $ar ? 'سارة القحطاني' : 'Sara Al-Qahtani';
     $spaces = $ar ? ['خدمات الأفراد', 'خدمات المنشآت'] : ['Citizen services', 'Business services'];
 @endphp
 <section class="fi-section sample-section" aria-labelledby="nav-menus">
@@ -28,7 +27,7 @@
             <div class="fi-user-menu" data-native="UserMenu Avatar" data-keywords="user account المستخدم الحساب">
                 <details class="sample-menu">
                     <summary class="fi-user-menu-trigger">
-                        <span class="fi-avatar fi-user-avatar" aria-hidden="true">{{ $ar ? 'س' : 'SA' }}</span>
+                        <span class="fi-avatar fi-user-avatar" aria-hidden="true">{{ $ar ? 'ف' : 'FB' }}</span>
                         <span class="fi-user-menu-trigger-text">{{ $account }}</span>
                         <x-filament::icon icon="heroicon-m-chevron-down" />
                     </summary>

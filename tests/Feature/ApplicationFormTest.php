@@ -31,11 +31,11 @@ class ApplicationFormTest extends TestCase
             ->assertSee('قسم التراخيص')
             ->assertSeeHtml('data-dga-variant="filled-lighter"')
             ->call('save')->assertHasErrors(['data.name' => 'max'])
-            ->set('data.name', '<b>محمد</b>')
-            ->assertSeeHtml('&lt;b&gt;محمد&lt;/b&gt;')
-            ->assertDontSeeHtml('<b>محمد</b>')
+            ->set('data.name', '<b>فو بار</b>')
+            ->assertSeeHtml('&lt;b&gt;فو بار&lt;/b&gt;')
+            ->assertDontSeeHtml('<b>فو بار</b>')
             ->call('save')->assertHasNoErrors()
-            ->assertSet('submitted', ['name' => '<b>محمد</b>', 'department' => 'permits']);
+            ->assertSet('submitted', ['name' => '<b>فو بار</b>', 'department' => 'permits']);
     }
 
     public function test_standalone_blade_supports_html_attributes_and_wire_bindings(): void

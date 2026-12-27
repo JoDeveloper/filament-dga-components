@@ -352,6 +352,11 @@ async function verify(locale, width) {
         else await page.locator('[data-route="' + slug + '"]').click()
         await ready(slug)
         assert.equal(await page.locator('[aria-current="page"][data-route]').getAttribute('data-route'), slug)
+        if (slug === 'widgets' || slug === 'navigation') {
+            const selector = slug === 'widgets' ? '.fi-account-widget-user-name' : '.fi-user-menu-trigger-text'
+            assert.equal(await page.locator(selector).innerText(), ar ? 'فو بار' : 'Foo Bar')
+        }
+        if (slug === 'login') assert.equal(await page.locator('#sample-email').inputValue(), 'foo.bar@example.test')
         const names = await page.evaluate(
             ({ slug, locale }) => {
                 const list = (root) =>

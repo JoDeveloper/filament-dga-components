@@ -9,6 +9,22 @@ use Filament\Widgets\StatsOverviewWidget\Stat;
 /** The same fictional data powers the Livewire workbench and GitHub Pages. */
 final class ThemeSamples
 {
+    public const ACCOUNT_EMAIL = 'foo.bar@example.test';
+
+    public static function accountName(bool $ar): string
+    {
+        return $ar ? 'فو بار' : 'Foo Bar';
+    }
+
+    /** @return list<array{name: string, role: string, email: string}> */
+    public static function contacts(bool $ar): array
+    {
+        return [
+            ['name' => $ar ? 'مستخدم تجريبي ١' : 'Demo User 1', 'role' => $ar ? 'مالك الخدمة' : 'Service owner', 'email' => 'owner@example.test'],
+            ['name' => $ar ? 'مستخدم تجريبي ٢' : 'Demo User 2', 'role' => $ar ? 'مراجع' : 'Reviewer', 'email' => 'reviewer@example.test'],
+        ];
+    }
+
     /** @return array<string, string> */
     public static function services(bool $ar): array
     {

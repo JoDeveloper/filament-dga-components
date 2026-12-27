@@ -52,10 +52,10 @@
 </section>
 <section class="fi-wi fi-account-widget native-widget-card" aria-labelledby="native-account-widget-heading" data-native="AccountWidget">
     <div class="fi-section-content">
-        <span class="fi-avatar fi-avatar-xl" role="img" aria-label="{{ $ar ? 'صورة المستخدم' : 'User avatar' }}">{{ $ar ? 'س' : 'S' }}</span>
+        <span class="fi-avatar fi-avatar-xl" role="img" aria-label="{{ $ar ? 'صورة المستخدم' : 'User avatar' }}">{{ $ar ? 'ف' : 'F' }}</span>
         <div class="fi-account-widget-main">
             <h2 class="fi-account-widget-heading" id="native-account-widget-heading">{{ $ar ? 'حساب المستخدم' : 'Your account' }}</h2>
-            <p class="fi-account-widget-user-name">{{ $ar ? 'سارة محمد القحطاني' : 'Sara Al-Qahtani' }}</p>
+            <p class="fi-account-widget-user-name">{{ $account }}</p>
         </div>
         <form class="fi-account-widget-logout-form">
             <x-filament::button type="button" color="gray" size="sm" data-widget-logout>{{ $ar ? 'تسجيل الخروج' : 'Log out' }}</x-filament::button>
