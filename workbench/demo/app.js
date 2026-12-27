@@ -1,7 +1,7 @@
 // The data block contains only trusted, pre-rendered workbench examples.
 ;(() => {
     const byId = (id) => document.getElementById(id)
-    const { items, groups, states } = JSON.parse(byId('data').textContent)
+    const { items, groups } = JSON.parse(byId('data').textContent)
     const links = [...byId('menu').querySelectorAll('a[data-slug]')]
     const search = byId('search')
     const sample = byId('sample')
@@ -17,10 +17,22 @@
         skip: ['Skip to preview', 'انتقل إلى المعاينة'],
         menu: ['Browse components', 'تصفّح المكوّنات'],
         components: ['Components', 'المكوّنات'],
-        search: ['Search components', 'ابحث عن مكوّن'],
+        search: ['Search components or variants', 'ابحث عن مكوّن أو نمط'],
         noResults: ['No matching components.', 'لا توجد مكوّنات مطابقة.'],
         preview: ['Live preview', 'معاينة تفاعلية'],
-        state: ['Example state', 'حالة المثال'],
+        state: ['Variant', 'النمط'],
+        previewLanguage: ['Preview language', 'لغة المعاينة'],
+        previewDirection: ['Preview direction', 'اتجاه المعاينة'],
+        english: ['EN · English', 'EN · الإنجليزية'],
+        arabic: ['عربي · Arabic', 'عربي · العربية'],
+        ltr: ['LTR · Left to right', 'LTR · من اليسار إلى اليمين'],
+        rtl: ['RTL · Right to left', 'RTL · من اليمين إلى اليسار'],
+        default: ['Default', 'افتراضي'],
+        horizontal: ['Horizontal tabs', 'تبويبات أفقية'],
+        verticalCheck: [
+            'Use ↑ and ↓ to move between tabs. Home and End jump to the first and last tabs.',
+            'استخدم السهمين ↑ و↓ للتنقّل بين التبويبات. انتقل إلى الأول بمفتاح Home وإلى الأخير بمفتاح End.',
+        ],
         check: ['Accessibility check', 'اختبار إمكانية الوصول'],
         reset: ['Reset preview', 'إعادة ضبط المعاينة'],
         expand: ['Expand preview', 'تكبير المعاينة'],
@@ -43,8 +55,8 @@
         ],
         try: ['Try a component', 'جرّب مكوّنًا'],
         walkthrough: [
-            'Press / to search in English or Arabic. Choose a component, try its controls, then copy the Filament PHP or Blade example. Reset restores the initial preview.',
-            'اضغط / للبحث بالعربية أو الإنجليزية. اختر مكوّنًا وجرّب عناصر التحكّم ثم انسخ مثال Filament أو Blade. استخدم زر إعادة الضبط للعودة إلى الحالة الأولى.',
+            'Press / to search in English or Arabic. Choose a variant, then set the sample language and direction in Live preview. Copy its Filament PHP or Blade example. Share the address to open the same variant. Reset restores the default.',
+            'اضغط / للبحث بالعربية أو الإنجليزية. اختر النمط ثم حدّد لغة المثال واتجاهه في المعاينة التفاعلية. انسخ مثال Filament أو Blade. شارك رابط الصفحة لفتح النمط نفسه، أو استخدم زر إعادة الضبط للعودة إلى النمط الافتراضي.',
         ],
         local: ['Run the Livewire examples', 'تشغيل أمثلة Livewire'],
         localInstructions: [
@@ -57,11 +69,13 @@
             'مشروع مجتمعي مستقل وغير رسمي، لا يتبع هيئة الحكومة الرقمية السعودية.',
         ],
     }
-    let slug, lang, example, noticeTimeout, copyTimeout
+    let slug, lang, previewLang, previewDir, example, noticeTimeout, copyTimeout
+    const previewOptions = document.querySelector('.preview-options')
     let revision = 0
     let tab = 'php'
     const t = (key) => strings[key][lang === 'ar' ? 1 : 0]
-    const path = (key, language = lang) => '#' + (language === 'ar' ? 'ar/' : '') + key
+    const path = (key, language = lang, variant = 'default') =>
+        '#' + (language === 'ar' ? 'ar/' : '') + key + (variant === 'default' ? '' : '/' + variant)
     function label(el, text) {
         el.setAttribute('aria-label', text)
         el.title = text
@@ -101,13 +115,24 @@
                 .toLowerCase()
                 .normalize('NFD')
                 .replace(/[\p{M}\s_-]/gu, '')
+                .replaceAll('راسي', 'عمودي')
         const term = normalize(search.value)
         let count = 0
         for (const link of links) {
             const key = link.dataset.slug
             const item = items[key]
             const fields = [key, item.en.name, item.ar.name, ...groups[item.category]]
-            link.hidden = !fields.some((name) => normalize(name).includes(term))
+            const primary = fields.some((name) => normalize(name).includes(term))
+            const variant = !primary && Object.keys(item.en.states).find((id) =>
+                [id, item.en.states[id].label, item.ar.states[id].label].some((label) =>
+                    [label, key + label, item.en.name + label, item.ar.name + label].some((name) =>
+                        normalize(name).includes(term),
+                    ),
+                ),
+            )
+            link.hidden = !primary && !variant
+            link.href = path(key, lang, variant || 'default')
+            link.querySelector('span').textContent = item[lang].name + (variant ? ' · ' + item[lang].states[variant].label : '')
             if (!link.hidden) count++
         }
         for (const group of menu.querySelectorAll('details')) {
@@ -167,13 +192,27 @@
     }
     function preview() {
         const current = items[slug][lang]
-        example = current.states?.[state.value] || current
+        const variant = state.value
+        const localized = items[slug][previewLang]
+        const selected = localized.states[variant] || localized
+        const dir = previewDir || selected.direction || (previewLang === 'ar' ? 'rtl' : 'ltr')
+        example = selected.opposite && dir !== selected.direction ? selected.opposite : selected
+        previewOptions.querySelector('[value="' + previewLang + '"]').checked = true
+        previewOptions.querySelector('[value="' + dir + '"]').checked = true
+        document.title = [current.states[variant]?.label, current.name, 'Filament DGA'].filter(Boolean).join(' · ')
+        byId('check').textContent = slug === 'tabs' && variant === 'vertical'
+            ? t('verticalCheck')
+            : current.check.replaceAll('`', '')
         // Let the previous example finish its Alpine initialization before
         // removing its refs. A fast switch can supersede a pending render.
         const request = ++revision
         const mount = () => {
             if (request !== revision) return
+            sample.lang = previewLang
+            sample.dir = dir
             sample.dataset.slug = slug
+            sample.dataset.variant = variant
+            byId('canvas').classList.toggle('on-color', example.onColor === true)
             sample.innerHTML = example.html
         }
         if (window.Alpine) window.Alpine.nextTick(mount)
@@ -182,7 +221,9 @@
         announce('')
     }
     function navigate() {
-        const [, arabic, requested] = location.hash.match(/^#(ar\/)?([\w-]+)$/) || []
+        const [route, query] = location.hash.split('?')
+        const [, arabic, requested, variant] = route.match(/^#(ar\/)?([\w-]+)(?:\/([\w-]+))?$/) || []
+        const settings = new URLSearchParams(query)
         const selected = Object.hasOwn(items, requested) ? requested : 'button'
         const locale = arabic ? 'ar' : 'en'
         const first = !slug
@@ -190,18 +231,17 @@
         if (drawer.open) drawer.close()
         if (expanded.open) expanded.close()
         if (about.open) about.close()
-        const previousState = selected === slug ? state.value : 'default'
         slug = selected
         lang = locale
+        previewLang = ['ar', 'en'].includes(settings.get('lang')) ? settings.get('lang') : lang
+        previewDir = ['rtl', 'ltr'].includes(settings.get('dir')) ? settings.get('dir') : null
         if (changed) translate()
         clearSearch()
         const item = items[slug]
         const current = item[lang]
-        document.title = current.name + ' · Filament DGA'
         byId('category').textContent = groups[item.category][lang === 'ar' ? 1 : 0]
         byId('title').textContent = current.name
         byId('intro').textContent = current.intro
-        byId('check').textContent = current.check.replaceAll('`', '')
         const index = links.findIndex((a) => a.dataset.slug === slug)
         for (const a of links) a.removeAttribute('aria-current')
         const active = links[index]
@@ -215,10 +255,13 @@
             byId(id).href = path(key)
             label(byId(id), t(offset === 1 ? 'next' : 'previous') + ' · ' + items[key][lang].name)
         }
-        const options = ['default', ...Object.keys(current.states || {})]
-        state.replaceChildren(...options.map((key) => new Option(states[key][lang === 'ar' ? 1 : 0], key)))
-        state.value = previousState
-        state.hidden = options.length === 1
+        state.replaceChildren(
+            new Option(t(slug === 'tabs' ? 'horizontal' : 'default'), 'default'),
+            ...Object.entries(current.states).map(([id, data]) => new Option(data.label, id)),
+        )
+        state.value = requested === slug && Object.hasOwn(current.states, variant) ? variant : 'default'
+        const canonical = previewPath()
+        if (location.hash && location.hash !== canonical) history.replaceState(null, '', canonical)
         preview()
         if (!first && !changed) byId('title').focus({ preventScroll: true })
         window.scrollTo(0, 0)
@@ -227,17 +270,34 @@
     window.addEventListener('hashchange', navigate)
     byId('theme').onclick = () => setTheme(!root.classList.contains('dark'))
     byId('language').onclick = () => {
-        location.hash = path(slug, lang === 'ar' ? 'en' : 'ar')
+        location.hash = path(slug, lang === 'ar' ? 'en' : 'ar', state.value)
     }
     byId('skip').onclick = (event) => {
         event.preventDefault()
         byId('title').focus()
     }
-    byId('reset').onclick = () => {
-        state.value = 'default'
+    function previewPath() {
+        const settings = new URLSearchParams()
+        if (previewLang !== lang) settings.set('lang', previewLang)
+        if (previewDir) settings.set('dir', previewDir)
+        return path(slug, lang, state.value) + (settings.size ? '?' + settings : '')
+    }
+    function changeVariant() {
+        history.replaceState(null, '', previewPath())
         preview()
     }
-    state.onchange = preview
+    previewOptions.onchange = ({ target }) => {
+        if (target.name === 'preview-lang') previewLang = target.value
+        else previewDir = target.value
+        changeVariant()
+    }
+    byId('reset').onclick = () => {
+        state.value = 'default'
+        previewLang = lang
+        previewDir = null
+        changeVariant()
+    }
+    state.onchange = changeVariant
     search.oninput = filter
     search.onkeydown = (event) => {
         if (event.key === 'Escape' && search.value) {
@@ -253,7 +313,7 @@
     }
     menu.onclick = (event) => {
         const a = event.target.closest('a')
-        if (a?.dataset.slug === slug) {
+        if (a && a.hash === location.hash) {
             event.preventDefault()
             navigate()
         }

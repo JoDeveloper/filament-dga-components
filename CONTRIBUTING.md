@@ -20,6 +20,8 @@ npm run demo
 
 Open `test-results/demo/index.html`. Run `npm run demo:test` with Playwright Chromium installed to verify the file. Actions in the portable demo stay in the browser. For server-side validation, uploads and Livewire requests, use the [Laravel workbench](#set-up-the-workbench).
 
+Define localized examples in `workbench/demo/variants/`. Each entry has an English label, an Arabic label and overrides for the default example. A fourth value selects a companion component such as `avatar-group` with its own properties. Run `php scripts/component-guide.php` to update the [variant guide](docs/variants.md) and `composer dga:guides` to verify both languages.
+
 ## Set up the workbench
 
 Run these commands from the repository root. Use Artisan’s server so that Laravel can serve Livewire’s JavaScript route on PHP 8.3.

@@ -49,6 +49,20 @@ function demoPortablePhp(string $php): string
 function demoSample(string $slug, bool $arabic, array $props): array
 {
     $props = demoProps($slug, $props);
+    $sample = demoRender($slug, $arabic, $props);
+    // Charts compute SVG coordinates on the server. Providers and certain sliders
+    // also set their own direction, so prepare both renderings for offline use.
+    if ($slug === 'charts' || isset($props['dir'])) {
+        $dir = $props['dir'] ?? ($arabic ? 'rtl' : 'ltr');
+        $sample['direction'] = $dir;
+        $sample['opposite'] = demoRender($slug, $arabic, ['dir' => $dir === 'rtl' ? 'ltr' : 'rtl'] + $props);
+    }
+
+    return $sample;
+}
+
+function demoRender(string $slug, bool $arabic, array $props): array
+{
     [$php, $blade] = Examples::snippets($slug, $props);
     $originalLocale = app()->getLocale();
     app()->setLocale($arabic ? 'ar' : 'en');
@@ -59,7 +73,8 @@ function demoSample(string $slug, bool $arabic, array $props): array
             : e($props['slot'] ?? '');
 
         $props['slot'] = new ComponentSlot($slot);
-        $props['attributes'] = new ComponentAttributeBag;
+        $props['attributes'] = new ComponentAttributeBag(array_intersect_key($props, ['aria-label' => true]));
+        unset($props['aria-label']);
 
         $html = demoStripLivewire(
             '<section data-case="'.e($slug).'">'.view('dga::components.'.$slug, $props)->render().'</section>'
@@ -69,6 +84,10 @@ function demoSample(string $slug, bool $arabic, array $props): array
     }
 
     return [
+        'onColor' => ($props['onColor'] ?? false)
+            || in_array($props['tone'] ?? null, ['on-color', 'onColor', 'white', 'alpha-white', 'inverted'], true)
+            || ($props['chipVariant'] ?? $props['variant'] ?? $props['status'] ?? null) === 'on-color'
+            || ($props['status'] ?? null) === 'inverted',
         'html' => $html,
         'php' => demoPortablePhp($php),
         'blade' => demoStripLivewire($blade),

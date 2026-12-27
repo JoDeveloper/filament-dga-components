@@ -4,7 +4,7 @@
         <x-dga::avatar :size="$size" :shape="$shape" :src="$item['src'] ?? null" :fallback="$item['fallback'] ?? $item['label'] ?? $item" :alt="$item['alt'] ?? null"/>
     @endforeach
     @if ($max !== null && count($items) > $max)
-        <x-dga::avatar :size="$size" :shape="$shape" :aria-label="$overflowLabel ?? __('dga::ui.more', ['count' => count($items) - $max])">+{{ count($items) - $max }}</x-dga::avatar>
+        <x-dga::avatar :size="$size" :shape="$shape" role="img" :aria-label="$overflowLabel ?? __('dga::ui.more', ['count' => count($items) - $max])"><bdi dir="ltr">+{{ count($items) - $max }}</bdi></x-dga::avatar>
     @endif
     {{ $slot }}
 </div>

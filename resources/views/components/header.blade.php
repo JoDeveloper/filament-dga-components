@@ -26,7 +26,7 @@
                                     <ul class="ddga-header__submenu-list">
                                         @foreach($item['items'] as $entry)
                                             <li><a class="ddga-header__submenu-item" href="{{ \FilamentDga\Support\Dga::url($entry['href']??'#') }}">
-                                                @isset($entry['icon'])<span class="ddga-header__submenu-icon">{{ $entry['icon'] }}</span>@endisset
+                                                @isset($entry['icon'])<span aria-hidden="true" @class(['ddga-header__submenu-icon', 'ddga-header__submenu-icon--boxed' => ($entry['iconStyle'] ?? 'simple') === 'boxed'])>{{ $entry['icon'] }}</span>@endisset
                                                 <span class="ddga-header__submenu-item-label">{{ $entry['label'] }}</span>
                                                 @isset($entry['description'])<span class="ddga-header__submenu-desc">{{ $entry['description'] }}</span>@endisset
                                             </a></li>
@@ -40,6 +40,25 @@
                 @endforeach
             </ul>
         </nav>
-        <div class="ddga-header__actions">{{ $actions ?? $slot }}</div>
+        <div class="ddga-header__actions">
+            @if (is_array($actions))
+                @foreach ($actions as $action)
+                    @php($iconOnly = ($action['iconOnly'] ?? false) && filled($action['icon'] ?? null))
+                    <a @class(['ddga-header__item', 'ddga-header__item--action',
+                            'ddga-header__item--icon-only' => $iconOnly,
+                            'ddga-header__item--icon-top' => ($action['iconPosition'] ?? 'inline') === 'top'])
+                        @if ($action['disabled'] ?? false) role="link" aria-disabled="true"
+                        @else href="{{ \FilamentDga\Support\Dga::url($action['href'] ?? '#') }}" @endif
+                        @if ($action['active'] ?? false) data-selected="true" aria-current="page" @endif
+                        @if ($iconOnly) aria-label="{{ $action['label'] }}" @endif>
+                        @isset($action['icon'])<span class="ddga-header__icon" aria-hidden="true">{{ $action['icon'] }}</span>@endisset
+                        @unless ($iconOnly)<span class="ddga-header__label">{{ $action['label'] }}</span>@endunless
+                        <span class="ddga-header__indicator"></span>
+                    </a>
+                @endforeach
+            @else
+                {{ $actions ?? $slot }}
+            @endif
+        </div>
     </div>
 </header>

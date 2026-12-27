@@ -18,7 +18,7 @@ final class Examples
 
     public static function component(string $slug): string
     {
-        $name = self::catalog()[$slug]['name'];
+        $name = self::catalog()[$slug]['name'] ?? Str::studly($slug);
 
         return 'FilamentDga\\Components\\'.($name === 'DgaProvider' ? $name : 'Dga'.$name);
     }
@@ -61,7 +61,8 @@ final class Examples
             'tag','chip' => ['label' => $pending],
             'status-tag' => ['tone' => 'success', 'slot' => $status],
             'accordion','tabs' => ['items' => $tabs],
-            'modal','drawer','popover','tooltip','collapsible' => ['trigger' => $open, 'title' => $title, 'slot' => $service],
+            'collapsible' => ['trigger' => $open, 'slot' => $service],
+            'modal','drawer','popover','tooltip' => ['trigger' => $open, 'title' => $title, 'slot' => $service],
             'breadcrumb','second-nav-header','slideout-menu' => ['items' => $links],
             'header','sidebar' => ['items' => $links, 'title' => $title],
             'footer' => ['items' => [['label' => $title, 'items' => $links]], 'caption' => $service],
@@ -162,12 +163,53 @@ final class Examples
         return '['.$break.implode(','.$break, $parts).",\n".$padding.']';
     }
 
+    public static function filamentProps(string $slug, array $props): array
+    {
+        if (isset($props['aria-label']) && in_array($slug, ['button', 'floating-button'], true)) {
+            // A Filament action uses a hidden label and a registered icon name.
+            $props['label'] = $props['aria-label'];
+            unset($props['aria-label'], $props['startIcon']);
+            $props['icon'] = 'heroicon-o-plus';
+        }
+
+        if (in_array($slug, ['button', 'floating-button', 'link'], true)) {
+            foreach (['startIcon', 'endIcon', 'icon'] as $icon) {
+                if (isset($props[$icon])) {
+                    $props[$icon] = strtr($props[$icon], ['+' => 'heroicon-o-plus', '✓' => 'heroicon-o-check', '→' => 'heroicon-o-arrow-right']);
+                }
+            }
+        }
+        if ($slug === 'empty-state' && ($props['icon'] ?? null) === false) {
+            $props['icon'] = null;
+        }
+        if (in_array($slug, ['radio', 'select', 'dropdown'], true) && array_filter($props['options'] ?? [], 'is_array')) {
+            // Native Filament options accept strings. The items API also carries disabled states.
+            $props['items'] = $props['options'];
+            unset($props['options']);
+        }
+
+        return $props;
+    }
+
     public static function snippets(string $slug, array $props): array
     {
         $class = self::component($slug);
         $name = class_basename($class);
         $make = $slug === 'notification-toast' ? '' : "'example'";
-        $php = 'use '.$class.";\n\n".$name.'::make('.$make.")\n    ->dga(".self::literal($props, 4, 6).')';
+        $php = 'use '.$class.";\n\n".$name.'::make('.$make.')';
+        $configuration = self::filamentProps($slug, $props);
+        if (isset($props['aria-label'])) {
+            $php .= "\n    ->hiddenLabel()";
+        }
+        if ($slug === 'tabs' && ($props['orientation'] ?? null) === 'vertical') {
+            $php .= "\n    ->vertical()";
+            unset($configuration['orientation']);
+        }
+        if ($slug === 'tabs' && array_keys($configuration) === ['items']) {
+            $php .= "\n    ->items(".self::literal($configuration['items'], 4, 8).')';
+        } else {
+            $php .= "\n    ->dga(".self::literal($configuration, 4, 6).')';
+        }
         if ($slug === 'notification-toast') {
             $php .= "\n    ->send()";
         }

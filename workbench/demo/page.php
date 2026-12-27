@@ -69,8 +69,20 @@
             <section id="preview" class="panel" aria-labelledby="live">
                 <div class="panel-head">
                     <h2 id="live"><?= icon('eye') ?><span data-i18n="preview">Preview</span></h2>
+                    <div class="preview-options">
+                        <fieldset>
+                            <legend class="sr-only" data-i18n="previewLanguage">Preview language</legend>
+                            <label><input type="radio" name="preview-lang" value="en" data-label="english"><span lang="en">EN</span></label>
+                            <label><input type="radio" name="preview-lang" value="ar" data-label="arabic"><span lang="ar">عربي</span></label>
+                        </fieldset>
+                        <fieldset>
+                            <legend class="sr-only" data-i18n="previewDirection">Preview direction</legend>
+                            <label><input type="radio" name="preview-dir" value="ltr" data-label="ltr"><span dir="ltr">LTR</span></label>
+                            <label><input type="radio" name="preview-dir" value="rtl" data-label="rtl"><span dir="ltr">RTL</span></label>
+                        </fieldset>
+                    </div>
                     <div class="tools">
-                        <label for="state" class="sr-only" data-i18n="state">Example state</label>
+                        <label for="state" data-i18n="state">Variant</label>
                         <select id="state"></select>
                         <button class="tool" id="reset" data-label="reset"><?= icon('arrow-path') ?></button>
                         <button class="tool" id="expand" data-label="expand"><?= icon('arrows-pointing-out') ?><?= icon('arrows-pointing-in') ?></button>

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Illuminate\Contracts\Console\Kernel;
 use Workbench\Examples;
+use Workbench\Variants;
 
 chdir(dirname(__DIR__, 2));
 $app = require __DIR__.'/../bootstrap/app.php';
@@ -54,45 +55,17 @@ function icon(string $name): string
     return str_replace('data-slot="icon"', 'class="icon"', trim(file_get_contents($path)));
 }
 
-$states = [
-    'default' => ['Default', 'افتراضي'],
-    'disabled' => ['Disabled', 'معطّل'],
-    'loading' => ['Loading', 'جارٍ التحميل'],
-    'error' => ['Error', 'خطأ'],
-    'readonly' => ['Read only', 'للقراءة فقط'],
-    'empty' => ['Empty', 'فارغ'],
-    'expanded' => ['Expanded', 'موسّع'],
-    'small' => ['Small', 'صغير'],
-    'large' => ['Large', 'كبير'],
-];
-$variants = [
-    'disabled' => ['button', 'floating-button', 'toggle', 'checkbox', 'date-picker', 'date-range-picker', 'dropdown', 'file-upload', 'input-otp', 'number-input', 'radio', 'rating', 'select', 'slider', 'switch', 'tag-input', 'text-input', 'textarea', 'pagination'],
-    'loading' => ['button'],
-    'error' => ['text-input', 'textarea', 'select', 'dropdown', 'date-picker', 'date-range-picker', 'file-upload', 'number-input'],
-    'readonly' => ['text-input', 'textarea', 'select', 'dropdown'],
-    'empty' => ['table', 'structured-list'],
-    'expanded' => ['collapsible'],
-    'small' => ['button', 'text-input', 'textarea', 'avatar', 'tag', 'status-tag', 'spinner'],
-    'large' => ['button', 'text-input', 'textarea', 'avatar', 'tag', 'status-tag', 'spinner'],
-];
-
-function buttonExamples(bool $arabic, array $props): array
+function buttonExamples(bool $arabic): array
 {
     $labels = $arabic
         ? ['primary' => 'إرسال الطلب', 'secondary' => 'حفظ المسودة', 'outline' => 'إلغاء', 'destructive' => 'حذف']
         : ['primary' => 'Submit request', 'secondary' => 'Save draft', 'outline' => 'Cancel', 'destructive' => 'Delete'];
     $html = $blade = $actions = [];
-    $methods = match (true) {
-        isset($props['size']) => "->size('{$props['size']}')",
-        isset($props['disabled']) => '->disabled()',
-        isset($props['loading']) => '->loading()',
-        default => '',
-    };
     foreach ($labels as $variant => $label) {
-        $sample = demoSample('button', $arabic, ['label' => $label, 'variant' => $variant] + $props);
+        $sample = demoSample('button', $arabic, ['label' => $label, 'variant' => $variant]);
         $html[] = $sample['html'];
         $blade[] = $sample['blade'];
-        $actions[] = "    DgaButton::make('$variant')->label('$label')->variant('$variant')$methods,";
+        $actions[] = "    DgaButton::make('$variant')->label('$label')->variant('$variant'),";
     }
 
     return [
@@ -112,21 +85,19 @@ foreach ($items as $slug => &$item) {
     foreach (['en', 'ar'] as $lang) {
         $arabic = $lang === 'ar';
         if ($slug === 'button') {
-            $item[$lang] = buttonExamples($arabic, []) + $item[$lang];
+            $item[$lang] = buttonExamples($arabic) + $item[$lang];
         }
         $item[$lang]['intro'] = $descriptions[$slug][$lang];
         $item[$lang]['check'] = $usage[$slug]['check'][$lang];
-        foreach ($variants as $state => $slugs) {
-            if (in_array($slug, $slugs, true)) {
-                $props = Examples::props($slug, $arabic, $state);
-                if (in_array($state, ['small', 'large'], true)) {
-                    $props['size'] = $state === 'small' ? 'sm' : 'lg';
-                }
-                $item[$lang]['states'][$state] = $slug === 'button'
-                    ? buttonExamples($arabic, $props)
-                    : demoSample($slug, $arabic, $props);
-            }
+        foreach (Variants::for($slug, $arabic) as $id => $variant) {
+            $item[$lang]['states'][$id] = [
+                'label' => $variant['label'],
+                ...demoSample($variant['component'], $arabic, $variant['props']),
+            ];
         }
+    }
+    if (empty($item['en']['states']) || array_keys($item['en']['states']) !== array_keys($item['ar']['states'])) {
+        throw new RuntimeException("Missing or mismatched variants for $slug");
     }
 }
 unset($item);
@@ -143,12 +114,15 @@ if ($fonts !== count(glob('dist/fonts/*.woff2'))) {
     throw new RuntimeException('Incomplete demo fonts.');
 }
 
+// The Arabic explorer shell must not mirror icons inside an LTR sample.
+$css = str_replace('[dir=rtl] ', ':where(#sample)[dir=rtl] ', $css);
+
 $licenses = ['LICENSE', ...glob('licenses/*.txt'), 'workbench/demo/alpine-license.txt', 'node_modules/@vue/reactivity/LICENSE', 'node_modules/@vue/shared/LICENSE', 'workbench/demo/heroicons-license.txt', 'vendor/blade-ui-kit/blade-heroicons/LICENSE.md'];
 $notices = [];
 foreach ($licenses as $file) {
     $notices[] = $file."\n\n".trim(file_get_contents($file));
 }
-$payload = json_encode(compact('items', 'groups', 'states'), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_THROW_ON_ERROR);
+$payload = json_encode(compact('items', 'groups'), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_THROW_ON_ERROR);
 ob_start();
 require __DIR__.'/page.php';
 $html = ob_get_clean();
@@ -159,4 +133,5 @@ if (! is_dir($folder)) {
 if (file_put_contents("$folder/index.html", $html) !== strlen($html)) {
     throw new RuntimeException('Failed to write the demo.');
 }
-printf("Built test-results/demo/index.html · %d components · English and Arabic · %d local fonts\n", count($items), $fonts);
+$count = array_sum(array_map(static fn ($item) => count($item['en']['states']), $items));
+printf("Built test-results/demo/index.html · %d components · %d variants · English and Arabic · %d local fonts\n", count($items), $count, $fonts);

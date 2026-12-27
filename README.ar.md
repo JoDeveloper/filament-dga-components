@@ -16,6 +16,10 @@
 
 **[المعرض التفاعلي عبر الإنترنت](https://jodeveloper.github.io/filament-dga-components/#ar/button)** · جرّب المكوّنات السبعين بالعربية أو الإنجليزية. [تصفّحها دون اتصال](CONTRIBUTING.ar.md#offline-demo)
 
+[جرّب التبويبات الرأسية](https://jodeveloper.github.io/filament-dga-components/#ar/tabs/vertical) · [تصفّح جميع الأنماط والحالات](docs/variants.ar.md)
+
+في **المعاينة التفاعلية**، استخدم **EN / عربي** لتبديل لغة المثال والشيفرة، و**LTR / RTL** لاختيار اتجاه الكتابة دون تغيير لغة الصفحة.
+
 [البداية السريعة](#quick-start) · [جميع المكوّنات](docs/components.ar.md) · [التوثيق](docs/README.ar.md) · [المصادر الرسمية](#official-sources) · [English](README.md)
 
 **مشروع مجتمعي مستقل وغير رسمي.** لا تتبع هذه الحزمة هيئة الحكومة الرقمية السعودية، ولم تصدرها الهيئة أو تعتمدها.

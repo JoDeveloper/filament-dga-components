@@ -4,6 +4,12 @@
 
 This independent community package has no affiliation with Saudi Arabia’s Digital Government Authority.
 
+## Unreleased
+
+- Added a [variant guide](docs/variants.md) for all 70 components. Search the demo for a variant, share a direct link such as [vertical tabs](https://jodeveloper.github.io/filament-dga-components/#tabs/vertical) and switch languages without losing your selection.
+- Set the language and writing direction independently in Live preview. Both settings work in expanded view and travel with shared links.
+- Fixed voice search, vertical content switchers and icon-only tag labels. Added header action layouts and boxed submenu icons.
+
 <a id="015-2026-12-26"></a>
 
 ## [0.1.5](https://github.com/JoDeveloper/filament-dga-components/tree/v0.1.5) · 2026-12-26

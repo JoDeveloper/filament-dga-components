@@ -14,6 +14,10 @@ Build English and Arabic forms, dashboards and service pages in Laravel. All **7
 
 **[Online demo](https://jodeveloper.github.io/filament-dga-components/)** · Explore all 70 components in English or Arabic. [Try it offline](CONTRIBUTING.md#offline-demo)
 
+[Try vertical tabs](https://jodeveloper.github.io/filament-dga-components/#tabs/vertical) · [Browse all variants and states](docs/variants.md)
+
+In **Live preview**, use **EN / عربي** to switch the example and code, and **LTR / RTL** to change direction without switching the page language.
+
 [Quick start](#quick-start) · [All 70 components](docs/components.md) · [Documentation](docs/README.md) · [Official sources](#official-sources) · [العربية](README.ar.md)
 
 **Unofficial community package.** Independent of Saudi Arabia’s Digital Government Authority (DGA).

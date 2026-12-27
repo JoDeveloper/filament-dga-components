@@ -10,6 +10,8 @@ Build forms, actions and page layouts with Filament, Blade or Livewire. This is 
 2. Build a [Filament form](examples.md#form), submit a [Blade form](examples.md#blade) or [bind a Livewire property](examples.md#livewire).
 3. Try the [text input](components.md#text-input), [select](components.md#select) and [button](components.md#button) examples.
 
+Use the [variant guide](variants.md) to compare settings and copy examples, or jump straight to [vertical tabs](https://jodeveloper.github.io/filament-dga-components/#tabs/vertical).
+
 ## Find a component
 
 The [component guide](components.md) groups controls by task. Each entry includes PHP and Blade examples, state or event handling, defaults and an accessibility check. Expand **Arabic example** for the RTL version.

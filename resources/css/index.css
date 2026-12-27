@@ -54,6 +54,14 @@
 .dga-floating[data-side=left] > .dga-arrow { top: 50%; left: 100%; rotate: -90deg; }
 .dga-floating[data-side=right] > .dga-arrow { top: 50%; right: 100%; rotate: 90deg; }
 .dga-tabs-scroll, .dga.ddga-content-switcher { overflow-x: auto; max-inline-size: 100%; }
+.ddga-content-switcher[data-orientation=vertical] { flex-direction: column; }
+.ddga-content-switcher[data-orientation=vertical] .ddga-content-switcher__item {
+    border-radius: 0;
+    border-inline-start-width: 0;
+}
+.ddga-content-switcher[data-orientation=vertical] .ddga-content-switcher__item + .ddga-content-switcher__item { border-block-start-width: .5px; }
+.ddga-content-switcher[data-orientation=vertical] .ddga-content-switcher__item:first-of-type { border-radius: var(--ddga-radius-md) var(--ddga-radius-md) 0 0; }
+.ddga-content-switcher[data-orientation=vertical] .ddga-content-switcher__item:last-of-type { border-end-start-radius: var(--ddga-radius-md); border-end-end-radius: var(--ddga-radius-md); }
 .dga-overflow { position: relative; }
 .dga-overflow select { opacity: 0; position: absolute; inset: 0; width: 100%; cursor: pointer; }
 .dga-overflow:focus-within { outline: 2px solid var(--ddga-color-focus-ring); }

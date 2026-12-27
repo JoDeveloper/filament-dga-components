@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use Workbench\Examples;
+use Workbench\Variants;
 
 require dirname(__DIR__).'/vendor/autoload.php';
 
@@ -82,6 +83,23 @@ function saveGuide(string $file, string $document): void
     echo "$file\n";
 }
 
+/** Keep tables short. The linked demo includes the complete sample data and markup. */
+function variantSettings(array $changes, bool $ar): string
+{
+    $settings = [];
+    foreach ($changes as $key => $value) {
+        if (is_null($value)) {
+            $settings[] = ($ar ? 'احذف ' : 'Omit ')."`$key`";
+        } elseif (is_array($value) || (is_string($value) && (mb_strlen($value) > 30 || preg_match('/[\r\n|`<>]/', $value)))) {
+            $settings[] = "`$key`";
+        } else {
+            $settings[] = "`$key = ".var_export($value, true)."`";
+        }
+    }
+
+    return implode(' · ', $settings);
+}
+
 function replaceIndex(string $file, string $index): void
 {
     $text = file_get_contents(dirname(__DIR__).'/docs/'.$file);
@@ -105,7 +123,7 @@ $categories = [
     'Provider & utilities' => 'اللغة والمظهر',
 ];
 $editions = ['components.md' => ['en', 'ar'], 'components.ar.md' => ['ar'], 'components.en.md' => ['en']];
-$sections = $index = $methods = $checks = $recipes = [];
+$variantSections = $sections = $index = $methods = $checks = $recipes = [];
 foreach ($catalog as $slug => $meta) {
     $row = $usage[$slug];
     $class = new ReflectionClass(Examples::component($slug));
@@ -115,7 +133,11 @@ foreach ($catalog as $slug => $meta) {
         $base = $base->getParentClass();
     }
     $view = "resources/views/components/$slug.blade.php";
-    $defaults = bladeDefaults(file_get_contents($root.'/'.$view));
+    $template = file_get_contents($root.'/'.$view);
+    $defaults = bladeDefaults($template);
+    preg_match('/@props\(\[(.*?)\]\)/s', $template, $definition);
+    preg_match_all("/'(\w+)'\s*=>\s*'([^']+)'/", $definition[1], $pairs);
+    $stringDefaults = array_combine($pairs[1], $pairs[2]);
     $shortcuts = methodList($class, $row['methods']);
     $sources = "[`$name`](../src/Components/$name.php) · [`x-dga::$slug`](../$view)";
     $titleEn = match ($slug) {
@@ -152,6 +174,41 @@ foreach ($catalog as $slug => $meta) {
         $after = $ar ? "</div>\n\n" : '';
         $example = "{$row[$lang]}\n\n**Filament**\n\n{$before}```php\n$php\n```\n\n$after";
         $example .= "**Blade** · $state\n\n{$before}```blade\n$blade\n```\n\n$after";
+        $baseProps = Examples::props($slug, $ar) + $stringDefaults;
+        $variantPath = $ar ? 'variants.ar.md' : 'variants.md';
+        $alternates = Variants::for($slug, $ar);
+        $explore = $ar ? 'تصفّح الأنماط والحالات' : 'Explore variants and states';
+        $example .= "[$explore]($variantPath#$slug)\n\n";
+        if ($slug === 'tabs') {
+            $url = Variants::url($slug, $ar, 'vertical');
+            [$verticalPhp, $verticalBlade] = Examples::snippets($slug, $alternates['vertical']['props']);
+            $example .= $ar
+                ? "**[التبويبات الرأسية]($url)**\n\nاستخدم `->vertical()` في Filament أو `orientation=\"vertical\"` في Blade. تنقّل بالسهمين ↑ و↓، وانتقل إلى التبويب الأول أو الأخير بمفتاحَي Home وEnd.\n\n"
+                : "**[Vertical tabs]($url)**\n\nUse `->vertical()` in Filament or `orientation=\"vertical\"` in Blade. Press ↑ or ↓ to move between tabs. Home and End jump to the first and last tabs.\n\n";
+            $example .= "{$before}```php\n$verticalPhp\n```\n\n```blade\n$verticalBlade\n```\n\n$after";
+        }
+
+        $default = Variants::url($slug, $ar);
+        $list = "<a id=\"$slug\"></a>\n\n## $title\n\n";
+        $list .= $ar
+            ? "[المثال الافتراضي]($default) · [طريقة الاستخدام]($path#$slug) · [الفهرس](#index)\n\n| جرّب النمط | الإعدادات |\n"
+            : "[Default demo]($default) · [Usage and API]($path#$slug) · [Back to index](#index)\n\n| Try a variant | Settings |\n";
+        $list .= "| --- | --- |\n";
+        $fields = ['size', 'orientation', 'variant', 'tone', 'shape', 'appearance', 'type', 'layout', 'align', 'side', 'position', 'activationMode', 'thumbAlignment', 'chipVariant', 'status', 'mode', 'dir'];
+        $defaultsRow = array_intersect_key($baseProps, array_flip($fields));
+        if ($defaultsRow) {
+            $nameDefault = $ar ? 'الإعداد الافتراضي' : 'Default settings';
+            $list .= "| [$nameDefault]($default) | ".variantSettings($defaultsRow, $ar)." |\n";
+        }
+        foreach ($alternates as $id => $variant) {
+            $url = Variants::url($slug, $ar, (string) $id);
+            $settings = variantSettings($variant['changes'], $ar);
+            if ($variant['component'] !== $slug) {
+                $settings = '`'.class_basename(Examples::component($variant['component'])).'` · '.$settings;
+            }
+            $list .= "| [{$variant['label']}]($url) | $settings |\n";
+        }
+        $variantSections[$lang][$category][] = $list;
         $examples[$lang] = $example."> **$check** · {$row['check'][$lang]}";
     }
 
@@ -187,7 +244,7 @@ foreach ($editions as $file => $languages) {
 
 # دليل المكوّنات
 
-[التوثيق](README.ar.md) · [التثبيت](installation.ar.md) · [الأمثلة](examples.ar.md) · [English](components.md)
+[التوثيق](README.ar.md) · [التثبيت](installation.ar.md) · [الأمثلة](examples.ar.md) · [الأنماط](variants.ar.md) · [English](components.md)
 
 اختر مكوّنًا للاطّلاع على مثالَي Filament وBlade. افتح «الطرق والقيم الافتراضية» لمعرفة الإعدادات المتاحة.
 
@@ -201,7 +258,7 @@ MD
         : <<<'MD'
 # Component guide
 
-[Documentation](README.md) · [Installation](installation.md) · [Examples](examples.md) · [العربية](components.ar.md)
+[Documentation](README.md) · [Installation](installation.md) · [Examples](examples.md) · [Variants](variants.md) · [العربية](components.ar.md)
 
 Choose a component to see its Filament and Blade examples. Open **API and defaults** for methods and configuration.
 
@@ -256,9 +313,45 @@ MD;
 }
 
 foreach (['en' => '.md', 'ar' => '.ar.md'] as $lang => $suffix) {
+    $ar = $lang === 'ar';
+    $guide = $ar ? <<<'MD'
+<div dir="rtl" lang="ar">
+
+# أنماط المكوّنات وحالاتها
+
+[التوثيق](README.ar.md) · [دليل المكوّنات](components.ar.md) · [English](variants.md)
+
+اختر نمطًا لفتح مثال تفاعلي بالعربية ونسخ شيفرة Filament أو Blade. جرّب [التبويبات الرأسية](https://jodeveloper.github.io/filament-dga-components/#ar/tabs/vertical)، ثم بدّل لغة المثال والشيفرة فقط من **EN / عربي** في المعاينة التفاعلية. اختر **RTL / LTR** لضبط اتجاه الكتابة بشكل مستقل. يحتفظ الرابط بالإعدادين، ويعيد زر الضبط المثال الافتراضي ولغة الصفحة.
+
+توضّح الجداول ما يتغيّر في كل مثال. للخصائص التي تحتوي على قوائم أو نصوص طويلة، يظهر اسم الخاصية فقط. افتح المثال للاطّلاع على القيم كاملة. تستخدم المعاينة Blade، وقد تختلف عناصر Filament الأصلية في الشكل وطريقة التفاعل. تتطلّب إجراءات الخادم تشغيل [المعرض المحلي](../CONTRIBUTING.ar.md#offline-demo).
+
+**مشروع مجتمعي غير رسمي ومستقل عن هيئة الحكومة الرقمية السعودية.**
+
+<a id="index"></a>
+
+## الفهرس
+
+MD
+        : <<<'MD'
+# Component variants and states
+
+[Documentation](README.md) · [Component guide](components.md) · [العربية](variants.ar.md)
+
+Choose a variant to open a live example and copy its Filament or Blade code. Try [vertical tabs](https://jodeveloper.github.io/filament-dga-components/#tabs/vertical), then use **EN / عربي** in Live preview to change just the sample and code. **LTR / RTL** sets the writing direction independently. The URL keeps both settings. Reset restores the default example and the page language.
+
+The tables show what changes for each example. Lists and long strings appear by property name. Open the example for the complete values. The preview uses Blade. Native Filament controls can differ in appearance and interaction. Server actions require the [local gallery](../CONTRIBUTING.md#offline-demo).
+
+**Unofficial community project.** Independent of the Saudi Digital Government Authority.
+
+<a id="index"></a>
+
+## Find a component
+
+MD;
     $api = $examples = $safari = '';
     foreach ($categories as $group => $arabic) {
         $title = $lang === 'ar' ? $arabic : $group;
+        $guide .= "\n**$title**\n\n".implode(" ·\n", $index['components'.$suffix][$group])."\n";
         $examples .= "**$title**\n\n".implode(" ·\n", $recipes[$lang][$group])."\n\n";
         $items = $methods[$lang][$group];
         $api .= "<details>\n<summary>$title (".count($items).")</summary>\n\n".
@@ -269,6 +362,10 @@ foreach (['en' => '.md', 'ar' => '.ar.md'] as $lang => $suffix) {
         $heading = $lang === 'ar' ? "<a id=\"group-$number\"></a>\n\n### المجموعة $number" : "### Group $number";
         $safari .= "$heading\n\n".implode("\n\n", $group)."\n\n";
     }
+    foreach (array_keys($categories) as $group) {
+        $guide .= "\n".implode("\n", $variantSections[$lang][$group]);
+    }
+    saveGuide('variants'.$suffix, $guide.($ar ? "\n</div>" : ''));
     replaceIndex('php-api'.$suffix, $api);
     replaceIndex('examples'.$suffix, $examples);
     replaceIndex('safari'.$suffix, $safari);

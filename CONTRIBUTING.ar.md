@@ -30,6 +30,8 @@ npm run demo
 
 افتح `test-results/demo/index.html`. لاختبار الملف، ثبّت Chromium عبر Playwright ثم شغّل `npm run demo:test`. تعمل التفاعلات داخل المتصفّح. لتجربة التحقّق على الخادم ورفع الملفات وطلبات Livewire، استخدم [بيئة عمل Laravel](#set-up-the-workbench).
 
+أضف الأمثلة إلى `workbench/demo/variants/`. لكل مثال تسمية بالإنجليزية وأخرى بالعربية وخصائص تعدّل المثال الافتراضي. يمكنك إضافة قيمة رابعة لاختيار مكوّن مرافق مثل `avatar-group` بخصائص مستقلة. نفّذ `php scripts/component-guide.php` لتحديث [دليل الأنماط](docs/variants.ar.md) ثم `composer dga:guides` للتحقّق من النسختين.
+
 <a id="set-up-the-workbench"></a>
 
 ## إعداد بيئة العمل

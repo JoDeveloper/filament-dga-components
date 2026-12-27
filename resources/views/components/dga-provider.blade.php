@@ -1,6 +1,6 @@
 @props(['dir' => null, 'locale' => null, 'mode' => null, 'theme' => null, 'as' => 'div'])
 @php
-    $element = in_array($as, ['div', 'main', 'section', 'article', 'aside', 'span'], true) ? $as : 'div';
+    $element = in_array($as, ['div', 'main', 'section', 'article', 'aside', 'nav', 'header', 'footer', 'span'], true) ? $as : 'div';
     $locale ??= $dir ? ($dir === 'rtl' ? 'ar' : 'en') : app()->getLocale();
     $dir ??= str_starts_with($locale, 'ar') ? 'rtl' : 'ltr';
     $primary = is_array($theme) ? ($theme['primary'] ?? $theme) : $theme;

@@ -149,6 +149,16 @@ body :where(a, button, input, select, summary, [tabindex]):focus-visible {
 #sample[data-slug='rating'] {
     padding-inline: 10px;
 }
+#sample[data-slug='rating'][data-variant='ten-stars'] {
+    padding: 4px;
+    overflow-x: auto;
+}
+#sample[data-slug='dga-provider'] .dga-provider {
+    padding: 20px;
+    border-inline-start: 5px solid var(--ddga-color-primary);
+    color: var(--ddga-color-foreground);
+    border-radius: 8px;
+}
 .tools {
     gap: 6px;
 }
@@ -406,12 +416,81 @@ body :where(a, button, input, select, summary, [tabindex]):focus-visible {
 #preview {
     position: relative;
 }
+#preview .panel-head {
+    height: auto;
+    min-height: 58px;
+    padding-block: 10px;
+    flex-wrap: wrap;
+}
+.preview-options,
+.preview-options fieldset {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.preview-options {
+    margin-inline-start: auto;
+    margin-inline-end: 10px;
+}
+.preview-options fieldset {
+    gap: 0;
+    padding: 2px;
+    margin: 0;
+    border: 1px solid var(--app-edge);
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+}
+.preview-options label {
+    position: relative;
+}
+.preview-options span {
+    display: grid;
+    place-items: center;
+    height: 30px;
+    min-width: 40px;
+    border-radius: 5px;
+    color: var(--app-muted);
+}
+.preview-options input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+    margin: 0;
+}
+.preview-options input:hover + span {
+    background: var(--app-hover);
+}
+.preview-options input:checked + span {
+    color: var(--app-bg);
+    background: var(--app-accent);
+}
+.preview-options input:focus-visible + span {
+    outline: 2px solid var(--app-focus);
+    outline-offset: 2px;
+}
+@media (forced-colors: active) {
+    .preview-options input:checked + span {
+        outline: 2px solid Highlight;
+        outline-offset: -3px;
+    }
+}
 #preview .tools {
     color: var(--app-muted);
     gap: 3px;
 }
+#preview label[for='state'] {
+    font-size: 14px;
+    font-weight: 500;
+    margin-inline-end: 6px;
+}
 #state {
-    height: 32px;
+    min-width: 0;
+    max-width: min(32vw, 300px);
+    height: 36px;
     font-size: 14px;
     padding-inline: 10px 6px;
     border: 1px solid var(--app-edge);
@@ -430,6 +509,23 @@ body :where(a, button, input, select, summary, [tabindex]):focus-visible {
         radial-gradient(var(--app-dots) 0.85px, transparent 1px) center / 16px 16px,
         var(--app-panel);
     border-radius: 0 0 14px 14px;
+}
+/* The header normally hides its mobile trigger on desktop. Show it in isolation. */
+#sample[data-slug='slideout-menu'] .ddga-header__menu-button {
+    display: flex;
+}
+#canvas.on-color {
+    background: #064e3b;
+}
+#sample[data-slug='divider'][data-variant='vertical'] > section {
+    height: 112px;
+}
+#sample:is([data-slug='divider'], [data-slug='button'][data-variant='full-width']),
+#sample[data-slug='button'][data-variant='full-width'] > section {
+    width: min(100%, 380px);
+}
+#sample[data-slug='divider'][data-variant='vertical'] {
+    width: auto;
 }
 #sample {
     min-width: 0;
@@ -749,6 +845,28 @@ body:has(> dialog[open]) {
         margin-bottom: 22px;
     }
 }
+@media (max-width: 1150px) and (min-width: 801px), (max-width: 755px) {
+    .preview-options {
+        margin-inline-end: 0;
+    }
+    #preview .tools {
+        width: 100%;
+    }
+    #state {
+        flex: 1;
+        margin-inline-end: 0;
+        padding-inline: 5px 2px;
+        max-width: none;
+    }
+}
+@media (max-width: 360px) {
+    .preview-options span {
+        min-width: 33px;
+    }
+    .preview-options {
+        gap: 4px;
+    }
+}
 @media (max-width: 540px) {
     .topbar {
         padding: 0 10px;
@@ -799,12 +917,6 @@ body:has(> dialog[open]) {
     }
     .panel-head h2 {
         font-size: 14px;
-    }
-    #state {
-        font-size: 13px;
-        margin-inline-end: 0;
-        padding-inline: 5px 2px;
-        max-width: 105px;
     }
     #canvas {
         min-height: 210px;

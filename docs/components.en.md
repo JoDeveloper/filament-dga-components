@@ -1,6 +1,6 @@
 # Component guide
 
-[Documentation](README.md) · [Installation](installation.md) · [Examples](examples.md) · [العربية](components.ar.md)
+[Documentation](README.md) · [Installation](installation.md) · [Examples](examples.md) · [Variants](variants.md) · [العربية](components.ar.md)
 
 Choose a component to see its Filament and Blade examples. Open **API and defaults** for methods and configuration.
 
@@ -138,6 +138,8 @@ DgaCheckbox::make('example')
 <x-dga::checkbox label="Receive notifications" />
 ```
 
+[Explore variants and states](variants.md#checkbox)
+
 > **Accessibility check** · Toggle Receive notifications with Space. Test checked and mixed states.
 
 <details>
@@ -182,6 +184,8 @@ DgaChip::make('example')
 ```blade
 <x-dga::chip label="Under review" />
 ```
+
+[Explore variants and states](variants.md#chip)
 
 > **Accessibility check** · Press Under review and verify the pressed state changes without replacing its name.
 
@@ -228,6 +232,8 @@ DgaDatePicker::make('example')
 ```blade
 <x-dga::date-picker label="Application date" value="2026-12-20" />
 ```
+
+[Explore variants and states](variants.md#date-picker)
 
 > **Accessibility check** · Inspect Application date and the selected calendar. Open with Alt+Down, change the calendar, then Escape back to the trigger.
 
@@ -282,6 +288,8 @@ DgaDateRangePicker::make('example')
     :value="['from' => '2026-12-01', 'to' => '2026-12-20']"
 />
 ```
+
+[Explore variants and states](variants.md#date-range-picker)
 
 > **Accessibility check** · Distinguish Start date from End date for Application period. Verify each full date separately.
 
@@ -338,6 +346,8 @@ DgaDropdown::make('example')
     required
 />
 ```
+
+[Explore variants and states](variants.md#dropdown)
 
 > **Accessibility check** · Open the City combobox, select a city by keyboard and confirm its value.
 
@@ -398,6 +408,8 @@ DgaField::make('example')
 </x-dga::field>
 ```
 
+[Explore variants and states](variants.md#field)
+
 > **Accessibility check** · Focus Applicant name. Check that its label, required state and ID guidance belong to the supplied control.
 
 <details>
@@ -440,6 +452,8 @@ DgaFileUpload::make('example')
 ```blade
 <x-dga::file-upload label="Attachments" multiple />
 ```
+
+[Explore variants and states](variants.md#file-upload)
 
 > **Accessibility check** · Activate Browse files for Attachments. Check rejection and removal feedback and focus after the last removal.
 
@@ -486,6 +500,8 @@ DgaInputOTP::make('example')
 ```blade
 <x-dga::input-otp label="Verification code" :length="6" />
 ```
+
+[Explore variants and states](variants.md#input-otp)
 
 > **Accessibility check** · Paste a complete Verification code into the single field. Check the completion event once.
 
@@ -534,6 +550,8 @@ DgaNumberInput::make('example')
 ```blade
 <x-dga::number-input label="Branches" :min="1" :value="3" />
 ```
+
+[Explore variants and states](variants.md#number-input)
 
 > **Accessibility check** · Start at 3 branches, use arrows and both step buttons, then test the minimum.
 
@@ -590,6 +608,8 @@ DgaRadio::make('example')
 />
 ```
 
+[Explore variants and states](variants.md#radio)
+
 > **Accessibility check** · Move from Riyadh to Jeddah in the City group using arrows. Only one choice can be checked.
 
 <details>
@@ -639,6 +659,8 @@ DgaRating::make('example')
 ```blade
 <x-dga::rating label="Rate the service" :value="3.5" allow-half />
 ```
+
+[Explore variants and states](variants.md#rating)
 
 > **Accessibility check** · Check Rate the service at 3.5 of 5 stars. Use arrows to change by half a star.
 
@@ -692,6 +714,8 @@ DgaSearchBox::make('example')
     placeholder="Review request"
 />
 ```
+
+[Explore variants and states](variants.md#search-box)
 
 > **Accessibility check** · Enter a query in License applications. Test search and clearing with the keyboard.
 
@@ -747,6 +771,8 @@ DgaSelect::make('example')
 />
 ```
 
+[Explore variants and states](variants.md#select)
+
 > **Accessibility check** · Expand City and confirm Choose an option gives way to the selected value.
 
 <details>
@@ -796,6 +822,8 @@ DgaSlider::make('example')
 ```blade
 <x-dga::slider label="License applications" :value="40" show-value />
 ```
+
+[Explore variants and states](variants.md#slider)
 
 > **Accessibility check** · Adjust the value 40 with arrows. Check the minimum and maximum with Home and End.
 
@@ -847,6 +875,8 @@ DgaSwitch::make('example')
 <x-dga::switch label="Receive notifications" />
 ```
 
+[Explore variants and states](variants.md#switch)
+
 > **Accessibility check** · Toggle Receive notifications with Space and verify its on or off state.
 
 <details>
@@ -890,6 +920,8 @@ DgaTagInput::make('example')
 ```blade
 <x-dga::tag-input label="City" :value="['Riyadh', 'Jeddah']" />
 ```
+
+[Explore variants and states](variants.md#tag-input)
 
 > **Accessibility check** · Inspect Riyadh and Jeddah. Add and remove a city, then check feedback and focus.
 
@@ -946,6 +978,8 @@ DgaTextInput::make('example')
 />
 ```
 
+[Explore variants and states](variants.md#text-input)
+
 > **Accessibility check** · Confirm Applicant name, required state and national ID guidance. Check a server validation message.
 
 <details>
@@ -991,6 +1025,8 @@ DgaTextarea::make('example')
 ```blade
 <x-dga::textarea label="Request details" required />
 ```
+
+[Explore variants and states](variants.md#textarea)
 
 > **Accessibility check** · Verify Request details is a required multiline control and accepts line breaks.
 
@@ -1038,6 +1074,8 @@ DgaButton::make('example')
 ```blade
 <x-dga::button label="Submit request" variant="primary" wire:click="save" />
 ```
+
+[Explore variants and states](variants.md#button)
 
 > **Accessibility check** · Activate Submit request once with Enter or Space. Loading must prevent a second submission.
 
@@ -1101,6 +1139,8 @@ DgaContentSwitcher::make('example')
 />
 ```
 
+[Explore variants and states](variants.md#content-switcher)
+
 > **Accessibility check** · Change City from Riyadh to Jeddah with the directional arrow. Only the selected choice is pressed.
 
 <details>
@@ -1149,6 +1189,8 @@ DgaFloatingButton::make('example')
 <x-dga::floating-button label="New request" wire:click="save" />
 ```
 
+[Explore variants and states](variants.md#floating-button)
+
 > **Accessibility check** · Reach New request by keyboard. Check that the floating control does not obscure focused content.
 
 <details>
@@ -1195,6 +1237,8 @@ DgaLink::make('example')
 <x-dga::link href="#records" label="License applications" />
 ```
 
+[Explore variants and states](variants.md#link)
+
 > **Accessibility check** · Follow License applications with Enter. Keep the destination clear in the link text.
 
 <details>
@@ -1240,6 +1284,8 @@ DgaToggle::make('example')
 ```blade
 <x-dga::toggle label="Receive notifications" />
 ```
+
+[Explore variants and states](variants.md#toggle)
 
 > **Accessibility check** · Press Receive notifications and verify the new pressed state. Keep the label stable.
 
@@ -1312,6 +1358,8 @@ DgaAccordion::make('example')
 />
 ```
 
+[Explore variants and states](variants.md#accordion)
+
 > **Accessibility check** · Expand New request with Space. Move between section headers with arrows and verify the open state.
 
 <details>
@@ -1379,6 +1427,8 @@ DgaBreadcrumb::make('example')
 />
 ```
 
+[Explore variants and states](variants.md#breadcrumb)
+
 > **Accessibility check** · Follow License applications. New request identifies the current page.
 
 <details>
@@ -1437,6 +1487,8 @@ DgaCarousel::make('example')
 />
 ```
 
+[Explore variants and states](variants.md#carousel)
+
 > **Accessibility check** · Move from slide 1 of 3 to the next slide. Verify that hidden slides are skipped and autoplay can pause.
 
 <details>
@@ -1483,7 +1535,6 @@ use FilamentDga\Components\DgaCollapsible;
 DgaCollapsible::make('example')
     ->dga([
         'trigger' => 'Review request',
-        'title' => 'License applications',
         'slot' => 'Renew a business license for small and medium enterprises',
     ]);
 ```
@@ -1493,11 +1544,12 @@ DgaCollapsible::make('example')
 ```blade
 <x-dga::collapsible
     trigger="Review request"
-    title="License applications"
 >
     Renew a business license for small and medium enterprises
 </x-dga::collapsible>
 ```
+
+[Explore variants and states](variants.md#collapsible)
 
 > **Accessibility check** · Expand Review request and collapse it again. Hidden content must leave the tab order.
 
@@ -1541,6 +1593,8 @@ DgaPagination::make('example')
 ```blade
 <x-dga::pagination :page="3" :total-pages="8" />
 ```
+
+[Explore variants and states](variants.md#pagination)
 
 > **Accessibility check** · Find page 3 and use Previous and Next. Confirm the new current page after navigation.
 
@@ -1592,6 +1646,8 @@ DgaProgressIndicator::make('example')
     :current="2"
 />
 ```
+
+[Explore variants and states](variants.md#progress-indicator)
 
 > **Accessibility check** · Read all three steps. Distinguish completed, current and upcoming steps independently of color.
 
@@ -1651,6 +1707,8 @@ DgaScrollArea::make('example')
 </x-dga::scroll-area>
 ```
 
+[Explore variants and states](variants.md#scroll-area)
+
 > **Accessibility check** · Focus the License applications region and scroll it by keyboard. Tab must leave the region.
 
 <details>
@@ -1688,18 +1746,16 @@ Switch between related panels. Each item needs a stable value, a short label and
 use FilamentDga\Components\DgaTabs;
 
 DgaTabs::make('example')
-    ->dga([
-        'items' => [
-            [
-                'label' => 'New request',
-                'content' => 'Renew a business license for small and medium enterprises',
-                'value' => 'new',
-            ],
-            [
-                'label' => 'Review request',
-                'content' => 'Under review',
-                'value' => 'review',
-            ],
+    ->items([
+        [
+            'label' => 'New request',
+            'content' => 'Renew a business license for small and medium enterprises',
+            'value' => 'new',
+        ],
+        [
+            'label' => 'Review request',
+            'content' => 'Under review',
+            'value' => 'review',
         ],
     ]);
 ```
@@ -1720,6 +1776,59 @@ DgaTabs::make('example')
             'value' => 'review',
         ],
     ]"
+/>
+```
+
+[Explore variants and states](variants.md#tabs)
+
+**[Vertical tabs](https://jodeveloper.github.io/filament-dga-components/#tabs/vertical)**
+
+Use `->vertical()` in Filament or `orientation="vertical"` in Blade. Press ↑ or ↓ to move between tabs. Home and End jump to the first and last tabs.
+
+```php
+use FilamentDga\Components\DgaTabs;
+
+DgaTabs::make('example')
+    ->vertical()
+    ->items([
+        [
+            'label' => 'Overview',
+            'content' => 'A short service summary.',
+            'value' => 'overview',
+        ],
+        [
+            'label' => 'Requirements',
+            'content' => 'Documents and eligibility details.',
+            'value' => 'requirements',
+        ],
+        [
+            'label' => 'History',
+            'content' => 'Recent updates for this request.',
+            'value' => 'history',
+        ],
+    ]);
+```
+
+```blade
+<x-dga::tabs
+    :items="[
+        [
+            'label' => 'Overview',
+            'content' => 'A short service summary.',
+            'value' => 'overview',
+        ],
+        [
+            'label' => 'Requirements',
+            'content' => 'Documents and eligibility details.',
+            'value' => 'requirements',
+        ],
+        [
+            'label' => 'History',
+            'content' => 'Recent updates for this request.',
+            'value' => 'history',
+        ],
+    ]"
+    orientation="vertical"
 />
 ```
 
@@ -1792,6 +1901,8 @@ DgaCommand::make('example')
 />
 ```
 
+[Explore variants and states](variants.md#command)
+
 > **Accessibility check** · Type in Search, move among results with arrows and commit with Enter. Check the active option.
 
 <details>
@@ -1845,6 +1956,8 @@ DgaDrawer::make('example')
     Renew a business license for small and medium enterprises
 </x-dga::drawer>
 ```
+
+[Explore variants and states](variants.md#drawer)
 
 > **Accessibility check** · Open Review request. Check the drawer title, focus containment in modal mode and return on Escape.
 
@@ -1914,6 +2027,8 @@ DgaDropdownMenu::make('example')
 />
 ```
 
+[Explore variants and states](variants.md#dropdown-menu)
+
 > **Accessibility check** · Open Review request and use arrows to reach a submenu. Escape should return to the parent.
 
 <details>
@@ -1969,6 +2084,8 @@ DgaFiltration::make('example')
     searchable
 />
 ```
+
+[Explore variants and states](variants.md#filtration)
 
 > **Accessibility check** · Open Filter, select a status, apply it and verify focus returns. Test clearing separately.
 
@@ -2062,6 +2179,8 @@ DgaMenubar::make('example')
 />
 ```
 
+[Explore variants and states](variants.md#menubar)
+
 > **Accessibility check** · Move between License applications and New request with arrows. Check submenu dismissal.
 
 <details>
@@ -2118,6 +2237,8 @@ DgaModal::make('example')
 </x-dga::modal>
 ```
 
+[Explore variants and states](variants.md#modal)
+
 > **Accessibility check** · Open Review request and confirm the dialog title. Escape should close it and return to the opener.
 
 <details>
@@ -2171,6 +2292,8 @@ DgaPopover::make('example')
     Renew a business license for small and medium enterprises
 </x-dga::popover>
 ```
+
+[Explore variants and states](variants.md#popover)
 
 > **Accessibility check** · Open Review request. Check that Escape dismisses the panel and returns to the trigger.
 
@@ -2239,6 +2362,8 @@ DgaSlideoutMenu::make('example')
 />
 ```
 
+[Explore variants and states](variants.md#slideout-menu)
+
 > **Accessibility check** · Activate Menu and follow a link. Verify dismissal and focus return with Escape.
 
 <details>
@@ -2285,6 +2410,8 @@ DgaEmptyState::make('example')
 ```blade
 <x-dga::empty-state title="No requests" description="New request" />
 ```
+
+[Explore variants and states](variants.md#empty-state)
 
 > **Accessibility check** · Read No requests and the next action in order. Keep the empty message visible.
 
@@ -2338,6 +2465,8 @@ DgaInlineAlert::make('example')
     Renew a business license for small and medium enterprises
 </x-dga::inline-alert>
 ```
+
+[Explore variants and states](variants.md#inline-alert)
 
 > **Accessibility check** · Read Application saved and its description. Choose live behavior for messages inserted after an action.
 
@@ -2394,6 +2523,8 @@ DgaNotification::make('example')
 </x-dga::notification>
 ```
 
+[Explore variants and states](variants.md#notification)
+
 > **Accessibility check** · Read Application saved with the message. Reserve interruptive announcements for urgent changes.
 
 <details>
@@ -2449,6 +2580,8 @@ DgaNotificationToast::make()
 </x-dga::notification-toast>
 ```
 
+[Explore variants and states](variants.md#notification-toast)
+
 > **Accessibility check** · Find the saved message and Close button. Check timing with focus inside the toast.
 
 <details>
@@ -2496,6 +2629,8 @@ DgaProgress::make('example')
 ```blade
 <x-dga::progress label="License applications" :value="65" />
 ```
+
+[Explore variants and states](variants.md#progress)
 
 > **Accessibility check** · Check that License applications has a progress value of 65 out of 100. Omit the value for unknown progress.
 
@@ -2545,6 +2680,8 @@ DgaSkeleton::make('example')
 <x-dga::skeleton shape="text" width="75%" />
 ```
 
+[Explore variants and states](variants.md#skeleton)
+
 > **Accessibility check** · The placeholder is hidden from assistive technology. Put a loading status in the surrounding region when needed.
 
 <details>
@@ -2588,6 +2725,8 @@ DgaSpinner::make('example')
 ```blade
 <x-dga::spinner label="Under review" size="md" />
 ```
+
+[Explore variants and states](variants.md#spinner)
 
 > **Accessibility check** · Confirm a single Under review status. Hide a redundant spinner inside an already labeled busy button.
 
@@ -2639,6 +2778,8 @@ DgaTooltip::make('example')
     Renew a business license for small and medium enterprises
 </x-dga::tooltip>
 ```
+
+[Explore variants and states](variants.md#tooltip)
 
 > **Accessibility check** · Focus Review request, check the description and dismiss it with Escape. Keep essential information visible.
 
@@ -2695,6 +2836,8 @@ DgaAspectRatio::make('example')
 </x-dga::aspect-ratio>
 ```
 
+[Explore variants and states](variants.md#aspect-ratio)
+
 > **Accessibility check** · Keep the license description in reading order when the container changes width. Supply alternatives for media.
 
 <details>
@@ -2740,6 +2883,8 @@ DgaAvatar::make('example')
 ```blade
 <x-dga::avatar fallback="SM" status="online" status-label="Online" />
 ```
+
+[Explore variants and states](variants.md#avatar)
 
 > **Accessibility check** · Read the initials SM and the Online image label. Supply alt text for a meaningful portrait.
 
@@ -2794,6 +2939,8 @@ DgaCard::make('example')
 </x-dga::card>
 ```
 
+[Explore variants and states](variants.md#card)
+
 > **Accessibility check** · Read the License applications heading before its body. Keep actions independently focusable.
 
 <details>
@@ -2844,6 +2991,8 @@ DgaCodeSnippet::make('example')
     :code="'DgaButton::make(\'submit\')->label(\'Submit request\');'"
 />
 ```
+
+[Explore variants and states](variants.md#code-snippet)
 
 > **Accessibility check** · Read code in its source order. Activate Copy code and verify feedback.
 
@@ -2897,6 +3046,8 @@ DgaDescriptionList::make('example')
 />
 ```
 
+[Explore variants and states](variants.md#description-list)
+
 > **Accessibility check** · Read each term with its value, including City and Riyadh.
 
 <details>
@@ -2941,6 +3092,8 @@ DgaDigitalStamp::make('example')
 <x-dga::digital-stamp statement="Digital services demonstration" />
 ```
 
+[Explore variants and states](variants.md#digital-stamp)
+
 > **Accessibility check** · Expand the government website verification guidance. Replace demonstration content only with valid issuer details.
 
 <details>
@@ -2984,6 +3137,8 @@ DgaDivider::make('example')
 ```blade
 <x-dga::divider>License applications</x-dga::divider>
 ```
+
+[Explore variants and states](variants.md#divider)
 
 > **Accessibility check** · Read License applications as the separator name. Omit names for decorative lines.
 
@@ -3031,6 +3186,8 @@ DgaList::make('example')
 ```blade
 <x-dga::list :items="['New request', 'Under review', 'Approved']" />
 ```
+
+[Explore variants and states](variants.md#list)
 
 > **Accessibility check** · Navigate the list of three request states and verify item boundaries.
 
@@ -3088,6 +3245,8 @@ DgaMetric::make('example')
 />
 ```
 
+[Explore variants and states](variants.md#metric)
+
 > **Accessibility check** · Read 1,280 and Increase 12%. Direction must remain clear without the arrow.
 
 <details>
@@ -3140,6 +3299,8 @@ DgaQuote::make('example')
 </x-dga::quote>
 ```
 
+[Explore variants and states](variants.md#quote)
+
 > **Accessibility check** · Read the quotation before the attribution. Include the source when available.
 
 <details>
@@ -3183,6 +3344,8 @@ DgaSaudiRiyal::make('example')
 ```blade
 <x-dga::saudi-riyal :value="1250.5" :decimals="2" />
 ```
+
+[Explore variants and states](variants.md#saudi-riyal)
 
 > **Accessibility check** · Read 1,250.50 with the Saudi Riyal currency name, including decimals in both directions.
 
@@ -3229,6 +3392,8 @@ DgaStatusTag::make('example')
 ```blade
 <x-dga::status-tag tone="success">Approved</x-dga::status-tag>
 ```
+
+[Explore variants and states](variants.md#status-tag)
 
 > **Accessibility check** · Read Approved without depending on the green background.
 
@@ -3299,6 +3464,8 @@ DgaStructuredList::make('example')
 />
 ```
 
+[Explore variants and states](variants.md#structured-list)
+
 > **Accessibility check** · Inspect the caption, row values and column associations for License applications.
 
 <details>
@@ -3368,6 +3535,8 @@ DgaTable::make('example')
 />
 ```
 
+[Explore variants and states](variants.md#table)
+
 > **Accessibility check** · Navigate License applications by column. Test sort direction and selection using the keyboard.
 
 <details>
@@ -3413,6 +3582,8 @@ DgaTag::make('example')
 ```blade
 <x-dga::tag label="Under review" />
 ```
+
+[Explore variants and states](variants.md#tag)
 
 > **Accessibility check** · Read Under review. For a dismissible tag, name the close button for the specific tag.
 
@@ -3487,6 +3658,8 @@ DgaTimeline::make('example')
 />
 ```
 
+[Explore variants and states](variants.md#timeline)
+
 > **Accessibility check** · Read each time with its event and status, including success at 09:15.
 
 <details>
@@ -3544,6 +3717,8 @@ DgaCharts::make('example')
     ]"
 />
 ```
+
+[Explore variants and states](variants.md#charts)
 
 > **Accessibility check** · Reach the License applications data table and compare 12, 8 and 18 with the plotted values.
 
@@ -3625,6 +3800,8 @@ DgaFooter::make('example')
 />
 ```
 
+[Explore variants and states](variants.md#footer)
+
 > **Accessibility check** · Navigate to Footer links and follow the links under License applications.
 
 <details>
@@ -3689,6 +3866,8 @@ DgaHeader::make('example')
 />
 ```
 
+[Explore variants and states](variants.md#header)
+
 > **Accessibility check** · Locate Main navigation and the current item. Repeat with the compact menu at narrow widths.
 
 <details>
@@ -3734,6 +3913,8 @@ DgaLogoPlaceholder::make('example')
 ```blade
 <x-dga::logo-placeholder label="License applications" />
 ```
+
+[Explore variants and states](variants.md#logo-placeholder)
 
 > **Accessibility check** · Confirm the temporary brand label. Replace it with an authorized logo and suitable alternative.
 
@@ -3796,6 +3977,8 @@ DgaSecondNavHeader::make('example')
     ]"
 />
 ```
+
+[Explore variants and states](variants.md#second-nav-header)
 
 > **Accessibility check** · Find Secondary navigation separately from the main header and check its links.
 
@@ -3863,6 +4046,8 @@ DgaSidebar::make('example')
 />
 ```
 
+[Explore variants and states](variants.md#sidebar)
+
 > **Accessibility check** · Locate the License applications navigation and verify its selected destination in the compact view.
 
 <details>
@@ -3921,6 +4106,8 @@ DgaProvider::make('example')
     Renew a business license for small and medium enterprises
 </x-dga::dga-provider>
 ```
+
+[Explore variants and states](variants.md#dga-provider)
 
 > **Accessibility check** · Check that the license description inherits the chosen language, direction and theme.
 

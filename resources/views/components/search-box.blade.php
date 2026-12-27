@@ -21,7 +21,7 @@
                     :aria-label="$clearLabel ?? __('dga::ui.clear')" data-slot="search-box-clear">{{ \FilamentDga\Support\Dga::glyph('Close') }}</x-dga::button>
             @endif
             @if ($voiceSearch)
-                <x-dga::button x-show="!filled || !@js((bool) $clearable)" x-on:click="$dispatch('dga-voice-search')" variant="ghost" size="icon-sm"
+                <x-dga::button :x-show="$clearable ? '!filled' : 'true'" x-on:click="$dispatch('dga-voice-search')" variant="ghost" size="icon-sm"
                     :disabled="$disabled || $readOnly" :aria-label="$voiceLabel ?? __('dga::ui.voice')" data-slot="search-box-voice">{{ \FilamentDga\Support\Dga::glyph('Mic') }}</x-dga::button>
             @endif
         </x-slot:endAdornment>
