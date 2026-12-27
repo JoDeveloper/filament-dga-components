@@ -72,6 +72,16 @@ Section::make('Application')
 
 No DGA component is required in this schema. Existing Filament resources can adopt the panel theme by registering the plugin at the panel level.
 
+## How we test the theme
+
+Browser tests exercise native Filament controls in English and Arabic, in light and dark modes, at widths of 320 and 1360 pixels. They check keyboard interaction, contrast, visible focus and narrow layouts.
+
+A separate audit checks CSS selectors against the installed Filament version, verifies color tokens and checks that styles stay inside the selected panel. Filament keeps control of responsive grids, column placement, dragging and loading behavior.
+
+**Official DGA references**
+
+[DGA digital accessibility policy](https://dga.gov.sa/en/digital-accessibility-policy) · [digital channels accessibility guide](https://dga.gov.sa/sites/default/files/2024-05/Guideline%20For%20Web%20Accessibility%20of%20Digital%20Channels%20Content%20to%20Serve%20People%20with%20Disabilities%20and%20the%20Elderly-V2.0_0.pdf#page=6) · [DGA Platforms Code guide, version 1.0](https://dga.gov.sa/sites/default/files/2024-11/دليل%20كود%20المنصات%20نظام%20التصميم%20الموحد%20للمملكة%20العربية%20السعودية-V1.0%20.pdf#page=7)
+
 ## Online preview
 
 [Open in English](https://jodeveloper.github.io/filament-dga-components/panel-theme.html) · [افتح المعاينة بالعربية](https://jodeveloper.github.io/filament-dga-components/panel-theme.html#ar)
@@ -84,17 +94,29 @@ The preview uses Filament’s Blade controls and the package’s panel styleshee
 
 ## Local workbench preview
 
-The repository workbench includes a native-control showcase at `/theme/showcase`. Start the workbench and open either language.
+To try Livewire interactions and server validation, install the development dependencies and run these commands from the repository root.
 
 ```sh
 php workbench/artisan filament:assets
 php workbench/artisan serve --host=127.0.0.1 --port=8731 --no-reload --tries=1
 ```
 
-- English: `http://127.0.0.1:8731/theme/showcase?lang=en`
-- Arabic RTL: `http://127.0.0.1:8731/theme/showcase?lang=ar`
+Open the [service request form](http://127.0.0.1:8731/theme/showcase?lang=en). Append `?lang=en` or `?lang=ar` to any route to choose a language.
 
-Use the palette icon in the top bar to select light, dark or system mode. Switch languages using the button beside the heading. Save a sample request, then search for `2049` in the table. Reloading clears your sample. The preview runs only in the repository workbench.
+| Route | What to try |
+| --- | --- |
+| `/theme/showcase` | Submit a request, search for it and review notifications |
+| `/theme/fields` | Inputs, choices, calendar, uploads, editors and repeaters |
+| `/theme/layouts` | Sections, tabs, wizards and infolists |
+| `/theme/records` | Editable columns, filters, record actions and charts |
+| `/theme/login` | Login form and password visibility |
+
+Leave the server running and run the checks in a second terminal. Set `DGA_URL` if you use another server address.
+
+```sh
+npm run panel:audit
+npm run panel:test
+```
 
 ## Updates and limitations
 
@@ -104,4 +126,4 @@ Run `php artisan filament:assets` after updating the package or switching branch
 php artisan filament:assets
 ```
 
-The theme does not add routes, database tables or a replacement component framework. It does not make a project DGA-approved or WCAG-certified. Test your own resources, custom CSS, permissions, content and screen-reader announcements before launch.
+The theme preserves your custom status palettes. Test their contrast alongside your own labels, keyboard navigation and screen-reader announcements. The workbench uses Phiki to render `CodeEntry`. Enabling the theme alone requires no Phiki installation.

@@ -143,6 +143,7 @@ composer lint
 composer analyse -- --debug
 composer dga:test
 npm run lint
+npm run panel:audit
 composer dga:audit
 composer dga:compare
 npm run catalog
@@ -157,6 +158,8 @@ npm run docs
 </div>
 
 يغطي `browser` الشريحة العمودية وصفحات الخدمات وإجراءات Livewire وتشغيل لوحة المفاتيح والتخطيطات الضيقة والمعرض باللغتين. يمكن استخدام `ITEMS=button,modal GALLERY_OUTPUT=test-results/selected npm test` أثناء التطوير. لا يمكن لتشغيل جزئي إعادة إنشاء مصفوفة التغطية.
+
+يفحص `npm run panel:audit` محددات السمة ومتغيراتها ونطاق تطبيقها. لتشغيل اختبارات [سمة اللوحة](docs/panel-theme.ar.md) وحدها، استخدم `npm run panel:test` أثناء تشغيل الخادم المحلي. يشملها أيضًا `npm run browser`.
 
 يفحص `npm run accessibility` التخطيطات الضيقة وتكبير النص ومراجع ARIA والأسماء المتاحة وحجم الأهداف وترتيب التنقل إلى الأمام والخلف. استخدم `node tests/Browser/semantics.mjs` لعزل فحوص لوحة المفاتيح والمؤشر. اضبط `DGA_BROWSER=firefox` أو `DGA_BROWSER=webkit` عند تكرار جزء من الاختبارات في محرك آخر.
 

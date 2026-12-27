@@ -101,6 +101,7 @@ composer lint
 composer analyse -- --debug
 composer dga:test
 npm run lint
+npm run panel:audit
 composer dga:audit
 composer dga:compare
 npm run catalog
@@ -113,6 +114,8 @@ npm run docs
 ```
 
 `browser` covers the vertical slice, service pages, Livewire actions, keyboard operation, narrow layouts and the bilingual gallery. A focused development run can use `ITEMS=button,modal GALLERY_OUTPUT=test-results/selected npm test`. A partial run cannot regenerate the coverage matrix.
+
+`npm run panel:audit` checks panel selectors, tokens and scope. Run `npm run panel:test` against the running workbench to isolate the [panel theme tests](docs/panel-theme.md) included in `npm run browser`.
 
 `npm run accessibility` checks narrow layouts, increased text, ARIA references, accessible names, target size and forward and reverse tab order. Use `node tests/Browser/semantics.mjs` to isolate keyboard and pointer checks. Set `DGA_BROWSER=firefox` or `DGA_BROWSER=webkit` when repeating a browser subset.
 

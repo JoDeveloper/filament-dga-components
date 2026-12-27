@@ -71,6 +71,7 @@ jobs:
           npm --prefix tests/Visual audit
           npm run lint
           npm run build
+          npm run panel:audit
           composer dga:compare
           node scripts/inventory.mjs
           git diff --exit-code -- dist licenses docs/component-inventory.md docs/component-inventory.ar.md
@@ -85,7 +86,7 @@ jobs:
           trap 'kill "$server"' EXIT
           curl -fsS --retry 5 --retry-connrefused http://127.0.0.1:8731/specimens -o /dev/null
           node tests/Browser/slice.mjs
-          node tests/Browser/panel-theme.mjs
+          npm run panel:test
           node tests/Browser/screen-reader.mjs
       - name: Build and test the offline component explorer
         if: matrix.laravel == 13 && matrix.php == '8.3'

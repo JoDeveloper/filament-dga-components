@@ -1,7 +1,16 @@
+/*
+ * Native Filament Forms controls for the optional DGA panel theme.
+ *
+ * This file deliberately owns only form fields. Schema containers, tabs,
+ * wizards, panel navigation, tables, actions, and global search are themed in
+ * their respective files so that a form can be reused without changing the
+ * surrounding layout.
+ */
+
 .dga-panel {
     --dga-panel-field-height: 2.5rem;
     --dga-panel-field-radius: var(--ddga-radius-sm);
-    --dga-panel-field-border: var(--ddga-gray-500);
+    --dga-panel-field-border: light-dark(var(--ddga-gray-500), var(--ddga-gray-400));
     --dga-panel-field-surface: var(--ddga-color-card);
     --dga-panel-field-hover: var(--ddga-color-secondary);
     --dga-panel-field-shadow: inset 0 0 0 1px var(--dga-panel-field-border);
@@ -9,7 +18,8 @@
     --dga-panel-field-error-shadow: inset 0 0 0 2px var(--ddga-color-error);
 }
 
-.dga-panel :is(.fi-fo-field, .fi-fo-field-content, .fi-fo-field-content-ctn) {
+/* Field wrappers, labels, and validation text. */
+.dga-panel :is(.fi-fo-field, .fi-fo-field-content, .fi-fo-field-content-ctn, .fi-fo-field-content-col) {
     color: var(--ddga-text-primary);
 }
 
@@ -18,18 +28,27 @@
     font-size: var(--ddga-font-size-sm);
     font-weight: var(--ddga-font-weight-medium);
     line-height: var(--ddga-font-line-height-sm);
+    text-align: start;
 }
 
-.dga-panel :is(.fi-fo-field-label-required-mark, .fi-fo-field-wrp-error-message, .fi-fo-field-wrp-error-list) {
+.dga-panel :is(.fi-fo-field-label-required-mark, .fi-fo-field-wrp-error-message) {
     color: var(--ddga-text-error);
 }
 
-.dga-panel :is(.fi-fo-field-content-slot .fi-sc-text:not(.fi-color), .fi-fo-radio-label-description) {
+.dga-panel :is(.fi-fo-radio-label-description, .fi-fo-checkbox-list-option-description) {
     color: var(--ddga-text-secondary);
     font-size: var(--ddga-font-size-sm);
+    line-height: var(--ddga-font-line-height-sm);
 }
 
-.dga-panel :is(.fi-input-wrp, .fi-fo-textarea, .fi-fo-rich-editor, .fi-fo-code-editor, .fi-fo-tags-input-wrp, .fi-fo-key-value-wrp, .fi-fo-file-upload-input-ctn) {
+.dga-panel .fi-fo-field-wrp-error-list {
+    color: var(--ddga-text-error);
+    font-size: var(--ddga-font-size-sm);
+    line-height: var(--ddga-font-line-height-sm);
+}
+
+/* Shared surfaces for text fields, composite fields, and async inputs. */
+.dga-panel :is(.fi-input-wrp, .fi-fo-textarea, .fi-fo-rich-editor, .fi-fo-code-editor, .fi-fo-markdown-editor, .fi-fo-tags-input-wrp, .fi-fo-key-value-wrp, .fi-fo-file-upload-input-ctn) {
     background-color: var(--dga-panel-field-surface);
     border-radius: var(--dga-panel-field-radius);
     box-shadow: var(--dga-panel-field-shadow);
@@ -37,20 +56,20 @@
     transition: box-shadow 120ms ease, background-color 120ms ease;
 }
 
-.dga-panel :is(.fi-input-wrp, .fi-fo-textarea, .fi-fo-rich-editor, .fi-fo-code-editor, .fi-fo-tags-input-wrp, .fi-fo-key-value-wrp, .fi-fo-file-upload-input-ctn):hover:not(.fi-disabled):not(:focus-within) {
+.dga-panel :is(.fi-input-wrp, .fi-fo-textarea, .fi-fo-rich-editor, .fi-fo-code-editor, .fi-fo-markdown-editor, .fi-fo-tags-input-wrp, .fi-fo-key-value-wrp, .fi-fo-file-upload-input-ctn):hover:not(.fi-disabled):not(.fi-invalid):not(:focus-within) {
     background-color: var(--dga-panel-field-hover);
 }
 
-.dga-panel :is(.fi-input-wrp, .fi-fo-textarea, .fi-fo-rich-editor, .fi-fo-code-editor, .fi-fo-tags-input-wrp, .fi-fo-key-value-wrp, .fi-fo-file-upload-input-ctn):focus-within {
+.dga-panel :is(.fi-input-wrp, .fi-fo-textarea, .fi-fo-rich-editor, .fi-fo-code-editor, .fi-fo-markdown-editor, .fi-fo-tags-input-wrp, .fi-fo-key-value-wrp, .fi-fo-file-upload-input-ctn):focus-within:not(.fi-disabled) {
     box-shadow: var(--dga-panel-field-focus-shadow);
 }
 
-.dga-panel :is(.fi-input-wrp, .fi-fo-textarea, .fi-fo-rich-editor, .fi-fo-code-editor, .fi-fo-tags-input-wrp, .fi-fo-key-value-wrp, .fi-fo-file-upload-input-ctn):has([aria-invalid='true']),
-.dga-panel :is(.fi-input-wrp, .fi-fo-textarea, .fi-fo-rich-editor, .fi-fo-code-editor, .fi-fo-tags-input-wrp, .fi-fo-key-value-wrp, .fi-fo-file-upload-input-ctn).fi-invalid {
+.dga-panel :is(.fi-input-wrp, .fi-fo-textarea, .fi-fo-rich-editor, .fi-fo-code-editor, .fi-fo-markdown-editor, .fi-fo-tags-input-wrp, .fi-fo-key-value-wrp, .fi-fo-file-upload-input-ctn):is(.fi-invalid, :has([aria-invalid='true'])) {
     box-shadow: var(--dga-panel-field-error-shadow);
 }
 
-.dga-panel :is(.fi-input, .fi-select-input, .fi-select-input-btn, .fi-fo-textarea textarea, .fi-fo-date-time-picker-trigger, .fi-fo-date-time-picker-display-text-input, .fi-fo-tags-input, .fi-fo-key-value) {
+/* Native and JS-enhanced input controls. */
+.dga-panel :is(.fi-input, select.fi-select-input, .fi-select-input-btn, .fi-fo-textarea textarea, .fi-fo-date-time-picker-trigger, .fi-fo-date-time-picker-display-text-input) {
     min-block-size: var(--dga-panel-field-height);
     color: var(--ddga-text-primary);
     font-size: var(--ddga-font-size-base);
@@ -58,13 +77,22 @@
     text-align: start;
 }
 
-.dga-panel :is(.fi-input, .fi-select-input, .fi-select-input-btn, .fi-fo-date-time-picker-trigger, .fi-fo-date-time-picker-display-text-input) {
+.dga-panel :is(.fi-input, select.fi-select-input, .fi-select-input-btn, .fi-fo-date-time-picker-trigger, .fi-fo-date-time-picker-display-text-input) {
     padding-block: var(--ddga-space-2);
     padding-inline: var(--ddga-space-4);
 }
 
-.dga-panel select.fi-select-input {
+.dga-panel :is(select.fi-select-input, .fi-select-input-btn) {
     padding-inline-end: var(--ddga-space-10);
+}
+
+.dga-panel .fi-select-input-ctn:has(.fi-select-input-value-remove-btn:not(:disabled)) .fi-select-input-btn {
+    padding-inline-end: 3.75rem;
+}
+
+.dga-panel .fi-select-input-ctn:has(.fi-select-input-value-remove-btn:focus-visible) {
+    outline: 2px solid var(--ddga-color-focus-ring);
+    outline-offset: 2px;
 }
 
 .dga-panel :is(.fi-fo-textarea textarea, .fi-fo-rich-editor-content, .fi-fo-code-editor textarea) {
@@ -77,31 +105,37 @@
     opacity: 1;
 }
 
-.dga-panel :is(.fi-input:disabled, .fi-select-input:disabled, .fi-fo-textarea textarea:disabled, .fi-fo-tags-input:disabled, .fi-fo-date-time-picker-trigger:disabled),
-.dga-panel :is(.fi-input-wrp, .fi-fo-textarea, .fi-fo-tags-input-wrp, .fi-fo-file-upload-input-ctn).fi-disabled {
+.dga-panel :is(.fi-input:disabled, .fi-select-input:disabled, .fi-select-input-btn:disabled, .fi-fo-textarea textarea:disabled, .fi-fo-tags-input .fi-input:disabled, .fi-fo-date-time-picker-trigger:disabled),
+.dga-panel :is(.fi-input-wrp, .fi-fo-textarea, .fi-fo-rich-editor, .fi-fo-code-editor, .fi-fo-markdown-editor, .fi-fo-tags-input, .fi-fo-key-value-wrp, .fi-fo-file-upload-input-ctn).fi-disabled,
+.dga-panel :is(.fi-select-input-btn, .fi-select-input-search-ctn).fi-disabled {
     background-color: var(--ddga-color-muted);
     color: var(--ddga-color-muted-foreground);
     cursor: not-allowed;
     opacity: .78;
 }
 
-.dga-panel :is(.fi-input:read-only, .fi-fo-textarea textarea:read-only) {
+.dga-panel :is(.fi-input:read-only, .fi-fo-textarea textarea:read-only, .fi-fo-date-time-picker-display-text-input:read-only) {
     background-color: var(--ddga-color-muted);
 }
 
-.dga-panel :is(.fi-input, .fi-select-input, .fi-select-input-btn, .fi-fo-textarea textarea, .fi-fo-date-time-picker-trigger, .fi-fo-tags-input, .fi-checkbox-input, .fi-radio-input, .fi-toggle, .fi-btn, .fi-icon-btn):focus-visible {
+/* Focus indicators stay visible for keyboard users in both directions. */
+.dga-panel :is(.fi-input, select.fi-select-input, .fi-select-input-btn, .fi-fo-textarea textarea, .fi-fo-date-time-picker-trigger, .fi-fo-date-time-picker-display-text-input, .fi-fo-date-time-picker-month-select, .fi-fo-date-time-picker-year-input, .fi-fo-date-time-picker-time-inputs input, .fi-checkbox-input, .fi-radio-input, .fi-toggle, .fi-select-input-option, .fi-fo-date-time-picker-calendar-day):focus-visible {
     outline: 2px solid var(--ddga-color-focus-ring);
     outline-offset: 2px;
 }
 
 .dga-panel :is(.fi-checkbox-input, .fi-radio-input) {
     accent-color: var(--ddga-color-primary);
-    border-color: var(--dga-panel-field-border);
+    box-shadow: inset 0 0 0 1px var(--dga-panel-field-border);
 }
 
-.dga-panel :is(.fi-checkbox-input, .fi-radio-input):checked {
+.dga-panel :is(.fi-checkbox-input, .fi-radio-input):is(:checked, :indeterminate) {
     background-color: var(--ddga-color-primary);
-    border-color: var(--ddga-color-primary);
+    box-shadow: none;
+}
+
+.dga-panel :is(.fi-checkbox-input, .fi-radio-input):is(.fi-invalid, [aria-invalid='true']) {
+    box-shadow: 0 0 0 2px var(--ddga-text-error);
 }
 
 .dga-panel :is(.fi-checkbox-input, .fi-radio-input):disabled {
@@ -109,6 +143,7 @@
     border-color: var(--ddga-color-border);
 }
 
+/* Toggle and option-list fields. */
 .dga-panel .fi-toggle:is(.fi-color-primary, :not(.fi-color)) {
     min-block-size: 1.5rem;
     border-color: var(--dga-panel-field-border);
@@ -121,12 +156,18 @@
     background-color: var(--ddga-color-primary);
 }
 
+.dga-panel .fi-toggle:disabled,
+.dga-panel .fi-toggle[aria-disabled='true'] {
+    cursor: not-allowed;
+    opacity: .64;
+}
+
 .dga-panel :is(.fi-toggle > div, .fi-toggle-on > div:first-child, .fi-toggle-off > div:first-child) {
     background-color: var(--ddga-color-primary-foreground);
     box-shadow: var(--ddga-shadow-sm);
 }
 
-.dga-panel .fi-fo-radio {
+.dga-panel :is(.fi-fo-radio, .fi-fo-checkbox-list) {
     color: var(--ddga-text-primary);
 }
 
@@ -134,11 +175,22 @@
     color: var(--ddga-text-primary);
 }
 
-.dga-panel :is(.fi-fo-radio-label-description, .fi-fo-checkbox-list-option-description) {
-    color: var(--ddga-text-secondary);
+.dga-panel :is(.fi-fo-radio-label, .fi-fo-checkbox-list-option):has(:focus-visible) {
+    border-radius: var(--ddga-radius-xs);
+    outline: 2px solid var(--ddga-color-focus-ring);
+    outline-offset: 2px;
 }
 
-.dga-panel :is(.fi-dropdown-panel, .fi-fo-date-time-picker-panel, .fi-fo-color-picker-panel, .fi-fo-builder-block-picker-ctn, .fi-global-search-results-ctn) {
+.dga-panel :is(.fi-fo-radio-label, .fi-fo-checkbox-list-option):has(:disabled) {
+    color: var(--ddga-color-muted-foreground);
+}
+
+.dga-panel .fi-fo-toggle-buttons-wrp:focus-within {
+    border-radius: var(--ddga-radius-sm);
+}
+
+/* Dropdowns, searchable selects, color pickers, and date pickers. */
+.dga-panel :is(.fi-fo-select .fi-dropdown-panel, .fi-fo-select .fi-select-input-options-ctn, .fi-fo-date-time-picker-panel, .fi-fo-color-picker-panel, .fi-fo-builder-block-picker-ctn) {
     border: 1px solid var(--ddga-color-border);
     border-radius: var(--ddga-radius-md);
     background-color: var(--ddga-color-card);
@@ -146,25 +198,53 @@
     box-shadow: var(--ddga-shadow-sm);
 }
 
-.dga-panel :is(.fi-dropdown-list-item, .fi-fo-date-time-picker-calendar-day, .fi-fo-builder-block-picker-group, .fi-global-search-result-link):hover {
+.dga-panel :is(.fi-select-input-option, .fi-fo-date-time-picker-calendar-day, .fi-fo-builder-block-picker-group):not(.fi-disabled):is(:hover, :focus-visible) {
     background-color: var(--ddga-color-secondary);
 }
 
-.dga-panel :is(.fi-select-input-option[aria-selected='true'], .fi-fo-date-time-picker-calendar-day.fi-selected, .fi-global-search-result-link[aria-selected='true']) {
-    background-color: var(--ddga-color-secondary);
+.dga-panel :is(.fi-select-input-option[aria-disabled='true'], .fi-fo-date-time-picker-calendar-day[aria-disabled='true'], .fi-fo-date-time-picker-calendar-day.fi-disabled) {
+    color: var(--ddga-color-muted-foreground);
+    cursor: not-allowed;
+    opacity: .58;
+}
+
+.dga-panel :is(.fi-select-input-option[aria-selected='true'], .fi-select-input-option.fi-selected) {
+    background-color: var(--dga-panel-selected);
     color: var(--dga-panel-link);
     font-weight: var(--ddga-font-weight-medium);
 }
 
 .dga-panel :is(.fi-fo-date-time-picker-calendar-day-today, .fi-fo-date-time-picker-calendar-day[aria-current='date']) {
-    box-shadow: inset 0 0 0 1px var(--ddga-color-primary);
+    box-shadow: inset 0 0 0 1px var(--dga-panel-link);
     color: var(--dga-panel-link);
 }
 
-.dga-panel :is(.fi-fo-date-time-picker-calendar-header-day, .fi-fo-date-time-picker-calendar-description) {
+.dga-panel .fi-fo-date-time-picker-calendar-day.fi-selected:not(.fi-disabled) {
+    background-color: var(--ddga-color-primary);
+    color: var(--ddga-color-primary-foreground);
+    box-shadow: none;
+}
+
+.dga-panel :is(.fi-fo-date-time-picker-calendar-day, .fi-select-input-option).fi-focused {
+    outline: 2px solid var(--ddga-color-focus-ring);
+    outline-offset: 1px;
+}
+
+.dga-panel :is(.fi-fo-date-time-picker-month-select, .fi-fo-date-time-picker-year-input, .fi-fo-date-time-picker-time-inputs input) {
+    background-color: transparent;
+    color: var(--ddga-text-primary);
+    font-size: var(--ddga-font-size-sm);
+}
+
+.dga-panel :is(.fi-fo-date-time-picker-calendar-header-day, .fi-fo-date-time-picker-calendar-description, .fi-fo-date-time-picker-time-input-separator) {
     color: var(--ddga-text-secondary);
 }
 
+.dga-panel .fi-fo-date-time-picker-calendar-day:not(.fi-disabled):not(.fi-selected):not([aria-current='date']) {
+    color: var(--ddga-text-primary);
+}
+
+/* Tags and key/value fields. */
 .dga-panel :is(.fi-fo-tags-input-tags-ctn, .fi-fo-tags-input-wrp) {
     gap: var(--ddga-space-2);
 }
@@ -176,13 +256,69 @@
     color: var(--ddga-text-primary);
 }
 
+.dga-panel .fi-fo-tags-input .fi-badge-delete-btn:focus-visible {
+    outline: 2px solid var(--ddga-color-focus-ring);
+    outline-offset: 2px;
+}
+
+.dga-panel :is(.fi-fo-key-value-table-ctn, .fi-fo-key-value-table, .fi-fo-table-repeater) {
+    border-color: var(--ddga-color-border);
+}
+
+.dga-panel :is(.fi-fo-key-value-table thead, .fi-fo-table-repeater thead) {
+    background-color: var(--ddga-color-muted);
+    color: var(--ddga-text-primary);
+}
+
+.dga-panel :is(.fi-fo-key-value-table th, .fi-fo-key-value-table td, .fi-fo-table-repeater th, .fi-fo-table-repeater td) {
+    border-color: var(--ddga-color-border);
+    text-align: start;
+}
+
+.dga-panel .filepond--media-preview :is(.playpausebtn, button):focus-visible {
+    outline: 2px solid var(--ddga-color-focus-ring);
+    outline-offset: 2px;
+}
+
+/* File uploads, including the FilePond surface used by Filament. */
 .dga-panel :is(.fi-fo-file-upload-input-ctn, .fi-fo-file-upload-editor-window) {
     border: 1px dashed var(--ddga-color-input);
 }
 
-.dga-panel .fi-fo-file-upload-error-message,
-.dga-panel .fi-fo-rich-editor-file-validation-message {
+.dga-panel :is(.fi-fo-file-upload-error-message, .fi-fo-rich-editor-file-validation-message) {
     color: var(--ddga-text-error);
+}
+
+.dga-panel .fi-fo-file-upload .filepond--root {
+    background-color: var(--dga-panel-field-surface);
+    color: var(--ddga-text-primary);
+    box-shadow: var(--dga-panel-field-shadow);
+}
+
+.dga-panel .fi-fo-file-upload .filepond--root[data-disabled='disabled'] {
+    background-color: var(--ddga-color-muted);
+    opacity: .78;
+}
+
+.dga-panel .fi-fo-file-upload .filepond--panel-root {
+    background-color: transparent;
+}
+
+.dga-panel :is(.fi-fo-file-upload .filepond--drop-label, .fi-fo-file-upload .filepond--drop-label label) {
+    color: var(--ddga-text-secondary);
+}
+
+.dga-panel .fi-fo-file-upload .filepond--label-action {
+    color: var(--ddga-text-brand);
+    font-weight: var(--ddga-font-weight-medium);
+    text-decoration: underline;
+    text-decoration-thickness: .08em;
+    text-underline-offset: .15em;
+}
+
+.dga-panel .fi-fo-file-upload :is(.filepond--browser, .filepond--file-action-button):focus-visible {
+    outline: 2px solid var(--ddga-color-focus-ring);
+    outline-offset: 2px;
 }
 
 .dga-panel :is(.fi-fo-file-upload-editor-window, .fi-fo-rich-editor-panel, .fi-fo-rich-editor-floating-toolbar, .fi-fo-rich-editor-toolbar) {
@@ -191,12 +327,62 @@
     color: var(--ddga-text-primary);
 }
 
-.dga-panel :is(.fi-fo-rich-editor-tool, .fi-fo-rich-editor-dropdown-tool-trigger, .fi-fo-rich-editor-dropdown-tool-option):hover {
-    background-color: var(--ddga-color-secondary);
-    color: var(--dga-panel-link);
+/* Rich text, markdown, and code editors. */
+.dga-panel .fi-fo-rich-editor-content {
+    color: var(--ddga-text-primary);
 }
 
-.dga-panel :is(.fi-section:not(.fi-section-not-contained), .fi-fo-repeater-item, .fi-fo-builder-item, .fi-fo-key-value-table-ctn, .fi-fo-simple-repeater-item, .fi-fo-table-repeater) {
+.dga-panel .fi-fo-rich-editor-content[contenteditable='true']:focus-visible {
+    outline: 2px solid var(--ddga-color-focus-ring);
+    outline-offset: -2px;
+}
+
+.dga-panel :is(.fi-fo-rich-editor-tool, .fi-fo-rich-editor-dropdown-tool-trigger, .fi-fo-rich-editor-dropdown-tool-option):is(:hover, :focus-visible) {
+    background-color: var(--ddga-color-secondary);
+    color: var(--ddga-text-brand);
+}
+
+.dga-panel :is(.fi-fo-rich-editor-tool[aria-pressed='true'], .fi-fo-rich-editor-tool.fi-active, .fi-fo-rich-editor-dropdown-tool-trigger[aria-expanded='true']) {
+    background-color: var(--ddga-color-secondary);
+    color: var(--ddga-text-brand);
+}
+
+.dga-panel :is(.fi-fo-code-editor, .fi-fo-markdown-editor) {
+    border: 1px solid var(--ddga-color-border);
+    border-radius: var(--ddga-radius-md);
+    font-family: var(--ddga-font-mono);
+}
+
+.dga-panel .fi-fo-code-editor .cm-editor,
+.dga-panel .fi-fo-markdown-editor .CodeMirror {
+    background-color: var(--ddga-color-card);
+    color: var(--ddga-text-primary);
+}
+
+.dga-panel .fi-fo-code-editor .cm-gutters {
+    border-inline-end: 1px solid var(--ddga-color-border);
+    background-color: var(--ddga-color-muted);
+    color: var(--ddga-text-secondary);
+}
+
+.dga-panel :is(.fi-fo-code-editor .cm-editor.cm-focused, .fi-fo-markdown-editor .CodeMirror-focused) {
+    outline: 2px solid var(--ddga-color-focus-ring);
+    outline-offset: -2px;
+}
+
+.dga-panel :is(.fi-fo-builder-block-picker-group-label, .fi-fo-rich-editor-custom-blocks-group-header) {
+    color: var(--ddga-text-secondary);
+    font-size: var(--ddga-font-size-sm);
+    font-weight: var(--ddga-font-weight-semibold);
+}
+
+.dga-panel :is(.fi-fo-builder-block-picker-group, .fi-fo-rich-editor-custom-block-btn):is(:hover, :focus-within) {
+    border-color: var(--ddga-color-primary);
+    background-color: var(--ddga-color-secondary);
+}
+
+/* Repeater, builder, and form-owned table structures. */
+.dga-panel :is(.fi-fo-repeater-item, .fi-fo-builder:not(.fi-fo-builder-not-contained) .fi-fo-builder-item, .fi-fo-simple-repeater-item, .fi-fo-key-value-table-ctn, .fi-fo-table-repeater) {
     border: 1px solid var(--ddga-color-border);
     border-radius: var(--ddga-radius-md);
     background-color: var(--ddga-color-card);
@@ -204,7 +390,7 @@
     box-shadow: var(--ddga-shadow-sm);
 }
 
-.dga-panel :is(.fi-section:not(.fi-section-not-contained) > .fi-section-header, .fi-fo-repeater-item-header, .fi-fo-builder-item-header, .fi-fo-table-repeater thead, .fi-fo-key-value-table thead) {
+.dga-panel :is(.fi-fo-repeater-item-header, .fi-fo-builder:not(.fi-fo-builder-not-contained) .fi-fo-builder-item-header, .fi-fo-table-repeater thead, .fi-fo-key-value-table thead) {
     border-color: var(--ddga-color-border);
     background-color: var(--ddga-color-muted);
     color: var(--ddga-text-primary);
@@ -212,39 +398,14 @@
 
 .dga-panel :is(.fi-fo-repeater-add, .fi-fo-builder-actions, .fi-fo-table-repeater-add, .fi-fo-simple-repeater-add) {
     border-color: var(--ddga-color-border);
-    color: var(--dga-panel-link);
+    color: var(--ddga-text-brand);
 }
 
-.dga-panel :is(.fi-fo-repeater-add, .fi-fo-builder-actions, .fi-fo-table-repeater-add, .fi-fo-simple-repeater-add):hover {
+.dga-panel :is(.fi-fo-repeater-add, .fi-fo-builder-actions, .fi-fo-table-repeater-add, .fi-fo-simple-repeater-add):is(:hover, :focus-visible) {
     background-color: var(--ddga-color-secondary);
 }
 
-.dga-panel :is(.fi-tabs, .fi-sc-tabs, .fi-sc-wizard) {
-    border-color: var(--ddga-color-border);
-    background-color: var(--ddga-color-card);
-}
-
-.dga-panel :is(.fi-tabs-item, .fi-sc-tabs-tab, .fi-sc-wizard-header-step-btn) {
-    color: var(--ddga-text-secondary);
-}
-
-.dga-panel :is(.fi-tabs-item:hover, .fi-sc-tabs-tab:hover, .fi-sc-wizard-header-step-btn:hover) {
-    color: var(--dga-panel-link);
-    background-color: var(--ddga-color-secondary);
-}
-
-.dga-panel :is(.fi-tabs-item.fi-active, .fi-sc-tabs-tab.fi-active, .fi-sc-wizard-header-step.fi-active .fi-sc-wizard-header-step-btn) {
-    color: var(--dga-panel-link);
-    background-color: var(--ddga-color-secondary);
-    box-shadow: inset 0 -2px 0 var(--ddga-color-primary);
-}
-
-.dga-panel :is(.fi-sc-wizard-header-step.fi-completed .fi-sc-wizard-header-step-number, .fi-sc-wizard-header-step.fi-active .fi-sc-wizard-header-step-number) {
-    border-color: var(--ddga-color-primary);
-    background-color: var(--ddga-color-primary);
-    color: var(--ddga-color-primary-foreground);
-}
-
+/* Range slider (noUiSlider is the native Filament implementation). */
 .dga-panel .fi-fo-slider .noUi-target {
     border: 0;
     border-radius: var(--ddga-radius-sm);
@@ -268,53 +429,35 @@
     display: none;
 }
 
-.dga-panel :is(.fi-fo-code-editor, .fi-fo-markdown-editor) {
-    font-family: var(--ddga-font-mono);
+.dga-panel .fi-fo-slider .noUi-handle:focus-visible {
+    outline: 2px solid var(--ddga-color-focus-ring);
+    outline-offset: 3px;
 }
 
-.dga-panel :is(.fi-fo-code-editor, .fi-fo-markdown-editor) {
+.dga-panel .fi-fo-slider .noUi-tooltip {
     border: 1px solid var(--ddga-color-border);
-    border-radius: var(--ddga-radius-md);
+    border-radius: var(--ddga-radius-sm);
+    background-color: var(--ddga-color-card);
+    color: var(--ddga-text-primary);
 }
 
-.dga-panel :is(.fi-fo-builder-block-picker-group-label, .fi-fo-rich-editor-custom-blocks-group-header) {
+.dga-panel .fi-fo-slider .noUi-pips .noUi-value {
     color: var(--ddga-text-secondary);
-    font-size: var(--ddga-font-size-sm);
-    font-weight: var(--ddga-font-weight-semibold);
 }
 
-.dga-panel :is(.fi-fo-builder-block-picker-group, .fi-fo-rich-editor-custom-block-btn):hover {
-    border-color: var(--ddga-color-primary);
-    background-color: var(--ddga-color-secondary);
-}
-
-.dga-panel :is(.fi-fo-field-wrp-error-message, .fi-fo-field-wrp-error-list) {
-    font-size: var(--ddga-font-size-sm);
-    line-height: var(--ddga-font-line-height-sm);
-}
-
-.dga-panel :is(.fi-fo-field-wrp-error-message, .fi-fo-field-content-slot .fi-sc-text:not(.fi-color)):dir(rtl) {
-    text-align: start;
-}
-
-.dga-panel .fi-btn:disabled,
-.dga-panel .fi-icon-btn:disabled {
-    cursor: not-allowed;
-    opacity: .58;
-}
-
-.dga-panel :is(.fi-input, .fi-select-input, .fi-select-input-btn, .fi-fo-textarea textarea, .fi-fo-date-time-picker-trigger, .fi-fo-file-upload-input-ctn, .fi-fo-rich-editor, .fi-fo-code-editor, .fi-fo-tags-input-wrp, .fi-checkbox-input, .fi-radio-input, .fi-toggle, .fi-btn, .fi-icon-btn) {
+/* Motion and forced-colors fallbacks preserve keyboard visibility. */
+.dga-panel :is(.fi-input, select.fi-select-input, .fi-select-input-btn, .fi-fo-textarea textarea, .fi-fo-date-time-picker-trigger, .fi-fo-file-upload-input-ctn, .fi-fo-rich-editor, .fi-fo-code-editor, .fi-fo-markdown-editor, .fi-fo-tags-input-wrp, .fi-fo-key-value-wrp, .fi-checkbox-input, .fi-radio-input, .fi-toggle) {
     transition-duration: 120ms;
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .dga-panel :is(.fi-input-wrp, .fi-fo-textarea, .fi-fo-rich-editor, .fi-fo-code-editor, .fi-fo-tags-input-wrp, .fi-fo-key-value-wrp, .fi-btn, .fi-icon-btn, .fi-toggle, .fi-tabs-item, .fi-sc-tabs-tab) {
+    .dga-panel :is(.fi-input-wrp, .fi-fo-textarea, .fi-fo-rich-editor, .fi-fo-code-editor, .fi-fo-markdown-editor, .fi-fo-tags-input-wrp, .fi-fo-key-value-wrp, .fi-toggle) {
         transition: none;
     }
 }
 
 @media (forced-colors: active) {
-    .dga-panel :is(.fi-input-wrp, .fi-fo-textarea, .fi-fo-rich-editor, .fi-fo-code-editor, .fi-fo-tags-input-wrp, .fi-fo-key-value-wrp, .fi-fo-file-upload-input-ctn, .fi-section, .fi-fo-repeater-item, .fi-fo-builder-item) {
+    .dga-panel :is(.fi-input-wrp, .fi-fo-textarea, .fi-fo-rich-editor, .fi-fo-code-editor, .fi-fo-markdown-editor, .fi-fo-tags-input-wrp, .fi-fo-key-value-wrp, .fi-fo-file-upload-input-ctn, .fi-fo-repeater-item, .fi-fo-builder-item, .fi-fo-table-repeater) {
         border: 1px solid CanvasText;
         box-shadow: none;
     }
@@ -323,4 +466,65 @@
         outline: 2px solid Highlight;
         outline-offset: 2px;
     }
+}
+
+/* Long option labels and editors stay within their grid cell at 320px.
+   Numeric codes retain the native left-to-right entry order in Arabic. */
+.dga-panel :is(.fi-fo-select-wrp, .fi-fo-modal-table-select, .fi-fo-text-input, .fi-fo-toggle-wrp) {
+    min-inline-size: 0;
+}
+
+.dga-panel :is(.fi-select-input-placeholder, .fi-fo-modal-table-select-placeholder) {
+    color: var(--ddga-text-secondary);
+    overflow-wrap: anywhere;
+}
+
+.dga-panel .fi-one-time-code-input-ctn {
+    max-inline-size: 100%;
+    gap: clamp(.25rem, 1vw, .5rem);
+}
+
+.dga-panel .fi-one-time-code-input-digit {
+    min-inline-size: 0;
+    border-color: var(--dga-panel-field-border);
+    border-radius: var(--dga-panel-field-radius);
+    background-color: var(--dga-panel-field-surface);
+    color: var(--ddga-text-primary);
+    font-family: var(--ddga-font-mono);
+}
+
+.dga-panel .fi-one-time-code-input-digit:focus {
+    border-color: var(--ddga-color-focus-ring);
+    box-shadow: 0 0 0 1px var(--ddga-color-focus-ring);
+}
+
+.dga-panel .fi-one-time-code-input-digit[aria-invalid='true'] {
+    border-color: var(--ddga-text-error);
+}
+
+.dga-panel .fi-fo-rich-editor-toolbar-group {
+    max-inline-size: 100%;
+    flex-wrap: wrap;
+}
+
+.dga-panel .fi-fo-code-editor .cm-scroller {
+    direction: ltr;
+    font-family: var(--ddga-font-mono);
+}
+
+.dga-panel .fi-fo-code-editor .cm-content {
+    min-inline-size: 0;
+    flex: 1 1 auto;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.dga-panel .fi-fo-toggle-buttons.fi-btn-group {
+    flex-wrap: wrap;
+}
+
+.dga-panel .fi-fo-toggle-buttons.fi-btn-group .fi-btn {
+    min-inline-size: 0;
+    padding-inline: var(--ddga-space-2);
+    overflow-wrap: anywhere;
 }

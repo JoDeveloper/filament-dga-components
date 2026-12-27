@@ -18,8 +18,10 @@ final class ThemePanel extends PanelProvider
         return $panel
             ->id('theme')
             ->path('theme')
+            ->login(ThemeLogin::class)
+            ->topNavigation(fn (): bool => request()->boolean('top'))
             ->brandName(fn (): string => app()->isLocale('ar') ? 'بوابة الخدمات' : 'Service portal')
-            ->pages([ThemeShowcase::class])
+            ->pages([ThemeShowcase::class, ThemeFields::class, ThemeLayouts::class, ThemeRecords::class])
             ->renderHook(PanelsRenderHook::GLOBAL_SEARCH_AFTER, fn () => view('theme-switcher'))
             ->middleware(['web', DispatchServingFilamentEvent::class])
             ->plugin(FilamentDgaPlugin::make()->panelTheme());

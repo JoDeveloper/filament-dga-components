@@ -5,10 +5,17 @@ import postcss from 'postcss'
 // The empty template comes from Filament's body-start hook. Scoping to it
 // keeps cached styles inert after navigating to another panel with Livewire.
 const panel = 'body.fi-body:has(>template[data-dga-panel])'
+const roles = {
+    primary: 'brand',
+    gray: 'gray',
+    danger: 'error',
+    success: 'success',
+    warning: 'warning',
+    info: 'info',
+}
 
 export async function buildPanelTheme({ css, scope, dark, fonts }) {
     const output = postcss.parse(fonts)
-    const palette = postcss.rule({ selector: panel })
     // Reuse the component build's validated brand overrides, without importing
     // its component selectors, keyframes, resets or Alpine runtime.
     css.walkRules((rule) => {
@@ -18,19 +25,43 @@ export async function buildPanelTheme({ css, scope, dark, fonts }) {
                 output.append(rule.parent.clone({ nodes: [] }).append(variables))
             } else {
                 output.append(variables)
-                for (const step of [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950]) {
-                    palette.append({ prop: '--primary-' + step, value: 'var(--ddga-brand-' + step + ')' })
-                }
             }
         } else if (rule.selector === dark + ' ' + scope + ',' + scope + dark) {
             output.append(rule.clone({ selector: dark + ' ' + panel }))
         }
     })
-    output.append(palette)
-    for (const name of ['shell', 'forms', 'data', 'actions']) {
+    // Map the native variables at the panel boundary. Filament still resolves the
+    // shade for each control, including custom colors registered by the host.
+    for (const [role, token] of Object.entries(roles)) {
+        const selector =
+            role === 'primary'
+                ? panel
+                : panel.replace('[data-dga-panel]', `[data-dga-panel]:not([data-keep-colors~="${role}"])`)
+        const palette = postcss.rule({ selector })
+        for (const step of [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950]) {
+            palette.append({ prop: `--${role}-${step}`, value: `var(--ddga-${token}-${step})` })
+        }
+        output.append(palette)
+        // Filament calculated these contrast pairs for its original PHP
+        // palettes. Re-pair filled actions when the CSS replaces that palette.
+        if (role !== 'primary' && role !== 'gray') {
+            const button = postcss.rule({ selector: `${selector} .fi-btn.fi-color-${role}:not(.fi-outlined)` })
+            for (const [prefix, base, hover, ink] of [
+                ['', 700, 800, 'white'],
+                ['dark-', 300, 200, 'var(--color-950)'],
+            ]) {
+                button.append({ prop: `--${prefix}bg`, value: `var(--color-${base})` })
+                button.append({ prop: `--${prefix}hover-bg`, value: `var(--color-${hover})` })
+                button.append({ prop: `--${prefix}text`, value: ink })
+                button.append({ prop: `--${prefix}hover-text`, value: ink })
+            }
+            output.append(button)
+        }
+    }
+    for (const name of ['shell', 'forms', 'schemas', 'data', 'actions']) {
         const sheet = postcss.parse(await readFile('resources/css/theme/' + name + '.css', 'utf8'))
         sheet.walkRules((rule) => {
-            if (!rule.selectors.every((selector) => selector.startsWith('.dga-panel'))) {
+            if (!rule.selectors.every((selector) => /^\.dga-panel(?=$|[\s:.>])/.test(selector))) {
                 throw new Error('Unscoped panel rule in ' + name + ': ' + rule.selector)
             }
             rule.selector = rule.selector.replaceAll('.dga-panel', panel)

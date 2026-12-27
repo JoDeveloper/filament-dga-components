@@ -1,0 +1,205 @@
+import assert from 'node:assert/strict'
+import { AxeBuilder } from '@axe-core/playwright'
+import { engine, launchBrowser } from './engine.mjs'
+import { inspectText } from './contrast.mjs'
+
+const base = process.env.DGA_URL || 'http://127.0.0.1:8731'
+const browser = await launchBrowser()
+const errors = []
+
+async function scan(page, state, selectors) {
+    for (const selector of selectors.split(' ')) {
+        await page
+            .locator(selector + ':visible')
+            .first()
+            .waitFor()
+    }
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)
+    assert(overflow <= 1, state + ': horizontal overflow ' + overflow)
+    const { violations } = await new AxeBuilder({ page })
+        .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+        .analyze()
+    for (const { id, nodes } of violations) {
+        for (const node of nodes) errors.push([state, id, node.target, node.failureSummary])
+    }
+}
+
+async function contrast(page, selector) {
+    const node = page.locator(selector).first()
+    await node.waitFor()
+    const { fg, bg, ratio } = await node.evaluate(inspectText, null)
+    if (ratio < 4.5) errors.push([page.url(), selector, fg, bg, ratio])
+}
+
+async function fields(page, state) {
+    const tabs = page.locator('.fi-tabs-item')
+    const open = async (index) => {
+        await tabs.nth(index).press('Enter')
+        await page.locator('.fi-tabs-item[aria-selected=true]').and(tabs.nth(index)).waitFor()
+    }
+    await scan(page, state, '.fi-fo-text-input .fi-fo-textarea')
+    await open(1)
+    await scan(
+        page,
+        state + ' choices',
+        '.fi-one-time-code-input-digit .fi-fo-checkbox-list .fi-fo-radio .fi-fo-toggle-buttons .fi-fo-color-picker .noUi-handle .fi-select-input-btn',
+    )
+    await contrast(page, '.fi-fo-toggle-buttons [aria-pressed=true]')
+    const code = page.locator('.fi-one-time-code-input-ctn')
+    assert.equal(await code.getAttribute('dir'), 'ltr')
+    assert.equal(await code.locator('input').count(), 6)
+    for (const button of await page
+        .locator('.fi-select-input-value-remove-btn:visible, .fi-badge-delete-btn:visible')
+        .all()) {
+        const { width, height } = await button.boundingBox()
+        assert(Math.min(width, height) >= 24, state + ' removal button')
+    }
+    const select = page.locator('[id="form.service"]')
+    await select.press('Enter')
+    await scan(page, state + ' options', '.fi-select-input-option')
+    await page.keyboard.press('Escape')
+    await page.locator('.fi-select-input-option:visible').first().waitFor({ state: 'hidden' })
+    await page.locator('.fi-fo-modal-table-select button').press('Enter')
+    await page.locator('.fi-modal-window:focus-within').waitFor()
+    await scan(page, state + ' table picker', '.fi-modal-window .fi-ta-row')
+    await page.keyboard.press('Escape')
+    await page.locator('.fi-modal-window').waitFor({ state: 'detached' })
+
+    await open(2)
+    await scan(
+        page,
+        state + ' editors',
+        '.fi-fo-date-time-picker .filepond--root .fi-fo-rich-editor-toolbar .CodeMirror .cm-editor',
+    )
+    await page.locator('[id="form.submitted_at"]').press('Enter')
+    await scan(page, state + ' calendar', '.fi-fo-date-time-picker-calendar-day')
+    await page.keyboard.press('Escape')
+    await open(3)
+    await scan(
+        page,
+        state + ' collections',
+        '.fi-fo-tags-input .fi-fo-key-value .fi-fo-repeater-item .fi-fo-builder-item [data-testid=conditions]',
+    )
+    await open(0)
+    const applicant = page.locator('[id="form.applicant"]')
+    await applicant.fill('')
+    await page.locator('[data-testid=theme-fields-submit]').press('Enter')
+    await scan(page, state + ' validation', '.fi-fo-field-wrp-error-message')
+    assert.equal(await applicant.getAttribute('aria-invalid'), 'true')
+    assert.match(await applicant.getAttribute('aria-describedby'), /error/)
+    await contrast(page, '.fi-fo-field-wrp-error-message:visible')
+    await page.locator('[data-testid=theme-fields-reset]').press('Enter')
+    await page.locator('.fi-fo-field-wrp-error-message:visible').first().waitFor({ state: 'hidden' })
+}
+
+async function layouts(page, state) {
+    await scan(
+        page,
+        state,
+        '.fi-callout .fi-section .fi-fieldset .fi-sc-wizard .fi-empty-state .fi-in-icon .fi-in-text .fi-in-key-value .fi-in-image .fi-in-color .fi-in-code .fi-in-repeatable .fi-in-view-entry .fi-sc-fused-group .fi-sc-unordered-list',
+    )
+    await contrast(page, '.fi-sc-text.fi-color-success')
+    await contrast(page, '.fi-btn.fi-color-success')
+    const vertical = page.locator('.fi-tabs.fi-vertical')
+    const items = vertical.locator('[role=tab]')
+    await items.first().press('ArrowDown')
+    await items.nth(1).press('Enter')
+    assert.equal(await items.nth(1).getAttribute('aria-selected'), 'true')
+    const rule = await items.nth(1).evaluate((el) => getComputedStyle(el).borderInlineStartWidth)
+    assert.equal(rule, '2px')
+    await page.locator('.fi-sc-wizard-footer button:visible').last().press('Enter')
+    await scan(page, state + ' wizard', '.fi-sc-wizard-step.fi-active .fi-toggle')
+}
+
+async function records(page, state) {
+    await scan(
+        page,
+        state,
+        '.fi-wi-chart canvas .fi-ta-checkbox .fi-ta-toggle .fi-ta-select .fi-ta-text-input .fi-ta-color .fi-ta-image .fi-ta-icon',
+    )
+    await page.locator('.fi-ta-filters-dropdown .fi-dropdown-trigger button').press('Enter')
+    await scan(page, state + ' filters', '.fi-ta-filters')
+    await page.keyboard.press('Escape')
+    await page.locator('.fi-ta-col-manager-dropdown .fi-dropdown-trigger button').press('Enter')
+    await scan(page, state + ' columns', '.fi-ta-col-manager')
+    await page.keyboard.press('Escape')
+    await page.locator('.fi-ta-row .fi-ac-link-action').first().press('Enter')
+    await page.locator('.fi-modal-slide-over .fi-modal-window:focus-within').waitFor()
+    await scan(page, state + ' slide-over', '.fi-modal-window')
+    await page.keyboard.press('Escape')
+    await page.locator('.fi-modal-window').waitFor({ state: 'detached' })
+    await page.locator('input[type=search]').fill('00000')
+    await scan(page, state + ' empty', '.fi-ta-empty-state')
+}
+
+async function login(page, state) {
+    await scan(page, state, '.fi-simple-main .fi-checkbox-input')
+    const password = page.locator('[id="form.password"]')
+    await password.press('Tab')
+    await page.keyboard.press('Enter')
+    await page.locator('[x-ref=hidePasswordAction]:focus').waitFor()
+    assert.equal(await password.getAttribute('type'), 'text')
+    await page.keyboard.press('Enter')
+    await page.locator('[x-ref=showPasswordAction]:focus').waitFor()
+    assert.equal(await password.getAttribute('type'), 'password')
+}
+
+async function check(lang, colorScheme, width) {
+    const context = await browser.newContext({
+        locale: lang,
+        colorScheme,
+        reducedMotion: 'reduce',
+        viewport: { width, height: 960 },
+    })
+    const state = [lang, colorScheme, width].join(' ')
+    try {
+        for (const [route, exercise] of Object.entries({ fields, layouts, records, login })) {
+            const page = await context.newPage()
+            const label = state + ' ' + route
+            page.setDefaultTimeout(8000)
+            page.on('pageerror', (error) => errors.push([label, error.message]))
+            page.on('response', (response) => {
+                if (response.status() >= 400) errors.push([label, response.status(), response.url()])
+            })
+            try {
+                const result = await page.goto(
+                    base + '/theme/' + route + '?lang=' + lang + (route === 'records' ? '&top=1' : ''),
+                )
+                assert(result.ok(), label)
+                await page.waitForFunction(() => !!window.Livewire)
+                await page.evaluate(() => document.fonts.ready)
+                assert.equal(await page.locator('html').getAttribute('lang'), lang)
+                assert.equal(await page.locator('html').getAttribute('dir'), lang === 'ar' ? 'rtl' : 'ltr')
+                assert.equal(await page.locator('html.dark').count(), Number(colorScheme === 'dark'))
+                const colors = await page.evaluate(() =>
+                    ['primary', 'gray', 'danger', 'warning', 'success', 'info'].map((role) =>
+                        getComputedStyle(document.body)
+                            .getPropertyValue('--' + role + '-600')
+                            .trim()
+                            .toLowerCase(),
+                    ),
+                )
+                assert.deepEqual(colors, ['#1b8354', '#4d5761', '#d92d20', '#dc6803', '#079455', '#1570ef'])
+                await exercise(page, label)
+            } catch (error) {
+                errors.push([label, error.message])
+            } finally {
+                await page.close()
+            }
+        }
+        console.log(engine, state, 'checked')
+    } finally {
+        await context.close()
+    }
+}
+
+try {
+    for (const lang of ['en', 'ar']) {
+        for (const mode of ['light', 'dark']) {
+            for (const width of [1360, 320]) await check(lang, mode, width)
+        }
+    }
+    assert.deepEqual(errors, [])
+} finally {
+    await browser.close()
+}

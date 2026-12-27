@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace FilamentDga\Tests\Feature;
 
 use Filament\Panel;
+use Filament\Support\Colors\Color;
 use Filament\Support\Facades\FilamentAsset;
 use Filament\Support\Facades\FilamentView;
 use Filament\View\PanelsRenderHook;
@@ -115,6 +116,7 @@ class IntegrationTest extends TestCase
         self::assertStringContainsString('--dga-brand-600:#123456;', $styles);
         self::assertStringContainsString('nonce="panel-nonce"', $styles);
         self::assertSame(1, substr_count($body, 'data-dga-panel'));
+        self::assertStringNotContainsString('data-keep-colors', $body);
         self::assertSame('', trim($scripts));
 
         // A fresh hook render emits one stylesheet and one marker, never duplicates.
@@ -122,6 +124,18 @@ class IntegrationTest extends TestCase
         $repeatBody = FilamentView::renderHook(PanelsRenderHook::BODY_START)->toHtml();
         self::assertSame(1, substr_count($repeatStyles, 'filament-dga-panel.css'));
         self::assertSame(1, substr_count($repeatBody, 'data-dga-panel'));
+    }
+
+    public function test_panel_theme_preserves_registered_status_palettes(): void
+    {
+        $panel = Panel::make()->id('custom-palette')
+            ->colors(['success' => Color::Emerald, 'warning' => Color::Orange])
+            ->plugin(FilamentDgaPlugin::make()->panelTheme());
+        filament()->setCurrentPanel($panel);
+        $panel->boot();
+
+        $marker = FilamentView::renderHook(PanelsRenderHook::BODY_START)->toHtml();
+        self::assertStringContainsString('data-keep-colors="success warning"', $marker);
     }
 
     public function test_locale_and_direction_are_scoped_and_translations_have_matching_keys(): void
