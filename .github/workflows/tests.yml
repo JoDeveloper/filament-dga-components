@@ -91,15 +91,17 @@ jobs:
         if: matrix.laravel == 13 && matrix.php == '8.3'
         run: |
           npm run demo:test
-          # Only the standalone HTML belongs on Pages. Never upload the checkout.
+          # Only the two standalone HTML files belong on Pages. Never upload the checkout.
           mkdir "$RUNNER_TEMP/demo-site"
-          install -m 0644 test-results/demo/index.html "$RUNNER_TEMP/demo-site/index.html"
+          install -m 0644 test-results/demo/{index,panel-theme}.html "$RUNNER_TEMP/demo-site/"
       - name: Save the demo for repository members
         if: github.event.repository.private && github.event_name == 'push' && matrix.laravel == 13 && matrix.php == '8.3'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: filament-dga-demo
-          path: test-results/demo/index.html
+          path: |
+            test-results/demo/index.html
+            test-results/demo/panel-theme.html
           if-no-files-found: error
           retention-days: 30
       - name: Package the online demo for GitHub Pages

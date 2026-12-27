@@ -12,11 +12,12 @@
 
 Build English and Arabic forms, dashboards and service pages in Laravel. All **70 components** have a fluent Filament PHP API and a Blade tag, with support for Livewire, right-to-left layouts and dark mode.
 
-**[Online demo](https://jodeveloper.github.io/filament-dga-components/)** · Explore all 70 components in English or Arabic. [Try it offline](CONTRIBUTING.md#offline-demo)
+| Online demo | English | العربية |
+| --- | --- | --- |
+| Explore 70 components and [676 variants](docs/variants.md) | [Component explorer](https://jodeveloper.github.io/filament-dga-components/) | [معرض المكوّنات](https://jodeveloper.github.io/filament-dga-components/#ar/button) |
+| Compare the DGA panel theme with default Filament | [Panel theme](https://jodeveloper.github.io/filament-dga-components/panel-theme.html) | [سمة اللوحة](https://jodeveloper.github.io/filament-dga-components/panel-theme.html#ar) |
 
-[Try vertical tabs](https://jodeveloper.github.io/filament-dga-components/#tabs/vertical) · [Browse all variants and states](docs/variants.md)
-
-In **Live preview**, use **EN / عربي** to switch the example and code, and **LTR / RTL** to change direction without switching the page language.
+In **Live preview**, switch the sample language and writing direction independently. [Run both demos offline](CONTRIBUTING.md#offline-demo).
 
 [Quick start](#quick-start) · [All 70 components](docs/components.md) · [Documentation](docs/README.md) · [Official sources](#official-sources) · [العربية](README.ar.md)
 
@@ -172,7 +173,7 @@ use FilamentDga\FilamentDgaPlugin;
 $panel->plugin(FilamentDgaPlugin::make());
 ```
 
-To keep using native Filament controls throughout your panel, see the [panel theme preview](docs/panel-theme.md). This option is in development and is separate from v0.1.6.
+To style your existing Filament resources, follow the [panel theme guide](docs/panel-theme.md). The theme is available on `main` and is separate from the v0.1.6 release on Packagist.
 
 For pages outside a panel, skip registration and use the [Blade layout](docs/installation.md#blade).
 

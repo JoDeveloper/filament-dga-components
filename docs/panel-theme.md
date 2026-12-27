@@ -1,6 +1,6 @@
 # Native Filament panel theme
 
-[Documentation](README.md) · [Installation](installation.md) · [العربية](panel-theme.ar.md)
+[Documentation](README.md) · [Installation](installation.md) · [Online preview](https://jodeveloper.github.io/filament-dga-components/panel-theme.html) · [العربية](panel-theme.ar.md)
 
 Apply a DGA-inspired theme to your existing Filament panel with one plugin call. Keep your forms, actions, tables, navigation and widgets. You can use the theme without adding any `Dga*` components.
 
@@ -8,7 +8,7 @@ Apply a DGA-inspired theme to your existing Filament panel with one plugin call.
 
 ## Status
 
-**Unreleased.** The theme is on `feature/native-panel-theme`. It is separate from v0.1.6 on Packagist.
+**Unreleased.** The theme is available on `main` for review and is separate from v0.1.6 on Packagist.
 
 ## Enable the theme
 
@@ -79,6 +79,16 @@ Section::make('Application')
 ```
 
 No DGA component is required in this schema. Existing Filament resources can adopt the panel theme by registering the plugin at the panel level.
+
+## Online preview
+
+[Open in English](https://jodeveloper.github.io/filament-dga-components/panel-theme.html) · [افتح المعاينة بالعربية](https://jodeveloper.github.io/filament-dga-components/panel-theme.html#ar)
+
+1. Switch **DGA theme** off and on to compare the same panel with default Filament. Choose **Light**, **Dark** or **System** and switch languages from the top bar.
+2. Select **New request**, save the sample, then search for `2049`. Try filtering by status, sorting by request number and moving between pages.
+3. Open **Theme setup** to copy the plugin configuration.
+
+The preview uses Filament’s Blade controls and the package’s panel stylesheet. All interactions run in the browser. Reloading clears your sample requests. Use the workbench for Livewire requests and server validation.
 
 ## Local workbench preview
 

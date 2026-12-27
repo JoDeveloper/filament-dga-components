@@ -14,11 +14,12 @@
 
 أنشئ نماذج ولوحات معلومات وصفحات خدمات بالعربية والإنجليزية في Laravel. تضم الحزمة **70 مكوّنًا**، لكل منها واجهة PHP في Filament تدعم استدعاء الدوال بالتسلسل، ووسم خاص في Blade. تدعم الحزمة Livewire والكتابة من اليمين إلى اليسار والوضع الداكن.
 
-**[المعرض التفاعلي عبر الإنترنت](https://jodeveloper.github.io/filament-dga-components/#ar/button)** · جرّب المكوّنات السبعين بالعربية أو الإنجليزية. [تصفّحها دون اتصال](CONTRIBUTING.ar.md#offline-demo)
+| المعاينة عبر الإنترنت | العربية | English |
+| --- | --- | --- |
+| استكشف 70 مكوّنًا و[676 نمطًا وحالة](docs/variants.ar.md) | [معرض المكوّنات](https://jodeveloper.github.io/filament-dga-components/#ar/button) | [Component explorer](https://jodeveloper.github.io/filament-dga-components/) |
+| قارن سمة DGA بمظهر لوحة Filament الافتراضي | [سمة اللوحة](https://jodeveloper.github.io/filament-dga-components/panel-theme.html#ar) | [Panel theme](https://jodeveloper.github.io/filament-dga-components/panel-theme.html) |
 
-[جرّب التبويبات الرأسية](https://jodeveloper.github.io/filament-dga-components/#ar/tabs/vertical) · [تصفّح جميع الأنماط والحالات](docs/variants.ar.md)
-
-في **المعاينة التفاعلية**، استخدم **EN / عربي** لتبديل لغة المثال والشيفرة، و**LTR / RTL** لاختيار اتجاه الكتابة دون تغيير لغة الصفحة.
+في **المعاينة التفاعلية**، يمكنك تغيير لغة المثال واتجاه الكتابة كلًّا على حدة. [شغّل المعرضين دون اتصال](CONTRIBUTING.ar.md#offline-demo).
 
 [البداية السريعة](#quick-start) · [جميع المكوّنات](docs/components.ar.md) · [التوثيق](docs/README.ar.md) · [المصادر الرسمية](#official-sources) · [English](README.md)
 
@@ -186,7 +187,7 @@ $panel->plugin(FilamentDgaPlugin::make());
 
 </div>
 
-إذا كنت تفضّل استخدام عناصر Filament الأصلية في اللوحة بأكملها، راجع [معاينة سمة اللوحة](docs/panel-theme.ar.md). هذا الخيار قيد التطوير ولا يشمله الإصدار v0.1.6.
+لتنسيق موارد Filament الحالية، اتبع [دليل سمة اللوحة](docs/panel-theme.ar.md). تتوفر السمة في فرع `main` ولا يشملها الإصدار v0.1.6 المنشور على Packagist.
 
 إذا كانت الصفحة خارج لوحة Filament، فتجاوز خطوة التسجيل واستخدم [قالب Blade المستقل](docs/installation.ar.md#blade).
 

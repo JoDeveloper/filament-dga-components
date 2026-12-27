@@ -87,7 +87,7 @@ final class ThemeShowcase extends Page implements HasSchemas, HasTable
                                 ->required(),
                             Select::make('service')
                                 ->label($ar ? 'الخدمة' : 'Service')
-                                ->options($this->services())
+                                ->options(ThemeSamples::services($this->lang === 'ar'))
                                 ->required(),
                             DatePicker::make('submitted_at')
                                 ->label($ar ? 'تاريخ التقديم' : 'Submission date')
@@ -104,48 +104,14 @@ final class ThemeShowcase extends Page implements HasSchemas, HasTable
             ]);
     }
 
-    /** @return array<string, string> */
-    private function services(): array
-    {
-        return $this->lang === 'ar' ? [
-            'licence' => 'تجديد الرخصة التجارية',
-            'permit' => 'إصدار تصريح نشاط',
-            'address' => 'تحديث العنوان الوطني',
-        ] : [
-            'licence' => 'Renew a business licence',
-            'permit' => 'Issue an activity permit',
-            'address' => 'Update the national address',
-        ];
-    }
-
     public function saveRequest(): void
     {
-        $this->savedService = $this->services()[$this->form->getState()['service']];
+        $this->savedService = ThemeSamples::services($this->lang === 'ar')[$this->form->getState()['service']];
         $this->resetTable();
         Notification::make()
             ->title($this->lang === 'ar' ? 'تم حفظ الطلب التجريبي 2049' : 'Sample request 2049 saved')
             ->success()
             ->send();
-    }
-
-    /** @return array<int, array<string, string>> */
-    private function requestRecords(): array
-    {
-        $ar = $this->lang === 'ar';
-
-        return $ar ? [
-            ['id' => '2048', 'service' => 'تجديد الرخصة التجارية', 'status' => 'قيد المراجعة', 'updated' => 'منذ ١٠ دقائق'],
-            ['id' => '2047', 'service' => 'إصدار تصريح نشاط', 'status' => 'معتمد', 'updated' => 'منذ ساعة'],
-            ['id' => '2046', 'service' => 'تحديث العنوان الوطني', 'status' => 'بانتظار المرفقات', 'updated' => 'أمس'],
-            ['id' => '2045', 'service' => 'تجديد شهادة المنشأة', 'status' => 'معتمد', 'updated' => 'أمس'],
-            ['id' => '2044', 'service' => 'حجز موعد خدمة', 'status' => 'قيد المراجعة', 'updated' => 'قبل يومين'],
-        ] : [
-            ['id' => '2048', 'service' => 'Renew a business licence', 'status' => 'In review', 'updated' => '10 minutes ago'],
-            ['id' => '2047', 'service' => 'Issue an activity permit', 'status' => 'Approved', 'updated' => '1 hour ago'],
-            ['id' => '2046', 'service' => 'Update the national address', 'status' => 'Awaiting documents', 'updated' => 'Yesterday'],
-            ['id' => '2045', 'service' => 'Renew an establishment certificate', 'status' => 'Approved', 'updated' => 'Yesterday'],
-            ['id' => '2044', 'service' => 'Book a service appointment', 'status' => 'In review', 'updated' => 'Two days ago'],
-        ];
     }
 
     public function table(Table $table): Table
@@ -155,7 +121,7 @@ final class ThemeShowcase extends Page implements HasSchemas, HasTable
         return $table
             ->heading($ar ? 'آخر الطلبات' : 'Recent requests')
             ->records(function (?string $sortColumn, ?string $sortDirection, ?string $search, int $page, int $recordsPerPage) use ($ar): LengthAwarePaginator {
-                $rows = collect($this->requestRecords());
+                $rows = collect(ThemeSamples::requestRecords($ar));
                 if ($this->savedService !== null) {
                     $rows->prepend(['id' => '2049', 'service' => $this->savedService, 'status' => $ar ? 'قيد المراجعة' : 'In review', 'updated' => $ar ? 'الآن' : 'Just now']);
                 }

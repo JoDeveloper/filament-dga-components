@@ -26,6 +26,9 @@
     <span class="product" data-i18n="product">Component explorer</span>
     <span class="unofficial" data-i18n="unofficial">Unofficial</span>
     <div class="tools">
+        <a class="tool labeled panel-theme-link" id="panel-theme" href="panel-theme.html" data-label="panelTheme">
+            <?= icon('swatch') ?><span data-i18n="panelTheme">Panel theme</span>
+        </a>
         <button class="tool labeled" id="language"><?= icon('language') ?><span lang="ar">العربية</span></button>
         <button class="tool" id="theme" data-label="theme"><?= icon('moon') ?><?= icon('sun') ?></button>
         <button class="tool labeled" id="help" aria-haspopup="dialog" data-label="guide"><?= icon('book-open') ?><span data-i18n="guide">Quick start</span></button>

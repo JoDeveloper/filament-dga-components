@@ -5,11 +5,11 @@
   "scripts": {
     "build": "node scripts/fonts.mjs && node scripts/build.mjs",
     "demo": "php workbench/demo/build.php",
-    "demo:test": "npm run demo && node tests/Browser/demo.mjs",
+    "demo:test": "npm run demo && node tests/Browser/demo-panel.mjs && node tests/Browser/demo.mjs",
     "audit:upstream": "node scripts/audit.mjs",
     "visual": "node tests/Browser/visual.mjs",
     "test": "node tests/Browser/gallery.mjs",
-    "lint": "eslint resources/js scripts/*.mjs tests/Browser workbench/demo/app.js",
+    "lint": "eslint resources/js scripts/*.mjs tests/Browser workbench/demo/app.js workbench/demo/panel/app.js",
     "controls": "node tests/Browser/controls.mjs",
     "benchmark": "node tests/Browser/benchmark.mjs",
     "catalog": "node tests/Browser/catalog.mjs",

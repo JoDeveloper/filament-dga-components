@@ -14,6 +14,7 @@
     const strings = {
         unofficial: ['Unofficial', 'غير رسمي'],
         product: ['Component explorer', 'مستعرض المكوّنات'],
+        panelTheme: ['Panel theme', 'سمة اللوحة'],
         skip: ['Skip to preview', 'انتقل إلى المعاينة'],
         menu: ['Browse components', 'تصفّح المكوّنات'],
         components: ['Components', 'المكوّنات'],
@@ -102,6 +103,7 @@
         toggle.lang = ar ? 'en' : 'ar'
         toggle.textContent = ar ? 'English' : 'العربية'
         byId('brand').href = path('button')
+        byId('panel-theme').href = 'panel-theme.html' + (ar ? '#ar' : '')
         for (const link of links) {
             link.href = path(link.dataset.slug)
             link.querySelector('span').textContent = items[link.dataset.slug][lang].name

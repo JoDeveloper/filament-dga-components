@@ -8,6 +8,7 @@ This independent community package has no affiliation with Saudi Arabia’s Digi
 
 - Added an opt-in [panel theme](docs/panel-theme.md) for existing Filament resources. Use `FilamentDgaPlugin::make()->panelTheme()` to load the panel stylesheet and local fonts without the DGA component scripts.
 - Added a bilingual workbench preview with a native form, modal, notifications, statistics and a searchable table.
+- Added the [English online panel theme preview](https://jodeveloper.github.io/filament-dga-components/panel-theme.html) and its [Arabic RTL view](https://jodeveloper.github.io/filament-dga-components/panel-theme.html#ar). The static preview uses local sample data and does not represent a production Livewire request.
 
 <a id="016-2026-12-27"></a>
 

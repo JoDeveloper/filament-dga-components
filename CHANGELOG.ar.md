@@ -12,6 +12,7 @@
 
 - أضفنا [سمة اختيارية للوحة](docs/panel-theme.ar.md) تعمل مع موارد Filament الحالية. استخدم <span dir="ltr">`FilamentDgaPlugin::make()->panelTheme()`</span> لتحميل ملف تنسيق اللوحة والخطوط المحلية دون برمجيات مكوّنات DGA.
 - أضفنا معاينة محلية بالعربية والإنجليزية تتضمن نموذجًا ونافذة حوار وإشعارات وإحصاءات وجدولًا يدعم البحث، وكلها من Filament.
+- أضفنا [معاينة سمة اللوحة بالإنجليزية عبر الإنترنت](https://jodeveloper.github.io/filament-dga-components/panel-theme.html) و[نسختها العربية RTL](https://jodeveloper.github.io/filament-dga-components/panel-theme.html#ar). تستخدم المعاينة الثابتة بيانات تجريبية محلية ولا تمثل طلب Livewire في تطبيق إنتاجي.
 
 <a id="016-2026-12-27"></a>
 
