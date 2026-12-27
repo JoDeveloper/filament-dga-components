@@ -4,13 +4,13 @@
 
 This independent community package has no affiliation with Saudi Arabia’s Digital Government Authority.
 
-<a id="unreleased-native-panel-review"></a>
+<a id="018-2026-12-27"></a>
 
-## Unreleased
+## [0.1.8](https://github.com/JoDeveloper/filament-dga-components/tree/v0.1.8) · 2026-12-27
 
-- Extended the [Filament panel theme](docs/panel-theme.md) to editors, uploads, wizards, infolists, editable tables, slide-overs and the login page.
-- Improved selected-state contrast, keyboard focus and vertical tab alignment in RTL layouts. The theme preserves application-defined status palettes.
-- Added checks against the installed Filament stylesheets and browser tests in both languages, light and dark modes, and mobile and desktop layouts.
+- Extended the [Filament panel theme](docs/panel-theme.md) across native editors, uploads, wizards, infolists, editable tables, slide-overs and the login page.
+- Improved selected-state contrast, keyboard focus, vertical tab alignment in RTL layouts and grouped choices on narrow screens. The theme preserves application-defined status palettes.
+- Added checks for changes in Filament’s CSS selectors. Verified English and Arabic layouts in light and dark modes at 320 and 1360 pixels in Chromium, Firefox and WebKit.
 - After updating, republish the theme with `php artisan filament:assets`.
 
 <a id="017-2026-12-27"></a>

@@ -83,7 +83,7 @@ $panel->plugin(FilamentDgaPlugin::make());
 | <span dir="ltr">`FilamentDgaPlugin::make()->full()`</span> | عناصر التحكم والتنقّل وهيكل اللوحة |
 | <span dir="ltr">`FilamentDgaPlugin::make()->panelTheme()`</span> | عناصر Filament الأصلية وهيكل اللوحة كاملًا مع ملف سمة اللوحة المخصص |
 
-تتطلب [سمة اللوحة الأصلية](panel-theme.ar.md) الإصدار v0.1.7 أو أحدث. بعد التحديث، نفّذ `php artisan filament:assets` لنشر ملف التنسيق الجديد.
+تتوفر [سمة اللوحة](panel-theme.ar.md) منذ الإصدار v0.1.7. استخدم الإصدار v0.1.8 أو أحدث للاستفادة من تحسينات التنسيق وإمكانية الوصول. بعد التحديث، نفّذ `php artisan filament:assets` لنشر ملف التنسيق الجديد.
 
 جرّب [نموذجًا بحقلين في المورد](examples.ar.md#form). تتضمن اللوحة الأصول المطلوبة بعد تسجيل الإضافة.
 
@@ -149,7 +149,7 @@ php artisan vendor:publish --tag=filament-dga-lang
 
 ## تحديث الحزمة
 
-راجع [سجل التغييرات](../CHANGELOG.ar.md)، ثم حدّث الحزمة واختبرها في بيئة التطوير. إذا كنت تستخدم النسخة التجريبية للسمة أو قيّدت الحزمة بإصدار أقدم، فنفّذ <span dir="ltr">`composer require "filament-dga/filament-dga-components:^0.1.7"`</span> بدلًا من أمر التحديث أدناه.
+راجع [سجل التغييرات](../CHANGELOG.ar.md)، ثم حدّث الحزمة واختبرها في بيئة التطوير. إذا كنت تستخدم النسخة التجريبية للسمة أو قيّدت الحزمة بإصدار أقدم، فنفّذ <span dir="ltr">`composer require "filament-dga/filament-dga-components:^0.1.8"`</span> بدلًا من أمر التحديث أدناه.
 
 <div dir="ltr">
 

@@ -8,7 +8,7 @@ Apply a DGA-inspired theme to your existing Filament panel with one plugin call.
 
 ## Enable the theme
 
-[Install the package](installation.md#install-with-composer) or [upgrade](installation.md#updates) to v0.1.7 or later. Publish the assets before enabling the theme.
+[Install the package](installation.md#install-with-composer) or [upgrade](installation.md#updates) to v0.1.8 or later. Publish the assets before enabling the theme.
 
 In your existing panel provider, import the plugin and register it on `$panel` before returning the panel. If you already register this plugin, change its mode in that call.
 
