@@ -1,0 +1,325 @@
+/* Native date, upload and editor specimens for the offline panel preview. */
+.sample-section {
+    min-inline-size: 0;
+}
+
+.sample-section .fi-section-header {
+    gap: .45rem;
+}
+
+.sample-section .fi-section-header-description {
+    color: var(--ddga-text-secondary, var(--quiet));
+    font-size: .9rem;
+}
+
+.sample-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+}
+
+.sample-wide {
+    grid-column: 1 / -1;
+}
+
+.sample-field {
+    display: grid;
+    min-inline-size: 0;
+    align-content: start;
+    gap: .5rem;
+}
+
+.sample-field > .fi-fo-field-label,
+.sample-field > .fi-fo-field-label-content {
+    color: var(--ddga-text-primary, currentColor);
+    font-weight: 600;
+}
+
+.sample-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .65rem;
+}
+
+.native-date-range {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: .5rem;
+}
+
+.native-date-range > span {
+    color: var(--ddga-text-secondary, var(--quiet));
+}
+
+.native-calendar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    margin-block-end: .75rem;
+}
+
+.native-calendar-header h3 {
+    margin: 0;
+    font-size: .95rem;
+    font-weight: 650;
+}
+
+.native-calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: .25rem;
+}
+
+.native-calendar-weekday {
+    color: var(--ddga-text-secondary, var(--quiet));
+    font-size: .75rem;
+    font-weight: 650;
+    text-align: center;
+}
+
+.native-calendar-grid .fi-fo-date-time-picker-calendar-day {
+    min-block-size: 2.25rem;
+    border: 1px solid transparent;
+    border-radius: .375rem;
+    background: transparent;
+    color: var(--ddga-text-primary, currentColor);
+}
+
+.native-calendar-grid .fi-fo-date-time-picker-calendar-day:hover,
+.native-calendar-grid .fi-fo-date-time-picker-calendar-day:focus-visible {
+    border-color: var(--ddga-color-focus-ring, #0ba5ec);
+    background: var(--ddga-color-secondary, #f0f9ff);
+}
+
+.native-calendar-grid .fi-fo-date-time-picker-calendar-day.fi-selected {
+    background: var(--ddga-color-primary, #1b8354);
+    color: #fff;
+    font-weight: 700;
+}
+
+.fi-fo-file-upload-input-ctn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-block-size: 8rem;
+    gap: .85rem;
+    padding: 1.25rem;
+    border: 1px dashed var(--ddga-color-border, var(--edge));
+    border-radius: .5rem;
+    background: var(--ddga-color-muted, var(--paper));
+    cursor: pointer;
+    text-align: center;
+}
+
+.fi-fo-file-upload-input-ctn:hover,
+.fi-fo-file-upload-dragging .fi-fo-file-upload-input-ctn {
+    border-color: var(--ddga-color-primary, #1b8354);
+    background: var(--ddga-color-secondary, #effaf4);
+}
+
+.fi-fo-file-upload-input {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    opacity: 0;
+}
+
+.fi-fo-file-upload-icon {
+    color: var(--ddga-text-brand, #1b8354);
+}
+
+.fi-fo-file-upload-icon .fi-icon {
+    inline-size: 1.75rem;
+    block-size: 1.75rem;
+}
+
+.fi-fo-file-upload-label {
+    display: grid;
+    gap: .2rem;
+}
+
+.fi-fo-file-upload-label span,
+.fi-fo-field-wrp-helper-text {
+    color: var(--ddga-text-secondary, var(--quiet));
+    font-size: .8rem;
+}
+
+.fi-fo-file-upload-previews {
+    display: grid;
+    gap: .4rem;
+    margin-block-start: .75rem;
+}
+
+.fi-fo-file-upload-preview {
+    padding: .65rem .8rem;
+    border: 1px solid var(--ddga-color-border, var(--edge));
+    border-radius: .375rem;
+    background: var(--ddga-color-card, var(--paper));
+    overflow-wrap: anywhere;
+}
+
+.fi-fo-file-upload-preview-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+}
+
+.fi-fo-file-upload-preview-name {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+}
+
+.fi-fo-file-upload-remove-btn {
+    flex: none;
+    min-block-size: 2rem;
+    min-inline-size: 2rem;
+    color: var(--ddga-text-error, #d92d20);
+    font-size: 1.25rem;
+}
+
+.fi-fo-file-upload-preview-media {
+    margin-block-start: .65rem;
+}
+
+.fi-fo-file-upload-preview-media img,
+.fi-fo-file-upload-preview-media video {
+    display: block;
+    max-block-size: 10rem;
+    max-inline-size: 100%;
+    border-radius: .375rem;
+    object-fit: contain;
+}
+
+.fi-fo-file-upload-preview-media audio {
+    display: block;
+    max-inline-size: 100%;
+}
+
+.native-dates .fi-fo-date-picker {
+    display: flex;
+    min-inline-size: 0;
+    align-items: center;
+}
+
+.native-dates .fi-fo-date-picker .fi-input {
+    min-inline-size: 0;
+    flex: 1 1 auto;
+}
+
+.native-dates .fi-fo-date-picker-trigger {
+    flex: 0 0 auto;
+    margin-inline-start: auto;
+}
+
+.fi-fo-rich-editor,
+.fi-fo-markdown-editor,
+.fi-fo-code-editor {
+    display: block;
+    min-inline-size: 0;
+    overflow: hidden;
+    border: 1px solid var(--ddga-color-border, var(--edge));
+    border-radius: .5rem;
+    background: var(--ddga-color-card, var(--paper));
+}
+
+.fi-fo-rich-editor-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem;
+    padding: .5rem;
+    border-block-end: 1px solid var(--ddga-color-border, var(--edge));
+    background: var(--ddga-color-muted, var(--paper));
+}
+
+.fi-fo-rich-editor-toolbar,
+.fi-fo-rich-editor-content {
+    inline-size: 100%;
+}
+
+.fi-fo-rich-editor-content {
+    min-block-size: 8rem;
+    padding: .75rem;
+    outline: 0;
+    text-align: start;
+}
+
+.fi-fo-rich-editor-content:focus-visible,
+.fi-fo-markdown-editor textarea:focus-visible,
+.fi-fo-code-editor .cm-content:focus-visible {
+    outline: 2px solid var(--ddga-color-focus-ring, #0ba5ec);
+    outline-offset: -2px;
+}
+
+.fi-fo-markdown-editor {
+    display: grid;
+    gap: 0;
+}
+
+.fi-fo-markdown-editor .fi-input {
+    min-inline-size: 0;
+    border: 0;
+    border-radius: 0;
+    resize: vertical;
+}
+
+.fi-fo-markdown-editor-preview {
+    min-block-size: 7rem;
+    padding: .75rem;
+    border-block-start: 1px solid var(--ddga-color-border, var(--edge));
+    white-space: pre-wrap;
+}
+
+.fi-fo-code-editor .cm-editor {
+    min-block-size: 9rem;
+    background: var(--ddga-color-muted, var(--paper));
+    direction: ltr;
+    text-align: start;
+}
+
+.fi-fo-code-editor .cm-scroller {
+    min-block-size: 9rem;
+    overflow: auto;
+    padding: .75rem;
+}
+
+.fi-fo-code-editor .cm-content {
+    min-inline-size: 100%;
+    color: var(--ddga-text-primary, currentColor);
+    font-family: var(--ddga-font-mono, ui-monospace, monospace);
+    font-size: .84rem;
+    line-height: 1.65;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+[data-page='editors'] .fi-fo-field-wrp-error-list:empty {
+    display: none;
+}
+
+[data-page='editors'] .fi-fo-field-wrp-error-list {
+    color: var(--ddga-text-success, #067647);
+    font-size: .85rem;
+}
+
+@media (max-width: 48rem) {
+    .sample-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .sample-wide {
+        grid-column: auto;
+    }
+
+    .native-date-range {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .native-date-range > span {
+        display: none;
+    }
+}

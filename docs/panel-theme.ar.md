@@ -100,11 +100,20 @@ Section::make('Application')
 
 [افتح المعاينة بالعربية](https://jodeveloper.github.io/filament-dga-components/panel-theme.html#ar) · [Open in English](https://jodeveloper.github.io/filament-dga-components/panel-theme.html)
 
-1. عطّل **سمة DGA** وأعد تفعيلها لمقارنتها بمظهر Filament الافتراضي. من الشريط العلوي، بدّل اللغة واختر الوضع الفاتح أو الداكن أو إعداد النظام.
-2. اختر **طلب خدمة جديد**، واحفظ الطلب التجريبي ثم ابحث عن الرقم `2049`. جرّب تصفية الطلبات حسب الحالة وفرزها حسب الرقم والتنقّل بين الصفحات.
-3. افتح **تفعيل السمة** لنسخ كود إعداد الإضافة.
+تضم المعاينة 14 قسمًا. اختر قسمًا من الشريط الجانبي أو من القائمة أعلى الصفحة على الهاتف. للانتقال مباشرةً إلى مكوّن، اضغط `Ctrl+K` أو `⌘K` وابحث باسمه مثل `DatePicker` أو بكلمة عربية مثل «التاريخ». يمكنك مشاركة رابط النتيجة.
 
-تستخدم المعاينة عناصر Blade من Filament وملف تنسيق اللوحة الخاص بالحزمة. تتم التفاعلات داخل المتصفح، وتُحذف الطلبات التجريبية عند إعادة تحميل الصفحة. استخدم بيئة التطوير المحلية لاختبار طلبات Livewire والتحقّق على الخادم.
+| جرّب | أمثلة |
+| --- | --- |
+| تصفية الطلبات وتغيير نوع الرسم البياني | [الطلبات](https://jodeveloper.github.io/filament-dga-components/panel-theme.html#ar/requests) · [الجداول](https://jodeveloper.github.io/filament-dga-components/panel-theme.html#ar/tables) · [الأدوات](https://jodeveloper.github.io/filament-dga-components/panel-theme.html#ar/widgets) |
+| التحقّق من المدخلات والتنقّل بين الخيارات بلوحة المفاتيح | [الحقول](https://jodeveloper.github.io/filament-dga-components/panel-theme.html#ar/fields) · [القوائم والخيارات](https://jodeveloper.github.io/filament-dga-components/panel-theme.html#ar/choices) · [التاريخ والوقت](https://jodeveloper.github.io/filament-dga-components/panel-theme.html#ar/dates) |
+| معاينة ملف أو ترتيب عناصر متكرّرة | [الملفات والمحرّرات](https://jodeveloper.github.io/filament-dga-components/panel-theme.html#ar/editors) · [المجموعات والقواعد](https://jodeveloper.github.io/filament-dga-components/panel-theme.html#ar/collections) |
+| التنقّل بين التبويبات وخطوات النموذج وعرض تفاصيل السجل | [التخطيطات](https://jodeveloper.github.io/filament-dga-components/panel-theme.html#ar/layouts) · [قوائم المعلومات](https://jodeveloper.github.io/filament-dga-components/panel-theme.html#ar/infolists) |
+| فتح نافذة تأكيد أو تعليم إشعار كمقروء | [الإجراءات](https://jodeveloper.github.io/filament-dga-components/panel-theme.html#ar/actions) · [الإشعارات](https://jodeveloper.github.io/filament-dga-components/panel-theme.html#ar/notifications) |
+| تبديل مساحة العمل ومعاينة شاشة الدخول | [التنقّل](https://jodeveloper.github.io/filament-dga-components/panel-theme.html#ar/navigation) · [تسجيل الدخول](https://jodeveloper.github.io/filament-dga-components/panel-theme.html#ar/login) |
+
+بدّل اللغة من الشريط العلوي للبقاء في القسم نفسه. اختر المظهر الفاتح أو الداكن أو إعداد النظام، ثم عطّل **سمة DGA** لمقارنة النتيجة بمظهر Filament الافتراضي. افتح **تفعيل السمة** لنسخ كود الإعداد.
+
+تعرض المعاينة تنسيقات الإصدار v0.1.8 على GitHub Pages. تُحاكى العمليات داخل المتصفح ببيانات تجريبية. لا تُرفع الملفات ولا تُرسل بيانات الدخول، وتُمسح التغييرات عند إعادة التحميل. لاختبار Livewire والتحقّق على الخادم، استخدم بيئة التطوير المحلية.
 
 ## المعاينة المحلية
 

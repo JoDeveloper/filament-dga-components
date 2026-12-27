@@ -1,162 +1,321 @@
-// All examples run in memory. No Livewire runtime, server, or persistent storage.
-;(() => {
-    const get = (id) => document.getElementById(id)
-    const root = document.documentElement
-    const system = matchMedia('(prefers-color-scheme: dark)')
-    const savedServices = []
-    let appearance = 'system'
-    let status = 'all'
-    let ascending = false
-    let page = 0
-    let rows
+import { initFilters } from './filters.js'
+import { initChart } from './chart.js'
+import { initBulkActions } from './bulk.js'
+import { initRequests } from './requests.js'
+import { initFields } from './fields.js'
+import { initEditors } from './editors.js'
+import { initCollections } from './collections.js'
+import { initLayouts } from './layouts.js'
+import { initActions, initNotifications } from './actions.js'
+import { initRecords } from './records.js'
+import { initLogin, initNavigation } from './navigation.js'
 
-    function applyAppearance() {
-        const dark = appearance === 'system' ? system.matches : appearance === 'dark'
-        root.classList.toggle('dark', dark)
-        root.style.colorScheme = dark ? 'dark' : 'light'
+function compose(...initializers) {
+    return (root, ar) => {
+        const cleanups = initializers.map((start) => start(root, ar))
+        return () => cleanups.forEach((remove) => remove?.())
+    }
+}
+
+const views = new Map(
+    Object.entries({
+        requests: initRequests,
+        tables: compose(initRecords, initFilters),
+        widgets: compose(initRecords, initChart),
+        fields: initFields,
+        choices: initFields,
+        dates: initEditors,
+        editors: initEditors,
+        collections: initCollections,
+        layouts: initLayouts,
+        infolists: initLayouts,
+        actions: compose(initActions, initBulkActions),
+        notifications: initNotifications,
+        navigation: initNavigation,
+        login: initLogin,
+    }),
+)
+const get = (id) => document.getElementById(id)
+const html = document.documentElement
+const system = matchMedia('(prefers-color-scheme: dark)')
+let appearance = 'system'
+let cleanup
+let current
+let currentLanguage
+
+function applyAppearance() {
+    const dark = appearance === 'system' ? system.matches : appearance === 'dark'
+    html.classList.toggle('dark', dark)
+    html.style.colorScheme = dark ? 'dark' : 'light'
+}
+
+function link(lang, page, specimen = '') {
+    if (page === 'requests' && !specimen) return lang === 'ar' ? '#ar' : ''
+    return (lang === 'ar' ? '#ar/' : '#') + page + (specimen ? '/' + specimen : '')
+}
+
+function parseRoute() {
+    const parts = location.hash.slice(1).split('/')
+    const ar = parts[0] === 'ar'
+    if (ar || parts[0] === 'en') parts.shift()
+    const [page, specimen] = parts
+    return { ar, lang: ar ? 'ar' : 'en', page: views.has(page) ? page : 'requests', specimen }
+}
+
+async function copySetup() {
+    const snippet = get('snippet')
+    try {
+        await navigator.clipboard.writeText(snippet.textContent)
+        get('copy-status').textContent = get('copy').dataset.copied
+    } catch {
+        const range = document.createRange()
+        range.selectNodeContents(snippet)
+        getSelection().removeAllRanges()
+        getSelection().addRange(range)
+        get('copy-status').textContent = get('copy').dataset.select
+    }
+}
+
+const normalize = (value) =>
+    value
+        .toLowerCase()
+        .replace(/[\s_-]|[\u064b-\u065f]/gu, '')
+        .replace(/[أإآ]/gu, 'ا')
+const names = (element) => element.dataset.native.split(/\s+/u).filter(Boolean)
+
+// Use the same templates for display and search. A new example is searchable
+// by its PHP name as well as the text of its localized label.
+function bindFinder(lang, ar) {
+    const dialog = get('finder')
+    const input = get('finder-query')
+    const results = get('finder-results')
+    const index = []
+    for (const section of document.querySelectorAll('[data-route]')) {
+        const page = section.dataset.route
+        const title = section.textContent.trim()
+        const sample = get('view-' + lang + '-' + page).content
+        index.push({ page, title, key: normalize(title + page + section.dataset.intro) })
+        const added = new Set()
+        for (const el of sample.querySelectorAll('[data-native]')) {
+            const label =
+                el.querySelector('label,h2,h3,legend,.fi-fo-field-label')?.textContent.trim() ||
+                el.getAttribute('aria-label') ||
+                ''
+            for (const name of names(el)) {
+                if (added.has(name)) continue
+                added.add(name)
+                const words = name
+                    .split('.')
+                    .reverse()
+                    .join(' ')
+                    .replace(/([a-z])([A-Z])/g, '$1 $2')
+                index.push({
+                    page,
+                    title,
+                    name,
+                    words,
+                    key: normalize(name + ' ' + words + ' ' + label + ' ' + (el.dataset.keywords || '')),
+                })
+            }
+        }
     }
 
-    function drawTable() {
-        const term = get('search').value.trim().toLowerCase()
-        const matches = rows.filter(
-            (row) =>
-                (status === 'all' || status === row.dataset.status) &&
-                [row.cells[0], row.cells[1]].some((cell) => cell.textContent.toLowerCase().includes(term)),
-        )
-        if (ascending) matches.reverse()
-        page = Math.max(0, Math.min(page, Math.ceil(matches.length / 3) - 1))
-        const start = page * 3
-        const visible = matches.slice(start, start + 3)
-        document.querySelector('tbody').replaceChildren(...visible)
-        get('empty').hidden = !!matches.length
-        get('previous').disabled = !page
-        get('next').disabled = start + 3 >= matches.length
-        const range = get('range')
-        range.textContent = matches.length
-            ? `${start + 1}–${start + visible.length} ${range.dataset.of} ${matches.length}`
-            : '0'
-        get('sort-request')
-            .closest('th')
-            .setAttribute('aria-sort', ascending ? 'ascending' : 'descending')
-        for (const item of document.querySelectorAll('[data-filter]')) {
-            const active = item.dataset.filter === status
-            item.setAttribute('aria-pressed', String(active))
+    for (const el of get('portal').querySelectorAll('[data-native]')) {
+        const name = el.dataset.native
+        if (index.some((item) => item.name === name)) continue
+        const page = name === 'CreateAction' ? 'requests' : 'navigation'
+        const title = index.find((item) => item.page === page).title
+        const words = name.replace(/([a-z])([A-Z])/g, '$1 $2')
+        index.push({ page, title, name, words, key: normalize(name + ' ' + (el.dataset.keywords || '')) })
+    }
+
+    function showResults() {
+        const term = normalize(input.value)
+        const matches = index.filter((item) => (term ? item.key.includes(term) : !item.name))
+        // Prefer an exact component over variants that happen to include its name.
+        const preferred = {
+            datepicker: 'dates',
+            datetimepicker: 'dates',
+            timepicker: 'dates',
+            fileupload: 'editors',
+            table: 'tables',
+        }
+        const rank = (item) => (normalize(item.name || '') !== term ? 0 : item.page === preferred[term] ? 2 : 1)
+        if (term) matches.sort((a, b) => rank(b) - rank(a))
+        results.replaceChildren()
+        for (const item of matches) {
+            const row = document.createElement('li')
+            row.className = 'fi-global-search-result'
+            const anchor = document.createElement('a')
+            anchor.className = 'fi-global-search-result-link'
+            anchor.href = link(lang, item.page, item.name) || '#requests'
+            anchor.textContent = item.title
+            if (item.name) {
+                const type = document.createElement('bdi')
+                type.textContent = item.words
+                type.lang = 'en'
+                anchor.append(type)
+            }
+            anchor.onclick = () => {
+                dialog.close()
+                if (location.hash === anchor.hash) focusTarget(item.name)
+            }
+            row.append(anchor)
+            results.append(row)
+        }
+        get('finder-count').textContent = matches.length
+            ? (ar ? 'عدد النتائج ' : 'Results ') + matches.length
+            : ar
+              ? 'لا توجد نتائج مطابقة.'
+              : 'No matching components.'
+        results.scrollTop = 0
+    }
+
+    get('find').onclick = () => {
+        input.value = ''
+        showResults()
+        dialog.showModal()
+        input.focus()
+    }
+    input.oninput = showResults
+    dialog.onkeydown = (event) => {
+        const list = [...results.querySelectorAll('a')]
+        const i = list.indexOf(event.target)
+        if (event.target === input && event.key === 'Enter') {
+            event.preventDefault()
+            list[0]?.click()
+        } else if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+            event.preventDefault()
+            const next = i + (event.key === 'ArrowDown' ? 1 : -1)
+            ;(list[next] || input).focus()
+        }
+    }
+}
+
+function focusTarget(name) {
+    const candidates = name
+        ? [...get('portal').querySelectorAll('[data-native]')].filter((el) => names(el).includes(name))
+        : []
+    const visible = (el) => el.getClientRects().length > 0
+    let example = candidates.find(visible)
+    if (!example && candidates.length) {
+        const hidden = candidates[0]
+        const trigger = hidden.closest('[hidden]')?.id
+        if (trigger) document.querySelector('[aria-controls="' + CSS.escape(trigger) + '"]')?.click()
+        example = candidates.find(visible)
+    }
+    if (example) {
+        if (example instanceof HTMLSelectElement && [...example.options].some((option) => option.value === name)) {
+            example.value = name
+            example.dispatchEvent(new Event('change'))
+        }
+        if (example.tabIndex < 0) example.setAttribute('tabindex', '-1')
+        example.focus({ preventScroll: true })
+        example.scrollIntoView({ block: 'center' })
+    } else {
+        get('panel-theme').focus({ preventScroll: true })
+        window.scrollTo(0, 0)
+    }
+}
+
+function mountShell(lang, ar) {
+    html.lang = lang
+    html.dir = ar ? 'rtl' : 'ltr'
+    get('portal').replaceChildren(get('panel-' + lang).content.cloneNode(true))
+    get('language').onclick = () => {
+        location.hash = link(ar ? 'en' : 'ar', current, parseRoute().specimen)
+    }
+    get('theme').value = appearance
+    get('theme').onchange = (event) => {
+        appearance = event.target.value
+        applyAppearance()
+    }
+    const marker = get('panel-marker')
+    get('compare').setAttribute('aria-pressed', String(marker.hasAttribute('data-dga-panel')))
+    get('compare').onclick = () => {
+        get('compare').setAttribute('aria-pressed', String(marker.toggleAttribute('data-dga-panel')))
+    }
+    get('skip').onclick = (event) => {
+        event.preventDefault()
+        focusTarget()
+    }
+    get('page-select').onchange = (event) => {
+        location.hash = link(lang, event.target.value)
+    }
+    for (const toggle of document.querySelectorAll('.fi-sidebar-group-btn')) {
+        toggle.onclick = () => {
+            const items = get(toggle.getAttribute('aria-controls'))
+            items.hidden = !items.hidden
+            toggle.setAttribute('aria-expanded', String(!items.hidden))
+        }
+    }
+    get('license-title').textContent = get('credits').textContent
+    get('licenses')
+        .querySelector('button')
+        .setAttribute('aria-label', ar ? 'إغلاق' : 'Close')
+    get('credits').onclick = () => get('licenses').showModal()
+    get('setup').onclick = () => {
+        get('copy-status').textContent = ''
+        get('guide').showModal()
+    }
+    get('copy').onclick = copySetup
+    bindFinder(lang, ar)
+}
+
+function showPanel() {
+    const { lang, ar, page, specimen } = parseRoute()
+    const restoreFocus = document.activeElement.id === 'language'
+    const initial = !current
+    if (lang !== currentLanguage || page !== current) {
+        if (typeof cleanup === 'function') cleanup()
+        for (const modal of document.querySelectorAll('dialog[open]')) modal.close()
+        if (lang !== currentLanguage) mountShell(lang, ar)
+        currentLanguage = lang
+        current = page
+        get('page-select').value = page
+        get('new-request').hidden = page !== 'requests'
+        for (const item of document.querySelectorAll('[data-route]')) {
+            const active = item.dataset.route === page
             item.parentElement.classList.toggle('fi-active', active)
+            if (!active) {
+                item.removeAttribute('aria-current')
+                continue
+            }
+            item.setAttribute('aria-current', 'page')
+            const group = item.closest('ul')
+            if (group.hidden) group.previousElementSibling.click()
+            get('page-title').textContent = item.textContent.trim()
+            get('page-intro').textContent = item.dataset.intro
+            document.title = item.textContent.trim() + ' · Filament DGA'
+            item.scrollIntoView({ block: 'nearest' })
         }
-        get('status').value = status
+        // Give each view a fresh event target so delegated handlers from a previous visit are released.
+        const previous = get('native-page')
+        const root = previous.cloneNode(false)
+        root.dataset.page = page
+        root.replaceChildren(get('view-' + lang + '-' + page).content.cloneNode(true))
+        previous.replaceWith(root)
+        cleanup = views.get(page)(root, ar)
     }
+    if (restoreFocus) get('language').focus({ preventScroll: true })
+    else if (!initial || specimen) focusTarget(specimen)
+}
 
-    function filter(value) {
-        page = 0
-        status = value
-        drawTable()
+document.addEventListener('click', (event) => {
+    const dismiss = event.target.closest('[data-close]')
+    if (dismiss) dismiss.closest('dialog')?.close()
+})
+document.addEventListener('keydown', (event) => {
+    if (
+        (event.ctrlKey || event.metaKey) &&
+        event.key.toLowerCase() === 'k' &&
+        !document.querySelector('dialog[open]')
+    ) {
+        event.preventDefault()
+        get('find').click()
     }
-
-    function addRequest(service, index) {
-        const row = rows[0].cloneNode(true)
-        row.cells[0].textContent = String(2049 + index)
-        row.cells[1].textContent = get('service').options[service].text
-        row.cells[3].textContent = root.lang === 'ar' ? 'الآن' : 'Just now'
-        rows.unshift(row)
-    }
-
-    async function copySetup() {
-        const snippet = get('snippet')
-        try {
-            await navigator.clipboard.writeText(snippet.textContent)
-            get('copy-status').textContent = get('copy').dataset.copied
-        } catch {
-            const range = document.createRange()
-            range.selectNodeContents(snippet)
-            getSelection().removeAllRanges()
-            getSelection().addRange(range)
-            get('copy-status').textContent = get('copy').dataset.select
-        }
-    }
-
-    function showPanel() {
-        const ar = location.hash === '#ar'
-        const restoreFocus = document.activeElement.id === 'language'
-        const query = get('search')?.value || ''
-        root.lang = ar ? 'ar' : 'en'
-        root.dir = ar ? 'rtl' : 'ltr'
-        document.title = (ar ? 'سمة اللوحة' : 'Panel theme') + ' · Filament DGA'
-        get('portal').replaceChildren(get('panel-' + root.lang).content.cloneNode(true))
-        get('language').onclick = () => {
-            location.hash = ar ? '' : 'ar'
-        }
-        if (restoreFocus) get('language').focus({ preventScroll: true })
-        get('theme').value = appearance
-        get('theme').onchange = (event) => {
-            appearance = event.target.value
-            applyAppearance()
-        }
-        const marker = get('panel-marker')
-        get('compare').setAttribute('aria-pressed', String(marker.hasAttribute('data-dga-panel')))
-        get('compare').onclick = () => {
-            get('compare').setAttribute('aria-pressed', String(marker.toggleAttribute('data-dga-panel')))
-        }
-        get('skip').onclick = (event) => {
-            event.preventDefault()
-            get('panel-theme').focus()
-        }
-        rows = Array.from(document.querySelectorAll('tbody tr'))
-        savedServices.forEach(addRequest)
-        get('search').value = query
-        get('search').oninput = () => filter(status)
-        get('status').onchange = (event) => filter(event.target.value)
-        for (const item of document.querySelectorAll('[data-filter]')) {
-            item.onclick = () => filter(item.dataset.filter)
-        }
-        get('sort-request').onclick = () => {
-            ascending = !ascending
-            filter(status)
-        }
-        get('previous').onclick = () => {
-            page--
-            drawTable()
-        }
-        get('next').onclick = () => {
-            page++
-            drawTable()
-        }
-        drawTable()
-
-        get('license-title').textContent = get('credits').textContent
-        get('licenses')
-            .querySelector('button')
-            .setAttribute('aria-label', ar ? 'إغلاق' : 'Close')
-        for (const button of document.querySelectorAll('[data-close]')) {
-            button.onclick = () => button.closest('dialog').close()
-        }
-        get('credits').onclick = () => get('licenses').showModal()
-        get('setup').onclick = () => {
-            get('copy-status').textContent = ''
-            get('guide').showModal()
-        }
-        get('copy').onclick = copySetup
-        get('new-request').onclick = () => {
-            const now = new Date()
-            now.setMinutes(now.getMinutes() - now.getTimezoneOffset())
-            get('date').valueAsDate = now
-            get('request-dialog').showModal()
-            get('applicant').focus()
-        }
-        get('request-form').onsubmit = (event) => {
-            event.preventDefault()
-            const service = get('service').selectedIndex
-            addRequest(service, savedServices.length)
-            savedServices.push(service)
-            get('search').value = ''
-            ascending = false
-            filter('all')
-            get('request-dialog').close()
-            get('saved').textContent = get('saved').dataset.message + ' · ' + rows[0].cells[0].textContent
-        }
-    }
-
-    system.addEventListener('change', applyAppearance)
-    window.addEventListener('hashchange', showPanel)
-    applyAppearance()
-    showPanel()
-})()
+})
+system.addEventListener('change', applyAppearance)
+window.addEventListener('hashchange', showPanel)
+applyAppearance()
+showPanel()

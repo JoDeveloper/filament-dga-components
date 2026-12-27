@@ -1,0 +1,303 @@
+/* Native table columns, summaries and filters for the offline panel showcase. */
+[data-native-family="table-filters"] {
+    display: grid;
+    gap: 1.25rem;
+    min-inline-size: 0;
+}
+
+[data-native-family="table-filters"] .sample-section {
+    min-inline-size: 0;
+    overflow: hidden;
+}
+
+[data-native-family="table-filters"] .fi-section-header {
+    display: grid;
+    gap: .35rem;
+}
+
+[data-native-family="table-filters"] .fi-section-header-description,
+[data-native-family="table-filters"] .fi-fo-field-wrp-helper-text,
+[data-native-family="table-filters"] .native-filter-description {
+    color: var(--quiet);
+    font-size: .875rem;
+    line-height: 1.5;
+}
+
+[data-native-family="table-filters"] .native-table-filters-scroll {
+    /* Contain absolutely positioned accessible labels within the scrolling table. */
+    position: relative;
+    overflow-x: auto;
+    max-inline-size: 100%;
+    border: 1px solid var(--edge);
+    border-radius: .625rem;
+}
+
+[data-native-family="table-filters"] .native-filter-table {
+    inline-size: 100%;
+    min-inline-size: 55rem;
+    border-collapse: collapse;
+    background: var(--paper);
+}
+
+[data-native-family="table-filters"] .native-filter-table :is(th, td) {
+    padding: .8rem .75rem;
+    border-block-end: 1px solid var(--edge);
+    vertical-align: middle;
+    text-align: start;
+}
+
+[data-native-family="table-filters"] .native-filter-table thead th {
+    color: var(--quiet);
+    background: color-mix(in srgb, var(--paper) 78%, var(--edge));
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: .025em;
+    text-transform: uppercase;
+}
+
+[data-native-family="table-filters"] .native-filter-table tbody tr:last-child :is(th, td) {
+    border-block-end: 0;
+}
+
+[data-native-family="table-filters"] .native-filter-table tbody tr:hover {
+    background: color-mix(in srgb, var(--paper) 86%, var(--dga-panel-link, #116b46));
+}
+
+[data-native-family="table-filters"] .native-boolean-cell {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    min-block-size: 2.25rem;
+    padding: .3rem .55rem;
+    border: 1px solid color-mix(in srgb, var(--dga-panel-link, #116b46) 36%, var(--edge));
+    border-radius: .45rem;
+    color: var(--dga-panel-link, #116b46);
+    background: color-mix(in srgb, var(--dga-panel-link, #116b46) 9%, var(--paper));
+    font-size: .8125rem;
+    font-weight: 650;
+}
+
+[data-native-family="table-filters"] .native-boolean-cell[data-state="false"] {
+    border-color: var(--edge);
+    color: var(--quiet);
+    background: var(--paper);
+}
+
+[data-native-family="table-filters"] .native-boolean-icon {
+    display: inline-grid;
+    place-items: center;
+    inline-size: 1.15rem;
+    block-size: 1.15rem;
+    border-radius: 999px;
+    background: var(--dga-panel-link, #116b46);
+    color: var(--paper);
+    font-size: .75rem;
+    font-weight: 800;
+}
+
+[data-native-family="table-filters"] .native-filter-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .35rem;
+    max-inline-size: 16rem;
+}
+
+[data-native-family="table-filters"] .native-filter-tags .fi-badge {
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+[data-native-family="table-filters"] .native-view-column {
+    display: grid;
+    gap: .3rem;
+    min-inline-size: 8rem;
+}
+
+[data-native-family="table-filters"] .native-view-column-head {
+    display: flex;
+    justify-content: space-between;
+    color: var(--quiet);
+    font-size: .75rem;
+    font-variant-numeric: tabular-nums;
+}
+
+[data-native-family="table-filters"] .native-view-column meter {
+    inline-size: 100%;
+    block-size: .5rem;
+    accent-color: var(--dga-panel-link, #116b46);
+}
+
+[data-native-family="table-filters"] .native-table-filters-empty {
+    margin: .875rem 0 0;
+    padding: 1rem;
+    border: 1px dashed var(--edge);
+    border-radius: .5rem;
+    color: var(--quiet);
+    text-align: center;
+}
+
+[data-native-family="table-filters"] .native-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: .75rem;
+}
+
+[data-native-family="table-filters"] .native-summary-card {
+    display: grid;
+    align-content: start;
+    gap: .4rem;
+    min-inline-size: 0;
+    min-block-size: 7rem;
+    padding: .9rem;
+    border: 1px solid var(--edge);
+    border-radius: .625rem;
+    background: color-mix(in srgb, var(--paper) 88%, var(--edge));
+}
+
+[data-native-family="table-filters"] .native-summary-card strong {
+    color: var(--dga-panel-link, currentColor);
+    font-size: 1.25rem;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+[data-native-family="table-filters"] .native-summary-label {
+    color: var(--quiet);
+    font-size: .8125rem;
+}
+
+[data-native-family="table-filters"] .native-specimen-label {
+    color: var(--quiet);
+    font-size: .7rem;
+    font-weight: 700;
+    letter-spacing: .035em;
+    text-transform: uppercase;
+}
+
+[data-native-family="table-filters"] .native-summary-values {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .3rem;
+    min-block-size: 1.5rem;
+}
+
+[data-native-family="table-filters"] .native-summary-values .fi-badge {
+    max-inline-size: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+[data-native-family="table-filters"] .native-filter-form {
+    display: grid;
+    gap: 1rem;
+}
+
+[data-native-family="table-filters"] .native-filter-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: .75rem;
+}
+
+[data-native-family="table-filters"] .native-filter-card {
+    display: grid;
+    align-content: start;
+    gap: .55rem;
+    min-inline-size: 0;
+    margin: 0;
+    padding: .85rem;
+    border: 1px solid var(--edge);
+    border-radius: .625rem;
+    background: var(--paper);
+}
+
+[data-native-family="table-filters"] .native-filter-card legend {
+    max-inline-size: 100%;
+    padding: 0;
+}
+
+[data-native-family="table-filters"] .native-filter-card .fi-input-wrp,
+[data-native-family="table-filters"] .native-filter-card .fi-input,
+[data-native-family="table-filters"] .native-filter-card select {
+    inline-size: 100%;
+    max-inline-size: 100%;
+}
+
+[data-native-family="table-filters"] .native-query-builder {
+    gap: .75rem;
+}
+
+[data-native-family="table-filters"] .native-query-rules {
+    display: grid;
+    gap: .65rem;
+}
+
+[data-native-family="table-filters"] .native-query-rule {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.25fr) auto;
+    align-items: end;
+    gap: .75rem;
+    padding: .75rem;
+    border: 1px solid var(--edge);
+    border-radius: .5rem;
+    background: color-mix(in srgb, var(--paper) 86%, var(--edge));
+}
+
+[data-native-family="table-filters"] .native-query-remove {
+    margin-block-end: .05rem;
+}
+
+[data-native-family="table-filters"] .native-query-actions,
+[data-native-family="table-filters"] .native-filter-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .65rem;
+}
+
+[data-native-family="table-filters"] .native-filter-live {
+    color: var(--quiet);
+    font-size: .8125rem;
+}
+
+[data-native-family="table-filters"] :is(.fi-btn, .fi-icon-btn, .fi-input, select, .native-boolean-cell):focus-visible {
+    outline: 2px solid var(--dga-panel-focus, #1570ef);
+    outline-offset: 2px;
+}
+
+[data-native-family="table-filters"] [hidden] {
+    display: none !important;
+}
+
+@media (width < 72rem) {
+    [data-native-family="table-filters"] .native-summary-grid,
+    [data-native-family="table-filters"] .native-filter-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (width < 52rem) {
+    [data-native-family="table-filters"] .native-summary-grid,
+    [data-native-family="table-filters"] .native-filter-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    [data-native-family="table-filters"] .native-query-rule {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    [data-native-family="table-filters"] .native-query-remove {
+        justify-self: start;
+    }
+}
+
+@media (width < 36rem) {
+    [data-native-family="table-filters"] .native-summary-grid,
+    [data-native-family="table-filters"] .native-filter-grid,
+    [data-native-family="table-filters"] .native-query-rule {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    [data-native-family="table-filters"] .native-filter-actions .fi-btn {
+        flex: 1 1 10rem;
+    }
+}

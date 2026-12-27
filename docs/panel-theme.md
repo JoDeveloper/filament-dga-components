@@ -86,11 +86,20 @@ A separate audit checks CSS selectors against the installed Filament version, ve
 
 [Open in English](https://jodeveloper.github.io/filament-dga-components/panel-theme.html) · [افتح المعاينة بالعربية](https://jodeveloper.github.io/filament-dga-components/panel-theme.html#ar)
 
-1. Switch **DGA theme** off and on to compare the same panel with default Filament. Choose **Light**, **Dark** or **System** and switch languages from the top bar.
-2. Select **New request**, save the sample, then search for `2049`. Try filtering by status, sorting by request number and moving between pages.
-3. Open **Theme setup** to copy the plugin configuration.
+Browse 14 sections from the sidebar or use the page picker on mobile. Press `Ctrl+K` or `⌘K` and search by label or PHP name, such as `DatePicker`. Copy the result URL to share a specific example.
 
-The preview uses Filament’s Blade controls and the package’s panel stylesheet. All interactions run in the browser. Reloading clears your sample requests. Use the workbench for Livewire requests and server validation.
+| Try this | Examples |
+| --- | --- |
+| Filter requests or change the chart type | [Requests](https://jodeveloper.github.io/filament-dga-components/panel-theme.html#requests) · [Tables](https://jodeveloper.github.io/filament-dga-components/panel-theme.html#tables) · [Widgets](https://jodeveloper.github.io/filament-dga-components/panel-theme.html#widgets) |
+| Validate inputs and navigate grouped choices with the keyboard | [Inputs](https://jodeveloper.github.io/filament-dga-components/panel-theme.html#fields) · [Selects and choices](https://jodeveloper.github.io/filament-dga-components/panel-theme.html#choices) · [Date and time](https://jodeveloper.github.io/filament-dga-components/panel-theme.html#dates) |
+| Preview a file or reorder repeated items | [Files and editors](https://jodeveloper.github.io/filament-dga-components/panel-theme.html#editors) · [Collections and rules](https://jodeveloper.github.io/filament-dga-components/panel-theme.html#collections) |
+| Switch tabs, step through a wizard and inspect record details | [Layouts](https://jodeveloper.github.io/filament-dga-components/panel-theme.html#layouts) · [Infolists](https://jodeveloper.github.io/filament-dga-components/panel-theme.html#infolists) |
+| Open a confirmation dialog or mark a notification as read | [Actions](https://jodeveloper.github.io/filament-dga-components/panel-theme.html#actions) · [Notifications](https://jodeveloper.github.io/filament-dga-components/panel-theme.html#notifications) |
+| Switch workspaces and preview the login screen | [Navigation](https://jodeveloper.github.io/filament-dga-components/panel-theme.html#navigation) · [Sign in](https://jodeveloper.github.io/filament-dga-components/panel-theme.html#login) |
+
+Use the top bar to switch languages on the same example. Choose **Light**, **Dark** or **System**, then turn **DGA theme** off to compare the result with default Filament. Open **Theme setup** to copy the configuration.
+
+GitHub Pages serves the v0.1.8 panel styles. The demo simulates actions in the browser with sample data. Files and sign-in details stay on your device, and reloading clears your changes. Use the local workbench to test Livewire and server validation.
 
 ## Local workbench preview
 

@@ -10,6 +10,12 @@ chdir(dirname(__DIR__, 2));
 $app = require __DIR__.'/../bootstrap/app.php';
 $app->make(Kernel::class)->bootstrap();
 
+// A failed static export must fail the Pages job, even after Laravel boots.
+set_exception_handler(static function (Throwable $error): never {
+    fwrite(STDERR, $error->getMessage().PHP_EOL);
+    exit(1);
+});
+
 $items = require __DIR__.'/catalog.php';
 $descriptions = json_decode(file_get_contents(__DIR__.'/descriptions.json'), true, flags: JSON_THROW_ON_ERROR);
 $usage = json_decode(file_get_contents('scripts/component-usage.json'), true, flags: JSON_THROW_ON_ERROR);

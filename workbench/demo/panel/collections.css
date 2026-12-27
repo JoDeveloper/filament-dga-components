@@ -1,0 +1,208 @@
+[data-page="collections"] .native-collections {
+    display: grid;
+    gap: var(--ddga-space-6, 1.5rem);
+}
+
+[data-page="collections"] .sample-section {
+    min-inline-size: 0;
+    overflow: hidden;
+}
+
+[data-page="collections"] .sample-section > .fi-section-header {
+    display: grid;
+    gap: .35rem;
+}
+
+[data-page="collections"] .fi-section-header-description,
+[data-page="collections"] .fi-fo-field-wrp-helper-text {
+    color: var(--ddga-text-secondary, #667085);
+    font-size: .875rem;
+    line-height: 1.5;
+}
+
+[data-page="collections"] .sample-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    min-inline-size: 0;
+}
+
+[data-page="collections"] .sample-wide {
+    grid-column: 1 / -1;
+}
+
+[data-page="collections"] .sample-field {
+    display: grid;
+    align-content: start;
+    gap: .4rem;
+    min-inline-size: 0;
+}
+
+[data-page="collections"] .sample-actions {
+    display: flex;
+    align-items: end;
+    flex-wrap: wrap;
+    gap: .65rem;
+    margin-block-start: 1rem;
+}
+
+[data-page="collections"] .fi-fo-tags-input-wrp {
+    min-block-size: 2.5rem;
+    padding: .35rem .5rem;
+}
+
+[data-page="collections"] .fi-fo-tags-input-list {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .4rem;
+    min-inline-size: 0;
+}
+
+[data-page="collections"] .fi-fo-tags-input {
+    min-inline-size: 8rem;
+    flex: 1 1 8rem;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: inherit;
+    min-block-size: 1.75rem;
+}
+
+[data-page="collections"] .fi-fo-tags-input-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: .25rem;
+    max-inline-size: 100%;
+}
+
+[data-page="collections"] .fi-fo-tags-input-tag .fi-badge-label {
+    overflow-wrap: anywhere;
+}
+
+[data-page="collections"] .fi-fo-key-value-wrp,
+[data-page="collections"] .fi-fo-repeater,
+[data-page="collections"] .fi-fo-builder {
+    display: grid;
+    gap: .75rem;
+    min-inline-size: 0;
+}
+
+[data-page="collections"] .fi-fo-key-value-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 2.5rem;
+    gap: .75rem;
+    padding-inline: .75rem;
+    color: var(--ddga-text-secondary, #667085);
+    font-size: .8rem;
+    font-weight: 600;
+}
+
+[data-page="collections"] .fi-fo-key-value-table-ctn {
+    overflow-x: auto;
+    border: 1px solid var(--ddga-color-border, #d0d5dd);
+    border-radius: .5rem;
+}
+
+[data-page="collections"] .fi-fo-key-value-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+[data-page="collections"] .fi-fo-key-value-row > td {
+    padding: .5rem;
+    border-block-end: 1px solid var(--ddga-color-border, #d0d5dd);
+    vertical-align: middle;
+}
+
+[data-page="collections"] .fi-fo-key-value-row:last-child > td {
+    border-block-end: 0;
+}
+
+[data-page="collections"] .fi-fo-key-value-row .fi-input {
+    width: 100%;
+}
+
+[data-page="collections"] .fi-fo-repeater-item,
+[data-page="collections"] .fi-fo-builder-item {
+    overflow: hidden;
+    border: 1px solid var(--ddga-color-border, #d0d5dd);
+    border-radius: .5rem;
+    background: var(--ddga-color-card, #fff);
+}
+
+[data-page="collections"] .fi-fo-repeater-item-header,
+[data-page="collections"] .fi-fo-builder-item-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    min-block-size: 3rem;
+    padding: .6rem .75rem;
+    border-block-end: 1px solid var(--ddga-color-border, #d0d5dd);
+    background: var(--ddga-color-muted, #f2f4f7);
+}
+
+[data-page="collections"] .fi-fo-repeater-item-header-actions,
+[data-page="collections"] .fi-fo-builder-item-header-end-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem;
+}
+
+[data-page="collections"] .fi-fo-repeater-item-content,
+[data-page="collections"] .fi-fo-builder-item-content {
+    padding: 1rem;
+}
+
+[data-page="collections"] .fi-fo-builder-actions {
+    align-items: end;
+}
+
+[data-page="collections"] .sample-builder-picker {
+    min-inline-size: min(14rem, 100%);
+}
+
+[data-page="collections"] .fi-fo-query-builder-rule .fi-fo-builder-item-content {
+    position: relative;
+    padding-inline-end: 3.5rem;
+}
+
+[data-page="collections"] .fi-fo-query-builder-rule .query-remove {
+    position: absolute;
+    inset-block-start: .75rem;
+    inset-inline-end: .75rem;
+}
+
+[data-page="collections"] [hidden] {
+    display: none !important;
+}
+
+[data-page="collections"] :is(.fi-btn, .fi-icon-btn, .fi-badge-delete-btn, .fi-input, select):focus-visible {
+    outline: 2px solid var(--ddga-color-focus-ring, #1570ef);
+    outline-offset: 2px;
+}
+
+@media (width < 48rem) {
+    [data-page="collections"] .sample-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    [data-page="collections"] .sample-wide {
+        grid-column: auto;
+    }
+
+    [data-page="collections"] .fi-fo-key-value-header,
+    [data-page="collections"] .fi-fo-key-value-row {
+        min-inline-size: 30rem;
+    }
+
+    [data-page="collections"] .fi-fo-key-value-table-ctn {
+        max-inline-size: 100%;
+    }
+
+    [data-page="collections"] .fi-fo-repeater-item-content,
+    [data-page="collections"] .fi-fo-builder-item-content {
+        padding: .75rem;
+    }
+}

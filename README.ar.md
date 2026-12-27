@@ -32,7 +32,7 @@
 
 | ما يمكنك تجربته | العربية | English |
 | --- | --- | --- |
-| فعّل السمة وعطّلها لمقارنة مظهر لوحة Filament نفسها. | [معاينة اللوحة](https://jodeveloper.github.io/filament-dga-components/panel-theme.html#ar) | [Panel demo](https://jodeveloper.github.io/filament-dga-components/panel-theme.html) |
+| استعرض عناصر Filament الأصلية في 14 قسمًا. فعّل سمة DGA أو عطّلها لمقارنة المظهر. | [معاينة اللوحة](https://jodeveloper.github.io/filament-dga-components/panel-theme.html#ar) | [Panel demo](https://jodeveloper.github.io/filament-dga-components/panel-theme.html) |
 | جرّب 676 نمطًا وحالة. غيّر اللغة واتجاه الكتابة كلًّا على حدة. | [معرض المكوّنات](https://jodeveloper.github.io/filament-dga-components/#ar/button) | [Component explorer](https://jodeveloper.github.io/filament-dga-components/) |
 
 <a id="quick-start"></a>

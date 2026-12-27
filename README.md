@@ -26,7 +26,7 @@ Build Laravel interfaces inspired by the Saudi DGA design system. The package su
 
 | What to try | English | العربية |
 | --- | --- | --- |
-| Switch the theme on and off to compare the same Filament panel. | [Panel demo](https://jodeveloper.github.io/filament-dga-components/panel-theme.html) | [معاينة اللوحة](https://jodeveloper.github.io/filament-dga-components/panel-theme.html#ar) |
+| Explore native Filament controls across 14 sections. Switch the DGA theme on or off. | [Panel demo](https://jodeveloper.github.io/filament-dga-components/panel-theme.html) | [معاينة اللوحة](https://jodeveloper.github.io/filament-dga-components/panel-theme.html#ar) |
 | Try 676 variants. Switch language and direction independently. | [Component explorer](https://jodeveloper.github.io/filament-dga-components/) | [معرض المكوّنات](https://jodeveloper.github.io/filament-dga-components/#ar/button) |
 
 ## Quick start
