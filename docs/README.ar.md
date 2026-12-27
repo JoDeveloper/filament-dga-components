@@ -16,7 +16,7 @@
 
 افتح [دليل الأنماط والحالات](variants.ar.md) لمقارنة الإعدادات ونسخ الأمثلة.
 
-استخدم [سمة اللوحة](panel-theme.ar.md) لتنسيق اللوحة كاملة مع الاحتفاظ بنماذج Filament وجداولها الحالية. يحسّن الإصدار v0.1.8 تباين الألوان ووضوح التركيز وتخطيط الحقول على الشاشات الضيقة. جرّب [المعاينة العربية عبر الإنترنت](https://jodeveloper.github.io/filament-dga-components/panel-theme.html#ar) أو [المعاينة الإنجليزية](https://jodeveloper.github.io/filament-dga-components/panel-theme.html).
+استخدم [سمة اللوحة الأصلية](panel-theme.ar.md) لتنسيق اللوحة كاملة مع الاحتفاظ بنماذج Filament وجداولها الحالية. يطبّق الإصدار v0.1.9 إصلاحات الاستجابة والتباين ومؤشر التركيز واتجاه RTL داخل أصول سمة اللوحة المنشورة، بما في ذلك مساعد قيم الرسوم البيانية الخفيف. جرّب [المعاينة العربية عبر الإنترنت](https://jodeveloper.github.io/filament-dga-components/panel-theme.html#ar) أو [المعاينة الإنجليزية](https://jodeveloper.github.io/filament-dga-components/panel-theme.html).
 
 <a id="find-a-component"></a>
 

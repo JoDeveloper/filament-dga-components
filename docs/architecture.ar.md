@@ -106,7 +106,7 @@ public function panel(Panel $panel): Panel
 | <span dir="ltr">`FilamentDgaPlugin::make()->componentsOnly()`</span> | تحمّل تنسيقات وبرمجيات المكوّنات مرة واحدة في اللوحة. |
 | <span dir="ltr">`make()->theme()`</span> | يضيف `dga-theme` للعناصر والأسطح الأصلية. |
 | <span dir="ltr">`make()->full()`</span> | يضيف `dga-full` بجانب `dga-theme` لهيكل اللوحة. |
-| <span dir="ltr">`make()->panelTheme()`</span> | يحمّل `filament-dga-panel.css` والخطوط المحلية لهيكل اللوحة الأصلي. تبقى CSS وJavaScript الخاصة بمكوّنات DGA غير محمّلة. |
+| <span dir="ltr">`make()->panelTheme()`</span> | يحمّل `filament-dga-panel.css` ومساعد الرسوم البيانية الخفيف `filament-dga-panel.js` والخطوط المحلية لهيكل اللوحة الأصلي. تبقى بيئة تشغيل مكوّنات DGA غير محمّلة. |
 | <span dir="ltr">`componentsOnly()`</span> | يعيد الإعداد إلى نطاق المكوّنات. |
 
 راجع [دليل سمة اللوحة](panel-theme.ar.md) لمعرفة طريقة التفعيل وخيارات الألوان.
@@ -120,7 +120,7 @@ public function panel(Panel $panel): Panel
 استخدم قيمة hex من ثلاثة أو ستة أرقام وافحص الوضعين بعد أي تخصيص. راجع [دليل رموز
 التصميم](design-token-mapping.ar.md).
 
-تحمّل أوضاع المكوّنات ملف التنسيق وملف JavaScript. يضيف وضعا <span dir="ltr">`theme()`</span> و<span dir="ltr">`full()`</span> فقط برنامجًا يعيّن الأصناف على عنصر `body`. يستخدم وضع <span dir="ltr">`panelTheme()`</span> ملف تنسيق مستقلًا يقتصر تأثيره على اللوحة التي تحمل علامة السمة داخل `body`. تتحقق الخطافات من اللوحة النشطة وتستخدم قيمة `nonce` المهيّأة في Vite للتنسيقات المضمّنة. اختبر سياسات CSP المخصّصة والتنقّل داخل SPA في تطبيقك.
+تحمّل أوضاع المكوّنات ملف التنسيق وملف JavaScript. يحمّل وضع <span dir="ltr">`panelTheme()`</span> ملف التنسيق المنفصل ومساعد قيم الرسوم البيانية الخفيف. يقرأ المساعد قيم الرسوم البيانية الأصلية عند توفرها، وينسقها وفق لغة اللوحة، ويمكن تعطيله لرسم محدد باستخدام <span dir="ltr">`options.plugins['filament-dga-values'] = false`</span>. يضيف وضعا <span dir="ltr">`theme()`</span> و<span dir="ltr">`full()`</span> فقط برنامجًا يعيّن الأصناف على عنصر `body`. يستخدم وضع <span dir="ltr">`panelTheme()`</span> ملف تنسيق مستقلًا يقتصر تأثيره على اللوحة التي تحمل علامة السمة داخل `body`. تتحقق الخطافات من اللوحة النشطة وتستخدم قيمة `nonce` المهيّأة في Vite للتنسيقات المضمّنة. اختبر سياسات CSP المخصّصة والتنقّل داخل SPA في تطبيقك.
 
 <a id="rendering-and-state"></a>
 
@@ -169,8 +169,9 @@ public function panel(Panel $panel): Panel
 ## الأصول والخطوط وروابط المصدر
 
 بعد التثبيت أو التحديث شغّل `php artisan filament:assets`. ينشر المزوّد ملفات <span dir="ltr">`dist/`</span>
-الجاهزة وخطوط WOFF2 المحلية. يبقي `DgaFont` ورقة الخطوط عند الطلب حتى لا تحمّل
-اللوحات غير المرتبطة بها. لا يحتاج التطبيق إلى npm أو حزم المقارنة.
+الجاهزة وخطوط WOFF2 المحلية. يستخدم وضع <span dir="ltr">`panelTheme()`</span> ملفي
+`filament-dga-panel.css` و`filament-dga-panel.js` فقط. يبقي `DgaFont` ورقة الخطوط
+عند الطلب حتى لا تحمّل اللوحات غير المرتبطة بها. لا يحتاج التطبيق إلى npm أو حزم المقارنة.
 
 يقرأ [المعرض](https://github.com/JoDeveloper/filament-dga-components/blob/main/workbench/Gallery.php)
 [بيان التحقق](https://github.com/JoDeveloper/filament-dga-components/blob/main/workbench/resources/verification.json)

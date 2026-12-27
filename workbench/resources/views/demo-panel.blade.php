@@ -67,7 +67,7 @@
             <div class="panel-version">
                 <x-filament::icon icon="heroicon-o-swatch" />
                 <span>{{ $ar ? 'سمة اللوحة' : 'Panel theme' }}</span>
-                <bdi>v0.1.8</bdi>
+                <bdi>v0.1.9</bdi>
             </div>
         </nav>
     </aside>
@@ -110,8 +110,8 @@
         <h2 id="guide-title" class="fi-modal-heading">{{ $setup }}</h2>
         <button class="fi-icon-btn" data-close aria-label="{{ $close }}"><x-filament::icon icon="heroicon-o-x-mark" /></button>
     </div>
-    <p>{{ $ar ? 'ثبّت الإصدار v0.1.8 أو أحدث في مشروع Laravel، ثم انشر ملفات الواجهة.' : 'Install v0.1.8 or later in your Laravel project and publish the assets.' }}</p>
-    <pre dir="ltr"><code>composer require "filament-dga/filament-dga-components:^0.1.8"
+    <p>{{ $ar ? 'ثبّت الإصدار v0.1.9 أو أحدث في مشروع Laravel، ثم انشر ملفات الواجهة.' : 'Install v0.1.9 or later in your Laravel project and publish the assets.' }}</p>
+    <pre dir="ltr"><code>composer require "filament-dga/filament-dga-components:^0.1.9"
 php artisan filament-dga:install</code></pre>
     <p>{{ $ar ? 'سجّل الإضافة مرة واحدة في مزوّد لوحة Filament.' : 'Register the plugin once in your Filament panel provider.' }}</p>
     <pre dir="ltr"><code id="snippet">use FilamentDga\FilamentDgaPlugin;

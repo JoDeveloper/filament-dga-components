@@ -41,6 +41,7 @@ foreach (['جديد', 'filament-dga.css', 'filament-dga.js'] as $expected) {
 foreach ([
     ['css', 'filament-dga.css'],
     ['css', 'filament-dga-panel.css'],
+    ['js', 'filament-dga-panel.js'],
     ['js', 'filament-dga.js'],
 ] as [$extension, $asset]) {
     if (! hash_equals(hash_file('sha256', "$root/dist/$asset"), hash_file('sha256', "public/$extension/filament-dga/filament-dga-components/$asset"))) {

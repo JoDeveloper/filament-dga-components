@@ -33,7 +33,14 @@ async function checkControls(page, lang, width) {
     await heading.waitFor()
     const field = page.locator('[id="form.applicant"]')
     await field.focus()
-    assert(await field.evaluate((el) => parseFloat(getComputedStyle(el).outlineWidth) >= 2))
+    const focus = await field.evaluate((input) => {
+        const wrapper = input.closest('.fi-input-wrp')
+        return (
+            getComputedStyle(wrapper).boxShadow.includes(' 2px inset') ||
+            parseFloat(getComputedStyle(input).outlineWidth) >= 2
+        )
+    })
+    assert(focus, 'The focused field must have a visible indicator')
     await field.fill(ar ? 'سارة' : 'Sara')
     const toggle = page.getByRole('switch')
     await page.getByRole('switch', { checked: true }).waitFor()
@@ -72,10 +79,7 @@ async function checkControls(page, lang, width) {
     await page.locator('input[type=search]').fill('2045')
     await rows.first().getByText('2045', { exact: true }).waitFor()
     assert.equal(await rows.count(), 1)
-    assert.match(
-        await rows.first().innerText(),
-        ar ? /تجديد شهادة المنشأة/ : /Renew an establishment certificate/,
-    )
+    assert.match(await rows.first().innerText(), ar ? /تجديد شهادة المنشأة/ : /Renew an establishment certificate/)
     await heading.waitFor()
 }
 
@@ -95,7 +99,7 @@ async function checkPanel(lang, colorScheme, width) {
     assert((await page.goto(base + '/theme/showcase?lang=' + lang)).ok())
     await page.waitForFunction(() => !!window.Livewire)
     await page.evaluate(() => document.fonts.ready)
-    assert.deepEqual(await assets(page), ['filament-dga-panel.css'])
+    assert.deepEqual(await assets(page), ['filament-dga-panel.css', 'filament-dga-panel.js'])
     assert.equal(await page.locator(marker).count(), 1)
     assert.equal(await page.locator('html').getAttribute('dir'), lang === 'ar' ? 'rtl' : 'ltr')
     assert.equal(await page.locator('html').getAttribute('lang'), lang)
@@ -174,10 +178,7 @@ try {
     for (const panel of ['native', 'dga']) {
         assert((await page.goto(base + '/' + panel + '/benchmark')).ok())
         assert.equal(await page.locator(marker).count(), 0)
-        assert.deepEqual(
-            await assets(page),
-            panel === 'native' ? [] : ['filament-dga.css', 'filament-dga.js'],
-        )
+        assert.deepEqual(await assets(page), panel === 'native' ? [] : ['filament-dga.css', 'filament-dga.js'])
     }
     assert.deepEqual(errors, [])
     console.log(engine + ' native panel theme, accessibility and panel isolation passed')

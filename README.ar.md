@@ -53,7 +53,7 @@
 <div dir="ltr">
 
 ```sh
-composer require "filament-dga/filament-dga-components:^0.1.8"
+composer require "filament-dga/filament-dga-components:^0.1.9"
 php artisan filament-dga:install
 ```
 
@@ -61,24 +61,24 @@ php artisan filament-dga:install
 
 اضغط مفتاح Enter لتخطّي دعوة وضع نجمة للمشروع على GitHub. عند النشر الآلي، أضف <span dir="ltr">`--no-interaction`</span> إلى أمر التثبيت.
 
-<a id="upgrade-to-v018"></a>
+<a id="upgrade-to-v019"></a>
 
-### التحديث إلى الإصدار v0.1.8
+### التحديث إلى الإصدار v0.1.9
 
-يحسّن هذا الإصدار وضوح مؤشر التركيز وتباين الألوان، ويصحّح محاذاة التبويبات العمودية بالعربية، ويحافظ على وضوح الخيارات المجمّعة في الشاشات الضيقة. كما يحافظ على ألوان الحالات التي خصّصتها في تطبيقك.
+ينقل هذا الإصدار تحسينات الاستجابة والتباين ومؤشر التركيز واتجاه RTL إلى سمة لوحة Filament الفعلية. تحافظ الجداول وعوامل التصفية والإجراءات والأدوات والنماذج والتقويمات والتبويبات والإشعارات الأصلية على سلوك Filament، مع استخدام تنسيقات اللوحة المصحّحة.
 
 إذا كانت الحزمة مثبّتة لديك، حدّثها ثم أعد نشر ملفات الواجهة. يمكنك الإبقاء على تسجيل الإضافة الحالي.
 
 <div dir="ltr">
 
 ```sh
-composer require "filament-dga/filament-dga-components:^0.1.8"
+composer require "filament-dga/filament-dga-components:^0.1.9"
 php artisan filament:assets
 ```
 
 </div>
 
-[دليل التثبيت والتحديث](docs/installation.ar.md) · [ملاحظات الإصدار](CHANGELOG.ar.md#018-2026-12-27)
+[دليل التثبيت والتحديث](docs/installation.ar.md) · [ملاحظات الإصدار](CHANGELOG.ar.md#019-2026-12-27)
 
 <a id="dga-panel-theme"></a>
 
@@ -102,7 +102,9 @@ $panel->plugin(FilamentDgaPlugin::make()->panelTheme());
 
 </div>
 
-تحمّل هذه اللوحة وحدها ملف تنسيق السمة والخطوط المحلية، وتحتفظ اللوحات الأخرى بمظهرها. تعمل السمة من دون تحميل البرامج النصية لمكوّنات DGA.
+تحمّل اللوحة التي تسجّل فيها السمة فقط ملف التنسيق والخطوط المحلية ومساعدًا صغيرًا للرسوم البيانية. يعرض المساعد القيم أسفل الرسم لقراءة البيانات دون الاعتماد على اللون. يمكنك [ضبط عرض القيم](docs/panel-theme.ar.md#chart-value-helper) لكل أداة على حدة.
+
+تحتفظ اللوحات الأخرى بمظهرها. تعمل السمة دون تحميل شيفرة مكوّنات DGA.
 
 [![لوحة طلبات الخدمات بالعربية مع سمة DGA في الوضع الداكن، وتضم مرشّحات للحالة وإحصاءات وجدولًا يدعم البحث](docs/panel-theme-ar.png)](https://jodeveloper.github.io/filament-dga-components/panel-theme.html#ar)
 

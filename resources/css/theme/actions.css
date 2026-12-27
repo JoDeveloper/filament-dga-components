@@ -23,6 +23,18 @@
     opacity: .62;
 }
 
+/* Action groups must be able to shrink with the panel. This matters for
+ * translated labels and for the 320px reflow requirement. */
+.dga-panel .fi-ac {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+}
+
+.dga-panel .fi-ac > * {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+}
+
 /* Buttons retain Filament's five size contracts while using DGA spacing. */
 .dga-panel .fi-btn {
     min-block-size: 2.5rem;
@@ -122,10 +134,21 @@
     color: var(--dga-panel-link);
 }
 
+/* Keep icon actions and close controls comfortably keyboard/touch targetable.
+ * The native negative margin is retained so adjacent action layouts keep their
+ * intended rhythm. */
+.dga-panel .fi-icon-btn {
+    min-inline-size: 2.25rem;
+    min-block-size: 2.25rem;
+}
+
 /* Links remain links. The underline appears on hover and keyboard focus while
  * explicit semantic colors continue to use Filament's color variables. */
 .dga-panel .fi-link:not(.fi-color) {
     color: var(--dga-panel-link);
+    display: inline-flex;
+    min-block-size: 2rem;
+    align-items: center;
     text-underline-offset: .2em;
 }
 
@@ -173,6 +196,13 @@
     color: var(--dga-panel-text);
 }
 
+.dga-panel .fi-dropdown-list-item {
+    min-block-size: 2.5rem;
+    min-inline-size: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
 .dga-panel .fi-dropdown-list-item:not(.fi-color):is(:hover, :focus-visible, .fi-selected) {
     background-color: var(--dga-panel-subtle);
     color: var(--dga-panel-text);
@@ -184,6 +214,12 @@
 
 .dga-panel .fi-dropdown-list-item-badge-placeholder {
     color: var(--dga-panel-muted-text);
+}
+
+.dga-panel .fi-dropdown-list-item-label {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+    white-space: normal;
 }
 
 /* Modals and their native close/action controls. */
@@ -215,6 +251,22 @@
 
 .dga-panel .fi-modal-description {
     color: var(--ddga-text-secondary);
+    overflow-wrap: anywhere;
+}
+
+.dga-panel .fi-modal-footer,
+.dga-panel .fi-modal-footer-actions {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+}
+
+.dga-panel .fi-modal-footer-actions {
+    flex-wrap: wrap;
+    row-gap: var(--ddga-space-3);
+}
+
+.dga-panel .fi-modal-description + .fi-modal-footer {
+    margin-block-start: var(--ddga-space-4);
 }
 
 .dga-panel .fi-modal-icon-bg:not(.fi-color) {
@@ -232,6 +284,19 @@
 /* Inline and toast notifications, including database notification rows. */
 .dga-panel .fi-no {
     gap: var(--ddga-space-3);
+    min-inline-size: 0;
+    max-inline-size: 100%;
+}
+
+.dga-panel .fi-no-notifications,
+.dga-panel .fi-no-notification {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+}
+
+.dga-panel .fi-no-notification-main,
+.dga-panel .fi-no-notification-text {
+    min-inline-size: 0;
 }
 
 .dga-panel .fi-no-database .fi-no-notifications > * {
@@ -258,6 +323,10 @@
     color: var(--dga-panel-link);
 }
 
+.dga-panel .fi-no-notification-body {
+    overflow-wrap: anywhere;
+}
+
 .dga-panel .fi-no-notification-date,
 .dga-panel .fi-no-notification:not(.fi-color) .fi-no-notification-body,
 .dga-panel .fi-no-notifications-loading-ctn {
@@ -266,6 +335,8 @@
 
 .dga-panel .fi-no-notification-close-btn:not(.fi-color) {
     color: var(--dga-panel-muted-text);
+    min-inline-size: 2.25rem;
+    min-block-size: 2.25rem;
 }
 
 .dga-panel .fi-no-notification-close-btn:not(.fi-color):is(:hover, :focus-visible) {

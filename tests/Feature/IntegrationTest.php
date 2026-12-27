@@ -26,7 +26,10 @@ class IntegrationTest extends TestCase
         self::assertStringNotContainsString('filament-dga', FilamentAsset::renderStyles());
         self::assertStringNotContainsString('filament-dga', FilamentAsset::renderScripts());
         $assets = [...FilamentAsset::getStyles([Dga::PACKAGE]), ...FilamentAsset::getScripts([Dga::PACKAGE])];
-        self::assertCount(3, $assets);
+        self::assertEqualsCanonicalizing(
+            ['filament-dga.css', 'filament-dga.js', 'filament-dga-panel.css', 'filament-dga-panel.js'],
+            array_map(static fn ($asset): string => basename($asset->getPath()), $assets),
+        );
         foreach ($assets as $asset) {
             self::assertTrue($asset->isLoadedOnRequest());
             self::assertFileExists($asset->getPath());
@@ -47,6 +50,7 @@ class IntegrationTest extends TestCase
         self::assertSame(1, substr_count($html, 'filament-dga.css'));
         self::assertSame(1, substr_count($html, 'filament-dga.js'));
         self::assertStringContainsString('nonce="test-nonce"', $html);
+        self::assertStringNotContainsString('filament-dga-panel.', $html);
     }
 
     public function test_registered_panels_have_separate_themes_and_unrelated_panels_load_nothing(): void
@@ -80,7 +84,7 @@ class IntegrationTest extends TestCase
         self::assertSame($originalLocale, app()->getLocale());
     }
 
-    public function test_native_panel_theme_is_isolated_and_uses_only_the_panel_stylesheet(): void
+    public function test_native_panel_theme_is_isolated_and_uses_only_the_panel_assets(): void
     {
         $plugin = FilamentDgaPlugin::make()
             ->panelTheme()
@@ -117,7 +121,10 @@ class IntegrationTest extends TestCase
         self::assertStringContainsString('nonce="panel-nonce"', $styles);
         self::assertSame(1, substr_count($body, 'data-dga-panel'));
         self::assertStringNotContainsString('data-keep-colors', $body);
-        self::assertSame('', trim($scripts));
+        self::assertSame(1, substr_count($scripts, 'filament-dga-panel.js'));
+        self::assertStringContainsString('nonce="panel-nonce"', $scripts);
+        self::assertStringContainsString('data-navigate-once', $scripts);
+        self::assertStringNotContainsString('filament-dga.js', $scripts);
 
         // A fresh hook render emits one stylesheet and one marker, never duplicates.
         $repeatStyles = FilamentView::renderHook(PanelsRenderHook::STYLES_AFTER)->toHtml();

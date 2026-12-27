@@ -38,6 +38,13 @@ async function fields(page, state) {
         await page.locator('.fi-tabs-item[aria-selected=true]').and(tabs.nth(index)).waitFor()
     }
     await scan(page, state, '.fi-fo-text-input .fi-fo-textarea')
+    const phone = page.locator('[id="form.phone"]')
+    assert.equal(await phone.evaluate((el) => getComputedStyle(el.closest('.fi-input-wrp')).direction), 'ltr')
+    for (const tab of await tabs.all()) {
+        assert(await tab.evaluate((el) => el.scrollWidth <= el.clientWidth + 1), state + ' clipped tab')
+    }
+    await tabs.first().press(state.startsWith('ar') ? 'ArrowLeft' : 'ArrowRight')
+    assert(await tabs.nth(1).evaluate((el) => el === document.activeElement), state + ' tab direction')
     await open(1)
     await scan(
         page,
@@ -60,6 +67,10 @@ async function fields(page, state) {
     const code = page.locator('.fi-one-time-code-input-ctn')
     assert.equal(await code.getAttribute('dir'), 'ltr')
     assert.equal(await code.locator('input').count(), 6)
+    const tops = await code
+        .locator('input')
+        .evaluateAll((nodes) => nodes.map((node) => node.getBoundingClientRect().top))
+    assert.equal(new Set(tops).size, 1, state + ' verification code wraps')
     for (const button of await page
         .locator('.fi-select-input-value-remove-btn:visible, .fi-badge-delete-btn:visible')
         .all()) {
@@ -85,6 +96,19 @@ async function fields(page, state) {
     )
     await page.locator('[id="form.submitted_at"]').press('Enter')
     await scan(page, state + ' calendar', '.fi-fo-date-time-picker-calendar-day')
+    const headings = page.locator('.fi-fo-date-time-picker-calendar-header-day:visible')
+    assert.equal(await headings.count(), 7)
+    assert(
+        await headings.evaluateAll((days) =>
+            days.every((day) => day.ariaLabel && day.scrollWidth <= day.clientWidth + 1),
+        ),
+        state + ' weekday labels',
+    )
+    const day = page.locator('.fi-fo-date-time-picker-calendar-day:visible[tabindex="0"]')
+    const date = await day.getAttribute('data-date')
+    await day.press(state.startsWith('ar') ? 'ArrowLeft' : 'ArrowRight')
+    const tomorrow = new Date(Date.parse(date) + 86400000).toISOString().slice(0, 10)
+    await page.locator('.fi-fo-date-time-picker-calendar-day[data-date="' + tomorrow + '"]:focus').waitFor()
     await page.keyboard.press('Escape')
     await open(3)
     await scan(
@@ -92,6 +116,18 @@ async function fields(page, state) {
         state + ' collections',
         '.fi-fo-tags-input .fi-fo-key-value .fi-fo-repeater-item .fi-fo-builder-item [data-testid=conditions]',
     )
+    for (const target of [
+        '.fi-fo-key-value-table-ctn',
+        '.fi-fo-repeater-item-header',
+        '.fi-fo-builder-item-header',
+    ]) {
+        assert(
+            await page
+                .locator(target + ':visible')
+                .evaluateAll((nodes) => nodes.every((el) => el.scrollWidth <= el.clientWidth + 1)),
+            state + ' clipped ' + target,
+        )
+    }
     await open(0)
     const applicant = page.locator('[id="form.applicant"]')
     await applicant.fill('')
@@ -129,7 +165,19 @@ async function records(page, state) {
         state,
         '.fi-wi-chart canvas .fi-ta-checkbox .fi-ta-toggle .fi-ta-select .fi-ta-text-input .fi-ta-color .fi-ta-image .fi-ta-icon',
     )
-    await page.locator('.fi-ta-filters-dropdown .fi-dropdown-trigger button').press('Enter')
+    const key = page.locator('.fi-wi-chart .dga-chart-values')
+    await key.waitFor()
+    const values = await key.locator('strong').allTextContents()
+    assert.deepEqual(values, state.startsWith('ar') ? ['٢', '١'] : ['2', '1'])
+    const filter = page.locator('.fi-ta-filters-dropdown .fi-dropdown-trigger button')
+    const columns = page.locator('.fi-ta-col-manager-dropdown .fi-dropdown-trigger button')
+    const a = await filter.boundingBox()
+    const b = await columns.boundingBox()
+    assert(
+        a.x + a.width <= b.x || b.x + b.width <= a.x || a.y + a.height <= b.y || b.y + b.height <= a.y,
+        state + ' toolbar overlap',
+    )
+    await filter.press('Enter')
     await scan(page, state + ' filters', '.fi-ta-filters')
     await page.keyboard.press('Escape')
     await page.locator('.fi-ta-col-manager-dropdown .fi-dropdown-trigger button').press('Enter')

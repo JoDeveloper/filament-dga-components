@@ -88,6 +88,8 @@ final class FilamentDgaPlugin implements Plugin
             $panel
                 ->renderHook(PanelsRenderHook::STYLES_AFTER, fn (): View|string => filament()->getCurrentPanel() === $panel
                     ? view('dga::filament.panel-styles', ['brand' => $this->brand]) : '')
+                ->renderHook(PanelsRenderHook::SCRIPTS_BEFORE, fn (): View|string => filament()->getCurrentPanel() === $panel
+                    ? view('dga::filament.panel-scripts') : '')
                 ->renderHook(PanelsRenderHook::BODY_START, fn (): View|string => filament()->getCurrentPanel() === $panel
                     ? view('dga::filament.panel-marker') : '');
 

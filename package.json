@@ -7,7 +7,7 @@
     "demo": "php workbench/demo/build.php",
     "demo:test": "npm run demo && node tests/Browser/demo-panel.mjs && node tests/Browser/demo-native.mjs && node tests/Browser/demo.mjs",
     "panel:audit": "node scripts/check-panel-theme.mjs",
-    "panel:test": "node tests/Browser/panel-theme.mjs && node tests/Browser/panel-controls.mjs",
+    "panel:test": "node tests/Browser/panel-theme.mjs && node tests/Browser/panel-controls.mjs && node tests/Browser/panel-charts.mjs",
     "audit:upstream": "node scripts/audit.mjs",
     "visual": "node tests/Browser/visual.mjs",
     "test": "node tests/Browser/gallery.mjs",

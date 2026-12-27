@@ -61,7 +61,7 @@ The plugin loads assets for this panel. Choose how much of the panel to style.
 | `FilamentDgaPlugin::make()->full()` | Controls, navigation and the panel shell |
 | `FilamentDgaPlugin::make()->panelTheme()` | Native controls and the complete panel shell, with the dedicated panel theme asset |
 
-The [native panel theme](panel-theme.md) is available from v0.1.7. Use v0.1.8 or later for the expanded styling and accessibility fixes. After upgrading, run `php artisan filament:assets` to publish the new stylesheet.
+The [native panel theme](panel-theme.md) is available from v0.1.7. Use v0.1.9 or later for the responsive, contrast, focus and RTL fixes in the actual panel theme. After installing or upgrading, run `php artisan filament:assets` to publish the new `filament-dga-panel.css` stylesheet, lightweight chart helper and local fonts.
 
 Try the [two-field resource form](examples.md#form). The panel already includes the assets it needs.
 
@@ -113,14 +113,14 @@ php artisan vendor:publish --tag=filament-dga-lang
 
 ## Updates
 
-Review the [changelog](../CHANGELOG.md), then update and test in development. If you installed the theme preview or pinned an older version, run `composer require "filament-dga/filament-dga-components:^0.1.8"` in place of the update command below.
+Review the [changelog](../CHANGELOG.md), then update and test in development. If you installed the theme preview or pinned an older version, run `composer require "filament-dga/filament-dga-components:^0.1.9"` in place of the update command below.
 
 ```sh
 composer update filament-dga/filament-dga-components
 php artisan filament:assets
 ```
 
-Commit the application’s `composer.lock`. On deployment, run `composer install`, republish assets and rebuild any configuration or view caches your application uses. See [troubleshooting](README.md#troubleshooting) if a page still uses old styles.
+Commit the application’s `composer.lock`. On deployment, run `composer install`, republish assets and rebuild any configuration or view caches your application uses. The panel theme is loaded by the plugin registered on that panel, so republishing assets alone does not enable it. See [troubleshooting](README.md#troubleshooting) if a page still uses old styles.
 
 ## Licenses
 

@@ -479,20 +479,6 @@
     overflow-wrap: anywhere;
 }
 
-.dga-panel .fi-one-time-code-input-ctn {
-    max-inline-size: 100%;
-    gap: clamp(.25rem, 1vw, .5rem);
-}
-
-.dga-panel .fi-one-time-code-input-digit {
-    min-inline-size: 0;
-    border-color: var(--dga-panel-field-border);
-    border-radius: var(--dga-panel-field-radius);
-    background-color: var(--dga-panel-field-surface);
-    color: var(--ddga-text-primary);
-    font-family: var(--ddga-font-mono);
-}
-
 .dga-panel .fi-one-time-code-input-digit:focus {
     border-color: var(--ddga-color-focus-ring);
     box-shadow: 0 0 0 1px var(--ddga-color-focus-ring);
@@ -531,4 +517,302 @@
     min-inline-size: min(2rem, 100%);
     padding-inline: clamp(var(--ddga-space-1), 1.25vw, var(--ddga-space-2));
     overflow-wrap: anywhere;
+}
+
+/* Keep native fields inside responsive schema columns. Long Arabic labels and
+   option values must wrap instead of widening a 320px panel. */
+.dga-panel :is(
+    .fi-fo-text-input,
+    .fi-fo-textarea-wrp,
+    .fi-fo-select-wrp,
+    .fi-fo-select,
+    .fi-fo-modal-table-select,
+    .fi-fo-tags-input,
+    .fi-fo-key-value,
+    .fi-fo-repeater,
+    .fi-fo-simple-repeater,
+    .fi-fo-table-repeater,
+    .fi-fo-builder,
+    .fi-fo-file-upload,
+    .fi-fo-rich-editor,
+    .fi-fo-markdown-editor,
+    .fi-fo-code-editor,
+    .fi-fo-toggle-wrp,
+    .fi-fo-toggle-buttons-wrp
+) {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+}
+
+.dga-panel :is(.fi-input, .fi-select-input-btn, .fi-fo-date-time-picker-display-text-input, .fi-fo-textarea textarea) {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+}
+
+.dga-panel .fi-input-wrp:has(input[type="tel"]),
+.dga-panel .fi-input:is([type="url"], [type="email"]) {
+    direction: ltr;
+    unicode-bidi: isolate;
+}
+
+.dga-panel .fi-fo-modal-table-select:not(.fi-fo-modal-table-select-multiple) {
+    flex-wrap: wrap;
+    row-gap: .5rem;
+}
+
+.dga-panel .fi-fo-modal-table-select button {
+    flex-shrink: 0;
+}
+
+.dga-panel :is(.fi-select-input-btn, .fi-fo-modal-table-select button) {
+    overflow-wrap: anywhere;
+    text-align: start;
+}
+
+.dga-panel :is(.fi-select-input-value-label, .fi-select-input-placeholder, .fi-fo-modal-table-select-placeholder) {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    overflow-wrap: anywhere;
+    white-space: normal;
+}
+
+@media (forced-colors: none) {
+    .dga-panel .fi-input-wrp:focus-within:not(.fi-disabled) :is(
+        .fi-input,
+        .fi-select-input-btn,
+        .fi-fo-date-time-picker-display-text-input,
+        .fi-fo-date-time-picker-trigger,
+        .fi-fo-textarea textarea
+    ):focus-visible {
+        /* The wrapper supplies one DGA focus indicator for composite fields. */
+        outline: none;
+    }
+}
+
+/* Filament's calendar is a seven-column grid. Allow every locale to fit it
+   inside the field and retain readable, keyboard-focusable day cells. */
+.dga-panel :is(.fi-fo-date-time-picker, .fi-fo-date-time-picker-panel, .fi-fo-date-time-picker-calendar) {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+}
+
+.dga-panel .fi-fo-date-time-picker-panel {
+    overflow: auto;
+    overscroll-behavior: contain;
+}
+
+.dga-panel :is(.fi-fo-date-time-picker-calendar-header, .fi-fo-date-time-picker-calendar-week) {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.dga-panel .fi-fo-date-time-picker-calendar-header-day {
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.dga-panel .fi-fo-date-time-picker-calendar-day {
+    min-inline-size: 0;
+    min-block-size: 2.25rem;
+    padding-inline: 0;
+}
+
+.dga-panel :is(.fi-fo-date-time-picker-month-select, .fi-fo-date-time-picker-year-input, .fi-fo-date-time-picker-time-inputs input) {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+}
+
+/* Six-digit verification codes remain one logical LTR group in Arabic. */
+.dga-panel .fi-one-time-code-input-ctn {
+    display: flex;
+    align-items: center;
+    inline-size: 100%;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    flex-wrap: nowrap;
+    gap: clamp(.25rem, 1vw, .5rem);
+}
+
+.dga-panel .fi-one-time-code-input-digit {
+    inline-size: auto;
+    block-size: var(--dga-panel-field-height);
+    flex: 1 1 0;
+    min-inline-size: 0;
+    max-inline-size: 3rem;
+    padding-inline: 0;
+    border-color: var(--dga-panel-field-border);
+    border-radius: var(--dga-panel-field-radius);
+    background-color: var(--dga-panel-field-surface);
+    color: var(--ddga-text-primary);
+    font-family: var(--ddga-font-mono);
+    text-align: center;
+}
+
+/* Key/value and table repeaters are allowed to shrink, while their action
+   buttons retain the DGA keyboard target size. */
+.dga-panel :is(.fi-fo-key-value-table-ctn, .fi-fo-table-repeater) {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    overflow-x: auto;
+}
+
+.dga-panel .fi-fo-key-value-table {
+    width: 100%;
+    min-inline-size: 0;
+    table-layout: fixed;
+}
+
+.dga-panel :is(.fi-fo-key-value-table th, .fi-fo-key-value-table td, .fi-fo-table-repeater th, .fi-fo-table-repeater td) {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    overflow-wrap: anywhere;
+}
+
+.dga-panel .fi-fo-key-value-table td .fi-input {
+    font-family: inherit;
+    padding-inline: .5rem;
+    width: 100%;
+    min-inline-size: 0;
+}
+
+.dga-panel .fi-fo-key-value-table .fi-has-action {
+    padding-inline: 0;
+}
+
+.dga-panel .fi-fo-key-value-table .fi-icon-btn,
+.dga-panel :is(.fi-fo-builder-item-header, .fi-fo-repeater-item-header) .fi-icon-btn {
+    margin: 0;
+}
+
+.dga-panel :is(.fi-fo-key-value-table .fi-has-action, .fi-fo-table-repeater .fi-has-action) {
+    width: 2.5rem;
+    min-inline-size: 2.5rem;
+    text-align: center;
+}
+
+.dga-panel :is(
+    .fi-fo-repeater-item-header,
+    .fi-fo-builder-item-header,
+    .fi-fo-repeater-item-header-start-actions,
+    .fi-fo-repeater-item-header-end-actions,
+    .fi-fo-builder-item-header-start-actions,
+    .fi-fo-builder-item-header-end-actions,
+    .fi-fo-simple-repeater-item-actions
+) {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+}
+
+.dga-panel :is(.fi-fo-repeater-item-header-label, .fi-fo-builder-item-header-label) {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+}
+
+/* Keep reorder, delete and collapse controls reachable without obscuring
+   the record name, even in narrow columns nested inside a repeater. */
+.dga-panel :is(.fi-fo-repeater-item-header, .fi-fo-builder-item-header,
+    .fi-fo-repeater-item-header-start-actions, .fi-fo-builder-item-header-start-actions,
+    .fi-fo-repeater-item-header-end-actions, .fi-fo-builder-item-header-end-actions) {
+    flex-wrap: wrap;
+    gap: .375rem;
+}
+
+.dga-panel :is(.fi-fo-repeater-item-header-label, .fi-fo-builder-item-header-label).fi-truncated {
+    white-space: normal;
+}
+
+.dga-panel .fi-fo-slider.noUi-horizontal {
+    margin-inline: 1.125rem;
+}
+
+.dga-panel :is(.fi-fo-key-value-table-row-sortable-handle, .fi-fo-repeater-item-header button, .fi-fo-builder-item-header button, .fi-fo-simple-repeater-item button) {
+    min-inline-size: 2.5rem;
+    min-block-size: 2.5rem;
+}
+
+/* noUiSlider keeps its own geometry. These bounds prevent a vertical or
+   localized slider from becoming wider than its form column. */
+.dga-panel :is(.fi-fo-slider-wrp, .fi-fo-slider, .fi-fo-slider .noUi-target) {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+}
+
+.dga-panel :is(.fi-fo-radio-label, .fi-fo-checkbox-list-option, .fi-fo-toggle-buttons-btn-ctn) {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    overflow-wrap: anywhere;
+}
+
+.dga-panel :is(.fi-fo-radio-label-text, .fi-fo-checkbox-list-option-text, .fi-fo-toggle-buttons-btn-ctn .fi-btn) {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+    white-space: normal;
+}
+
+/* Keep key/value pairs together in a narrow nested form. Use the same row
+   for sortable and delete actions, preserving Filament's input labels. */
+.dga-panel .fi-fo-key-value-table-ctn {
+    container-type: inline-size;
+}
+
+@container (width < 22rem) {
+    .dga-panel .fi-fo-key-value-table :is(thead, tbody) {
+        display: block;
+    }
+
+    .dga-panel .fi-fo-key-value-table tr {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .dga-panel .fi-fo-key-value-table :is(th, td):not(.fi-has-action) {
+        width: 100%;
+        padding-inline: .125rem;
+    }
+
+    .dga-panel .fi-fo-key-value-table th.fi-has-action {
+        display: none;
+    }
+
+    .dga-panel .fi-fo-key-value-table th {
+        padding-inline: .5rem;
+    }
+
+    .dga-panel .fi-fo-key-value-table td:not(.fi-has-action) {
+        border-inline: 0;
+    }
+
+    .dga-panel .fi-fo-key-value-table td.fi-has-action {
+        grid-row: 2;
+        padding-block: .125rem;
+        justify-self: center;
+    }
+
+    .dga-panel .fi-fo-key-value-table td .fi-input {
+        box-shadow: inset 0 -1px 0 var(--dga-panel-field-border);
+    }
+
+    .dga-panel .fi-fo-key-value-table td .fi-input:focus-visible {
+        outline: 2px solid var(--dga-panel-focus);
+        outline-offset: -2px;
+    }
+}
+
+@media (width < 36rem) {
+    .dga-panel :is(.fi-sc-tabs.fi-contained > .fi-sc-tabs-tab,
+        .fi-section:not(.fi-section-not-contained) > .fi-section-content-ctn > .fi-section-content) {
+        padding-inline: .875rem;
+    }
+
+    .dga-panel .fi-fo-date-time-picker-trigger {
+        padding-inline: .5rem;
+        font-size: .875rem;
+    }
+
+    .dga-panel :is(.fi-fo-repeater-item-header, .fi-fo-builder-item-header) {
+        padding-inline: .625rem;
+    }
 }

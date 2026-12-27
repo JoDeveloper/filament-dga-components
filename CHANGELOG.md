@@ -4,6 +4,16 @@
 
 This independent community package has no affiliation with Saudi Arabia’s Digital Government Authority.
 
+<a id="019-2026-12-27"></a>
+
+## [0.1.9](https://github.com/JoDeveloper/filament-dga-components/tree/v0.1.9) · 2026-12-27
+
+- Forms, OTP fields, filters and editable tables fit narrow layouts. Tabs and action groups keep their labels readable in Arabic and English.
+- Keyboard focus is clearer in both color modes. Arabic phone fields keep the country code on the left.
+- A small, panel-only Chart.js helper displays localized values below native charts. It uses the data already loaded by Filament.
+- The [online demo](https://jodeveloper.github.io/filament-dga-components/panel-theme.html) now includes 125 native Filament types across 14 sections.
+- After upgrading, keep your existing `->panelTheme()` registration and run `php artisan filament:assets`.
+
 <a id="018-2026-12-27"></a>
 
 ## [0.1.8](https://github.com/JoDeveloper/filament-dga-components/tree/v0.1.8) · 2026-12-27

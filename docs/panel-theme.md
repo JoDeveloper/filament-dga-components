@@ -8,7 +8,7 @@ Apply a DGA-inspired theme to your existing Filament panel with one plugin call.
 
 ## Enable the theme
 
-[Install the package](installation.md#install-with-composer) or [upgrade](installation.md#updates) to v0.1.8 or later. Publish the assets before enabling the theme.
+[Install the package](installation.md#install-with-composer) or [upgrade](installation.md#updates) to v0.1.9 or later. Publish the assets before enabling the theme.
 
 In your existing panel provider, import the plugin and register it on `$panel` before returning the panel. If you already register this plugin, change its mode in that call.
 
@@ -18,18 +18,35 @@ use FilamentDga\FilamentDgaPlugin;
 $panel->plugin(FilamentDgaPlugin::make()->panelTheme());
 ```
 
-A panel using this mode loads only `filament-dga-panel.css` and its local IBM Plex fonts from the package. Filament still loads its own CSS and JavaScript.
+A panel using this mode loads `filament-dga-panel.css`, the lightweight `filament-dga-panel.js` chart helper and its local IBM Plex fonts from the package. It does not load the DGA component runtime. Filament still loads its own CSS and JavaScript. The responsive, RTL, contrast, focus, table, form, action, widget, calendar and tab fixes in v0.1.9 are part of these shipped panel assets. They apply to native Filament markup in the registered panel, not only to the online preview.
 
 ## Theme options
 
 | Configuration | Use it when | Assets and scope |
 | --- | --- | --- |
 | `FilamentDgaPlugin::make()->componentsOnly()` (default) | You use individual DGA components | DGA component CSS, JavaScript and fonts |
-| `FilamentDgaPlugin::make()->panelTheme()` | You want the whole panel styled while keeping native Filament controls | Panel theme CSS and fonts only |
+| `FilamentDgaPlugin::make()->panelTheme()` | You want the whole panel styled while keeping native Filament controls | Panel theme CSS, lightweight chart helper and fonts |
 | `FilamentDgaPlugin::make()->theme()` | You use DGA components and want native controls styled too | Component CSS, JavaScript, panel styling and fonts |
 | `FilamentDgaPlugin::make()->full()` | You want component styling plus navigation and the panel shell | Full component and shell integration |
 
-The theme is scoped to the panel that registers it. A different Filament panel in the same application keeps its own styles.
+The theme is scoped to the panel that registers it. A different Filament panel in the same application keeps its own styles. After every package upgrade, republish assets with `php artisan filament:assets`. All necessary styles ship with the package.
+
+### Chart value helper
+
+The panel helper renders localized text values beneath supported native chart canvases when chart data is available. It uses the panel locale for number formatting and does not change Filament’s chart state or requests. Disable it for a specific chart when your application provides its own value labels.
+
+For charts with more than 24 data points, select **Show chart values** to open the list. The panel builds it on demand so large charts can load without creating a list item for every point.
+
+```php
+protected function getOptions(): array
+{
+    return [
+        'plugins' => [
+            'filament-dga-values' => false,
+        ],
+    ];
+}
+```
 
 ## Language, direction and dark mode
 
@@ -74,7 +91,7 @@ No DGA component is required in this schema. Existing Filament resources can ado
 
 ## How we test the theme
 
-Browser tests exercise native Filament controls in English and Arabic, in light and dark modes, at widths of 320 and 1360 pixels. They check keyboard interaction, contrast, visible focus and narrow layouts.
+Browser tests exercise native Filament controls in English and Arabic, in light and dark modes, at widths of 320 and 1360 pixels. They check keyboard interaction, contrast, visible focus and narrow layouts. The release checks also render the actual panel theme assets against the installed Filament markup and run the PHP test suite on PHP 8.3 and 8.4 with Laravel 12 and 13.
 
 A separate audit checks CSS selectors against the installed Filament version, verifies color tokens and checks that styles stay inside the selected panel. Filament keeps control of responsive grids, column placement, dragging and loading behavior.
 
@@ -99,7 +116,7 @@ Browse 14 sections from the sidebar or use the page picker on mobile. Press `Ctr
 
 Use the top bar to switch languages on the same example. Choose **Light**, **Dark** or **System**, then turn **DGA theme** off to compare the result with default Filament. Open **Theme setup** to copy the configuration.
 
-GitHub Pages serves the v0.1.8 panel styles. The demo simulates actions in the browser with sample data. Files and sign-in details stay on your device, and reloading clears your changes. Use the local workbench to test Livewire and server validation.
+GitHub Pages uses the v0.1.9 panel stylesheet and sample charts. The demo simulates actions in the browser with sample data. Files and sign-in details stay on your device, and reloading clears your changes. Use the local workbench or your application panel to test Livewire and server validation.
 
 ## Local workbench preview
 

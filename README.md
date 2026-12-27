@@ -43,24 +43,24 @@ Build Laravel interfaces inspired by the Saudi DGA design system. The package su
 Run these commands in your Laravel project. The installer publishes the compiled styles, scripts and local fonts. No npm build is required.
 
 ```sh
-composer require "filament-dga/filament-dga-components:^0.1.8"
+composer require "filament-dga/filament-dga-components:^0.1.9"
 php artisan filament-dga:install
 ```
 
 Press Enter to skip the optional GitHub star prompt. For automated deployments, add `--no-interaction` to the installer command.
 
-### Upgrade to v0.1.8
+### Upgrade to v0.1.9
 
-This release improves focus and contrast, fixes vertical tab alignment in Arabic and keeps grouped choices readable on narrow screens. It also preserves your custom status colors.
+This release carries the responsive, contrast, focus and RTL fixes into the actual Filament panel theme. Native tables, filters, actions, widgets, forms, calendars, tabs and notifications keep their Filament behavior while using the corrected panel styles.
 
 If you already use the package, update it and republish the assets. Keep your current plugin registration.
 
 ```sh
-composer require "filament-dga/filament-dga-components:^0.1.8"
+composer require "filament-dga/filament-dga-components:^0.1.9"
 php artisan filament:assets
 ```
 
-[Installation and upgrade guide](docs/installation.md) · [Release notes](CHANGELOG.md#018-2026-12-27)
+[Installation and upgrade guide](docs/installation.md) · [Release notes](CHANGELOG.md#019-2026-12-27)
 
 ## DGA panel theme
 
@@ -78,7 +78,9 @@ use FilamentDga\FilamentDgaPlugin;
 $panel->plugin(FilamentDgaPlugin::make()->panelTheme());
 ```
 
-Only this panel loads the theme stylesheet and local fonts. Other panels keep their own appearance. The dedicated theme works without the DGA component scripts.
+Only the registered panel loads the theme stylesheet, local fonts and a small chart helper. The helper displays values below the chart so users can read the data without relying on color. [Configure chart values](docs/panel-theme.md#chart-value-helper) for individual widgets.
+
+Other panels keep their own appearance. The theme works without the DGA component runtime.
 
 [![English service requests panel with the DGA theme, status filters, statistics and a searchable table](docs/panel-theme-en.png)](https://jodeveloper.github.io/filament-dga-components/panel-theme.html)
 

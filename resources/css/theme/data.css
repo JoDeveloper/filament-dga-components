@@ -104,6 +104,50 @@
 .dga-panel .fi-ta-content-ctn {
     border-color: var(--dga-panel-data-divider);
     background: var(--dga-panel-data-surface);
+    min-inline-size: 0;
+}
+
+/* Keep data surfaces inside their panel track. Filament's table columns can
+   carry a utility min-width, which is useful on wide tables but can force a
+   narrow panel to scroll horizontally before its stacked layout is applied. */
+.dga-panel :is(.fi-ta-ctn, .fi-ta-header, .fi-ta-content, .fi-ta-content-header,
+    .fi-ta-filters-before-content, .fi-ta-filters-after-content,
+    .fi-ta-filters, .fi-ta-col-manager, .fi-wi, .fi-wi-widget,
+    .fi-wi-chart, .fi-wi-table, .fi-wi-stats-overview-stat) {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+}
+
+.dga-panel .fi-ta-table {
+    max-inline-size: 100%;
+}
+
+.dga-panel :is(.fi-ta-cell, .fi-ta-cell-content, .fi-ta-record-content,
+    .fi-ta-record-content-ctn, .fi-ta-text, .fi-ta-text-item,
+    .fi-ta-text-description, .fi-ta-cell-label) {
+    min-inline-size: 0;
+}
+
+.dga-panel :is(.fi-ta-cell-content, .fi-ta-text, .fi-ta-text-item,
+    .fi-ta-text-description, .fi-ta-cell-label) {
+    overflow-wrap: anywhere;
+}
+
+/* TextInputColumn and SelectColumn use their own field wrappers. Preserve
+   their comfortable desktop width while allowing the mobile stacked table to
+   shrink to its card. */
+.dga-panel :is(.fi-ta-text-input, .fi-ta-select) {
+    max-inline-size: 100%;
+}
+
+.dga-panel :is(.fi-ta-text-input, .fi-ta-select) .fi-input-wrp {
+    max-inline-size: 100%;
+    min-inline-size: 0;
+}
+
+.dga-panel :is(.fi-ta-text-input, .fi-ta-select) :is(.fi-input, .fi-select-input) {
+    min-inline-size: 0;
+    max-inline-size: 100%;
 }
 
 .dga-panel .fi-ta-content-ctn,
@@ -274,6 +318,76 @@
 
 .dga-panel .fi-ta-filter-indicators-badges-ctn .fi-badge {
     border: 1px solid var(--dga-panel-data-border);
+    max-inline-size: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+/* Filter and column-manager controls remain usable when labels wrap in
+   Arabic or when a panel is opened at a compact viewport. */
+.dga-panel :is(.fi-ta-filters-actions-ctn, .fi-ta-col-manager-actions-ctn,
+    .fi-ta-filter-indicators-badges-ctn, .fi-ta-selection-indicator-actions-ctn) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ddga-space-2);
+    min-inline-size: 0;
+    max-inline-size: 100%;
+}
+
+.dga-panel :is(.fi-ta-col-manager-item, .fi-ta-col-manager-group,
+    .fi-ta-col-manager-label, .fi-ta-filters .fi-fo-field,
+    .fi-ta-grouping-settings-fields .fi-fo-field) {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+}
+
+.dga-panel :is(.fi-ta-col-manager-label, .fi-ta-filter-indicators .fi-badge-label) {
+    overflow-wrap: anywhere;
+}
+
+.dga-panel :is(.fi-ta-col-manager-reorder-handle, .fi-ta-filter-indicators .fi-badge-delete-btn,
+    .fi-ta-filters-trigger-action-ctn .fi-btn, .fi-ta-col-manager-actions-ctn .fi-btn) {
+    min-block-size: 2.5rem;
+    min-inline-size: 2.5rem;
+}
+
+/* Keep the search input and both dropdown triggers on separate lines
+   when the full toolbar cannot fit, including in narrow relation managers. */
+.dga-panel .fi-ta-header-toolbar > div {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    flex-wrap: wrap;
+    row-gap: .75rem;
+}
+
+.dga-panel .fi-ta-header-toolbar .fi-ta-search-field {
+    min-inline-size: min(100%, 12rem);
+    max-inline-size: 100%;
+    flex: 1 1 14rem;
+}
+
+.dga-panel .fi-ta-header-toolbar :is(.fi-ta-filters-dropdown, .fi-ta-col-manager-dropdown) {
+    flex: none;
+}
+
+.dga-panel .fi-ta-header-toolbar .fi-btn-badge-ctn {
+    inset-inline-start: auto;
+    inset-inline-end: 0;
+    translate: 0 -50%;
+}
+
+.dga-panel .fi-ta-header-toolbar .fi-dropdown-trigger > .fi-icon-btn {
+    margin-inline: 0;
+}
+
+.dga-panel .fi-ta-text-input {
+    min-inline-size: 19rem;
+}
+
+.dga-panel .fi-ta-selection-cell .fi-checkbox-input,
+.dga-panel .fi-ta-checkbox .fi-checkbox-input {
+    inline-size: 1.5rem;
+    block-size: 1.5rem;
 }
 
 /* Pagination */
@@ -455,6 +569,60 @@
     color: var(--dga-panel-data-border);
 }
 
+/* Native widget layouts use a responsive grid supplied by Filament. These
+   constraints keep cards, chart filters and tables from creating a wider grid
+   track when translated labels or long values are present. */
+.dga-panel .fi-wi {
+    min-inline-size: 0;
+}
+
+.dga-panel .fi-wi-chart-frame {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    overflow: hidden;
+}
+
+.dga-panel .fi-wi-chart-image,
+.dga-panel .fi-wi-chart canvas,
+.dga-panel .fi-wi-chart svg {
+    display: block;
+    max-inline-size: 100%;
+}
+
+.dga-panel .fi-wi-chart-filter {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+}
+
+.dga-panel .fi-wi-chart-filter.fi-input-wrp {
+    min-block-size: 2.5rem;
+}
+
+.dga-panel .fi-wi-table .fi-ta-table {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+}
+
+.dga-panel .fi-wi-table :is(.fi-ta-cell, .fi-ta-text, .fi-ta-text-item,
+    .fi-ta-cell-content, .fi-badge, .fi-badge-label) {
+    max-inline-size: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.dga-panel :is(.fi-account-widget, .fi-filament-info-widget) :is(.fi-section-content,
+    .fi-section-header, .fi-filament-info-widget-links) {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+}
+
+.dga-panel .fi-filament-info-widget-links a {
+    min-block-size: 2.5rem;
+    color: var(--dga-panel-data-link);
+    text-decoration: underline;
+    text-underline-offset: .2em;
+}
+
 /* Data links and keyboard focus */
 .dga-panel .fi-ta-cell a:not(.fi-color),
 .dga-panel .fi-in-text-item:not(.fi-color) a,
@@ -479,6 +647,77 @@
 }
 
 @media (max-width: 640px) {
+    .dga-panel :is(.fi-ta-content-ctn, .fi-ta-content, .fi-ta-table,
+        .fi-ta-table-stacked-on-mobile, .fi-ta-table-stacked-on-mobile > tbody,
+        .fi-ta-table-stacked-on-mobile > tbody > tr) {
+        min-inline-size: 0;
+        max-inline-size: 100%;
+    }
+
+    /* Filament already supplies the stacked-on-mobile structure. The theme
+       only relaxes intrinsic widths and keeps labels and values readable. */
+    .dga-panel .fi-ta-table-stacked-on-mobile > tbody > tr > .fi-ta-cell:not(.fi-ta-selection-cell) {
+        min-inline-size: 0;
+        max-inline-size: 100%;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    .dga-panel .fi-ta-table-stacked-on-mobile > tbody > tr > .fi-ta-cell > :is(.fi-ta-cell-label, .fi-ta-cell-content) {
+        min-inline-size: 0;
+        max-inline-size: 100%;
+        overflow-wrap: anywhere;
+    }
+
+    .dga-panel .fi-ta-table-stacked-on-mobile > tbody > tr > .fi-ta-selection-cell {
+        padding-inline-end: 0;
+    }
+
+    .dga-panel .fi-ta-table-stacked-on-mobile :is(.fi-ta-text-input, .fi-ta-select) {
+        min-inline-size: 0;
+        max-inline-size: 100%;
+        padding-inline: 0;
+    }
+
+    .dga-panel .fi-ta-table-stacked-on-mobile :is(.fi-ta-text-input, .fi-ta-select) .fi-input-wrp {
+        min-inline-size: 0;
+        max-inline-size: 100%;
+    }
+
+    .dga-panel .fi-ta-table-stacked-on-mobile :is(.fi-ta-text-input, .fi-ta-select) :is(.fi-input, .fi-select-input) {
+        min-inline-size: 0;
+        max-inline-size: 100%;
+    }
+
+    .dga-panel :is(.fi-ta-filters, .fi-ta-col-manager,
+        .fi-ta-filters-before-content, .fi-ta-filters-after-content,
+        .fi-ta-filters-modal, .fi-ta-filters-dropdown, .fi-ta-col-manager-dropdown) {
+        min-inline-size: 0;
+        max-inline-size: 100%;
+    }
+
+    .dga-panel :is(.fi-ta-filters .fi-fo-field, .fi-ta-col-manager-item,
+        .fi-ta-col-manager-label) {
+        max-inline-size: 100%;
+    }
+
+    .dga-panel .fi-wi-chart-filter {
+        flex-wrap: wrap;
+        max-inline-size: 100%;
+    }
+
+    .dga-panel .fi-wi-chart-filter.fi-input-wrp {
+        width: 100%;
+    }
+
+    .dga-panel .fi-wi-chart-filter-content {
+        max-inline-size: 100%;
+    }
+
+    .dga-panel .fi-wi-table :is(.fi-ta-header-cell, .fi-ta-cell) {
+        padding-inline: var(--ddga-space-2);
+    }
+
     .dga-panel .fi-ta-ctn {
         border-radius: var(--ddga-radius-sm);
     }
@@ -492,6 +731,12 @@
     .dga-panel .fi-pagination {
         gap: var(--ddga-space-2);
         padding-inline: var(--ddga-space-3);
+    }
+
+    .dga-panel :is(.fi-ta-header-cell-sort-btn, .fi-pagination-item-btn,
+        .fi-ta-col-manager-reorder-handle, .fi-ta-filter-indicators .fi-badge-delete-btn) {
+        min-block-size: 2.5rem;
+        min-inline-size: 2.5rem;
     }
 }
 
@@ -532,4 +777,40 @@
     .dga-panel:dir(rtl) .fi-ta-row.fi-selected > :first-child {
         box-shadow: inset -2px 0 0 HighlightText;
     }
+}
+
+/* A visible text equivalent for chart values outside the canvas image role. */
+.dga-panel .fi-wi-chart .dga-chart-values {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .5rem 1.25rem;
+    margin-block-start: .75rem;
+    max-block-size: 12rem;
+    overflow: auto;
+    list-style: none;
+    font-size: .875rem;
+    color: var(--ddga-text-primary);
+}
+
+.dga-panel .dga-chart-values li {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+}
+
+.dga-panel .dga-chart-values strong {
+    font-variant-numeric: tabular-nums;
+    margin-inline-start: .25rem;
+}
+
+.dga-panel .dga-chart-details summary {
+    color: var(--dga-panel-link);
+    font-size: .875rem;
+    line-height: 2.5rem;
+    cursor: pointer;
+}
+
+.dga-panel .dga-chart-details :is(summary, ul):focus-visible {
+    outline: 2px solid var(--dga-panel-focus);
+    outline-offset: 2px;
 }

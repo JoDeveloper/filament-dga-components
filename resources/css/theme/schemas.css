@@ -12,8 +12,18 @@
 
 /* Schema containers, loading states and layout alignment. */
 .dga-panel .fi-sc {
+    min-inline-size: 0;
     color: var(--dga-schema-text);
     font-size: var(--ddga-font-size-sm);
+}
+
+/* Keep translated schema content inside its grid or modal track. */
+.dga-panel :is(.fi-sc > *, .fi-sc-form > *, .fi-sc-flex > *, .fi-sc-tabs > *, .fi-sc-wizard > *, .fi-section-content, .fi-section-content-ctn, .fi-section-header, .fi-section-header-content, .fi-section-header-text-ctn, .fi-section-header-after-ctn, .fi-section-footer, .fi-fieldset, .fi-callout, .fi-empty-state, .fi-in-entry, .fi-in-entry-content-ctn, .fi-in-entry-content-col, .fi-in-repeatable-item) {
+    min-inline-size: 0;
+}
+
+.dga-panel :is(.fi-sc, .fi-section, .fi-fieldset, .fi-callout, .fi-empty-state, .fi-in-entry, .fi-in-repeatable-item) :is(p, h1, h2, h3, h4, h5, h6, td, th, .fi-sc-text, .fi-in-entry-content, .fi-in-entry-label) {
+    overflow-wrap: anywhere;
 }
 
 .dga-panel .fi-sc.fi-sc-loading {
@@ -143,6 +153,10 @@
     line-height: var(--ddga-font-line-height-sm);
 }
 
+.dga-panel .fi-section .fi-section-header-text-ctn {
+    overflow-wrap: anywhere;
+}
+
 .dga-panel .fi-section > .fi-section-header > .fi-icon:not(.fi-color) {
     color: var(--dga-schema-muted);
 }
@@ -215,6 +229,8 @@
 
 /* Native horizontal and vertical tabs. */
 .dga-panel .fi-tabs {
+    min-inline-size: 0;
+    max-inline-size: 100%;
     border-color: var(--dga-schema-border);
     color: var(--dga-schema-text);
 }
@@ -241,7 +257,12 @@
     border-block-end: 0;
 }
 
+/* Keep Filament's horizontal scroll or overflow menu rather than
+   shrinking tabs until their translated labels overlap. */
 .dga-panel .fi-tabs-item {
+    flex-shrink: 0;
+    min-block-size: 2.5rem;
+    min-inline-size: 2.5rem;
     border-radius: var(--ddga-radius-sm);
     color: var(--dga-schema-muted);
     transition: background-color 120ms ease, color 120ms ease, box-shadow 120ms ease;
@@ -293,6 +314,8 @@
 }
 
 .dga-panel .fi-sc-tabs {
+    min-inline-size: 0;
+    max-inline-size: 100%;
     color: var(--dga-schema-text);
 }
 
@@ -304,6 +327,8 @@
 }
 
 .dga-panel .fi-sc-tabs .fi-sc-tabs-tab {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
     color: var(--dga-schema-text);
 }
 
@@ -340,15 +365,20 @@
 
 /* Wizard steps and progress states. */
 .dga-panel .fi-sc-wizard {
+    min-inline-size: 0;
+    max-inline-size: 100%;
     color: var(--dga-schema-text);
 }
 
 .dga-panel .fi-sc-wizard .fi-sc-wizard-header {
+    min-inline-size: 0;
     border-color: var(--dga-schema-divider);
     background-color: var(--dga-schema-surface);
 }
 
 .dga-panel .fi-sc-wizard .fi-sc-wizard-header-step-btn {
+    min-block-size: 2.75rem;
+    min-inline-size: 0;
     color: var(--dga-schema-muted);
 }
 
@@ -368,11 +398,13 @@
 }
 
 .dga-panel .fi-sc-wizard .fi-sc-wizard-header-step-label {
+    overflow-wrap: anywhere;
     color: var(--dga-schema-muted);
     font-weight: var(--ddga-font-weight-medium);
 }
 
 .dga-panel .fi-sc-wizard .fi-sc-wizard-header-step-description {
+    overflow-wrap: anywhere;
     color: var(--dga-schema-muted);
 }
 
@@ -419,16 +451,20 @@
 }
 
 .dga-panel .fi-sc-wizard .fi-sc-wizard-step {
+    min-inline-size: 0;
     color: var(--dga-schema-text);
 }
 
 .dga-panel .fi-sc-wizard .fi-sc-wizard-footer {
+    min-inline-size: 0;
+    flex-wrap: wrap;
     border-color: var(--dga-schema-divider);
     color: var(--dga-schema-text);
 }
 
 /* Callouts and empty states. */
 .dga-panel .fi-callout {
+    min-inline-size: 0;
     border: 1px solid var(--dga-schema-border);
     border-radius: var(--ddga-radius-md);
     background-color: var(--dga-schema-surface);
@@ -464,6 +500,7 @@
 }
 
 .dga-panel .fi-empty-state {
+    min-inline-size: 0;
     color: var(--dga-schema-text);
 }
 
@@ -584,6 +621,8 @@
 /* Builder, repeater and query-builder rule groups use native Filament
    components under the hood. */
 .dga-panel :is(.fi-fo-builder, .fi-fo-repeater, .fi-fo-simple-repeater, .fi-fo-table-repeater) {
+    min-inline-size: 0;
+    max-inline-size: 100%;
     color: var(--dga-schema-text);
 }
 
@@ -597,6 +636,8 @@
 }
 
 .dga-panel :is(.fi-fo-builder-item-content, .fi-fo-repeater-item-content, .fi-fo-simple-repeater-item-content) {
+    min-inline-size: 0;
+    max-inline-size: 100%;
     color: var(--dga-schema-text);
 }
 
@@ -663,12 +704,21 @@
         overflow-x: auto;
     }
 
+    .dga-panel .fi-sc-tabs.fi-vertical .fi-sc-tabs-tab.fi-active {
+        margin-inline-start: 0;
+        margin-block-start: var(--ddga-space-4);
+    }
+
     .dga-panel .fi-sc-wizard .fi-sc-wizard-header {
         overflow-x: auto;
     }
 
     .dga-panel .fi-sc-wizard .fi-sc-wizard-header-step-btn {
         padding-inline: var(--ddga-space-4);
+    }
+
+    .dga-panel .fi-sc-wizard .fi-sc-wizard-header-step-text {
+        min-inline-size: 0;
     }
 
     .dga-panel .fi-section:not(.fi-section-not-contained),

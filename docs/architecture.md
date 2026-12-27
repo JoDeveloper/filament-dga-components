@@ -97,7 +97,7 @@ descendants.
 | `FilamentDgaPlugin::make()->componentsOnly()` | Component styles and scripts load once on the panel. |
 | `make()->theme()` | Adds `dga-theme` for native controls and surfaces. |
 | `make()->full()` | Adds `dga-full` alongside `dga-theme` for the shell. |
-| `make()->panelTheme()` | Loads `filament-dga-panel.css` and local fonts for the native panel shell. DGA component CSS and JavaScript stay unloaded. |
+| `make()->panelTheme()` | Loads `filament-dga-panel.css`, the lightweight `filament-dga-panel.js` chart helper and local fonts for the native panel shell. The DGA component runtime stays unloaded. |
 | `componentsOnly()` | Returns to component scope during configuration. |
 
 See the [panel theme guide](panel-theme.md) for setup and color options.
@@ -112,7 +112,11 @@ steps. Supported keys are 25, 50, 100 through 900 in hundreds, 950 and
 `foreground`. Use three- or six-digit hex values and check both modes after an
 override. See the [token guide](design-token-mapping.md).
 
-Component modes load the component stylesheet and JavaScript. Only `theme()`
+Component modes load the component stylesheet and JavaScript. `panelTheme()` loads
+the separate panel stylesheet and its small chart-value helper. The helper reads
+native chart values when they are available, formats them using the panel locale,
+and can be disabled per chart with `options.plugins['filament-dga-values'] = false`.
+Only `theme()`
 and `full()` add a script that sets classes on the document body. The native
 `panelTheme()` mode uses a separate stylesheet scoped to a marker in the
 current panel's body. Hooks check the active panel and use the configured
@@ -165,9 +169,10 @@ in the host application.
 ## Assets, fonts and source links
 
 After installing or updating, run `php artisan filament:assets`. The provider
-publishes the prebuilt `dist/` files and local WOFF2 fonts. `DgaFont` keeps the
-font stylesheet on demand, so unrelated panels do not load it. Consumers need
-neither an npm build nor the reference packages.
+publishes the prebuilt `dist/` files and local WOFF2 fonts. The `panelTheme()`
+mode uses the `filament-dga-panel.css` and `filament-dga-panel.js` assets only.
+`DgaFont` keeps the font stylesheet on demand, so unrelated panels do not load
+it. Consumers need neither an npm build nor the reference packages.
 
 The [gallery](https://github.com/JoDeveloper/filament-dga-components/blob/main/workbench/Gallery.php) reads the [verification manifest](https://github.com/JoDeveloper/filament-dga-components/blob/main/workbench/resources/verification.json)
 produced by [catalog comparison](https://github.com/JoDeveloper/filament-dga-components/blob/main/tests/Browser/catalog.mjs) and checked by

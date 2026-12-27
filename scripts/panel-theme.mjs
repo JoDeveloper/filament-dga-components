@@ -71,4 +71,9 @@ export async function buildPanelTheme({ css, scope, dark, fonts }) {
     const result = await transform(output.toString(), { loader: 'css', minify: true })
     if (result.warnings.length) throw new Error(JSON.stringify(result.warnings))
     await writeFile('dist/filament-dga-panel.css', result.code)
+    const script = await transform(await readFile('resources/js/panel.js', 'utf8'), {
+        format: 'iife',
+        minify: true,
+    })
+    await writeFile('dist/filament-dga-panel.js', script.code)
 }
