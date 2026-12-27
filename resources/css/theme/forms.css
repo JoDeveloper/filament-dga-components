@@ -519,12 +519,16 @@
     overflow-wrap: anywhere;
 }
 
+/* Filament uses a single grid row for grouped choices. Let whole choices
+   wrap before breaking an unusually long label within one choice. */
 .dga-panel .fi-fo-toggle-buttons.fi-btn-group {
+    display: flex;
     flex-wrap: wrap;
 }
 
-.dga-panel .fi-fo-toggle-buttons.fi-btn-group .fi-btn {
-    min-inline-size: 0;
-    padding-inline: var(--ddga-space-2);
+.dga-panel .fi-fo-toggle-buttons.fi-btn-group > .fi-btn {
+    flex: 1 1 auto;
+    min-inline-size: min(2rem, 100%);
+    padding-inline: clamp(var(--ddga-space-1), 1.25vw, var(--ddga-space-2));
     overflow-wrap: anywhere;
 }

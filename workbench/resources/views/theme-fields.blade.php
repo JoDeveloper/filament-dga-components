@@ -5,13 +5,14 @@
         data-testid="theme-fields-page"
     >
         <form
+            class="fi-sc-form"
             wire:submit="save"
             novalidate
             data-testid="theme-fields-form"
         >
             {{ $this->form }}
 
-            <div class="mt-6 flex flex-wrap items-center gap-3">
+            <div class="fi-ac">
                 <x-filament::button
                     type="submit"
                     wire:loading.attr="disabled"

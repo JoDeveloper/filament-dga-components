@@ -45,6 +45,18 @@ async function fields(page, state) {
         '.fi-one-time-code-input-digit .fi-fo-checkbox-list .fi-fo-radio .fi-fo-toggle-buttons .fi-fo-color-picker .noUi-handle .fi-select-input-btn',
     )
     await contrast(page, '.fi-fo-toggle-buttons [aria-pressed=true]')
+    const choices = page.locator('.fi-fo-toggle-buttons.fi-btn-group > .fi-btn:visible')
+    assert.equal(await choices.count(), 3)
+    const splitLabels = await choices.evaluateAll((buttons) =>
+        buttons
+            .filter((button) => {
+                const label = document.createRange()
+                label.selectNodeContents(button)
+                return new Set(Array.from(label.getClientRects(), (rect) => Math.round(rect.top))).size > 1
+            })
+            .map((button) => button.textContent.trim()),
+    )
+    assert.deepEqual(splitLabels, [], state + ' short grouped labels fit on one line')
     const code = page.locator('.fi-one-time-code-input-ctn')
     assert.equal(await code.getAttribute('dir'), 'ltr')
     assert.equal(await code.locator('input').count(), 6)
