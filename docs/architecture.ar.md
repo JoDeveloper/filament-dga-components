@@ -39,7 +39,7 @@ public function panel(Panel $panel): Panel
 
 </div>
 
-يحمّل <span dir="ltr">`make()`</span> ملفات تنسيق المكوّنات وبرمجياتها. أضف <span dir="ltr">`theme()`</span> لتنسيق عناصر Filament الأصلية، أو <span dir="ltr">`full()`</span> لتنسيق العناصر والتنقل وهيكل اللوحة.
+يحمّل <span dir="ltr">`make()->componentsOnly()`</span> ملفات تنسيق المكوّنات وبرمجياتها. أضف <span dir="ltr">`theme()`</span> لتنسيق عناصر Filament الأصلية، أو <span dir="ltr">`full()`</span> لتنسيق العناصر والتنقّل وهيكل اللوحة. ينسّق الخيار المنفصل <span dir="ltr">`panelTheme()`</span> لوحة أصلية كاملة.
 
 <a id="integration-paths"></a>
 
@@ -53,7 +53,7 @@ public function panel(Panel $panel): Panel
 | صفحة خارج لوحة | وسم Blade من نوع `x-dga::` | Blade وLivewire عند الحاجة |
 | جدول بيانات | جداول Filament الأصلية مع أعمدة أو مرشحات DGA | Filament والاستعلام |
 
-تقدم الحزمة 70 عائلة عبر أصناف PHP ووسوم `x-dga::` مستقلة. يسجل الاكتشاف التلقائي القوالب والترجمات والأصول التي تُحمّل عند الطلب. لا تضيف الحزمة مسارات أو middleware أو كائنات قاعدة بيانات أو إعادة ضبط عامة أو إعدادات افتراضية للمكوّنات أو صفحات المعرض. تبقى مساحة `Workbench\` والمعرض وحزم مقارنة React خارج مزوّد الخدمة.
+تقدم الحزمة 70 عائلة عبر أصناف PHP ووسوم `x-dga::` مستقلة. يسجل الاكتشاف التلقائي القوالب والترجمات والأصول التي تُحمّل عند الطلب. لا تضيف الحزمة مسارات أو middleware أو كائنات قاعدة بيانات أو إعادة ضبط عامة أو إعدادات افتراضية للمكوّنات أو صفحات المعرض. تبقى مساحة `Workbench` والمعرض وحزم مقارنة React خارج مزوّد الخدمة.
 
 يتبع التكامل [عقد إضافة لوحة Filament](https://filamentphp.com/docs/5.x/plugins/panel-plugins)، و[تسجيل الأصول](https://filamentphp.com/docs/5.x/advanced/assets)، و[ربط الحقول المخصّصة](https://filamentphp.com/docs/5.x/forms/custom-fields)، و[عرض أبناء المخطط](https://filamentphp.com/docs/5.x/schemas/custom-components). يوفر Laravel [اكتشاف الحزم ومواردها](https://laravel.com/docs/13.x/packages).
 
@@ -103,10 +103,13 @@ public function panel(Panel $panel): Panel
 | الإعداد | النتيجة |
 | --- | --- |
 | لا توجد إضافة | تبقى الأصول متوقفة ما لم يطلبها قالب. |
-| <span dir="ltr">`FilamentDgaPlugin::make()`</span> | تحمّل تنسيقات وبرمجيات المكوّنات مرة واحدة في اللوحة. |
+| <span dir="ltr">`FilamentDgaPlugin::make()->componentsOnly()`</span> | تحمّل تنسيقات وبرمجيات المكوّنات مرة واحدة في اللوحة. |
 | <span dir="ltr">`make()->theme()`</span> | يضيف `dga-theme` للعناصر والأسطح الأصلية. |
 | <span dir="ltr">`make()->full()`</span> | يضيف `dga-full` بجانب `dga-theme` لهيكل اللوحة. |
+| <span dir="ltr">`make()->panelTheme()`</span> | يحمّل `filament-dga-panel.css` والخطوط المحلية لهيكل اللوحة الأصلي. تبقى CSS وJavaScript الخاصة بمكوّنات DGA غير محمّلة. |
 | <span dir="ltr">`componentsOnly()`</span> | يعيد الإعداد إلى نطاق المكوّنات. |
+
+راجع [دليل سمة اللوحة](panel-theme.ar.md) للتعرّف على هذا الخيار قيد التطوير.
 
 تتبع الحزمة تفضيل Filament عند ترك <span dir="ltr">`darkMode()`</span> دون ضبط. ويفوّض تمرير `true` أو `false` ذلك التفضيل
 صراحةً. يفعّل صنف <span dir="ltr">`.dark`</span> في Filament والسمة `data-theme="dark"` قواعد الوضع الداكن.
@@ -117,10 +120,7 @@ public function panel(Panel $panel): Panel
 استخدم قيمة hex من ثلاثة أو ستة أرقام وافحص الوضعين بعد أي تخصيص. راجع [دليل رموز
 التصميم](design-token-mapping.ar.md).
 
-تضيف الإضافة التنسيقات بعد مظهر التطبيق، وبرنامج اختيار النطاق عند بداية `body`،
-وبرمجيات المكوّنات قبل برمجيات Filament. تتحقق الخطافات من اللوحة النشطة وتستخدم
-nonce الخاص بـ Vite. تستخدم الحزمة `data-navigate-once`، لذلك اختبر CSP والتنقل
-داخل SPA في التطبيق المضيف.
+تحمّل أوضاع المكوّنات ملف التنسيق وملف JavaScript. يضيف وضعا <span dir="ltr">`theme()`</span> و<span dir="ltr">`full()`</span> فقط برنامجًا يعيّن الأصناف على عنصر `body`. يستخدم وضع <span dir="ltr">`panelTheme()`</span> ملف تنسيق مستقلًا يقتصر تأثيره على اللوحة التي تحمل علامة السمة داخل `body`. تتحقق الخطافات من اللوحة النشطة وتستخدم قيمة `nonce` المهيّأة في Vite للتنسيقات المضمّنة. اختبر سياسات CSP المخصّصة والتنقّل داخل SPA في تطبيقك.
 
 <a id="rendering-and-state"></a>
 

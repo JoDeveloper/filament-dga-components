@@ -193,6 +193,16 @@ body :where(a, button, input, select, summary, [tabindex]):focus-visible {
 #help:hover {
     filter: brightness(0.89);
 }
+#panel-theme {
+    background: var(--app-soft);
+    border: 1px solid var(--app-edge);
+    color: var(--app-accent);
+    font-weight: 600;
+}
+#panel-theme:hover {
+    background: var(--app-hover);
+    color: var(--app-ink);
+}
 #theme .icon + svg,
 .dark #theme svg:first-child,
 #expand .icon + svg,
@@ -799,6 +809,10 @@ body:has(> dialog[open]) {
         padding-inline: 20px;
     }
 }
+@media (max-width: 999px) {
+    .product { display: none }
+    .unofficial { margin-inline-start: 0; white-space: nowrap }
+}
 @media (max-width: 800px) {
     :root {
         --header: 62px;
@@ -882,8 +896,15 @@ body:has(> dialog[open]) {
     .topbar .tools {
         gap: 2px;
     }
+    #panel-theme {
+        padding: 0;
+        width: 36px;
+    }
+    #panel-theme span {
+        display: none;
+    }
     #language {
-        padding: 0 6px;
+        padding: 0 4px;
     }
     #language svg,
     #copy span,

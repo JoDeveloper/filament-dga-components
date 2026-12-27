@@ -56,8 +56,12 @@ The plugin loads assets for this panel. Choose how much of the panel to style.
 | Plugin configuration | Applies to |
 | --- | --- |
 | `FilamentDgaPlugin::make()` | DGA components only |
+| `FilamentDgaPlugin::make()->componentsOnly()` | DGA components only (explicit mode) |
 | `FilamentDgaPlugin::make()->theme()` | DGA components and native controls |
 | `FilamentDgaPlugin::make()->full()` | Controls, navigation and the panel shell |
+| `FilamentDgaPlugin::make()->panelTheme()` | Native controls and the complete panel shell, with the dedicated panel theme asset |
+
+The [native panel theme](panel-theme.md) is in development. The v0.1.6 package includes the first four configurations only.
 
 Try the [two-field resource form](examples.md#form). The panel already includes the assets it needs.
 

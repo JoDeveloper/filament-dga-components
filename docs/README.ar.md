@@ -14,7 +14,9 @@
 2. <a id="examples"></a>أنشئ [نموذجًا في Filament](examples.ar.md#form)، أو <a id="blade"></a>أرسل [نموذج Blade](examples.ar.md#blade)، أو <a id="livewire"></a>اربط [حقلًا بخاصية في Livewire](examples.ar.md#livewire).
 3. جرّب أمثلة [حقل النص](components.ar.md#text-input) و[قائمة الاختيار](components.ar.md#select) و[زر الإرسال](components.ar.md#button).
 
-افتح [دليل الأنماط والحالات](variants.ar.md) لمقارنة الإعدادات ونسخ الأمثلة، أو جرّب [التبويبات الرأسية](https://jodeveloper.github.io/filament-dga-components/#ar/tabs/vertical) مباشرةً.
+افتح [دليل الأنماط والحالات](variants.ar.md) لمقارنة الإعدادات ونسخ الأمثلة.
+
+استخدم [سمة اللوحة](panel-theme.ar.md) لتنسيق اللوحة كاملة مع الاحتفاظ بنماذج Filament وجداولها الحالية. هذه الميزة قيد التطوير. جرّب [المعاينة العربية عبر الإنترنت](https://jodeveloper.github.io/filament-dga-components/panel-theme.html#ar) أو [المعاينة الإنجليزية](https://jodeveloper.github.io/filament-dga-components/panel-theme.html).
 
 <a id="find-a-component"></a>
 
@@ -36,6 +38,7 @@
 | أضيف إشعارًا إلى قائمة الانتظار أو أتحقّق من الوسوم | [الإشعارات والوسوم](notifications-and-tags.ar.md) |
 | أضبط البحث أو اختيار نطاق من القيم | [الأوامر وأشرطة التمرير](commands-and-sliders.ar.md) |
 | أغيّر الألوان أو الخطوط أو الوضع الداكن | [خصائص التصميم](design-token-mapping.ar.md) |
+| أنسّق لوحة Filament الأصلية | [سمة اللوحة الأصلية](panel-theme.ar.md) |
 | أفهم إدارة الحالة وتحميل الملفات ونطاق تنسيق اللوحة | [بنية الحزمة وتكاملها](architecture.ar.md) |
 | أختبر لوحة المفاتيح وقارئ الشاشة | [إمكانية الوصول](accessibility.ar.md) |
 

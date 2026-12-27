@@ -48,6 +48,14 @@ final class FilamentDgaPlugin implements Plugin
         return $this;
     }
 
+    /** Style a whole native panel without loading the DGA component runtime. */
+    public function panelTheme(): self
+    {
+        $this->mode = IntegrationMode::PanelTheme;
+
+        return $this;
+    }
+
     public function full(): self
     {
         $this->mode = IntegrationMode::Full;
@@ -74,6 +82,16 @@ final class FilamentDgaPlugin implements Plugin
     {
         if ($this->dark !== null) {
             $panel->darkMode($this->dark);
+        }
+
+        if ($this->mode === IntegrationMode::PanelTheme) {
+            $panel
+                ->renderHook(PanelsRenderHook::STYLES_AFTER, fn (): View|string => filament()->getCurrentPanel() === $panel
+                    ? view('dga::filament.panel-styles', ['brand' => $this->brand]) : '')
+                ->renderHook(PanelsRenderHook::BODY_START, fn (): View|string => filament()->getCurrentPanel() === $panel
+                    ? view('dga::filament.panel-marker') : '');
+
+            return;
         }
 
         $panel

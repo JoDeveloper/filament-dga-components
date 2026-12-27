@@ -102,18 +102,24 @@ foreach ($items as $slug => &$item) {
 }
 unset($item);
 
-$css = preg_replace_callback('~url\([^)]*/([\w.-]+\.woff2)\)~', static function ($match) {
-    $path = 'dist/fonts/'.$match[1];
-    if (! is_file($path)) {
-        throw new RuntimeException("Missing embedded font: $path");
+function embedDemoFonts(string $sheet): string
+{
+    $css = preg_replace_callback('~url\([^)]*/([\w.-]+\.woff2)\)~', static function ($match) {
+        $path = 'dist/fonts/'.$match[1];
+        if (! is_file($path)) {
+            throw new RuntimeException("Missing embedded font: $path");
+        }
+
+        return 'url(data:font/woff2;base64,'.base64_encode(file_get_contents($path)).')';
+    }, file_get_contents($sheet), -1, $fonts);
+    if ($fonts !== count(glob('dist/fonts/*.woff2'))) {
+        throw new RuntimeException('Incomplete demo fonts.');
     }
 
-    return 'url(data:font/woff2;base64,'.base64_encode(file_get_contents($path)).')';
-}, file_get_contents('dist/filament-dga.css'), -1, $fonts);
-if ($fonts !== count(glob('dist/fonts/*.woff2'))) {
-    throw new RuntimeException('Incomplete demo fonts.');
+    return $css;
 }
 
+$css = embedDemoFonts('dist/filament-dga.css');
 // The Arabic explorer shell must not mirror icons inside an LTR sample.
 $css = str_replace('[dir=rtl] ', ':where(#sample)[dir=rtl] ', $css);
 
@@ -134,4 +140,6 @@ if (file_put_contents("$folder/index.html", $html) !== strlen($html)) {
     throw new RuntimeException('Failed to write the demo.');
 }
 $count = array_sum(array_map(static fn ($item) => count($item['en']['states']), $items));
-printf("Built test-results/demo/index.html · %d components · %d variants · English and Arabic · %d local fonts\n", count($items), $count, $fonts);
+printf("Built test-results/demo/index.html · %d components · %d variants · English and Arabic · %d local fonts\n", count($items), $count, count(glob('dist/fonts/*.woff2')));
+
+require __DIR__.'/panel/build.php';

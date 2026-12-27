@@ -1,0 +1,326 @@
+.dga-panel {
+    --dga-panel-field-height: 2.5rem;
+    --dga-panel-field-radius: var(--ddga-radius-sm);
+    --dga-panel-field-border: var(--ddga-gray-500);
+    --dga-panel-field-surface: var(--ddga-color-card);
+    --dga-panel-field-hover: var(--ddga-color-secondary);
+    --dga-panel-field-shadow: inset 0 0 0 1px var(--dga-panel-field-border);
+    --dga-panel-field-focus-shadow: inset 0 0 0 2px var(--ddga-color-focus-ring);
+    --dga-panel-field-error-shadow: inset 0 0 0 2px var(--ddga-color-error);
+}
+
+.dga-panel :is(.fi-fo-field, .fi-fo-field-content, .fi-fo-field-content-ctn) {
+    color: var(--ddga-text-primary);
+}
+
+.dga-panel :is(.fi-fo-field-label, .fi-fo-field-label-content, .fi-fo-field-label-ctn) {
+    color: var(--ddga-text-primary);
+    font-size: var(--ddga-font-size-sm);
+    font-weight: var(--ddga-font-weight-medium);
+    line-height: var(--ddga-font-line-height-sm);
+}
+
+.dga-panel :is(.fi-fo-field-label-required-mark, .fi-fo-field-wrp-error-message, .fi-fo-field-wrp-error-list) {
+    color: var(--ddga-text-error);
+}
+
+.dga-panel :is(.fi-fo-field-content-slot .fi-sc-text:not(.fi-color), .fi-fo-radio-label-description) {
+    color: var(--ddga-text-secondary);
+    font-size: var(--ddga-font-size-sm);
+}
+
+.dga-panel :is(.fi-input-wrp, .fi-fo-textarea, .fi-fo-rich-editor, .fi-fo-code-editor, .fi-fo-tags-input-wrp, .fi-fo-key-value-wrp, .fi-fo-file-upload-input-ctn) {
+    background-color: var(--dga-panel-field-surface);
+    border-radius: var(--dga-panel-field-radius);
+    box-shadow: var(--dga-panel-field-shadow);
+    color: var(--ddga-text-primary);
+    transition: box-shadow 120ms ease, background-color 120ms ease;
+}
+
+.dga-panel :is(.fi-input-wrp, .fi-fo-textarea, .fi-fo-rich-editor, .fi-fo-code-editor, .fi-fo-tags-input-wrp, .fi-fo-key-value-wrp, .fi-fo-file-upload-input-ctn):hover:not(.fi-disabled):not(:focus-within) {
+    background-color: var(--dga-panel-field-hover);
+}
+
+.dga-panel :is(.fi-input-wrp, .fi-fo-textarea, .fi-fo-rich-editor, .fi-fo-code-editor, .fi-fo-tags-input-wrp, .fi-fo-key-value-wrp, .fi-fo-file-upload-input-ctn):focus-within {
+    box-shadow: var(--dga-panel-field-focus-shadow);
+}
+
+.dga-panel :is(.fi-input-wrp, .fi-fo-textarea, .fi-fo-rich-editor, .fi-fo-code-editor, .fi-fo-tags-input-wrp, .fi-fo-key-value-wrp, .fi-fo-file-upload-input-ctn):has([aria-invalid='true']),
+.dga-panel :is(.fi-input-wrp, .fi-fo-textarea, .fi-fo-rich-editor, .fi-fo-code-editor, .fi-fo-tags-input-wrp, .fi-fo-key-value-wrp, .fi-fo-file-upload-input-ctn).fi-invalid {
+    box-shadow: var(--dga-panel-field-error-shadow);
+}
+
+.dga-panel :is(.fi-input, .fi-select-input, .fi-select-input-btn, .fi-fo-textarea textarea, .fi-fo-date-time-picker-trigger, .fi-fo-date-time-picker-display-text-input, .fi-fo-tags-input, .fi-fo-key-value) {
+    min-block-size: var(--dga-panel-field-height);
+    color: var(--ddga-text-primary);
+    font-size: var(--ddga-font-size-base);
+    line-height: var(--ddga-font-line-height-base);
+    text-align: start;
+}
+
+.dga-panel :is(.fi-input, .fi-select-input, .fi-select-input-btn, .fi-fo-date-time-picker-trigger, .fi-fo-date-time-picker-display-text-input) {
+    padding-block: var(--ddga-space-2);
+    padding-inline: var(--ddga-space-4);
+}
+
+.dga-panel select.fi-select-input {
+    padding-inline-end: var(--ddga-space-10);
+}
+
+.dga-panel :is(.fi-fo-textarea textarea, .fi-fo-rich-editor-content, .fi-fo-code-editor textarea) {
+    min-block-size: calc(3 * var(--ddga-font-line-height-base) + 2 * var(--ddga-space-3));
+    padding: var(--ddga-space-3) var(--ddga-space-4);
+}
+
+.dga-panel :is(.fi-input, .fi-select-input, .fi-fo-textarea textarea, .fi-fo-date-time-picker-display-text-input)::placeholder {
+    color: var(--ddga-color-muted-foreground);
+    opacity: 1;
+}
+
+.dga-panel :is(.fi-input:disabled, .fi-select-input:disabled, .fi-fo-textarea textarea:disabled, .fi-fo-tags-input:disabled, .fi-fo-date-time-picker-trigger:disabled),
+.dga-panel :is(.fi-input-wrp, .fi-fo-textarea, .fi-fo-tags-input-wrp, .fi-fo-file-upload-input-ctn).fi-disabled {
+    background-color: var(--ddga-color-muted);
+    color: var(--ddga-color-muted-foreground);
+    cursor: not-allowed;
+    opacity: .78;
+}
+
+.dga-panel :is(.fi-input:read-only, .fi-fo-textarea textarea:read-only) {
+    background-color: var(--ddga-color-muted);
+}
+
+.dga-panel :is(.fi-input, .fi-select-input, .fi-select-input-btn, .fi-fo-textarea textarea, .fi-fo-date-time-picker-trigger, .fi-fo-tags-input, .fi-checkbox-input, .fi-radio-input, .fi-toggle, .fi-btn, .fi-icon-btn):focus-visible {
+    outline: 2px solid var(--ddga-color-focus-ring);
+    outline-offset: 2px;
+}
+
+.dga-panel :is(.fi-checkbox-input, .fi-radio-input) {
+    accent-color: var(--ddga-color-primary);
+    border-color: var(--dga-panel-field-border);
+}
+
+.dga-panel :is(.fi-checkbox-input, .fi-radio-input):checked {
+    background-color: var(--ddga-color-primary);
+    border-color: var(--ddga-color-primary);
+}
+
+.dga-panel :is(.fi-checkbox-input, .fi-radio-input):disabled {
+    background-color: var(--ddga-color-muted);
+    border-color: var(--ddga-color-border);
+}
+
+.dga-panel .fi-toggle:is(.fi-color-primary, :not(.fi-color)) {
+    min-block-size: 1.5rem;
+    border-color: var(--dga-panel-field-border);
+    border-radius: var(--ddga-radius-full);
+    background-color: var(--ddga-color-muted);
+}
+
+.dga-panel .fi-toggle[aria-checked='true']:is(.fi-color-primary, :not(.fi-color)) {
+    border-color: var(--ddga-color-primary);
+    background-color: var(--ddga-color-primary);
+}
+
+.dga-panel :is(.fi-toggle > div, .fi-toggle-on > div:first-child, .fi-toggle-off > div:first-child) {
+    background-color: var(--ddga-color-primary-foreground);
+    box-shadow: var(--ddga-shadow-sm);
+}
+
+.dga-panel .fi-fo-radio {
+    color: var(--ddga-text-primary);
+}
+
+.dga-panel :is(.fi-fo-radio-label, .fi-fo-radio-label-text, .fi-fo-checkbox-list-option-label, .fi-fo-checkbox-list-option-text) {
+    color: var(--ddga-text-primary);
+}
+
+.dga-panel :is(.fi-fo-radio-label-description, .fi-fo-checkbox-list-option-description) {
+    color: var(--ddga-text-secondary);
+}
+
+.dga-panel :is(.fi-dropdown-panel, .fi-fo-date-time-picker-panel, .fi-fo-color-picker-panel, .fi-fo-builder-block-picker-ctn, .fi-global-search-results-ctn) {
+    border: 1px solid var(--ddga-color-border);
+    border-radius: var(--ddga-radius-md);
+    background-color: var(--ddga-color-card);
+    color: var(--ddga-text-primary);
+    box-shadow: var(--ddga-shadow-sm);
+}
+
+.dga-panel :is(.fi-dropdown-list-item, .fi-fo-date-time-picker-calendar-day, .fi-fo-builder-block-picker-group, .fi-global-search-result-link):hover {
+    background-color: var(--ddga-color-secondary);
+}
+
+.dga-panel :is(.fi-select-input-option[aria-selected='true'], .fi-fo-date-time-picker-calendar-day.fi-selected, .fi-global-search-result-link[aria-selected='true']) {
+    background-color: var(--ddga-color-secondary);
+    color: var(--dga-panel-link);
+    font-weight: var(--ddga-font-weight-medium);
+}
+
+.dga-panel :is(.fi-fo-date-time-picker-calendar-day-today, .fi-fo-date-time-picker-calendar-day[aria-current='date']) {
+    box-shadow: inset 0 0 0 1px var(--ddga-color-primary);
+    color: var(--dga-panel-link);
+}
+
+.dga-panel :is(.fi-fo-date-time-picker-calendar-header-day, .fi-fo-date-time-picker-calendar-description) {
+    color: var(--ddga-text-secondary);
+}
+
+.dga-panel :is(.fi-fo-tags-input-tags-ctn, .fi-fo-tags-input-wrp) {
+    gap: var(--ddga-space-2);
+}
+
+.dga-panel .fi-fo-tags-input .fi-badge {
+    border: 1px solid var(--ddga-color-border);
+    border-radius: var(--ddga-radius-full);
+    background-color: var(--ddga-color-secondary);
+    color: var(--ddga-text-primary);
+}
+
+.dga-panel :is(.fi-fo-file-upload-input-ctn, .fi-fo-file-upload-editor-window) {
+    border: 1px dashed var(--ddga-color-input);
+}
+
+.dga-panel .fi-fo-file-upload-error-message,
+.dga-panel .fi-fo-rich-editor-file-validation-message {
+    color: var(--ddga-text-error);
+}
+
+.dga-panel :is(.fi-fo-file-upload-editor-window, .fi-fo-rich-editor-panel, .fi-fo-rich-editor-floating-toolbar, .fi-fo-rich-editor-toolbar) {
+    border-color: var(--ddga-color-border);
+    background-color: var(--ddga-color-card);
+    color: var(--ddga-text-primary);
+}
+
+.dga-panel :is(.fi-fo-rich-editor-tool, .fi-fo-rich-editor-dropdown-tool-trigger, .fi-fo-rich-editor-dropdown-tool-option):hover {
+    background-color: var(--ddga-color-secondary);
+    color: var(--dga-panel-link);
+}
+
+.dga-panel :is(.fi-section:not(.fi-section-not-contained), .fi-fo-repeater-item, .fi-fo-builder-item, .fi-fo-key-value-table-ctn, .fi-fo-simple-repeater-item, .fi-fo-table-repeater) {
+    border: 1px solid var(--ddga-color-border);
+    border-radius: var(--ddga-radius-md);
+    background-color: var(--ddga-color-card);
+    color: var(--ddga-text-primary);
+    box-shadow: var(--ddga-shadow-sm);
+}
+
+.dga-panel :is(.fi-section:not(.fi-section-not-contained) > .fi-section-header, .fi-fo-repeater-item-header, .fi-fo-builder-item-header, .fi-fo-table-repeater thead, .fi-fo-key-value-table thead) {
+    border-color: var(--ddga-color-border);
+    background-color: var(--ddga-color-muted);
+    color: var(--ddga-text-primary);
+}
+
+.dga-panel :is(.fi-fo-repeater-add, .fi-fo-builder-actions, .fi-fo-table-repeater-add, .fi-fo-simple-repeater-add) {
+    border-color: var(--ddga-color-border);
+    color: var(--dga-panel-link);
+}
+
+.dga-panel :is(.fi-fo-repeater-add, .fi-fo-builder-actions, .fi-fo-table-repeater-add, .fi-fo-simple-repeater-add):hover {
+    background-color: var(--ddga-color-secondary);
+}
+
+.dga-panel :is(.fi-tabs, .fi-sc-tabs, .fi-sc-wizard) {
+    border-color: var(--ddga-color-border);
+    background-color: var(--ddga-color-card);
+}
+
+.dga-panel :is(.fi-tabs-item, .fi-sc-tabs-tab, .fi-sc-wizard-header-step-btn) {
+    color: var(--ddga-text-secondary);
+}
+
+.dga-panel :is(.fi-tabs-item:hover, .fi-sc-tabs-tab:hover, .fi-sc-wizard-header-step-btn:hover) {
+    color: var(--dga-panel-link);
+    background-color: var(--ddga-color-secondary);
+}
+
+.dga-panel :is(.fi-tabs-item.fi-active, .fi-sc-tabs-tab.fi-active, .fi-sc-wizard-header-step.fi-active .fi-sc-wizard-header-step-btn) {
+    color: var(--dga-panel-link);
+    background-color: var(--ddga-color-secondary);
+    box-shadow: inset 0 -2px 0 var(--ddga-color-primary);
+}
+
+.dga-panel :is(.fi-sc-wizard-header-step.fi-completed .fi-sc-wizard-header-step-number, .fi-sc-wizard-header-step.fi-active .fi-sc-wizard-header-step-number) {
+    border-color: var(--ddga-color-primary);
+    background-color: var(--ddga-color-primary);
+    color: var(--ddga-color-primary-foreground);
+}
+
+.dga-panel .fi-fo-slider .noUi-target {
+    border: 0;
+    border-radius: var(--ddga-radius-sm);
+    background-color: var(--ddga-color-muted);
+    box-shadow: none;
+}
+
+.dga-panel .fi-fo-slider .noUi-connect {
+    background-color: var(--ddga-color-primary);
+}
+
+.dga-panel .fi-fo-slider .noUi-handle {
+    border: 2px solid var(--ddga-color-card);
+    border-radius: var(--ddga-radius-full);
+    background-color: var(--ddga-color-primary);
+    box-shadow: 0 0 0 1px var(--ddga-color-primary), var(--ddga-shadow-sm);
+}
+
+.dga-panel .fi-fo-slider .noUi-handle::before,
+.dga-panel .fi-fo-slider .noUi-handle::after {
+    display: none;
+}
+
+.dga-panel :is(.fi-fo-code-editor, .fi-fo-markdown-editor) {
+    font-family: var(--ddga-font-mono);
+}
+
+.dga-panel :is(.fi-fo-code-editor, .fi-fo-markdown-editor) {
+    border: 1px solid var(--ddga-color-border);
+    border-radius: var(--ddga-radius-md);
+}
+
+.dga-panel :is(.fi-fo-builder-block-picker-group-label, .fi-fo-rich-editor-custom-blocks-group-header) {
+    color: var(--ddga-text-secondary);
+    font-size: var(--ddga-font-size-sm);
+    font-weight: var(--ddga-font-weight-semibold);
+}
+
+.dga-panel :is(.fi-fo-builder-block-picker-group, .fi-fo-rich-editor-custom-block-btn):hover {
+    border-color: var(--ddga-color-primary);
+    background-color: var(--ddga-color-secondary);
+}
+
+.dga-panel :is(.fi-fo-field-wrp-error-message, .fi-fo-field-wrp-error-list) {
+    font-size: var(--ddga-font-size-sm);
+    line-height: var(--ddga-font-line-height-sm);
+}
+
+.dga-panel :is(.fi-fo-field-wrp-error-message, .fi-fo-field-content-slot .fi-sc-text:not(.fi-color)):dir(rtl) {
+    text-align: start;
+}
+
+.dga-panel .fi-btn:disabled,
+.dga-panel .fi-icon-btn:disabled {
+    cursor: not-allowed;
+    opacity: .58;
+}
+
+.dga-panel :is(.fi-input, .fi-select-input, .fi-select-input-btn, .fi-fo-textarea textarea, .fi-fo-date-time-picker-trigger, .fi-fo-file-upload-input-ctn, .fi-fo-rich-editor, .fi-fo-code-editor, .fi-fo-tags-input-wrp, .fi-checkbox-input, .fi-radio-input, .fi-toggle, .fi-btn, .fi-icon-btn) {
+    transition-duration: 120ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .dga-panel :is(.fi-input-wrp, .fi-fo-textarea, .fi-fo-rich-editor, .fi-fo-code-editor, .fi-fo-tags-input-wrp, .fi-fo-key-value-wrp, .fi-btn, .fi-icon-btn, .fi-toggle, .fi-tabs-item, .fi-sc-tabs-tab) {
+        transition: none;
+    }
+}
+
+@media (forced-colors: active) {
+    .dga-panel :is(.fi-input-wrp, .fi-fo-textarea, .fi-fo-rich-editor, .fi-fo-code-editor, .fi-fo-tags-input-wrp, .fi-fo-key-value-wrp, .fi-fo-file-upload-input-ctn, .fi-section, .fi-fo-repeater-item, .fi-fo-builder-item) {
+        border: 1px solid CanvasText;
+        box-shadow: none;
+    }
+
+    .dga-panel :focus-visible {
+        outline: 2px solid Highlight;
+        outline-offset: 2px;
+    }
+}

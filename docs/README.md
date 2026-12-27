@@ -10,7 +10,9 @@ Build forms, actions and page layouts with Filament, Blade or Livewire. This is 
 2. Build a [Filament form](examples.md#form), submit a [Blade form](examples.md#blade) or [bind a Livewire property](examples.md#livewire).
 3. Try the [text input](components.md#text-input), [select](components.md#select) and [button](components.md#button) examples.
 
-Use the [variant guide](variants.md) to compare settings and copy examples, or jump straight to [vertical tabs](https://jodeveloper.github.io/filament-dga-components/#tabs/vertical).
+Use the [variant guide](variants.md) to compare settings and copy examples.
+
+Keep your existing Filament forms and tables and style the entire panel with the [native panel theme](panel-theme.md) (unreleased). Try the [English online preview](https://jodeveloper.github.io/filament-dga-components/panel-theme.html) or its [Arabic RTL view](https://jodeveloper.github.io/filament-dga-components/panel-theme.html#ar).
 
 ## Find a component
 
@@ -28,6 +30,7 @@ For a single language, use the [English edition](components.en.md) or [النس�
 | Queue a toast or validate tags | [Notifications and tags](notifications-and-tags.md) |
 | Configure search or range inputs | [Commands and sliders](commands-and-sliders.md) |
 | Change colors, typography or dark mode | [Design tokens](design-token-mapping.md) |
+| Style a native Filament panel | [Native panel theme](panel-theme.md) |
 | Understand state, assets and panel scope | [Architecture](architecture.md) |
 | Check keyboard and screen reader support | [Accessibility](accessibility.md) |
 

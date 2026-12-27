@@ -1,0 +1,167 @@
+/* Only the demo layout lives here. The production stylesheet is toggled by the body marker. */
+:root {
+    --sidebar-width: 16rem;
+    --font-family: system-ui, sans-serif;
+    --font-family-mono: ui-monospace, monospace;
+}
+body {
+    --quiet: var(--ddga-text-secondary, #52525b);
+    --edge: var(--ddga-color-border, #e4e4e7);
+    --paper: var(--ddga-color-card, white);
+}
+.dark body {
+    --quiet: var(--ddga-text-secondary, #d4d4d8);
+    --edge: var(--ddga-color-border, #3f3f46);
+    --paper: var(--ddga-color-card, #18181b);
+}
+button:not(:disabled), select { cursor: pointer }
+button:disabled { cursor: not-allowed; opacity: .58 }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 2px }
+.skip {
+    position: fixed;
+    z-index: 50;
+    inset-block-start: -10rem;
+    background: var(--paper);
+    padding: .75rem;
+}
+.skip:focus { inset-block-start: 1rem; inset-inline-start: 1rem }
+.fi-topbar, .preferences, .wordmark, #components, .return, #compare, #language, .header-actions,
+.dialog-head, .dialog-actions, .table-tools, footer {
+    display: flex;
+    gap: .75rem;
+    align-items: center;
+}
+.fi-topbar {
+    justify-content: space-between;
+    padding-inline: clamp(1rem, 2.5vw, 2rem);
+    font-size: .9rem;
+    font-weight: 500;
+}
+.wordmark { gap: .5rem; font-size: 1.25rem; font-weight: 700; letter-spacing: -.03em }
+.return {
+    border-inline-start: 1px solid var(--edge);
+    padding-inline-start: 1rem;
+    color: var(--quiet);
+    gap: .35rem;
+}
+.return .fi-icon { width: 1rem; height: 1rem }
+#components:hover .return, #language:hover { text-decoration: underline }
+#language, #compare { min-height: 2.5rem; gap: .5rem }
+#compare { margin-inline-end: .5rem }
+.track {
+    background: #71717a;
+    display: flex;
+    border-radius: 1rem;
+    width: 2.25rem;
+    padding: .15rem;
+}
+.track::before { content: ""; width: 1rem; height: 1rem; border-radius: 50%; background: white }
+[aria-pressed=true] .track { justify-content: flex-end; background-color: var(--ddga-color-primary) }
+#theme { width: auto }
+.fi-sidebar { flex: none; background: var(--paper) }
+.fi-sidebar-nav { padding-inline: 1rem }
+.fi-sidebar-group-label { margin: 0 .625rem .625rem }
+.fi-sidebar-item-btn { width: 100%; text-align: start }
+.side-note {
+    font-size: .875rem;
+    margin: 1.25rem;
+    padding: 1rem .375rem;
+    border-block-start: 1px solid var(--edge);
+}
+.side-note > .fi-icon { margin-block-end: .75rem; color: var(--dga-panel-link, currentColor) }
+.side-note p { margin-block-start: .35rem; color: var(--quiet) }
+.fi-main {
+    display: flex;
+    flex-direction: column;
+    gap: 1.625rem;
+    padding-block: 2rem;
+    max-width: 78rem;
+}
+.fi-header-subheading { font-size: 1rem; margin-block-start: .25rem }
+.fi-wi-stats-overview { display: grid; gap: 1.25rem; grid-template-columns: repeat(3, minmax(0, 1fr)) }
+.fi-ta-ctn .fi-ta-header { display: flex; flex-direction: row; justify-content: space-between; align-items: center }
+.fi-ta-ctn .fi-ta-header .fi-input-wrp { width: min(17rem, 36vw) }
+.compact-filter { display: none }
+.fi-ta-table { font-size: .9375rem }
+.fi-ta-table td { padding: 1.05rem .75rem }
+.fi-ta-table td:first-child { font-variant-numeric: tabular-nums; font-weight: 600; padding-inline-start: 1.5rem }
+.fi-ta-table td:last-child { padding-inline-end: 1.5rem; color: var(--quiet) }
+.fi-ta-table tbody tr + tr { border-block-start: 1px solid var(--edge) }
+.fi-ta-table tbody tr:hover { background-color: var(--dga-panel-selected, var(--edge)) }
+.fi-ta-table .fi-badge { width: fit-content }
+[aria-sort=ascending] .fi-icon { transform: rotate(180deg) }
+#empty { padding: 2rem 1rem; text-align: center; color: var(--quiet) }
+.fi-ta-ctn .fi-pagination { display: flex; gap: .625rem; font-size: .875rem }
+#range { margin-inline-end: auto; font-variant-numeric: tabular-nums }
+#saved { visibility: visible; max-width: none; background-color: var(--paper); color: var(--dga-panel-link, currentColor); padding: .75rem 1rem }
+#saved:empty { position: absolute; width: 1px; height: 1px; padding: 0; clip-path: inset(50%) }
+footer { font-size: .875rem; color: var(--quiet); justify-content: space-between }
+#credits { text-decoration: underline; text-underline-offset: .2em; padding-block: .35rem }
+body:has(dialog[open]) { overflow: hidden }
+dialog {
+    margin: auto;
+    width: min(34rem, 94vw);
+    max-height: 92dvh;
+    padding: clamp(1rem, 3vw, 1.625rem);
+    background: var(--paper);
+    color: inherit;
+    border-radius: .75rem;
+    overflow: auto;
+    overscroll-behavior: contain;
+}
+dialog::backdrop { background: rgb(0 0 0 / .48) }
+.dialog-head { justify-content: space-between; margin-block-end: 1rem }
+.dialog-head h2 { font-size: 1.25rem; font-weight: 600 }
+.dialog-head .fi-icon-btn { color: inherit; flex-shrink: 0 }
+.dialog-head .icon { width: 1.5rem }
+dialog p { font-size: .95rem }
+dialog pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .875rem }
+#guide pre { margin-block: .75rem; border: 1px solid var(--edge); padding: .8rem }
+.field { display: grid; grid-template-columns: minmax(0, 1fr); gap: .375rem; margin-block-start: 1rem }
+.dialog-actions { margin-block-start: 1.25rem; flex-wrap: wrap }
+@media (width < 64rem) {
+    .fi-sidebar { display: none }
+    .compact-filter { display: flex }
+    .fi-ta-ctn .fi-ta-header .fi-input-wrp { width: auto; min-width: 0 }
+    .fi-ta-ctn .fi-ta-header { flex-wrap: wrap; gap: .875rem }
+    .table-tools { flex-wrap: wrap }
+    .fi-wi-stats-overview { gap: .875rem }
+    .fi-wi-stats-overview-stat { padding: 1rem }
+}
+@media (width < 48rem) {
+    .fi-topbar { flex-wrap: wrap; padding-block: .625rem; gap: .4rem }
+    #components, .preferences { width: 100%; justify-content: space-between; gap: .375rem }
+    #compare { margin: 0 }
+    .return { border: 0 }
+    .fi-main { padding-block: 1.25rem; gap: 1.125rem }
+    .fi-wi-stats-overview { grid-template-columns: minmax(0, 1fr); gap: .65rem }
+    .fi-wi-stats-overview-stat .fi-wi-stats-overview-stat-content {
+        grid-template-columns: 1fr auto;
+        align-items: center;
+        gap: .125rem .5rem;
+    }
+    .fi-wi-stats-overview-stat-value { font-size: 1.375rem; grid-row: 1 / 3; grid-column: 2 }
+    .fi-wi-stats-overview-stat-label-ctn { grid-column: 1 }
+    .fi-wi-stats-overview-stat-description { grid-column: 1; font-size: .8125rem }
+    .fi-ta-table .time { display: none }
+    .fi-ta-table :is(td.fi-ta-cell, th.fi-ta-header-cell) { padding: .8rem .5rem; font-size: .875rem; white-space: normal }
+    .fi-ta-table :is(.fi-badge, .fi-badge-label) { white-space: normal; text-align: center; overflow-wrap: anywhere }
+    .fi-ta-table .fi-badge { max-width: 7rem; line-height: 1.25 }
+    .table-tools { width: 100% }
+    .table-tools > * { flex: 1 1 12rem }
+    .header-actions { gap: .5rem; flex-wrap: wrap }
+    .header-actions .fi-btn.fi-size-md { padding-inline: .75rem }
+    .fi-ta-ctn .fi-pagination { gap: .375rem }
+    footer { flex-wrap: wrap; gap: .375rem }
+}
+@media (width < 26rem) {
+    .fi-topbar, .fi-main { padding-inline: .75rem }
+    .preferences { font-size: .8125rem }
+    #language svg { display: none }
+    .fi-ta-table .fi-badge { font-size: .75rem }
+    .fi-header .fi-btn > svg { display: none }
+    #theme { font-size: .875rem; padding-inline-start: .5rem }
+}
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important }
+}
