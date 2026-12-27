@@ -7,7 +7,7 @@
         'password' => 'كلمة المرور', 'passwordPlaceholder' => 'أدخل كلمة مرور تجريبية',
         'number' => 'قيمة المعاملة', 'numberPlaceholder' => '12500',
         'phone' => 'رقم الجوال', 'phonePlaceholder' => '501234567',
-        'url' => 'رابط مرجعي', 'urlPlaceholder' => 'https://example.sa/request/2048',
+        'url' => 'رابط مرجعي', 'urlPlaceholder' => 'https://example.sa/2048',
         'search' => 'بحث سريع', 'searchPlaceholder' => 'ابحث داخل الطلبات',
         'textarea' => 'ملخص الطلب', 'textareaPlaceholder' => 'اكتب وصفًا مختصرًا للخدمة المطلوبة.',
         'date' => 'تاريخ التقديم', 'datetime' => 'موعد المراجعة', 'time' => 'وقت التواصل',
@@ -24,7 +24,7 @@
         'password' => 'Password', 'passwordPlaceholder' => 'Enter a sample password',
         'number' => 'Transaction value', 'numberPlaceholder' => '12500',
         'phone' => 'Mobile number', 'phonePlaceholder' => '501234567',
-        'url' => 'Reference URL', 'urlPlaceholder' => 'https://example.sa/request/2048',
+        'url' => 'Reference URL', 'urlPlaceholder' => 'https://example.sa/2048',
         'search' => 'Quick search', 'searchPlaceholder' => 'Search requests',
         'textarea' => 'Request summary', 'textareaPlaceholder' => 'Write a short description of the requested service.',
         'date' => 'Submission date', 'datetime' => 'Review appointment', 'time' => 'Contact time',
@@ -72,14 +72,14 @@
         </div>
         <div class="sample-field" data-native="TextInput.tel">
             <label class="fi-fo-field-label" for="field-phone">{{ $fieldCopy['phone'] }}</label>
-            <x-filament::input.wrapper prefix="+966">
+            <x-filament::input.wrapper prefix="+966" dir="ltr">
                 <x-filament::input id="field-phone" type="tel" name="field_phone" :placeholder="$fieldCopy['phonePlaceholder']" inputmode="tel" autocomplete="tel" />
             </x-filament::input.wrapper>
         </div>
         <div class="sample-field" data-native="TextInput.url">
             <label class="fi-fo-field-label" for="field-url">{{ $fieldCopy['url'] }}</label>
             <x-filament::input.wrapper suffix-icon="heroicon-o-arrow-top-right-on-square">
-                <x-filament::input id="field-url" type="url" name="field_url" :placeholder="$fieldCopy['urlPlaceholder']" inputmode="url" />
+                <x-filament::input id="field-url" type="url" dir="ltr" name="field_url" :placeholder="$fieldCopy['urlPlaceholder']" inputmode="url" />
             </x-filament::input.wrapper>
         </div>
         <div class="sample-field" data-native="TextInput.search">
@@ -94,19 +94,19 @@
         </div>
         <div class="sample-field" data-native="DatePicker">
             <label class="fi-fo-field-label" for="field-date">{{ $fieldCopy['date'] }}</label>
-            <x-filament::input.wrapper suffix-icon="heroicon-o-calendar-days">
+            <x-filament::input.wrapper>
                 <x-filament::input id="field-date" type="date" name="field_date" value="2026-12-27" />
             </x-filament::input.wrapper>
         </div>
         <div class="sample-field" data-native="DateTimePicker">
             <label class="fi-fo-field-label" for="field-datetime">{{ $fieldCopy['datetime'] }}</label>
-            <x-filament::input.wrapper suffix-icon="heroicon-o-calendar-days">
+            <x-filament::input.wrapper>
                 <x-filament::input id="field-datetime" type="datetime-local" name="field_datetime" value="2026-12-29T10:30" />
             </x-filament::input.wrapper>
         </div>
         <div class="sample-field" data-native="TimePicker">
             <label class="fi-fo-field-label" for="field-time">{{ $fieldCopy['time'] }}</label>
-            <x-filament::input.wrapper suffix-icon="heroicon-o-clock">
+            <x-filament::input.wrapper>
                 <x-filament::input id="field-time" type="time" name="field_time" value="10:30" />
             </x-filament::input.wrapper>
         </div>

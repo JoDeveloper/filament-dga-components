@@ -38,6 +38,24 @@
     min-inline-size: 0;
 }
 
+/* The small fixtures use the same field geometry as Filament's native
+   controls. Keeping the border on the actual control makes the editable
+   state visible in both themes and gives keyboard users a clear target. */
+[data-page="collections"] .fi-input {
+    min-block-size: 2.5rem;
+    min-inline-size: 0;
+    border: 1px solid var(--ddga-color-input, #98a2b3);
+    border-radius: var(--ddga-radius-sm, .375rem);
+    background: var(--ddga-color-card, #fff);
+    color: var(--ddga-text-primary, #101828);
+    padding: .55rem .75rem;
+    font: inherit;
+}
+
+[data-page="collections"] .fi-input::placeholder {
+    color: var(--ddga-text-secondary, #667085);
+}
+
 [data-page="collections"] .sample-actions {
     display: flex;
     align-items: end;
@@ -107,6 +125,7 @@
 [data-page="collections"] .fi-fo-key-value-table {
     width: 100%;
     border-collapse: collapse;
+    table-layout: fixed;
 }
 
 [data-page="collections"] .fi-fo-key-value-row > td {
@@ -121,6 +140,10 @@
 
 [data-page="collections"] .fi-fo-key-value-row .fi-input {
     width: 100%;
+}
+
+[data-page="collections"] .fi-fo-key-value-row > td {
+    overflow-wrap: anywhere;
 }
 
 [data-page="collections"] .fi-fo-repeater-item,
@@ -148,6 +171,10 @@
     display: flex;
     flex-wrap: wrap;
     gap: .25rem;
+}
+
+#portal [data-page="collections"] :is(.fi-fo-repeater-item-header-actions, .fi-fo-builder-item-header-end-actions) .fi-icon-btn {
+    margin: 0;
 }
 
 [data-page="collections"] .fi-fo-repeater-item-content,
@@ -192,13 +219,24 @@
         grid-column: auto;
     }
 
-    [data-page="collections"] .fi-fo-key-value-header,
-    [data-page="collections"] .fi-fo-key-value-row {
-        min-inline-size: 30rem;
-    }
-
     [data-page="collections"] .fi-fo-key-value-table-ctn {
         max-inline-size: 100%;
+    }
+
+    [data-page="collections"] .fi-fo-key-value-table th,
+    [data-page="collections"] .fi-fo-key-value-table td {
+        max-inline-size: 0;
+    }
+
+    [data-page="collections"] .fi-fo-key-value-table td:nth-child(1),
+    [data-page="collections"] .fi-fo-key-value-table td:nth-child(2) {
+        inline-size: 43%;
+    }
+
+    [data-page="collections"] .fi-fo-key-value-table td:nth-child(3) {
+        inline-size: 14%;
+        padding-inline: .25rem;
+        text-align: center;
     }
 
     [data-page="collections"] .fi-fo-repeater-item-content,

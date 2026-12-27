@@ -39,7 +39,7 @@
                     <div class="fi-in-entry">
                         <div class="fi-in-entry-label-ctn"><span class="fi-in-entry-label">{{ $labels['icon'] }}</span></div>
                         <div class="fi-in-entry-content">
-                            <span class="native-icon native-icon-success" role="img" aria-label="{{ $labels['verified'] }}">
+                            <span class="native-icon native-icon-success" aria-hidden="true">
                                 <x-filament::icon icon="heroicon-o-check-circle" />
                             </span>
                             <span>{{ $labels['verified'] }}</span>
@@ -72,10 +72,10 @@
                     <div class="fi-in-entry">
                         <div class="fi-in-entry-label-ctn"><span class="fi-in-entry-label">{{ $labels['keyValue'] }}</span></div>
                         <div class="fi-in-entry-content">
-                            <table class="fi-in-key-value">
+                            <table class="fi-in-key-value" aria-label="{{ $labels['keyValue'] }}">
                                 <tbody>
-                                    <tr><th>{{ $labels['channel'] }}</th><td>{{ $labels['portal'] }}</td></tr>
-                                    <tr><th>{{ $labels['priority'] }}</th><td>{{ $labels['normal'] }}</td></tr>
+                                    <tr><th scope="row">{{ $labels['channel'] }}</th><td>{{ $labels['portal'] }}</td></tr>
+                                    <tr><th scope="row">{{ $labels['priority'] }}</th><td>{{ $labels['normal'] }}</td></tr>
                                 </tbody>
                             </table>
                         </div>

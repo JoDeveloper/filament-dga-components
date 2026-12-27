@@ -33,7 +33,7 @@
         </div>
     </div>
     <div class="fi-wi-chart-frame" id="chart-preview">
-        <svg viewBox="0 0 440 230" role="img" aria-labelledby="chart-heading" aria-describedby="chart-key"></svg>
+        <svg viewBox="0 -30 440 290" role="img" aria-labelledby="chart-heading" aria-describedby="chart-key"></svg>
         <ul id="chart-key" aria-live="polite">
             @foreach ($channels as $name)
                 <li>{{ $name }} <strong></strong></li>

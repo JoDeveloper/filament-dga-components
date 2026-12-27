@@ -1,8 +1,8 @@
 @php
     $operations = [
         'ExportBulkAction' => ['Export', 'تصدير'],
-        'DetachBulkAction' => ['Detach', 'إلغاء الربط'],
-        'DissociateBulkAction' => ['Dissociate', 'إلغاء الاقتران'],
+        'DetachBulkAction' => ['Detach', 'فصل المرفق'],
+        'DissociateBulkAction' => ['Dissociate', 'إلغاء الربط'],
         'DeleteBulkAction' => ['Move to trash', 'نقل إلى سلة المحذوفات'],
         'RestoreBulkAction' => ['Restore', 'استعادة'],
         'ForceDeleteBulkAction' => ['Delete permanently', 'حذف نهائي'],

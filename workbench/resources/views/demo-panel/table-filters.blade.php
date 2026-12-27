@@ -1,7 +1,7 @@
 @php
     $copy = $ar ? [
         'heading' => 'أعمدة ومرشّحات الجداول الأصلية',
-        'intro' => 'أمثلة محلية قابلة للتجربة لأعمدة Boolean وTags وView وملخّصات الجدول وجميع أنواع المرشّحات.',
+        'intro' => 'أمثلة محلية قابلة للتجربة للأعمدة المنطقية والوسوم والعرض المخصص وملخّصات الجدول وجميع أنواع المرشّحات.',
         'columns' => 'أنواع الأعمدة',
         'columnsIntro' => 'تُظهر الخلايا قيمًا حقيقية مع حالة قابلة للتغيير دون طلبات خادم.',
         'request' => 'الطلب',
@@ -40,6 +40,7 @@
         'true' => 'نعم',
         'false' => 'لا',
         'trashed' => 'TrashedFilter',
+        'trashedLabel' => 'حالة السجلات المحذوفة',
         'withTrashed' => 'مع المحذوفة',
         'onlyTrashed' => 'المحذوفة فقط',
         'queryBuilder' => 'QueryBuilder',
@@ -105,6 +106,7 @@
         'true' => 'Yes',
         'false' => 'No',
         'trashed' => 'TrashedFilter',
+        'trashedLabel' => 'Trashed records',
         'withTrashed' => 'With trashed',
         'onlyTrashed' => 'Only trashed',
         'queryBuilder' => 'QueryBuilder',
@@ -187,23 +189,23 @@
                         <tbody data-filter-rows>
                             @foreach ($tableRows as $row)
                                 <tr class="fi-ta-row" data-filter-row data-record-id="{{ $row['id'] }}" data-service="{{ strtolower($row['service']) }}" data-status="{{ $row['status'] }}" data-channel="{{ $row['channel'] }}" data-documents="{{ $row['documents'] ? 'true' : 'false' }}" data-trashed="{{ $row['trashed'] ? 'true' : 'false' }}" data-amount="{{ $row['amount'] }}" data-score="{{ $row['score'] }}" data-tags="{{ strtolower(implode(' ', $row['tags'])) }}" data-approved="{{ $row['approved'] ? 'true' : 'false' }}">
-                                    <th class="fi-ta-cell fi-ta-text" scope="row"><strong>{{ $row['id'] }}</strong></th>
-                                    <td class="fi-ta-cell fi-ta-text">{{ $row['service'] }}</td>
-                                    <td class="fi-ta-cell" data-native="BooleanColumn">
+                                    <th class="fi-ta-cell fi-ta-text" scope="row" data-label="{{ $copy['request'] }}"><strong>{{ $row['id'] }}</strong></th>
+                                    <td class="fi-ta-cell fi-ta-text" data-label="{{ $copy['service'] }}">{{ $row['service'] }}</td>
+                                    <td class="fi-ta-cell" data-label="{{ $copy['approved'] }}" data-native="BooleanColumn">
                                         <button class="native-boolean-cell" type="button" data-boolean-toggle aria-pressed="{{ $row['approved'] ? 'true' : 'false' }}" data-state="{{ $row['approved'] ? 'true' : 'false' }}">
                                             <span class="fi-sr-only">{{ $copy['toggleBoolean'] }} {{ $row['id'] }}</span>
                                             <span class="native-boolean-icon" aria-hidden="true" data-boolean-icon>{{ $row['approved'] ? '✓' : '—' }}</span>
                                             <span class="native-boolean-label" data-boolean-label>{{ $row['approved'] ? $copy['yes'] : $copy['no'] }}</span>
                                         </button>
                                     </td>
-                                    <td class="fi-ta-cell" data-native="TagsColumn">
+                                    <td class="fi-ta-cell" data-label="{{ $copy['tags'] }}" data-native="TagsColumn">
                                         <div class="native-filter-tags" aria-label="{{ $copy['tags'] }}">
                                             @foreach ($row['tags'] as $tag)
                                                 <span class="fi-badge fi-color-gray"><span class="fi-badge-label">{{ $tag }}</span></span>
                                             @endforeach
                                         </div>
                                     </td>
-                                    <td class="fi-ta-cell" data-native="ViewColumn">
+                                    <td class="fi-ta-cell" data-label="{{ $copy['progress'] }}" data-native="ViewColumn">
                                         <div class="native-view-column">
                                             <div class="native-view-column-head">
                                                 <span>{{ $row['score'] }}%</span>
@@ -230,27 +232,27 @@
         <div class="fi-section-content-ctn">
             <div class="fi-section-content native-summary-grid">
                 <article class="native-summary-card" data-native="Count">
-                    <span class="native-specimen-label">Count</span>
+                    <span class="native-specimen-label" lang="en" dir="ltr">Count</span>
                     <span class="native-summary-label">{{ $copy['count'] }}</span>
                     <strong data-summary-count>{{ count($tableRows) }}</strong>
                 </article>
                 <article class="native-summary-card" data-native="Average">
-                    <span class="native-specimen-label">Average</span>
+                    <span class="native-specimen-label" lang="en" dir="ltr">Average</span>
                     <span class="native-summary-label">{{ $copy['average'] }}</span>
                     <strong data-summary-average>—</strong>
                 </article>
                 <article class="native-summary-card" data-native="Range">
-                    <span class="native-specimen-label">Range</span>
+                    <span class="native-specimen-label" lang="en" dir="ltr">Range</span>
                     <span class="native-summary-label">{{ $copy['range'] }}</span>
                     <strong data-summary-range>—</strong>
                 </article>
                 <article class="native-summary-card" data-native="Sum">
-                    <span class="native-specimen-label">Sum</span>
+                    <span class="native-specimen-label" lang="en" dir="ltr">Sum</span>
                     <span class="native-summary-label">{{ $copy['sum'] }}</span>
                     <strong data-summary-sum>—</strong>
                 </article>
                 <article class="native-summary-card native-summary-card-values" data-native="Values">
-                    <span class="native-specimen-label">Values</span>
+                    <span class="native-specimen-label" lang="en" dir="ltr">Values</span>
                     <span class="native-summary-label">{{ $copy['values'] }}</span>
                     <div class="native-summary-values" data-summary-values><span class="fi-badge fi-color-gray">—</span></div>
                 </article>
@@ -267,7 +269,7 @@
             <form class="fi-section-content native-filter-form" data-filter-form novalidate>
                 <div class="native-filter-grid">
                     <fieldset class="native-filter-card" data-native="Filter">
-                        <legend class="native-specimen-label">{{ $copy['filter'] }}</legend>
+                        <legend class="native-specimen-label"><bdi lang="en" dir="ltr">Filter</bdi></legend>
                         <label class="fi-fo-field-label" for="native-filter-search">{{ $copy['filter'] }}</label>
                         <x-filament::input.wrapper suffix-icon="heroicon-o-magnifying-glass">
                             <x-filament::input id="native-filter-search" type="search" data-filter-search :placeholder="$copy['search']" autocomplete="off" />
@@ -275,7 +277,7 @@
                     </fieldset>
 
                     <fieldset class="native-filter-card" data-native="SelectFilter">
-                        <legend class="native-specimen-label">{{ $copy['selectFilter'] }}</legend>
+                        <legend class="native-specimen-label"><bdi lang="en" dir="ltr">SelectFilter</bdi></legend>
                         <label class="fi-fo-field-label" for="native-filter-status">{{ $copy['status'] }}</label>
                         <x-filament::input.wrapper>
                             <x-filament::input.select id="native-filter-status" data-filter-status>
@@ -288,7 +290,7 @@
                     </fieldset>
 
                     <fieldset class="native-filter-card" data-native="MultiSelectFilter">
-                        <legend class="native-specimen-label">{{ $copy['multiSelect'] }}</legend>
+                        <legend class="native-specimen-label"><bdi lang="en" dir="ltr">MultiSelectFilter</bdi></legend>
                         <label class="fi-fo-field-label" for="native-filter-channel">{{ $copy['channel'] }}</label>
                         <x-filament::input.wrapper>
                             <x-filament::input.select id="native-filter-channel" data-filter-channel multiple size="3" aria-describedby="native-filter-channel-help">
@@ -297,11 +299,11 @@
                                 <option value="phone">{{ $copy['phone'] }}</option>
                             </x-filament::input.select>
                         </x-filament::input.wrapper>
-                        <span id="native-filter-channel-help" class="fi-fo-field-wrp-helper-text">{{ $copy['allChannels'] }} · Ctrl/⌘ {{ $ar ? 'للاختيار المتعدد' : 'for multiple selection' }}</span>
+                        <span id="native-filter-channel-help" class="fi-fo-field-wrp-helper-text">{{ $copy['allChannels'] }} · <bdi lang="en" dir="ltr">Ctrl/⌘</bdi> {{ $ar ? 'للاختيار المتعدد' : 'for multiple selection' }}</span>
                     </fieldset>
 
                     <fieldset class="native-filter-card" data-native="TernaryFilter">
-                        <legend class="native-specimen-label">{{ $copy['ternary'] }}</legend>
+                        <legend class="native-specimen-label"><bdi lang="en" dir="ltr">TernaryFilter</bdi></legend>
                         <label class="fi-fo-field-label" for="native-filter-documents">{{ $copy['documents'] }}</label>
                         <x-filament::input.wrapper>
                             <x-filament::input.select id="native-filter-documents" data-filter-documents>
@@ -313,8 +315,8 @@
                     </fieldset>
 
                     <fieldset class="native-filter-card" data-native="TrashedFilter">
-                        <legend class="native-specimen-label">{{ $copy['trashed'] }}</legend>
-                        <label class="fi-fo-field-label" for="native-filter-trashed">{{ $copy['trashed'] }}</label>
+                        <legend class="native-specimen-label"><bdi lang="en" dir="ltr">TrashedFilter</bdi></legend>
+                        <label class="fi-fo-field-label" for="native-filter-trashed">{{ $copy['trashedLabel'] }}</label>
                         <x-filament::input.wrapper>
                             <x-filament::input.select id="native-filter-trashed" data-filter-trashed>
                                 <option value="all">{{ $copy['all'] }}</option>
@@ -326,7 +328,7 @@
                 </div>
 
                 <fieldset class="native-filter-card native-query-builder" data-native="QueryBuilder">
-                    <legend class="native-specimen-label">{{ $copy['queryBuilder'] }}</legend>
+                    <legend class="native-specimen-label"><bdi lang="en" dir="ltr">QueryBuilder</bdi></legend>
                     <p class="native-filter-description">{{ $copy['queryIntro'] }}</p>
                     <div class="native-query-rules" data-query-rules>
                         <div class="native-query-rule" data-query-rule>

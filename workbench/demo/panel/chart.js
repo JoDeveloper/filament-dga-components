@@ -9,6 +9,7 @@ export function initChart(root, ar) {
         const node = document.createElementNS('http://www.w3.org/2000/svg', tag)
         for (const [key, value] of Object.entries(attributes)) node.setAttribute(key, value)
         svg.append(node)
+        return node
     }
     const point = (angle, radius) => [220 + radius * Math.sin(angle), 115 - radius * Math.cos(angle)]
     function draw() {
@@ -20,6 +21,17 @@ export function initChart(root, ar) {
         const color = (i) => 'var(--channel-' + i + ')'
         const guide = { stroke: 'currentColor', 'stroke-opacity': 0.18, fill: 'none' }
         svg.replaceChildren()
+        // Keep values legible when adjacent series look alike or colors are overridden.
+        function valueLabel(x, y, index) {
+            const text = add('text', {
+                x,
+                y,
+                'text-anchor': 'middle',
+                'dominant-baseline': 'central',
+                'aria-hidden': 'true',
+            })
+            text.textContent = number.format(data[index])
+        }
         labels.forEach((node, i) => {
             node.textContent = number.format(data[i])
         })
@@ -42,6 +54,11 @@ export function initChart(root, ar) {
                     point(angle + size, r) +
                     ' Z'
                 add('path', { d: path, fill: color(i), stroke: 'var(--paper)', 'stroke-width': 2 })
+                const middle = angle + size / 2
+                const [edgeX, edgeY] = point(middle, r)
+                const [x, y] = point(middle, r + 24)
+                add('line', { x1: edgeX, y1: edgeY, x2: x, y2: y, stroke: color(i), 'stroke-width': 2 })
+                valueLabel(x, y, i)
                 angle += size
             })
             if (type === 'Doughnut') add('circle', { cx: 220, cy: 115, r: 64, fill: 'var(--paper)' })
@@ -61,6 +78,8 @@ export function initChart(root, ar) {
             data.forEach((n, i) => {
                 const [cx, cy] = point((i * turn) / data.length, (105 * n) / max)
                 add('circle', { cx, cy, r: 5, fill: color(i) })
+                const [x, y] = point((i * turn) / data.length, (105 * n) / max + 28)
+                valueLabel(x, y, i)
             })
             return
         }
@@ -72,6 +91,7 @@ export function initChart(root, ar) {
             const fill = color(i)
             if (type === 'Bar') add('rect', { x: x - 30, y, width: 60, height: 210 - y, rx: 6, fill })
             else add('circle', { cx: x, cy: y, r: type === 'Bubble' ? 25 * Math.sqrt(data[i] / max) : 7, fill })
+            valueLabel(x, y - (type === 'Bubble' ? 43 : 24), i)
         })
     }
     select.onchange = draw

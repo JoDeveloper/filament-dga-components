@@ -8,6 +8,7 @@
 .native-grid-preview span, .native-group-preview span { padding: .6rem; border: 1px dashed var(--dga-panel-border, var(--edge)); border-radius: .375rem; text-align: center; }
 .native-group-preview, .native-flex-preview, .native-actions { display: flex; flex-wrap: wrap; gap: .625rem; align-items: center; }
 .native-fused-preview { display: flex; min-height: 2.5rem; align-items: center; gap: .75rem; padding-inline: .75rem; }
+.native-fused-preview > span:last-child { white-space: normal; overflow-wrap: anywhere; }
 .native-input-prefix { color: var(--dga-panel-link, currentColor); font-weight: 700; }
 .native-input-divider { width: 1px; align-self: stretch; background: var(--dga-panel-border, var(--edge)); }
 .native-unordered-list { margin: 0; padding-inline-start: 1.5rem; }
@@ -27,7 +28,7 @@
 .native-tabs:not(.native-vertical-tabs) .fi-tabs-list { display: flex; flex-direction: row; align-items: stretch; gap: .25rem; overflow-x: auto; border-block-end: 1px solid var(--dga-panel-border, var(--edge)); }
 .native-tabs .fi-tabs-item { min-block-size: 2.5rem; padding: .5rem .75rem; border: 0; border-block-end: 2px solid transparent; background: transparent; color: inherit; font: inherit; white-space: nowrap; }
 .native-tabs .fi-tabs-item[aria-selected=true] { border-color: var(--dga-color-primary, #1b8354); color: var(--dga-panel-link, currentColor); font-weight: 600; }
-.native-tabs .fi-tabs-content { padding: 1rem .25rem .25rem; }
+.native-tabs .fi-tabs-content { display: block; min-inline-size: 0; padding: 1rem .25rem .25rem; }
 .native-tabs [role=tabpanel] p { margin: .25rem 0 0; color: var(--dga-panel-muted-text, var(--quiet)); }
 .native-vertical-tabs { display: grid; grid-template-columns: minmax(8rem, .35fr) minmax(0, 1fr); gap: 1rem; }
 .native-vertical-tabs .fi-tabs-list { display: flex; flex-direction: column; overflow: visible; border-block-end: 0; border-inline-end: 1px solid var(--dga-panel-border, var(--edge)); }
@@ -68,7 +69,7 @@
 .native-color-swatch { width: 1.5rem; height: 1.5rem; border-radius: 50%; background: #1b8354; box-shadow: 0 0 0 1px var(--dga-panel-border, var(--edge)); }
 .native-color-entry code { font-family: var(--font-family-mono); }
 .native-color-entry .fi-copyable { display: inline-flex; width: 2rem; height: 2rem; align-items: center; justify-content: center; border: 0; background: transparent; color: inherit; }
-.fi-in-key-value { width: 100%; border-collapse: collapse; }
+.fi-in-key-value { width: 100%; border-collapse: collapse; font-family: var(--font-family, system-ui, sans-serif); }
 .fi-in-key-value th, .fi-in-key-value td { padding: .5rem .625rem; border: 1px solid var(--dga-panel-border, var(--edge)); text-align: start; }
 .fi-in-key-value th { color: var(--dga-panel-muted-text, var(--quiet)); font-size: .8125rem; font-weight: 600; }
 .fi-in-repeatable { display: grid; gap: .5rem; }

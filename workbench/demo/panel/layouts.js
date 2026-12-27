@@ -23,7 +23,7 @@ export function initLayouts(root, ar) {
                 button.setAttribute('aria-selected', String(active))
                 button.classList.toggle('fi-active', active)
                 button.tabIndex = active ? 0 : -1
-                const panel = tabGroup.querySelector(`[data-layout-panel="${name}"]`)
+                const panel = tabGroup.querySelector(`[data-layout-panel="${button.dataset.layoutTab}"]`)
                 if (panel) panel.hidden = !active
             })
             if (moveFocus) tabGroup.querySelector(`[data-layout-tab="${name}"]`)?.focus()
@@ -86,7 +86,8 @@ export function initLayouts(root, ar) {
             steps.forEach((step, index) => {
                 const selected = index === active
                 step.classList.toggle('fi-active', selected)
-                step.toggleAttribute('aria-current', selected)
+                if (selected) step.setAttribute('aria-current', 'step')
+                else step.removeAttribute('aria-current')
             })
             panels.forEach((panel, index) => {
                 panel.hidden = index !== active

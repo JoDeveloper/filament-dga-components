@@ -17,7 +17,61 @@ body {
 [hidden] { display: none !important }
 button:not(:disabled), select { cursor: pointer }
 button:disabled { cursor: not-allowed; opacity: .58 }
-:focus-visible { outline: 2px solid currentColor; outline-offset: 2px }
+/* Filament draws a single focus ring around composite inputs. */
+:focus-visible { outline: 2px solid var(--dga-panel-focus, currentColor); outline-offset: 2px }
+@media (forced-colors: none) {
+    body:has(> [data-dga-panel]) .fi-input-wrp:focus-within:not(.fi-disabled)
+        :is(input.fi-input, select.fi-select-input, textarea):focus-visible { outline: none }
+}
+@media (forced-colors: active) {
+    #portal :focus-visible { outline: 2px solid Highlight }
+    #chart-preview svg :is(rect, circle, path, polygon) { stroke: CanvasText }
+}
+#portal :is(input, textarea)::placeholder { color: var(--quiet); opacity: 1 }
+#portal :is(button, input, select, summary, a, [tabindex]) { scroll-margin-block: 5rem 1rem }
+#portal :is(.dialog-head, .native-calendar-header) .fi-icon-btn { min-width: 2.5rem; min-height: 2.5rem }
+#portal .fi-input-wrp :is(.fi-input-wrp-prefix, .fi-input-wrp-suffix) .fi-icon { color: var(--quiet) }
+.fi-layout .fi-main-ctn { border-inline-color: var(--edge) }
+#portal .fi-sidebar-group-btn[aria-expanded="true"] { background-color: transparent; color: var(--quiet) }
+#portal .fi-sidebar-group-btn:hover { background-color: var(--dga-panel-selected, var(--edge)) }
+#portal .fi-sidebar-group-btn .fi-sidebar-group-label { font-weight: 600 }
+#portal .fi-sidebar-item-btn { min-block-size: 2.5rem }
+#portal .fi-topbar-ctn { border-block-end: 1px solid var(--edge) }
+#sort-request { min-height: 2rem }
+#request-table .fi-ta-table :is(.fi-badge-label-ctn, .fi-badge-label, .fi-badge) {
+    min-inline-size: min-content;
+    overflow-wrap: normal;
+    word-break: normal;
+    white-space: normal;
+}
+#request-table .fi-ta-table td:nth-child(3) { min-width: 6rem }
+#request-table .fi-ta-table .fi-badge { line-height: 1.4 }
+#portal .sample-login { border: 1px solid var(--edge); border-radius: .75rem }
+#portal .sample-login .fi-input-wrp-suffix { padding-inline: 0; min-width: 2.5rem }
+#portal .sample-login .fi-input-wrp-label { min-width: 2.5rem; overflow: visible }
+#portal .sample-login .fi-input-wrp { box-shadow: inset 0 0 0 1px var(--edge) }
+#portal .sample-login .fi-input-wrp:focus-within { box-shadow: inset 0 0 0 2px var(--dga-panel-focus, currentColor) }
+#portal .sample-login .remember { min-block-size: 2.5rem; cursor: pointer }
+#portal .sample-menu .fi-dropdown-panel { width: 100%; max-width: 100% !important; min-width: 0 }
+#portal .sample-menu .fi-dropdown-list-item { min-height: 2.5rem; width: 100% }
+#portal .sample-menu[open] summary .fi-icon:last-child { transform: rotate(180deg) }
+#portal .sample-menu > summary, #find { border-color: var(--dga-panel-field-border, var(--edge)) }
+#portal .sample-menu > summary:hover { background: var(--dga-panel-selected, var(--edge)) }
+#portal .fi-breadcrumbs-item-label { display: inline-flex; min-block-size: 2rem; align-items: center }
+#portal .fi-breadcrumbs a { color: var(--dga-panel-link, inherit); text-decoration: underline; text-underline-offset: .22em }
+#portal .fi-theme-switcher-btn.fi-active { box-shadow: inset 0 -3px var(--dga-panel-link, currentColor) }
+#portal .fi-theme-switcher-btn { min-height: 2.5rem }
+#portal .fi-topbar-nav-groups { gap: .375rem }
+#find .fi-icon { color: var(--quiet) }
+#portal .fi-ta-header-cell-sort-btn { min-height: 2rem }
+@media (width < 30rem) {
+    #portal #components .return { gap: .25rem; padding-inline-start: 0; font-size: .75rem }
+    #components .return .fi-icon { width: 1rem; height: 1rem }
+    #portal .wordmark { font-size: 1rem; letter-spacing: normal }
+    #portal .fi-topbar { column-gap: .375rem }
+    #portal .table-tools .fi-input-wrp { max-width: 100% }
+    #portal .fi-ta-table .fi-ta-header-cell-sort-btn { gap: .15rem }
+}
 .skip {
     position: fixed;
     z-index: 50;
@@ -250,7 +304,7 @@ dialog pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .875rem 
 #native-page .sample-login { margin-block: .25rem; display: grid; gap: 1.375rem; padding-block: 2rem }
 .sample-login .fi-simple-header > .fi-icon { width: 2rem; height: 2rem; margin-block-end: .5rem }
 .sample-login .remember { display: flex; align-items: center; gap: .625rem; font-size: .875rem }
-#reveal { display: flex; width: 2.25rem; height: 2.25rem; align-items: center; justify-content: center }
+#reveal { display: flex; width: 2.5rem; height: 2.5rem; align-items: center; justify-content: center }
 #reveal[aria-pressed=false] > :last-child, #reveal[aria-pressed=true] > :first-child { display: none }
 #login-status { color: var(--quiet); text-align: center; font-size: .875rem }
 .sample-menu > summary {
@@ -309,6 +363,7 @@ dialog pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .875rem 
     #components .return { font-size: .8125rem; padding-inline-start: .375rem }
     .fi-main > .fi-header { display: grid; gap: 1rem }
     .fi-topbar-ctn { position: static }
+    #portal :is(button, input, select, summary, a, [tabindex]) { scroll-margin-block-start: .75rem }
 }
 @media (width < 32rem) {
     [data-page=navigation] .fi-theme-switcher-btn { flex-direction: column }
@@ -320,23 +375,32 @@ dialog pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .875rem 
     height: auto;
     aspect-ratio: auto;
     min-height: 0;
-    --channel-0: var(--ddga-primary-700, #15803d);
+    --channel-0: var(--ddga-brand-700, #166a45);
     --channel-1: var(--ddga-info-700, #175cd3);
     --channel-2: var(--ddga-warning-700, #b54708);
     --channel-3: var(--ddga-gray-600, #475467);
 }
 .dark #chart-preview {
-    display: block;
-    height: auto;
-    aspect-ratio: auto;
-    min-height: 0;
-    --channel-0: var(--ddga-primary-300, #6ce9a6);
+    --channel-0: var(--ddga-brand-300, #6ce9a6);
     --channel-1: var(--ddga-info-300, #84caff);
     --channel-2: var(--ddga-warning-300, #fec84b);
     --channel-3: var(--ddga-gray-300, #d0d5dd);
 }
-#chart-preview svg { display: block; max-width: 100%; width: 32rem; height: auto; aspect-ratio: 44 / 23; margin: auto }
+#chart-preview svg { display: block; max-width: 100%; width: 32rem; height: auto; aspect-ratio: 44 / 29; margin: auto }
 #chart-key { display: flex; flex-wrap: wrap; justify-content: center; gap: .625rem 1.5rem; padding: .75rem; font-size: .875rem }
+#chart-preview svg text {
+    fill: var(--ddga-text-primary, var(--quiet));
+    stroke: var(--paper);
+    stroke-width: 4px;
+    paint-order: stroke fill;
+    font-size: 16px;
+    font-weight: 600;
+    direction: ltr;
+}
+@media (width < 36rem) {
+    #chart-preview svg text { font-size: 22px }
+    #chart-key { display: grid; grid-template-columns: repeat(2, auto); gap: .625rem 1rem; padding-inline: 0 }
+}
 #chart-key li { display: flex; gap: .5rem; align-items: center }
 #chart-key li::before { content: ""; width: .75rem; height: .75rem; border-radius: .2rem; background: var(--channel-0) }
 #chart-key li:nth-child(2)::before { background: var(--channel-1) }
@@ -374,7 +438,7 @@ dialog pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .875rem 
 #native-page .native-notifications .fi-no-notification { max-width: none; width: 100%; height: auto }
 #native-page .native-notifications .fi-no-notification-main { overflow-wrap: anywhere }
 #native-page .fi-no-notification .fi-no-notification-body { color: var(--ddga-text-primary, var(--quiet)) }
-#native-page .native-notifications .fi-no-notification-close-btn { flex: none }
+#native-page .native-notifications .fi-no-notification-close-btn { flex: none; margin-inline-end: 0 }
 
 #native-page .fi-no-notification .fi-badge { flex-shrink: 0; white-space: normal }
 #native-page .fi-no-notification .fi-badge-label { white-space: normal; overflow: visible }

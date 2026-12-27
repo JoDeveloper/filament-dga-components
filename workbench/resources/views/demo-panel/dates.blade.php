@@ -83,7 +83,7 @@
                     {{ $ar ? 'التاريخ المعروض' : 'Calendar display date' }}
                 </label>
                 <div class="fi-input-wrp fi-fo-date-picker">
-                    <input id="native-calendar-display" class="fi-input" type="text" value="2026-12-27" inputmode="numeric">
+                    <input id="native-calendar-display" class="fi-input" type="text" readonly value="2026-12-27" inputmode="numeric">
                 </div>
                 <p class="fi-fo-field-wrp-helper-text">
                     {{ $ar ? 'يعرض التطبيق قيمة التاريخ التي يختارها المستخدم.' : 'The application displays the date value selected by the user.' }}
@@ -103,7 +103,7 @@
                         <button class="fi-icon-btn" type="button" data-calendar-shift="previous" aria-label="{{ $ar ? 'الشهر السابق' : 'Previous month' }}">
                             <x-filament::icon icon="heroicon-o-chevron-left" />
                         </button>
-                        <h3 id="native-calendar-heading">{{ $ar ? 'ديسمبر ٢٠٢٦' : 'December 2026' }}</h3>
+                        <h3 id="native-calendar-heading" aria-live="polite">{{ $ar ? 'ديسمبر ٢٠٢٦' : 'December 2026' }}</h3>
                         <button class="fi-icon-btn" type="button" data-calendar-shift="next" aria-label="{{ $ar ? 'الشهر التالي' : 'Next month' }}">
                             <x-filament::icon icon="heroicon-o-chevron-right" />
                         </button>

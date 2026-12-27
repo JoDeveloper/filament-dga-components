@@ -1,41 +1,35 @@
-<section class="fi-wi native-widget-showcase sample-wide" aria-labelledby="native-widgets-heading">
-    <div class="fi-wi-header">
-        <div>
-            <h2 class="fi-wi-heading" id="native-widgets-heading">{{ $ar ? 'أدوات لوحة التحكم الأصلية' : 'Native dashboard widgets' }}</h2>
-            <p class="fi-wi-description">{{ $ar ? 'إحصاءات ومخططات وجداول ومعلومات اللوحة وفق واجهات Filament.' : 'Stats, charts, tables and panel information using Filament interfaces.' }}</p>
-        </div>
+<section class="fi-wi native-widget-showcase sample-wide" aria-label="{{ $ar ? 'مؤشرات الطلبات' : 'Request statistics' }}">
+    <div class="fi-wi-stats-overview native-widget-grid">
+        @foreach ($stats as $index => $stat)
+            <article class="fi-wi-stats-overview-stat" data-native="StatsOverviewWidget">
+                <div class="fi-wi-stats-overview-stat-content">
+                    <div class="fi-wi-stats-overview-stat-label-ctn">
+                        <span class="fi-wi-stats-overview-stat-label">{{ $stat->getLabel() }}</span>
+                    </div>
+                    <div class="fi-wi-stats-overview-stat-value">{{ $stat->getValue() }}</div>
+                    <div class="fi-wi-stats-overview-stat-description">
+                        <x-filament::icon icon="heroicon-m-arrow-trending-up" />
+                        {{ $stat->getDescription() }}
+                    </div>
+                    <x-filament::icon class="fi-wi-stats-overview-stat-icon"
+                        :icon="['heroicon-o-inbox', 'heroicon-o-check-circle', 'heroicon-o-clock'][$index]" />
+                </div>
+                <div class="fi-wi-stats-overview-stat-chart" aria-hidden="true">
+                    @foreach ([[30, 55, 42, 64, 78], [45, 32, 62, 57, 72], [80, 65, 52, 60, 34]][$index] as $height)
+                        <span style="height: {{ $height }}%"></span>
+                    @endforeach
+                </div>
+            </article>
+        @endforeach
     </div>
-    <div class="fi-wi-stats-overview native-widget-grid">@foreach ($stats as $index => $stat)<article class="fi-wi-stats-overview-stat" data-native="StatsOverviewWidget" data-widget="stat">
-        <div class="fi-wi-stats-overview-stat-content">
-            <div class="fi-wi-stats-overview-stat-label-ctn">
-                <span class="fi-wi-stats-overview-stat-label">{{ $stat->getLabel() }}</span>
-            </div>
-            <div class="fi-wi-stats-overview-stat-value">{{ $stat->getValue() }}</div>
-            <div class="fi-wi-stats-overview-stat-description fi-color-success">
-                <x-filament::icon icon="heroicon-m-arrow-trending-up" />{{ $stat->getDescription() }}</div>
-                <x-filament::icon class="fi-wi-stats-overview-stat-icon" :icon="['heroicon-o-inbox', 'heroicon-o-check-circle', 'heroicon-o-clock'][$index]" />
-            </div>
-            <div class="fi-wi-stats-overview-stat-chart" aria-hidden="true">
-                <span style="height: 30%">
-                </span>
-                <span style="height: 55%">
-                </span>
-                <span style="height: 42%">
-                </span>
-                <span style="height: 78%">
-                </span>
-                <span style="height: 64%">
-                </span>
-            </div>
-        </article>@endforeach</div>
-    </section>
+</section>
 @include('demo-panel.chart')
 <section class="fi-wi fi-wi-table native-widget-card" aria-labelledby="native-widget-table-heading">
     <div class="fi-wi-header">
         <h2 class="fi-wi-heading" id="native-widget-table-heading">{{ $ar ? 'آخر المعاملات' : 'Recent transactions' }}</h2>
         <x-filament::button type="button" color="gray" size="sm" data-widget-refresh icon="heroicon-o-arrow-path">{{ $ar ? 'تحديث' : 'Refresh' }}</x-filament::button>
     </div>
-    <table class="fi-ta-table" data-native="TableWidget">
+    <table class="fi-ta-table" aria-labelledby="native-widget-table-heading" data-native="TableWidget">
         <thead>
             <tr>
                 <th class="fi-ta-header-cell" scope="col">{{ $ar ? 'المعرف' : 'ID' }}</th>
@@ -43,22 +37,24 @@
                 <th class="fi-ta-header-cell" scope="col">{{ $ar ? 'الحالة' : 'Status' }}</th>
             </tr>
         </thead>
-        <tbody>@foreach (array_slice($rows, 0, 3) as $index => $row)<tr class="fi-ta-row">
-            <td class="fi-ta-cell">
-                <strong>{{ $row['id'] }}</strong>
-            </td>
-            <td class="fi-ta-cell">{{ $index === 0 ? ($ar ? '١٬٢٠٠ ريال' : 'SAR 1,200') : ($ar ? '٨٥٠ ريال' : 'SAR 850') }}</td>
-            <td class="fi-ta-cell">
-                <x-filament::badge :color="$index === 1 ? 'success' : 'warning'">{{ $row['status'] }}</x-filament::badge>
-            </td>
-        </tr>@endforeach</tbody>
+        <tbody>
+            @foreach (array_slice($rows, 0, 3) as $index => $row)
+                <tr class="fi-ta-row">
+                    <td class="fi-ta-cell"><strong>{{ $row['id'] }}</strong></td>
+                    <td class="fi-ta-cell">{{ ($ar ? ['١٬٢٠٠ ريال', '٨٥٠ ريال', '٦٠٠ ريال'] : ['SAR 1,200', 'SAR 850', 'SAR 600'])[$index] }}</td>
+                    <td class="fi-ta-cell">
+                        <x-filament::badge :color="['warning', 'success', 'info'][$index]">{{ $row['status'] }}</x-filament::badge>
+                    </td>
+                </tr>
+            @endforeach
+        </tbody>
     </table>
 </section>
 <section class="fi-wi fi-account-widget native-widget-card" aria-labelledby="native-account-widget-heading" data-native="AccountWidget">
     <div class="fi-section-content">
         <span class="fi-avatar fi-avatar-xl" role="img" aria-label="{{ $ar ? 'صورة المستخدم' : 'User avatar' }}">{{ $ar ? 'س' : 'S' }}</span>
         <div class="fi-account-widget-main">
-            <h2 class="fi-account-widget-heading" id="native-account-widget-heading">{{ $ar ? 'حساب المستخدم' : 'Account widget' }}</h2>
+            <h2 class="fi-account-widget-heading" id="native-account-widget-heading">{{ $ar ? 'حساب المستخدم' : 'Your account' }}</h2>
             <p class="fi-account-widget-user-name">{{ $ar ? 'سارة محمد القحطاني' : 'Sara Al-Qahtani' }}</p>
         </div>
         <form class="fi-account-widget-logout-form">
@@ -76,8 +72,8 @@
             <p class="fi-filament-info-widget-version">{{ $ar ? 'سمة اللوحة v0.1.8' : 'Panel theme v0.1.8' }}</p>
         </div>
         <nav class="fi-filament-info-widget-links" aria-label="{{ $ar ? 'روابط المعلومات' : 'Information links' }}">
-            <a href="https://github.com/JoDeveloper/filament-dga-components" data-widget-link>{{ $ar ? 'المصدر' : 'Source' }}</a>
-            <a href="https://packagist.org/packages/filament-dga/filament-dga-components" data-widget-link>Packagist</a>
+            <a href="https://github.com/JoDeveloper/filament-dga-components" rel="noopener noreferrer">{{ $ar ? 'المصدر' : 'Source' }}</a>
+            <a href="https://packagist.org/packages/filament-dga/filament-dga-components" rel="noopener noreferrer">Packagist</a>
         </nav>
     </div>
 </section>

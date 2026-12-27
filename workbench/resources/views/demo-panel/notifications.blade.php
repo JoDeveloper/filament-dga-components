@@ -126,7 +126,7 @@
         <div class="sample-field sample-wide" data-native="DatabaseNotifications">
             <div class="native-database-notifications fi-no-database">
                 <div class="native-database-header">
-                    <div><h3 class="fi-modal-heading">{{ $labels['database'] }} <span class="fi-badge fi-color fi-color-primary fi-size-xs" id="native-unread-count"><span class="fi-badge-label">2</span></span></h3><p class="fi-modal-description">{{ $labels['description'] }}</p></div>
+                    <div><h3 class="fi-modal-heading">{{ $labels['database'] }} <span class="fi-badge fi-color fi-color-primary fi-size-xs" id="native-unread-count"><span class="fi-badge-label">2</span></span></h3><p class="fi-modal-description">{{ $labels['databaseDescription'] }}</p></div>
                     <div class="fi-ac">
                         <button class="fi-btn fi-size-sm fi-color-gray" type="button" data-mark-all>{{ $labels['markAll'] }}</button>
                         <button class="fi-btn fi-size-sm fi-color-gray" type="button" data-clear-all>{{ $labels['clear'] }}</button>

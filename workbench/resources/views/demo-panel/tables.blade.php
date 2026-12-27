@@ -105,14 +105,18 @@
                             </td>
                             <td class="fi-ta-cell fi-ta-text-input" data-column="service">
                                 <label class="fi-sr-only" for="native-record-service-{{ $row['id'] }}">{{ $ar ? 'الخدمة' : 'Service' }}</label>
-                                <x-filament::input id="native-record-service-{{ $row['id'] }}" :value="$row['service']" data-native="TextInputColumn" />
+                                <x-filament::input.wrapper>
+                                    <x-filament::input id="native-record-service-{{ $row['id'] }}" :value="$row['service']" data-native="TextInputColumn" />
+                                </x-filament::input.wrapper>
                             </td>
                             <td class="fi-ta-cell fi-ta-select" data-column="channel">
                                 <label class="fi-sr-only" for="native-record-channel-{{ $row['id'] }}">{{ $ar ? 'القناة' : 'Channel' }}</label>
-                                <x-filament::input.select id="native-record-channel-{{ $row['id'] }}" data-native="SelectColumn">
-                                    <option value="online" @selected($index !== 1)>{{ $ar ? 'رقمية' : 'Online' }}</option>
-                                    <option value="office" @selected($index === 1)>{{ $ar ? 'حضورية' : 'In person' }}</option>
-                                </x-filament::input.select>
+                                <x-filament::input.wrapper>
+                                    <x-filament::input.select id="native-record-channel-{{ $row['id'] }}" data-native="SelectColumn">
+                                        <option value="online" @selected($index !== 1)>{{ $ar ? 'رقمية' : 'Online' }}</option>
+                                        <option value="office" @selected($index === 1)>{{ $ar ? 'حضورية' : 'In person' }}</option>
+                                    </x-filament::input.select>
+                                </x-filament::input.wrapper>
                             </td>
                             <td class="fi-ta-cell fi-ta-text" data-column="status">
                                 <x-filament::badge :color="$status === 'approved' ? 'success' : ($status === 'waiting' ? 'info' : 'warning')" data-native="BadgeColumn">{{ $row['status'] }}</x-filament::badge>
@@ -223,9 +227,10 @@
                             </article>
                             <article data-native="ToggleColumn">
                                 <strong>ToggleColumn</strong>
-                                <span>
-                                    <input type="checkbox" checked aria-label="{{ $ar ? 'تفعيل المثال' : 'Enable example' }}">
-                                </span>
+                                <label class="fi-toggle native-table-toggle">
+                                    <input type="checkbox" id="native-toggle-column" role="switch" checked aria-label="{{ $ar ? 'تفعيل المثال' : 'Enable example' }}">
+                                    <span class="fi-toggle-track" aria-hidden="true"><span class="fi-toggle-thumb"></span></span>
+                                </label>
                             </article>
                             <article data-native="IconColumn">
                                 <strong>IconColumn</strong>
