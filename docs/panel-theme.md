@@ -92,7 +92,7 @@ php workbench/artisan serve --host=127.0.0.1 --port=8731 --no-reload --tries=1
 - English: `http://127.0.0.1:8731/theme/showcase?lang=en`
 - Arabic RTL: `http://127.0.0.1:8731/theme/showcase?lang=ar`
 
-The showcase uses Filament’s native form schema, actions, table and statistics APIs. It is a development fixture and is not shipped in the Composer archive.
+Use the palette icon in the top bar to select light, dark or system mode. Switch languages using the button beside the heading. Save a sample request, then search for `2049` in the table. Reloading clears your sample. The preview runs only in the repository workbench.
 
 ## Updates and limitations
 

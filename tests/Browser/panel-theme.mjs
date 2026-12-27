@@ -110,6 +110,19 @@ async function checkPanel(lang, colorScheme, width) {
     assert.equal(await page.locator('.fi-wi-stats-overview-stat').count(), 3)
     await checkAccessibility(page, state)
 
+    // Use Filament's own menu to verify that the theme follows live changes.
+    const switcher = page.locator('.fi-topbar .fi-dropdown-trigger button')
+    for (const mode of [colorScheme === 'dark' ? 'light' : 'dark', 'system']) {
+        await switcher.press('Enter')
+        const choices = page.getByRole('menuitemradio')
+        await choices.nth(['light', 'dark', 'system'].indexOf(mode)).press('Enter')
+        const dark = (mode === 'system' ? colorScheme : mode) === 'dark'
+        await page.waitForFunction(
+            (expected) => getComputedStyle(document.body).backgroundColor === expected,
+            dark ? 'rgb(13, 18, 28)' : 'rgb(255, 255, 255)',
+        )
+    }
+
     for (const selector of [
         '.fi-btn.fi-color-primary',
         '.fi-sidebar-item-label',
