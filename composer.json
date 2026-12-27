@@ -1,6 +1,6 @@
 {
     "name": "filament-dga/filament-dga-components",
-    "description": "70 unofficial Dev-DGA components for Filament 5, Laravel Blade and Livewire with English, Arabic, RTL and dark mode support.",
+    "description": "An unofficial DGA panel theme for Filament 5 and 70 components for Filament, Blade and Livewire with English, Arabic, RTL and dark mode support.",
     "type": "library",
     "license": "MIT",
     "keywords": ["filament", "filament-plugin", "laravel", "livewire", "blade", "dga", "arabic", "rtl", "accessibility"],

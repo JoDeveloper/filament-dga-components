@@ -41,10 +41,10 @@ Switch **DGA theme** off and on to compare the same screen with default Filament
 
 ### Enable the theme
 
-**Development preview.** The theme is available on `dev-main`. It is not included in v0.1.6. To try the theme in a development app, run the following commands from the Laravel project directory.
+**Available since [v0.1.7](https://packagist.org/packages/filament-dga/filament-dga-components#v0.1.7).** Run these commands from your Laravel project to install the package or switch from the development preview to the stable release.
 
 ```sh
-composer require filament-dga/filament-dga-components:dev-main
+composer require "filament-dga/filament-dga-components:^0.1.7"
 php artisan filament-dga:install
 ```
 
@@ -270,7 +270,7 @@ The documentation and [component gallery](CONTRIBUTING.md#set-up-the-workbench) 
 - **Components only** is the default. `FilamentDgaPlugin::make()->componentsOnly()` styles DGA components on the registered panel.
 - **Theme** adds DGA styling to native Filament controls. Use `FilamentDgaPlugin::make()->theme()`.
 - **Full** extends the theme to navigation and the panel shell. Use `FilamentDgaPlugin::make()->full()`.
-- **[Native panel theme](docs/panel-theme.md) (unreleased)** styles existing Filament resources and the panel shell with a dedicated stylesheet. Use `FilamentDgaPlugin::make()->panelTheme()`.
+- **[Native panel theme](docs/panel-theme.md)** styles existing Filament resources and the panel shell with a dedicated stylesheet. Use `FilamentDgaPlugin::make()->panelTheme()`.
 
 Only panels where you register the plugin load its [assets and local fonts](docs/performance.md). The plugin adds no routes, database tables or global style reset.
 

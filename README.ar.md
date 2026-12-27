@@ -49,12 +49,12 @@
 
 ### تفعيل السمة
 
-**نسخة تجريبية.** تتوفر السمة في <span dir="ltr">`dev-main`</span> ولا يشملها الإصدار v0.1.6. لتجربتها في بيئة التطوير، نفّذ الأمرين التاليين من مجلّد مشروع Laravel.
+**متاحة منذ [الإصدار v0.1.7](https://packagist.org/packages/filament-dga/filament-dga-components#v0.1.7).** نفّذ الأمرين التاليين من مجلّد مشروع Laravel لتثبيت الحزمة أو الانتقال من النسخة التجريبية إلى الإصدار المستقر.
 
 <div dir="ltr">
 
 ```sh
-composer require filament-dga/filament-dga-components:dev-main
+composer require "filament-dga/filament-dga-components:^0.1.7"
 php artisan filament-dga:install
 ```
 
@@ -306,7 +306,7 @@ public static function form(Schema $schema): Schema
 - **المكوّنات فقط**. يطبّق <span dir="ltr">`FilamentDgaPlugin::make()->componentsOnly()`</span> التنسيق افتراضيًا على مكوّنات الحزمة وحدها في اللوحة التي سجّلت فيها الإضافة.
 - **السمة**. استخدم <span dir="ltr">`FilamentDgaPlugin::make()->theme()`</span> لتطبيق التنسيق أيضًا على عناصر التحكّم الأصلية في Filament.
 - **اللوحة بالكامل**. استخدم <span dir="ltr">`FilamentDgaPlugin::make()->full()`</span> ليشمل التنسيق عناصر التنقّل وهيكل اللوحة.
-- **[سمة اللوحة الأصلية](docs/panel-theme.ar.md) (قيد التطوير)** تنسّق موارد Filament الحالية وهيكل اللوحة بملف تنسيق مستقل. استخدم <span dir="ltr">`FilamentDgaPlugin::make()->panelTheme()`</span>.
+- **[سمة اللوحة الأصلية](docs/panel-theme.ar.md)** تنسّق موارد Filament الحالية وهيكل اللوحة بملف تنسيق مستقل. استخدم <span dir="ltr">`FilamentDgaPlugin::make()->panelTheme()`</span>.
 
 تُحمّل [ملفات الحزمة وخطوطها المحلية](docs/performance.ar.md) في اللوحات التي تسجّل فيها الإضافة فقط. لا تضيف الحزمة مسارات إلى التطبيق أو جداول إلى قاعدة البيانات، ولا تعيد ضبط تنسيقات الموقع بأكمله.
 

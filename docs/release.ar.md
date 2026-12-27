@@ -57,7 +57,7 @@ composer dga:package
 
 ## المعرض التفاعلي عبر الإنترنت
 
-بعد كل دفعة تغييرات إلى فرع `main`، يتحدّث المعرض [بالعربية](https://jodeveloper.github.io/filament-dga-components/#ar/button) و[بالإنجليزية](https://jodeveloper.github.io/filament-dga-components/) عند نجاح مهام الاختبار الأربع. تنشر GitHub Pages ملف `index.html` الذي اجتاز الاختبارات وحده. يتخطّى سير العمل النشر في طلبات السحب والمستودعات الخاصة.
+بعد كل دفعة تغييرات إلى فرع `main`، يتحدّث [معرض المكوّنات](https://jodeveloper.github.io/filament-dga-components/#ar/button) و[معاينة سمة اللوحة](https://jodeveloper.github.io/filament-dga-components/panel-theme.html#ar) عند نجاح مهام الاختبار الأربع. تنشر GitHub Pages ملفّي `index.html` و`panel-theme.html` اللذين اجتازا الاختبارات فقط. تدعم الصفحتان العربية والإنجليزية. يتخطّى سير العمل النشر في طلبات السحب والمستودعات الخاصة.
 
 افتح الرابطين في متصفّح دون تسجيل الدخول. إذا لم تظهر آخر التغييرات، فتأكّد من اختيار **GitHub Actions** مصدرًا للنشر في [إعدادات Pages](https://github.com/JoDeveloper/filament-dga-components/settings/pages)، ثم شغّل [فحوص الحزمة](https://github.com/JoDeveloper/filament-dga-components/actions/workflows/tests.yml) على فرع `main`. يمكنك أيضًا [إنشاء نسخة تعمل دون اتصال](../CONTRIBUTING.ar.md#offline-demo).
 

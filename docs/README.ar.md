@@ -16,7 +16,7 @@
 
 افتح [دليل الأنماط والحالات](variants.ar.md) لمقارنة الإعدادات ونسخ الأمثلة.
 
-استخدم [سمة اللوحة](panel-theme.ar.md) لتنسيق اللوحة كاملة مع الاحتفاظ بنماذج Filament وجداولها الحالية. هذه الميزة قيد التطوير. جرّب [المعاينة العربية عبر الإنترنت](https://jodeveloper.github.io/filament-dga-components/panel-theme.html#ar) أو [المعاينة الإنجليزية](https://jodeveloper.github.io/filament-dga-components/panel-theme.html).
+بدءًا من الإصدار v0.1.7، استخدم [سمة اللوحة](panel-theme.ar.md) لتنسيق اللوحة كاملة مع الاحتفاظ بنماذج Filament وجداولها الحالية. جرّب [المعاينة العربية عبر الإنترنت](https://jodeveloper.github.io/filament-dga-components/panel-theme.html#ar) أو [المعاينة الإنجليزية](https://jodeveloper.github.io/filament-dga-components/panel-theme.html).
 
 <a id="find-a-component"></a>
 

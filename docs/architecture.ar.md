@@ -109,7 +109,7 @@ public function panel(Panel $panel): Panel
 | <span dir="ltr">`make()->panelTheme()`</span> | يحمّل `filament-dga-panel.css` والخطوط المحلية لهيكل اللوحة الأصلي. تبقى CSS وJavaScript الخاصة بمكوّنات DGA غير محمّلة. |
 | <span dir="ltr">`componentsOnly()`</span> | يعيد الإعداد إلى نطاق المكوّنات. |
 
-راجع [دليل سمة اللوحة](panel-theme.ar.md) للتعرّف على هذا الخيار قيد التطوير.
+راجع [دليل سمة اللوحة](panel-theme.ar.md) لمعرفة طريقة التفعيل وخيارات الألوان.
 
 تتبع الحزمة تفضيل Filament عند ترك <span dir="ltr">`darkMode()`</span> دون ضبط. ويفوّض تمرير `true` أو `false` ذلك التفضيل
 صراحةً. يفعّل صنف <span dir="ltr">`.dark`</span> في Filament والسمة `data-theme="dark"` قواعد الوضع الداكن.

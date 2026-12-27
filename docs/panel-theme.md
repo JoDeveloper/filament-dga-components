@@ -6,11 +6,9 @@ Apply a DGA-inspired theme to your existing Filament panel with one plugin call.
 
 > **Unofficial community feature.** This package is independent of Saudi Arabia’s Digital Government Authority and is not issued, maintained, endorsed or certified by it.
 
-## Status
-
-**Unreleased.** The theme is available on `main` for review and is separate from v0.1.6 on Packagist.
-
 ## Enable the theme
+
+[Install the package](installation.md#install-with-composer) or [upgrade](installation.md#updates) to v0.1.7 or later. Publish the assets before enabling the theme.
 
 In your existing panel provider, import the plugin and register it on `$panel` before returning the panel. If you already register this plugin, change its mode in that call.
 
@@ -20,13 +18,7 @@ use FilamentDga\FilamentDgaPlugin;
 $panel->plugin(FilamentDgaPlugin::make()->panelTheme());
 ```
 
-Run the installer once after adding the plugin.
-
-```sh
-php artisan filament-dga:install
-```
-
-The installer publishes the package assets. A panel using this mode loads only `filament-dga-panel.css` and its local IBM Plex fonts from the package. Filament still loads its own CSS and JavaScript.
+A panel using this mode loads only `filament-dga-panel.css` and its local IBM Plex fonts from the package. Filament still loads its own CSS and JavaScript.
 
 ## Theme options
 

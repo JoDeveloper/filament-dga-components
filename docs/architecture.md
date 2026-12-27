@@ -100,7 +100,7 @@ descendants.
 | `make()->panelTheme()` | Loads `filament-dga-panel.css` and local fonts for the native panel shell. DGA component CSS and JavaScript stay unloaded. |
 | `componentsOnly()` | Returns to component scope during configuration. |
 
-For the unreleased option, see the [panel theme guide](panel-theme.md).
+See the [panel theme guide](panel-theme.md) for setup and color options.
 
 Omitting `darkMode()` follows Filament’s preference. Passing `true` or `false`
 delegates explicitly to that preference. Filament’s `.dark` state and
