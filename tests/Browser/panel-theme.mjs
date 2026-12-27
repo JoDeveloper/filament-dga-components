@@ -36,8 +36,9 @@ async function checkControls(page, lang, width) {
     assert(await field.evaluate((el) => parseFloat(getComputedStyle(el).outlineWidth) >= 2))
     await field.fill(ar ? 'سارة' : 'Sara')
     const toggle = page.getByRole('switch')
+    await page.getByRole('switch', { checked: true }).waitFor()
     await toggle.press('Space')
-    assert.equal(await toggle.getAttribute('aria-checked'), 'false')
+    await page.getByRole('switch', { checked: false }).waitFor()
 
     const help = page.getByRole('button', { name: ar ? 'تعليمات' : 'Help', exact: true })
     await help.press('Enter')
@@ -141,14 +142,11 @@ async function checkPanel(lang, colorScheme, width) {
     }
 
     if (width < 640) {
-        await page.locator('.fi-topbar-open-sidebar-btn').click()
-        await page.waitForFunction(() =>
-            document.querySelector('.fi-sidebar').classList.contains('fi-sidebar-open'),
-        )
+        await page.locator('.fi-topbar-open-sidebar-btn').press('Enter')
+        await page.locator('.fi-sidebar.fi-sidebar-open:focus-within').waitFor()
         await page.keyboard.press('Escape')
-        await page.waitForFunction(
-            () => !document.querySelector('.fi-sidebar').classList.contains('fi-sidebar-open'),
-        )
+        // Filament restores focus on the next animation frame, after hiding the drawer.
+        await page.locator('.fi-topbar-open-sidebar-btn[aria-expanded="false"]:focus').waitFor()
     }
     try {
         await checkControls(page, lang, width)

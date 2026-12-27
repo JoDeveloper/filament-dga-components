@@ -10,7 +10,7 @@
 [![Supported Filament versions (^5.12.7)](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FJoDeveloper%2Ffilament-dga-components%2Fmain%2Fcomposer.json&query=%24.require%5B%22filament%2Ffilament%22%5D&label=Filament&color=995700)](docs/installation.md#requirements)
 [![Supported Livewire versions (^4.4.9)](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FJoDeveloper%2Ffilament-dga-components%2Fmain%2Fcomposer.json&query=%24.require%5B%22livewire%2Flivewire%22%5D&label=Livewire&color=A8285C)](docs/installation.md#requirements)
 
-Build English and Arabic forms, dashboards and service pages in Laravel. All **70 components** have a fluent Filament PHP API and a Blade tag, with support for Livewire, right-to-left layouts and dark mode.
+Apply the **[DGA panel theme](#dga-panel-theme)** to an existing Filament panel or build individual screens with **[70 components](docs/components.md)** for Filament, Blade and Livewire. Both options support English, Arabic, right-to-left layouts and dark mode.
 
 | Online demo | English | العربية |
 | --- | --- | --- |
@@ -19,7 +19,7 @@ Build English and Arabic forms, dashboards and service pages in Laravel. All **7
 
 In **Live preview**, switch the sample language and writing direction independently. [Run both demos offline](CONTRIBUTING.md#offline-demo).
 
-[Quick start](#quick-start) · [All 70 components](docs/components.md) · [Documentation](docs/README.md) · [Official sources](#official-sources) · [العربية](README.ar.md)
+[Panel theme setup](#dga-panel-theme) · [Component quick start](#quick-start) · [All 70 components](docs/components.md) · [Documentation](docs/README.md) · [Official sources](#official-sources) · [العربية](README.ar.md)
 
 **Unofficial community package.** Independent of Saudi Arabia’s Digital Government Authority (DGA).
 
@@ -28,6 +28,36 @@ In **Live preview**, switch the sample language and writing direction independen
 1. [DGA Platforms Code guide, version 1.0](https://dga.gov.sa/sites/default/files/2024-11/دليل%20كود%20المنصات%20نظام%20التصميم%20الموحد%20للمملكة%20العربية%20السعودية-V1.0%20.pdf#page=7) covers consistent, inclusive government interfaces on pages 7 and 10.
 2. The [DGA digital accessibility policy](https://dga.gov.sa/en/digital-accessibility-policy) sets the WCAG 2.2 AA target. The [digital channels accessibility guide](https://dga.gov.sa/sites/default/files/2024-05/Guideline%20For%20Web%20Accessibility%20of%20Digital%20Channels%20Content%20to%20Serve%20People%20with%20Disabilities%20and%20the%20Elderly-V2.0_0.pdf#page=6) explains how to apply the criteria.
 3. The [Digital Government Authority](https://dga.gov.sa/en) explains how to recognize official government websites. Use its [digital stamp service](https://dga.gov.sa/en/listing-services/issue-digital-stamp) to request a stamp.
+
+## DGA panel theme
+
+Keep your existing Filament resources, forms, tables and actions. Register the theme once in a panel provider to style its navigation, widgets, fields, buttons, dialogs and notifications. The panel loads a dedicated stylesheet and local fonts without the DGA component scripts.
+
+[Try the panel in English](https://jodeveloper.github.io/filament-dga-components/panel-theme.html) · [جرّب اللوحة بالعربية](https://jodeveloper.github.io/filament-dga-components/panel-theme.html#ar) · [Colors and configuration](docs/panel-theme.md)
+
+[![English service requests panel with the DGA theme, status filters, statistics and a searchable table](docs/panel-theme-en.png)](https://jodeveloper.github.io/filament-dga-components/panel-theme.html)
+
+Switch **DGA theme** off and on to compare the same screen with default Filament. Choose **Light**, **Dark** or **System**. Sample requests stay in your browser.
+
+### Enable the theme
+
+**Development preview.** The theme is available on `dev-main`. It is not included in v0.1.6. To try the theme in a development app, run the following commands from the Laravel project directory.
+
+```sh
+composer require filament-dga/filament-dga-components:dev-main
+php artisan filament-dga:install
+```
+
+In your panel provider, import the plugin and register it inside `panel()` before returning `$panel`. If the provider already registers this plugin, update the existing call.
+
+```php
+use FilamentDga\FilamentDgaPlugin;
+
+// Inside panel()
+$panel->plugin(FilamentDgaPlugin::make()->panelTheme());
+```
+
+The theme follows Filament’s locale, direction and dark mode. Other panels keep their own styles. No npm build is required.
 
 ## Features
 
@@ -173,7 +203,7 @@ use FilamentDga\FilamentDgaPlugin;
 $panel->plugin(FilamentDgaPlugin::make());
 ```
 
-To style your existing Filament resources, follow the [panel theme guide](docs/panel-theme.md). The theme is available on `main` and is separate from the v0.1.6 release on Packagist.
+For a complete panel using native Filament controls, use the [panel theme setup](#dga-panel-theme).
 
 For pages outside a panel, skip registration and use the [Blade layout](docs/installation.md#blade).
 

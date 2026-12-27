@@ -12,7 +12,7 @@
 [![إصدارات Filament المدعومة (^5.12.7)](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FJoDeveloper%2Ffilament-dga-components%2Fmain%2Fcomposer.json&query=%24.require%5B%22filament%2Ffilament%22%5D&label=Filament&color=995700)](docs/installation.ar.md#requirements)
 [![إصدارات Livewire المدعومة (^4.4.9)](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FJoDeveloper%2Ffilament-dga-components%2Fmain%2Fcomposer.json&query=%24.require%5B%22livewire%2Flivewire%22%5D&label=Livewire&color=A8285C)](docs/installation.ar.md#requirements)
 
-أنشئ نماذج ولوحات معلومات وصفحات خدمات بالعربية والإنجليزية في Laravel. تضم الحزمة **70 مكوّنًا**، لكل منها واجهة PHP في Filament تدعم استدعاء الدوال بالتسلسل، ووسم خاص في Blade. تدعم الحزمة Livewire والكتابة من اليمين إلى اليسار والوضع الداكن.
+طبّق **[سمة DGA للوحة Filament](#dga-panel-theme)** على لوحتك الحالية أو أنشئ صفحاتك باستخدام **[70 مكوّنًا](docs/components.ar.md)** تدعم Filament وBlade وLivewire. يدعم الخياران العربية والإنجليزية والكتابة من اليمين إلى اليسار والوضع الداكن.
 
 | المعاينة عبر الإنترنت | العربية | English |
 | --- | --- | --- |
@@ -21,7 +21,7 @@
 
 في **المعاينة التفاعلية**، يمكنك تغيير لغة المثال واتجاه الكتابة كلًّا على حدة. [شغّل المعرضين دون اتصال](CONTRIBUTING.ar.md#offline-demo).
 
-[البداية السريعة](#quick-start) · [جميع المكوّنات](docs/components.ar.md) · [التوثيق](docs/README.ar.md) · [المصادر الرسمية](#official-sources) · [English](README.md)
+[تفعيل سمة اللوحة](#dga-panel-theme) · [البدء بالمكوّنات](#quick-start) · [جميع المكوّنات](docs/components.ar.md) · [التوثيق](docs/README.ar.md) · [المصادر الرسمية](#official-sources) · [English](README.md)
 
 **مشروع مجتمعي مستقل وغير رسمي.** لا تتبع هذه الحزمة هيئة الحكومة الرقمية السعودية، ولم تصدرها الهيئة أو تعتمدها.
 
@@ -32,6 +32,48 @@
 1. يتناول [دليل كود المنصات، الإصدار 1.0](https://dga.gov.sa/sites/default/files/2024-11/دليل%20كود%20المنصات%20نظام%20التصميم%20الموحد%20للمملكة%20العربية%20السعودية-V1.0%20.pdf#page=7) في الصفحتين 7 و10 اتساق الواجهات الحكومية وشمولها لجميع المستخدمين.
 2. تتبنّى [سياسة الإتاحة الرقمية لهيئة الحكومة الرقمية](https://dga.gov.sa/en/digital-accessibility-policy) المستوى AA من إرشادات WCAG 2.2. ويشرح [دليل إتاحة محتوى القنوات الرقمية](https://dga.gov.sa/sites/default/files/2024-05/Guideline%20For%20Web%20Accessibility%20of%20Digital%20Channels%20Content%20to%20Serve%20People%20with%20Disabilities%20and%20the%20Elderly-V2.0_0.pdf#page=6) كيفية تطبيق المعايير.
 3. يوضّح [موقع هيئة الحكومة الرقمية](https://dga.gov.sa/en) كيفية التعرّف على المواقع الحكومية الرسمية. لطلب ختم، استخدم [خدمة إصدار الختم الرقمي](https://dga.gov.sa/en/listing-services/issue-digital-stamp).
+
+<a id="dga-panel-theme"></a>
+
+## سمة DGA للوحة Filament
+
+احتفظ بموارد Filament ونماذجها وجداولها وإجراءاتها الحالية. سجّل السمة مرة واحدة في مزوّد اللوحة لتنسيق قوائم التنقّل والإحصاءات والحقول والأزرار ونوافذ الحوار والإشعارات. تحمّل اللوحة ملف تنسيق مستقلًا وخطوطًا محلية دون تحميل برمجيات مكوّنات DGA.
+
+[جرّب اللوحة بالعربية](https://jodeveloper.github.io/filament-dga-components/panel-theme.html#ar) · [Try the panel in English](https://jodeveloper.github.io/filament-dga-components/panel-theme.html) · [الألوان والإعدادات](docs/panel-theme.ar.md)
+
+[![لوحة طلبات الخدمات بالعربية مع سمة DGA في الوضع الداكن، وتضم مرشّحات للحالة وإحصاءات وجدولًا يدعم البحث](docs/panel-theme-ar.png)](https://jodeveloper.github.io/filament-dga-components/panel-theme.html#ar)
+
+عطّل **سمة DGA** وأعد تفعيلها لمقارنة الشاشة نفسها بمظهر Filament الافتراضي. اختر الوضع **الفاتح** أو **الداكن** أو إعداد **النظام**. تبقى الطلبات التجريبية داخل متصفّحك.
+
+<a id="enable-the-theme"></a>
+
+### تفعيل السمة
+
+**نسخة تجريبية.** تتوفر السمة في <span dir="ltr">`dev-main`</span> ولا يشملها الإصدار v0.1.6. لتجربتها في بيئة التطوير، نفّذ الأمرين التاليين من مجلّد مشروع Laravel.
+
+<div dir="ltr">
+
+```sh
+composer require filament-dga/filament-dga-components:dev-main
+php artisan filament-dga:install
+```
+
+</div>
+
+في مزوّد اللوحة، استورد الإضافة ثم سجّلها داخل دالة <span dir="ltr">`panel()`</span> قبل إرجاع <span dir="ltr">`$panel`</span>. إذا كانت الإضافة مسجّلة مسبقًا، فعدّل الاستدعاء الحالي.
+
+<div dir="ltr">
+
+```php
+use FilamentDga\FilamentDgaPlugin;
+
+// داخل دالة panel()
+$panel->plugin(FilamentDgaPlugin::make()->panelTheme());
+```
+
+</div>
+
+تتبع السمة إعدادات Filament للغة واتجاه الكتابة والوضع الداكن. تحتفظ اللوحات الأخرى بمظهرها، ولا تحتاج إلى تشغيل npm.
 
 ## المزايا
 
@@ -187,7 +229,7 @@ $panel->plugin(FilamentDgaPlugin::make());
 
 </div>
 
-لتنسيق موارد Filament الحالية، اتبع [دليل سمة اللوحة](docs/panel-theme.ar.md). تتوفر السمة في فرع `main` ولا يشملها الإصدار v0.1.6 المنشور على Packagist.
+لتنسيق اللوحة بالكامل مع الاحتفاظ بعناصر Filament الأصلية، اتبع [خطوات تفعيل سمة اللوحة](#dga-panel-theme).
 
 إذا كانت الصفحة خارج لوحة Filament، فتجاوز خطوة التسجيل واستخدم [قالب Blade المستقل](docs/installation.ar.md#blade).
 
