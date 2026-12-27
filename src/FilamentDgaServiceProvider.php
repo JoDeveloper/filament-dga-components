@@ -31,6 +31,7 @@ final class FilamentDgaServiceProvider extends ServiceProvider
         FilamentAsset::register([
             DgaFont::make('dga', __DIR__.'/../dist/fonts')->loadedOnRequest(),
             Css::make('filament-dga', __DIR__.'/../dist/filament-dga.css')->loadedOnRequest(),
+            Css::make('filament-dga-panel', __DIR__.'/../dist/filament-dga-panel.css')->loadedOnRequest(),
             Js::make('filament-dga', __DIR__.'/../dist/filament-dga.js')->loadedOnRequest(),
         ], Dga::PACKAGE);
 

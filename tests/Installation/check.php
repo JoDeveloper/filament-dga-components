@@ -38,9 +38,13 @@ foreach (['جديد', 'filament-dga.css', 'filament-dga.js'] as $expected) {
         throw new Exception("$expected not rendered");
     }
 }
-foreach (['css', 'js'] as $extension) {
-    if (! hash_equals(hash_file('sha256', "$root/dist/filament-dga.$extension"), hash_file('sha256', "public/$extension/filament-dga/filament-dga-components/filament-dga.$extension"))) {
-        throw new Exception("mismatching $extension");
+foreach ([
+    ['css', 'filament-dga.css'],
+    ['css', 'filament-dga-panel.css'],
+    ['js', 'filament-dga.js'],
+] as [$extension, $asset]) {
+    if (! hash_equals(hash_file('sha256', "$root/dist/$asset"), hash_file('sha256', "public/$extension/filament-dga/filament-dga-components/$asset"))) {
+        throw new Exception("mismatching $asset");
     }
 }
 $sheetPath = 'public/css/filament-dga/filament-dga-components/filament-dga.css';

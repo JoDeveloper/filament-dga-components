@@ -186,6 +186,8 @@ $panel->plugin(FilamentDgaPlugin::make());
 
 </div>
 
+إذا كنت تفضّل استخدام عناصر Filament الأصلية في اللوحة بأكملها، راجع [معاينة سمة اللوحة](docs/panel-theme.ar.md). هذا الخيار قيد التطوير ولا يشمله الإصدار v0.1.6.
+
 إذا كانت الصفحة خارج لوحة Filament، فتجاوز خطوة التسجيل واستخدم [قالب Blade المستقل](docs/installation.ar.md#blade).
 
 <a id="add-a-field"></a>
@@ -258,9 +260,10 @@ public static function form(Schema $schema): Schema
 
 ### تحديد نطاق التنسيق في اللوحة
 
-- **المكوّنات فقط**. يطبّق <span dir="ltr">`FilamentDgaPlugin::make()`</span> التنسيق افتراضيًا على مكوّنات الحزمة وحدها في اللوحة التي سجّلت فيها الإضافة.
+- **المكوّنات فقط**. يطبّق <span dir="ltr">`FilamentDgaPlugin::make()->componentsOnly()`</span> التنسيق افتراضيًا على مكوّنات الحزمة وحدها في اللوحة التي سجّلت فيها الإضافة.
 - **السمة**. استخدم <span dir="ltr">`FilamentDgaPlugin::make()->theme()`</span> لتطبيق التنسيق أيضًا على عناصر التحكّم الأصلية في Filament.
 - **اللوحة بالكامل**. استخدم <span dir="ltr">`FilamentDgaPlugin::make()->full()`</span> ليشمل التنسيق عناصر التنقّل وهيكل اللوحة.
+- **[سمة اللوحة الأصلية](docs/panel-theme.ar.md) (قيد التطوير)** تنسّق موارد Filament الحالية وهيكل اللوحة بملف تنسيق مستقل. استخدم <span dir="ltr">`FilamentDgaPlugin::make()->panelTheme()`</span>.
 
 تُحمّل [ملفات الحزمة وخطوطها المحلية](docs/performance.ar.md) في اللوحات التي تسجّل فيها الإضافة فقط. لا تضيف الحزمة مسارات إلى التطبيق أو جداول إلى قاعدة البيانات، ولا تعيد ضبط تنسيقات الموقع بأكمله.
 

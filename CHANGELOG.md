@@ -4,6 +4,11 @@
 
 This independent community package has no affiliation with Saudi Arabia’s Digital Government Authority.
 
+## Unreleased
+
+- Added an opt-in [panel theme](docs/panel-theme.md) for existing Filament resources. Use `FilamentDgaPlugin::make()->panelTheme()` to load the panel stylesheet and local fonts without the DGA component scripts.
+- Added a bilingual workbench preview with a native form, modal, notifications, statistics and a searchable table.
+
 <a id="016-2026-12-27"></a>
 
 ## [0.1.6](https://github.com/JoDeveloper/filament-dga-components/tree/v0.1.6) · 2026-12-27

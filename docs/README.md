@@ -12,6 +12,8 @@ Build forms, actions and page layouts with Filament, Blade or Livewire. This is 
 
 Use the [variant guide](variants.md) to compare settings and copy examples, or jump straight to [vertical tabs](https://jodeveloper.github.io/filament-dga-components/#tabs/vertical).
 
+Keep your existing Filament forms and tables and style the entire panel with the [native panel theme](panel-theme.md) (unreleased).
+
 ## Find a component
 
 The [component guide](components.md) groups controls by task. Each entry includes PHP and Blade examples, state or event handling, defaults and an accessibility check. Expand **Arabic example** for the RTL version.
@@ -28,6 +30,7 @@ For a single language, use the [English edition](components.en.md) or [النس�
 | Queue a toast or validate tags | [Notifications and tags](notifications-and-tags.md) |
 | Configure search or range inputs | [Commands and sliders](commands-and-sliders.md) |
 | Change colors, typography or dark mode | [Design tokens](design-token-mapping.md) |
+| Style a native Filament panel | [Native panel theme](panel-theme.md) |
 | Understand state, assets and panel scope | [Architecture](architecture.md) |
 | Check keyboard and screen reader support | [Accessibility](accessibility.md) |
 

@@ -4,6 +4,7 @@ import postcss from 'postcss'
 import { defaultTokens } from '@dev-dga/tokens'
 import { transform } from 'esbuild'
 import { build } from 'vite'
+import { buildPanelTheme } from './panel-theme.mjs'
 
 const read = (file) => readFile(file, 'utf8')
 const upstream = (suffix) => read(new URL(import.meta.resolve('@dev-dga/css' + suffix)))
@@ -78,8 +79,10 @@ brands.walkRules((rule) => {
     })
 })
 await mkdir('dist', { recursive: true })
+const fonts = await read('resources/css/fonts.css')
+await buildPanelTheme({ css, scope, dark, fonts })
 const styles = [
-    await read('resources/css/fonts.css'),
+    fonts,
     css.toString(),
     brands.toString(),
     await read('resources/css/index.css'),

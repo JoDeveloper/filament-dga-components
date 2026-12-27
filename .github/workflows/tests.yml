@@ -85,6 +85,7 @@ jobs:
           trap 'kill "$server"' EXIT
           curl -fsS --retry 5 --retry-connrefused http://127.0.0.1:8731/specimens -o /dev/null
           node tests/Browser/slice.mjs
+          node tests/Browser/panel-theme.mjs
           node tests/Browser/screen-reader.mjs
       - name: Build and test the offline component explorer
         if: matrix.laravel == 13 && matrix.php == '8.3'

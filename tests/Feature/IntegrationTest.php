@@ -25,7 +25,7 @@ class IntegrationTest extends TestCase
         self::assertStringNotContainsString('filament-dga', FilamentAsset::renderStyles());
         self::assertStringNotContainsString('filament-dga', FilamentAsset::renderScripts());
         $assets = [...FilamentAsset::getStyles([Dga::PACKAGE]), ...FilamentAsset::getScripts([Dga::PACKAGE])];
-        self::assertCount(2, $assets);
+        self::assertCount(3, $assets);
         foreach ($assets as $asset) {
             self::assertTrue($asset->isLoadedOnRequest());
             self::assertFileExists($asset->getPath());
@@ -77,6 +77,51 @@ class IntegrationTest extends TestCase
             self::assertSame($panel === $full, str_contains($body, 'dga-full'));
         }
         self::assertSame($originalLocale, app()->getLocale());
+    }
+
+    public function test_native_panel_theme_is_isolated_and_uses_only_the_panel_stylesheet(): void
+    {
+        $plugin = FilamentDgaPlugin::make()
+            ->panelTheme()
+            ->darkMode(false)
+            ->brand([600 => '#123456']);
+        $panel = Panel::make()->id('native-theme')->plugin($plugin);
+        $plain = Panel::make()->id('native-plain');
+
+        self::assertSame(IntegrationMode::PanelTheme, $plugin->getMode());
+        self::assertSame('', IntegrationMode::PanelTheme->classes());
+        self::assertSame($plugin, $panel->getPlugin('filament-dga'));
+        self::assertFalse($panel->hasDarkMode());
+
+        $panel->boot();
+        $plain->boot();
+
+        // Render an unrelated panel first so the panel-theme hooks cannot leak
+        // through the current-panel guard or a shared Blade @once section.
+        filament()->setCurrentPanel($plain);
+        self::assertSame('', trim(FilamentView::renderHook(PanelsRenderHook::STYLES_AFTER)->toHtml()));
+        self::assertSame('', trim(FilamentView::renderHook(PanelsRenderHook::SCRIPTS_BEFORE)->toHtml()));
+        self::assertSame('', trim(FilamentView::renderHook(PanelsRenderHook::BODY_START)->toHtml()));
+
+        Vite::useCspNonce('panel-nonce');
+        filament()->setCurrentPanel($panel);
+        $styles = FilamentView::renderHook(PanelsRenderHook::STYLES_AFTER)->toHtml();
+        $body = FilamentView::renderHook(PanelsRenderHook::BODY_START)->toHtml();
+        $scripts = FilamentView::renderHook(PanelsRenderHook::SCRIPTS_BEFORE)->toHtml();
+
+        self::assertSame(1, substr_count($styles, 'filament-dga-panel.css'));
+        self::assertStringNotContainsString('filament-dga.css', $styles);
+        self::assertStringNotContainsString('filament-dga.js', $styles);
+        self::assertStringContainsString('--dga-brand-600:#123456;', $styles);
+        self::assertStringContainsString('nonce="panel-nonce"', $styles);
+        self::assertSame(1, substr_count($body, 'data-dga-panel'));
+        self::assertSame('', trim($scripts));
+
+        // A fresh hook render emits one stylesheet and one marker, never duplicates.
+        $repeatStyles = FilamentView::renderHook(PanelsRenderHook::STYLES_AFTER)->toHtml();
+        $repeatBody = FilamentView::renderHook(PanelsRenderHook::BODY_START)->toHtml();
+        self::assertSame(1, substr_count($repeatStyles, 'filament-dga-panel.css'));
+        self::assertSame(1, substr_count($repeatBody, 'data-dga-panel'));
     }
 
     public function test_locale_and_direction_are_scoped_and_translations_have_matching_keys(): void

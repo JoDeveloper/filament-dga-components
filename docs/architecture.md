@@ -27,8 +27,9 @@ public function panel(Panel $panel): Panel
 }
 ```
 
-`make()` loads component styles and scripts. Add `theme()` for native Filament
-controls, or `full()` for controls, navigation and the panel shell.
+`make()->componentsOnly()` loads the component styles and scripts. Add `theme()`
+for native Filament controls, or `full()` for controls, navigation and the panel
+shell. The separate `panelTheme()` option styles a complete native panel.
 
 ## Integration paths
 
@@ -43,7 +44,7 @@ controls, or `full()` for controls, navigation and the panel shell.
 The package exposes 70 families through dedicated PHP factories and
 `x-dga::` components. Package discovery registers views, translations and
 on-demand assets. It adds no routes, middleware, database objects, global reset,
-component defaults or workbench pages. The development-only `Workbench\` namespace,
+component defaults or workbench pages. The development-only `Workbench` namespace,
 gallery and React comparison packages stay outside the service provider.
 
 The integration follows Filament’s [panel plugin contract](https://filamentphp.com/docs/5.x/plugins/panel-plugins),
@@ -93,10 +94,13 @@ descendants.
 | Configuration | Result |
 | --- | --- |
 | No plugin | Assets stay dormant unless a layout requests them. |
-| `FilamentDgaPlugin::make()` | Component styles and scripts load once on the panel. |
+| `FilamentDgaPlugin::make()->componentsOnly()` | Component styles and scripts load once on the panel. |
 | `make()->theme()` | Adds `dga-theme` for native controls and surfaces. |
 | `make()->full()` | Adds `dga-full` alongside `dga-theme` for the shell. |
+| `make()->panelTheme()` | Loads `filament-dga-panel.css` and local fonts for the native panel shell. DGA component CSS and JavaScript stay unloaded. |
 | `componentsOnly()` | Returns to component scope during configuration. |
+
+For the unreleased option, see the [panel theme guide](panel-theme.md).
 
 Omitting `darkMode()` follows Filament’s preference. Passing `true` or `false`
 delegates explicitly to that preference. Filament’s `.dark` state and
@@ -108,10 +112,12 @@ steps. Supported keys are 25, 50, 100 through 900 in hundreds, 950 and
 `foreground`. Use three- or six-digit hex values and check both modes after an
 override. See the [token guide](design-token-mapping.md).
 
-The plugin adds styles after the host theme, a body-start opt-in script and the
-component JavaScript before Filament scripts. Hooks check the active panel and
-use the configured Vite CSP nonce. The bundle uses `data-navigate-once`; test
-custom CSP rules and SPA navigation in the host application.
+Component modes load the component stylesheet and JavaScript. Only `theme()`
+and `full()` add a script that sets classes on the document body. The native
+`panelTheme()` mode uses a separate stylesheet scoped to a marker in the
+current panel's body. Hooks check the active panel and use the configured
+Vite CSP nonce for inline overrides. Test custom CSP rules and SPA navigation
+in the host application.
 
 ## Rendering and state
 

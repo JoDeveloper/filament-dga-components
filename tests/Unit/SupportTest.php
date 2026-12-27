@@ -26,6 +26,7 @@ class SupportTest extends TestCase
         self::assertNotSame(Dga::id(), Dga::id());
         self::assertSame('test', Dga::id('test'));
         self::assertSame('', IntegrationMode::Components->classes());
+        self::assertSame('', IntegrationMode::PanelTheme->classes());
         self::assertSame('dga-theme', IntegrationMode::Theme->classes());
         self::assertSame('dga-theme dga-full', IntegrationMode::Full->classes());
         self::assertSame('--dga-brand-600:#123456;--dga-brand-foreground:#fff;', Dga::brandVariables([600 => '#123456', 'foreground' => '#fff']));

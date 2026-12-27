@@ -1,0 +1,91 @@
+/* Retain Filament's semantic colors, loading indicators and keyboard shortcuts. */
+.dga-panel :is(.fi-btn, .fi-icon-btn, .fi-dropdown-list-item) {
+    border-radius: var(--ddga-radius-sm);
+    font-weight: var(--ddga-font-weight-medium);
+}
+
+.dga-panel .fi-btn.fi-size-md {
+    min-block-size: 2.5rem;
+    padding-inline: var(--ddga-space-4);
+}
+
+.dga-panel .fi-btn.fi-color-primary:not(.fi-outlined, [aria-pressed], label) {
+    background-color: var(--ddga-color-primary);
+    color: var(--ddga-color-primary-foreground);
+    box-shadow: none;
+}
+
+.dga-panel .fi-btn.fi-color-primary:not(.fi-outlined, [aria-pressed], label, .fi-disabled, :disabled):hover {
+    background-color: var(--ddga-color-primary-hover);
+}
+
+.dga-panel .fi-btn.fi-color-primary:not(.fi-outlined, [aria-pressed], label, .fi-disabled, :disabled):active {
+    background-color: var(--ddga-color-primary-active);
+}
+
+.dga-panel .fi-btn.fi-outlined.fi-color-primary {
+    color: var(--dga-panel-link);
+    box-shadow: inset 0 0 0 1px currentColor;
+}
+
+.dga-panel .fi-btn:not(.fi-color, .fi-outlined, [aria-pressed], label) {
+    background-color: var(--ddga-color-secondary);
+    color: var(--ddga-color-secondary-foreground);
+    box-shadow: none;
+}
+
+.dga-panel .fi-btn:not(.fi-color, .fi-outlined, [aria-pressed], label, .fi-disabled, :disabled):hover {
+    background-color: var(--ddga-color-secondary-hover);
+}
+
+.dga-panel .fi-btn.fi-color-primary > .fi-icon {
+    color: currentColor;
+}
+
+.dga-panel .fi-link.fi-color-primary {
+    color: var(--dga-panel-link);
+    text-underline-offset: 0.2em;
+}
+
+.dga-panel .fi-badge {
+    border-radius: var(--ddga-radius-full);
+}
+
+.dga-panel :is(.fi-modal-window, .fi-no-notification) {
+    background: var(--ddga-color-card);
+    color: var(--ddga-text-primary);
+    box-shadow: 0 0 0 1px var(--ddga-color-border), var(--ddga-shadow-md);
+    border-radius: var(--ddga-radius-md);
+}
+
+.dga-panel .fi-modal-slide-over .fi-modal-window {
+    border-radius: 0;
+}
+
+.dga-panel :is(.fi-modal-heading, .fi-no-notification-title) {
+    color: var(--ddga-text-primary);
+    font-weight: var(--ddga-font-weight-semibold);
+}
+
+.dga-panel :is(.fi-modal-description, .fi-no-notification-body) {
+    color: var(--ddga-text-secondary);
+}
+
+.dga-panel .fi-loading-indicator {
+    color: currentColor;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .dga-panel :is(.fi-btn, .fi-modal-window, .fi-no-notification, .fi-icon-btn) {
+        transition-duration: 0s;
+    }
+}
+
+@media (forced-colors: active) {
+    .dga-panel :is(.fi-btn, .fi-input-wrp, .fi-modal-window, .fi-no-notification) {
+        border: 1px solid ButtonText;
+    }
+    .dga-panel :focus-visible {
+        outline: 2px solid Highlight;
+    }
+}

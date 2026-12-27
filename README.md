@@ -172,6 +172,8 @@ use FilamentDga\FilamentDgaPlugin;
 $panel->plugin(FilamentDgaPlugin::make());
 ```
 
+To keep using native Filament controls throughout your panel, see the [panel theme preview](docs/panel-theme.md). This option is in development and is separate from v0.1.6.
+
 For pages outside a panel, skip registration and use the [Blade layout](docs/installation.md#blade).
 
 <a id="add-a-field"></a>
@@ -234,9 +236,10 @@ The documentation and [component gallery](CONTRIBUTING.md#set-up-the-workbench) 
 
 ### Choose how much of a panel to style
 
-- **Components only** is the default. `FilamentDgaPlugin::make()` styles DGA components on the registered panel.
+- **Components only** is the default. `FilamentDgaPlugin::make()->componentsOnly()` styles DGA components on the registered panel.
 - **Theme** adds DGA styling to native Filament controls. Use `FilamentDgaPlugin::make()->theme()`.
 - **Full** extends the theme to navigation and the panel shell. Use `FilamentDgaPlugin::make()->full()`.
+- **[Native panel theme](docs/panel-theme.md) (unreleased)** styles existing Filament resources and the panel shell with a dedicated stylesheet. Use `FilamentDgaPlugin::make()->panelTheme()`.
 
 Only panels where you register the plugin load its [assets and local fonts](docs/performance.md). The plugin adds no routes, database tables or global style reset.
 

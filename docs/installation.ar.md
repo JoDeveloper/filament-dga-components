@@ -78,8 +78,12 @@ $panel->plugin(FilamentDgaPlugin::make());
 | إعداد الإضافة | النطاق الذي ينسّقه |
 | --- | --- |
 | <span dir="ltr">`FilamentDgaPlugin::make()`</span> | مكوّنات DGA فقط |
+| <span dir="ltr">`FilamentDgaPlugin::make()->componentsOnly()`</span> | مكوّنات DGA فقط (إعداد صريح) |
 | <span dir="ltr">`FilamentDgaPlugin::make()->theme()`</span> | مكوّنات DGA وعناصر Filament الأصلية |
 | <span dir="ltr">`FilamentDgaPlugin::make()->full()`</span> | عناصر التحكم والتنقّل وهيكل اللوحة |
+| <span dir="ltr">`FilamentDgaPlugin::make()->panelTheme()`</span> | عناصر Filament الأصلية وهيكل اللوحة كاملًا مع ملف سمة اللوحة المخصص |
+
+[سمة اللوحة الأصلية](panel-theme.ar.md) قيد التطوير. يشمل الإصدار v0.1.6 الإعدادات الأربعة الأولى فقط.
 
 جرّب [نموذجًا بحقلين في المورد](examples.ar.md#form). تتضمن اللوحة الأصول المطلوبة بعد تسجيل الإضافة.
 

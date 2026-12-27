@@ -17,7 +17,7 @@ foreach (explode("\0", $git('ls-files', '-z')) as $path) {
 $required = [
     'composer.json', 'LICENSE', 'SECURITY.md', 'src/FilamentDgaServiceProvider.php',
     'docs/components.md', 'docs/components.en.md', 'docs/components.ar.md',
-    'dist/filament-dga.css', 'dist/filament-dga.js',
+    'dist/filament-dga.css', 'dist/filament-dga-panel.css', 'dist/filament-dga.js',
     'licenses/dev-dga-packages.txt', 'licenses/dev-dga-hub.txt',
     'licenses/ibm-plex-mono.txt', 'licenses/ibm-plex-sans-arabic.txt',
 ];
