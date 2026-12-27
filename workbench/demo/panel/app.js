@@ -297,8 +297,9 @@ function showPanel() {
         previous.replaceWith(root)
         cleanup = views.get(page)(root, ar)
     }
+    // Reapply a linked variant before restoring keyboard focus to the language switch.
+    if (specimen || (!initial && !restoreFocus)) focusTarget(specimen)
     if (restoreFocus) get('language').focus({ preventScroll: true })
-    else if (!initial || specimen) focusTarget(specimen)
 }
 
 document.addEventListener('click', (event) => {
