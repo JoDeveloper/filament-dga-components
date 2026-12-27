@@ -4,11 +4,16 @@
 
 This independent community package has no affiliation with Saudi Arabia’s Digital Government Authority.
 
-## Unreleased
+<a id="016-2026-12-27"></a>
 
-- Added a [variant guide](docs/variants.md) for all 70 components. Search the demo for a variant, share a direct link such as [vertical tabs](https://jodeveloper.github.io/filament-dga-components/#tabs/vertical) and switch languages without losing your selection.
+## [0.1.6](https://github.com/JoDeveloper/filament-dga-components/tree/v0.1.6) · 2026-12-27
+
+- Added [676 variants and states](docs/variants.md) across all 70 components. Search the demo for a variant, share a direct link such as [vertical tabs](https://jodeveloper.github.io/filament-dga-components/#tabs/vertical) and switch languages without losing your selection.
 - Set the language and writing direction independently in Live preview. Both settings work in expanded view and travel with shared links.
 - Fixed voice search, vertical content switchers and icon-only tag labels. Added header action layouts and boxed submenu icons.
+- Added accessible overflow labels for avatar groups and support for `nav`, `header` and `footer` as provider elements.
+
+Run `php artisan filament:assets` after updating to refresh the stylesheet.
 
 <a id="015-2026-12-26"></a>
 
