@@ -32,15 +32,15 @@ $guides = [
     ],
     'examples' => [
         'icon' => 'code-bracket',
-        'keywords' => ['Blade', 'schema', 'نموذج'],
+        'keywords' => ['Blade', 'schema', 'Select', 'Toggle', 'FileUpload', 'نموذج', 'رفع الملفات'],
         'en' => ['name' => 'Examples', 'intro' => 'Use Filament fields alongside DGA components in a resource, or add a component to a standalone Blade page.'],
         'ar' => ['name' => 'أمثلة', 'intro' => 'استخدم حقول Filament مع مكوّنات DGA في نموذج المورد، أو أضف مكوّنًا إلى صفحة Blade مستقلة.'],
     ],
     'updates' => [
         'icon' => 'arrow-path',
         'keywords' => ['upgrade', 'filament:assets', 'الترقية'],
-        'en' => ['name' => 'Updates and troubleshooting', 'intro' => 'The complete panel theme is included in full mode starting with v0.1.10.'],
-        'ar' => ['name' => 'التحديث وحل المشكلات', 'intro' => 'يشمل الوضع الكامل سمة اللوحة بأكملها بدءًا من الإصدار v0.1.10.'],
+        'en' => ['name' => 'Updates and troubleshooting', 'intro' => 'Get the DGA dropdowns and file upload area in full mode with v0.1.13.'],
+        'ar' => ['name' => 'التحديث وحل المشكلات', 'intro' => 'حدّث إلى الإصدار v0.1.13 لتفعيل قوائم DGA المنسدلة ومنطقة رفع الملفات في الوضع الكامل.'],
     ],
 ];
 $descriptions = json_decode(file_get_contents(__DIR__.'/descriptions.json'), true, flags: JSON_THROW_ON_ERROR);

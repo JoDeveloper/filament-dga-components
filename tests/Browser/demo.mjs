@@ -142,10 +142,30 @@ try {
         assert.equal(await pickerExamples.locator('[data-dga-picker]').count(), 3)
         const exampleCode = (await article.locator('.snippet pre code').allTextContents()).join('\n')
         for (const declaration of [
+            "Select::make('status')->options(",
+            "Toggle::make('send_notifications'),",
+            "FileUpload::make('attachment'),",
             "DatePicker::make('date_of_birth'),",
             "DateTimePicker::make('published_at'),",
             "TimePicker::make('alarm_at'),",
-        ]) assert(exampleCode.includes(declaration), language + ' full mode keeps the stock Filament picker declaration')
+        ]) assert(exampleCode.includes(declaration), language + ' full mode keeps the Filament declaration ' + declaration)
+
+        const fields = article.locator('.field-examples')
+        const status = fields.getByRole('combobox')
+        const live = language === 'ar' ? 'منشور' : 'Live'
+        await status.click()
+        await fields.getByRole('option', { name: live, exact: true }).click()
+        assert.equal((await status.innerText()).trim(), live)
+        const toggle = fields.getByRole('switch')
+        await toggle.press('Space')
+        assert(await toggle.isChecked())
+        await fields.locator('input[type="file"]').setInputFiles({
+            name: 'sample.txt', mimeType: 'text/plain', buffer: Buffer.from('Example'),
+        })
+        const item = fields.locator('[data-slot="file-upload-item"]')
+        await item.waitFor()
+        await item.getByRole('button').click()
+        await item.waitFor({ state: 'detached' })
 
         const labels = language === 'ar'
             ? ['تاريخ الميلاد', 'تاريخ النشر ووقته', 'وقت التنبيه']

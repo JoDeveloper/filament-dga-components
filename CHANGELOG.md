@@ -4,6 +4,14 @@
 
 This independent community package has no affiliation with Saudi Arabia’s Digital Government Authority.
 
+<a id="0113-2026-12-30"></a>
+
+## [0.1.13](https://github.com/JoDeveloper/filament-dga-components/tree/v0.1.13) · 2026-12-30
+
+- In `->full()`, existing Filament selects, choice filters and editable choice columns use DGA dropdowns. Standard file uploads use a localized DGA drop zone. Filament component names, validation, keyboard behavior and saved values stay intact. Search, multiple selection, option limits, custom views and specialized upload layouts keep their configured behavior.
+- Full mode sizes checkboxes and radio buttons at 24 × 24 px, switches at 48 × 24 px and one-time-code inputs at 44 × 44 px. Sliders have 8 px tracks and 16 px thumbs.
+- After updating, run `php artisan filament:assets` to publish the updated assets. [Try the dropdown and upload examples](https://jodeveloper.github.io/filament-dga-components/#examples).
+
 <a id="0112-2026-12-30"></a>
 
 ## [0.1.12](https://github.com/JoDeveloper/filament-dga-components/tree/v0.1.12) · 2026-12-30

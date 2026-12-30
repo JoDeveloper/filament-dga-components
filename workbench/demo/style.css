@@ -506,18 +506,26 @@ body :where(a, button, input, select, summary, [tabindex]):focus-visible {
     align-items: center;
     gap: 9px;
 }
+.field-examples,
 .picker-examples {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
     gap: 16px;
     margin-block: 20px 28px;
 }
+.field-examples > div,
 .picker-example {
     min-width: 0;
     padding: 16px;
     border: 1px solid var(--app-edge);
     border-radius: 12px;
     background: var(--app-bg);
+}
+.field-examples > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: 20px;
 }
 .picker-example h3 {
     margin: 0 0 12px;

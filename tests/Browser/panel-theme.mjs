@@ -206,6 +206,26 @@ async function checkFullComponents(page, lang, nativeHeight) {
     assert.equal(await dga.inputValue(), name)
     assert.equal(await native.evaluate((el) => getComputedStyle(el).minBlockSize), nativeHeight)
     assert.equal(await dga.evaluate((el) => getComputedStyle(el).minBlockSize), '32px')
+    const dropZone = page.locator('.fi-fo-file-upload [data-dga-upload]')
+    await dropZone.waitFor()
+    assert(await dropZone.evaluate((el) => el.offsetHeight <= el.closest('.filepond--root').offsetHeight))
+
+    // A stock, non-searchable Select must still expose the whole list.
+    const office = page.locator('[id="form.office"]')
+    assert(await office.evaluate((el) => el.matches('.fi-select-input-btn')))
+    await office.press('Enter')
+    const options = page.locator('.fi-select-input-option:visible')
+    await options.first().waitFor()
+    assert.equal(await options.count(), 60)
+    assert.equal(await options.nth(1).getAttribute('aria-disabled'), 'true')
+    await page.getByRole('option', { name: ar ? 'مكتب 57' : 'Office 57', exact: true }).click()
+    await options.first().waitFor({ state: 'hidden' })
+    await office.press('Enter')
+    const selected = page.locator('.fi-select-input-option[aria-selected="true"]:visible')
+    await selected.waitFor()
+    assert.equal(await selected.getAttribute('data-value'), '57')
+    assert.equal(await selected.evaluate((el) => getComputedStyle(el, '::after').borderRightWidth), '2px')
+    await page.keyboard.press('Escape')
 
     // The unmodified Filament picker calls should use the DGA dual-calendar UI
     // while keeping the normal Filament field values in Livewire state.
@@ -261,6 +281,7 @@ async function checkFullComponents(page, lang, nativeHeight) {
     assert.equal(await nativeDateTime.inputValue(), selectedDateTime)
     assert.equal(await nativeTime.inputValue(), selectedTime)
     const state = await page.evaluate((id) => window.Livewire.find(id).data, componentId)
+    assert.equal(String(state.office), '57')
     assert.match(state.date_of_birth, /^\d{4}-\d{2}-\d{2}$/)
     assert.notEqual(state.date_of_birth, '2026-12-20')
     assert.match(state.published_at, /^\d{4}-\d{2}-\d{2} 14:35:42$/)
@@ -297,6 +318,13 @@ async function checkFullMode(lang, colorScheme) {
     assert.deepEqual(await nativeStyles(page, 'full', lang), themed)
     assert.equal(await page.locator('body.dga-theme.dga-full').count(), 1)
     await checkAccessibility(page, 'full ' + lang)
+    if (await page.evaluate(() => CSS.supports('(appearance: base-select) and selector(::picker(select))'))) {
+        const perPage = page.locator('.fi-pagination select.fi-select-input:visible').first()
+        assert.equal(await perPage.evaluate((el) => getComputedStyle(el).appearance), 'base-select')
+        await perPage.click()
+        await page.locator('.fi-pagination select:open').waitFor()
+        await page.keyboard.press('Escape')
+    }
     await checkControls(page, lang)
 
     await checkFullComponents(page, lang, themed.height)

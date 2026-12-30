@@ -71,8 +71,8 @@ foreach (['en', 'ar'] as $locale) {
         <dl class="modes">
             <dt><code>->full()</code></dt>
             <dd><?= $ar
-                ? 'طبّق سمة DGA على حقول Filament والجداول والإجراءات والقوائم وتخطيط اللوحة، واستخدم أيًّا من مكوّنات DGA السبعين.'
-                : 'Theme native Filament fields, tables, actions, navigation and layout. All 70 DGA components are available too.' ?></dd>
+                ? 'احتفظ بأسماء مكوّنات Filament. تظهر قوائم الاختيار وحقول رفع الملفات والتاريخ والوقت تلقائيًا بسمة DGA مع الجداول والإجراءات والتنقّل. يمكنك أيضًا استخدام أيّ من مكوّنات DGA السبعين.'
+                : 'Keep your Filament classes. Select, FileUpload and date and time fields get DGA controls automatically, alongside themed tables, actions and navigation. All 70 DGA components are available too.' ?></dd>
             <dt><code>->panelTheme()</code></dt>
             <dd><?= $ar
                 ? 'طبّق السمة الكاملة على لوحة Filament ومكوّناتها الأصلية دون تحميل مكوّنات DGA الإضافية.'
@@ -100,6 +100,38 @@ foreach (['en', 'ar'] as $locale) {
     </template>
 
     <template id="examples-<?= $locale ?>">
+        <h2><?= $ar ? 'حقول Filament في الوضع الكامل' : 'Filament fields in full mode' ?></h2>
+        <p><?php if ($ar) { ?>
+            فعّل <code>->full()</code> واحتفظ بأسماء حقول Filament. جرّب تغيير الحالة وتشغيل الإشعارات وإرفاق ملف. تبقى الملفات على جهازك في هذه المعاينة.
+        <?php } else { ?>
+            Enable <code>->full()</code> and keep your Filament field names. Try changing the status, turning on notifications and attaching a file. Files stay on your device in this preview.
+        <?php } ?></p>
+        <?php $draft = $ar ? 'مسودة' : 'Draft'; $live = $ar ? 'منشور' : 'Live'; ?>
+        <div class="field-examples" role="group" aria-label="<?= $ar ? 'أمثلة حقول النموذج' : 'Form field examples' ?>">
+            <div>
+                <?= demoSample('select', $ar, ['label' => $ar ? 'الحالة' : 'Status', 'options' => ['draft' => $draft, 'live' => $live], 'defaultValue' => 'draft'])['html'] ?>
+                <?= demoSample('switch', $ar, ['label' => $ar ? 'إرسال الإشعارات' : 'Send notifications'])['html'] ?>
+            </div>
+            <div>
+                <?= demoSample('file-upload', $ar, ['label' => $ar ? 'المرفق' : 'Attachment', 'multiple' => false, 'variant' => 'dropzone'])['html'] ?>
+            </div>
+        </div>
+        <?php $snippet('PHP', <<<'CODE'
+use Filament\Forms\Components\FileUpload;
+use Filament\Forms\Components\Select;
+use Filament\Forms\Components\Toggle;
+CODE); ?>
+        <?php $snippet('PHP', <<<CODE
+Select::make('status')->options(['draft' => '$draft', 'live' => '$live'])->default('draft'),
+Toggle::make('send_notifications'),
+FileUpload::make('attachment'),
+CODE); ?>
+        <p><?php if ($ar) { ?>
+            تستخدم قوائم النماذج والجداول والمرشّحات تنسيق DGA تلقائيًا. أضف <code>->native(true)</code> إلى قائمة محددة لاستخدام قائمة المتصفح فيها.
+        <?php } else { ?>
+            Form selects, table selects and filters use DGA dropdowns automatically. Add <code>->native(true)</code> to an individual select to use the browser menu there.
+        <?php } ?></p>
+
         <h2><?= $ar ? 'حقول التاريخ والوقت الأصلية' : 'Filament date and time fields' ?></h2>
         <p><?php if ($ar) { ?>
             استخدم وضع <code>->full()</code> واحتفظ بحقول Filament المعتادة. اضغط على التاريخ للتبديل بين التقويمين الميلادي والهجري، أو على الوقت لضبط الساعة والدقيقة والثانية. يحفظ Filament القيم بصيغتها المعتادة.
@@ -201,7 +233,7 @@ CODE); ?>
         <?php $snippet('Shell', "composer update filament-dga/filament-dga-components\nphp artisan filament:assets"); ?>
         <details>
             <summary><?= $ar ? 'الترقية من إصدار محدّد أو تجريبي' : 'Upgrading from a pinned version or preview' ?></summary>
-            <?php $snippet('Shell', "composer require \"filament-dga/filament-dga-components:^0.1.12\"\nphp artisan filament:assets"); ?>
+            <?php $snippet('Shell', "composer require \"filament-dga/filament-dga-components:^0.1.13\"\nphp artisan filament:assets"); ?>
         </details>
         <p><?php if ($ar) { ?>
             احفظ <code>composer.lock</code> في المستودع. عند النشر، شغّل <code>composer install</code> ثم <code>php artisan filament:assets</code>.

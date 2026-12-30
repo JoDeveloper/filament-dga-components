@@ -2,6 +2,8 @@ import assert from 'node:assert/strict'
 import { AxeBuilder } from '@axe-core/playwright'
 import { engine, launchBrowser } from './engine.mjs'
 import { inspectText } from './contrast.mjs'
+import { checkFullData } from './full-data.mjs'
+import { checkFullLayout } from './full-layout.mjs'
 
 const base = process.env.DGA_URL || 'http://127.0.0.1:8731'
 const browser = await launchBrowser()
@@ -31,7 +33,7 @@ async function contrast(page, selector) {
     if (ratio < 4.5) errors.push([page.url(), selector, fg, bg, ratio])
 }
 
-async function fields(page, state) {
+async function fields(page, state, full) {
     const tabs = page.locator('.fi-tabs-item')
     const open = async (index) => {
         await tabs.nth(index).press('Enter')
@@ -65,6 +67,31 @@ async function fields(page, state) {
     )
     assert.deepEqual(splitLabels, [], state + ' short grouped labels fit on one line')
     const code = page.locator('.fi-one-time-code-input-ctn')
+    if (full) {
+        for (const [selector, width, height] of [
+            ['.fi-fo-checkbox-list .fi-checkbox-input', 24, 24],
+            ['.fi-fo-field-label .fi-checkbox-input', 24, 24],
+            ['.fi-radio-input', 24, 24],
+            ['.fi-fo-toggle', 48, 24],
+            ['.fi-fo-slider .noUi-handle', 16, 16],
+            ['.fi-one-time-code-input-digit', 44, 44],
+        ]) {
+            const box = await page.locator(selector + ':visible').first().boundingBox()
+            assert.equal(box.height, height, state + ' height ' + selector)
+            if (page.viewportSize().width > 320 || selector !== '.fi-one-time-code-input-digit') {
+                assert.equal(box.width, width, state + ' width ' + selector)
+            }
+        }
+        const toggle = page.locator('.fi-fo-toggle:visible')
+        const checked = await toggle.getAttribute('aria-checked')
+        await toggle.press('Space')
+        await page.locator('.fi-fo-toggle[aria-checked="' + (checked !== 'true') + '"]:visible').waitFor()
+        await toggle.press('Space')
+        const slider = page.locator('.noUi-handle').first()
+        const before = await slider.getAttribute('aria-valuenow')
+        await slider.press('ArrowRight')
+        assert.notEqual(await slider.getAttribute('aria-valuenow'), before)
+    }
     assert.equal(await code.getAttribute('dir'), 'ltr')
     assert.equal(await code.locator('input').count(), 6)
     const tops = await code
@@ -94,6 +121,12 @@ async function fields(page, state) {
         state + ' editors',
         '.fi-fo-date-time-picker .filepond--root .fi-fo-rich-editor-toolbar .CodeMirror .cm-editor',
     )
+    if (full) {
+        const browse = page.locator('[data-dga-upload] .filepond--label-action')
+        const [chooser] = await Promise.all([page.waitForEvent('filechooser'), browse.click()])
+        assert(chooser.isMultiple(), state + ' FilePond controls the file picker')
+        await chooser.setFiles([])
+    }
     await page.locator('[id="form.submitted_at"]').press('Enter')
     await scan(page, state + ' calendar', '.fi-fo-date-time-picker-calendar-day')
     const headings = page.locator('.fi-fo-date-time-picker-calendar-header-day:visible')
@@ -116,6 +149,13 @@ async function fields(page, state) {
         state + ' collections',
         '.fi-fo-tags-input .fi-fo-key-value .fi-fo-repeater-item .fi-fo-builder-item [data-testid=conditions]',
     )
+    if (full) {
+        await page.locator('.fi-fo-builder .fi-select-input-btn').first().waitFor()
+        assert.equal(await page.locator('.fi-fo-builder select:visible').count(), 0)
+        for (const wrapper of ['.fi-fo-tags-input-wrp', '.fi-fo-key-value-wrp']) {
+            assert.equal(await page.locator(wrapper).first().evaluate((el) => getComputedStyle(el).boxShadow), 'none')
+        }
+    }
     for (const target of [
         '.fi-fo-key-value-table-ctn',
         '.fi-fo-repeater-item-header',
@@ -204,14 +244,14 @@ async function login(page, state) {
     assert.equal(await password.getAttribute('type'), 'password')
 }
 
-async function check(lang, colorScheme, width) {
+async function check(lang, colorScheme, width, panel = 'theme') {
     const context = await browser.newContext({
         locale: lang,
         colorScheme,
         reducedMotion: 'reduce',
         viewport: { width, height: 960 },
     })
-    const state = [lang, colorScheme, width].join(' ')
+    const state = [lang, colorScheme, width, panel].join(' ')
     try {
         for (const [route, exercise] of Object.entries({ fields, layouts, records, login })) {
             const page = await context.newPage()
@@ -223,7 +263,7 @@ async function check(lang, colorScheme, width) {
             })
             try {
                 const result = await page.goto(
-                    base + '/theme/' + route + '?lang=' + lang + (route === 'records' ? '&top=1' : ''),
+                    base + '/' + panel + '/' + route + '?lang=' + lang + (route === 'records' ? '&top=1' : ''),
                 )
                 assert(result.ok(), label)
                 await page.waitForFunction(() => !!window.Livewire)
@@ -240,7 +280,7 @@ async function check(lang, colorScheme, width) {
                     ),
                 )
                 assert.deepEqual(colors, ['#1b8354', '#4d5761', '#d92d20', '#dc6803', '#079455', '#1570ef'])
-                await exercise(page, label)
+                await exercise(page, label, panel === 'full')
             } catch (error) {
                 errors.push([label, error.message])
             } finally {
@@ -254,6 +294,18 @@ async function check(lang, colorScheme, width) {
 }
 
 try {
+    for (const exercise of [checkFullData, checkFullLayout]) {
+        const page = await browser.newPage({ viewport: { width: 1360, height: 960 }, reducedMotion: 'reduce' })
+        page.setDefaultTimeout(8500)
+        page.on('pageerror', (error) => errors.push([exercise.name, error.message]))
+        page.on('response', (response) => {
+            if (response.status() >= 400) errors.push([exercise.name, response.status(), response.url()])
+        })
+        await exercise(page, base)
+        await page.close()
+    }
+    await check('en', 'light', 1360, 'full')
+    await check('ar', 'dark', 320, 'full')
     for (const lang of ['en', 'ar']) {
         for (const mode of ['light', 'dark']) {
             for (const width of [1360, 320]) await check(lang, mode, width)

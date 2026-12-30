@@ -61,9 +61,9 @@ The plugin loads assets for this panel. Choose how much of the panel to style.
 | `FilamentDgaPlugin::make()->full()` | DGA components plus the complete DGA theme for native Filament controls, navigation and the panel shell |
 | `FilamentDgaPlugin::make()->panelTheme()` | Native Filament controls, navigation and the panel shell, without loading DGA components |
 
-Keep your existing Filament classes. In `full()`, `DatePicker` and `DateTimePicker` open a DGA calendar with Gregorian and Hijri tabs. `TimePicker` and `DateTimePicker` include DGA time controls. Filament continues to handle validation and saved values. [Try the fields](https://jodeveloper.github.io/filament-dga-components/#examples).
+Keep your Filament classes. In `->full()`, selects open DGA dropdowns, uploads show a drop zone and date fields offer both Gregorian and Hijri calendars. Filament handles validation and saved values. [Try the fields](https://jodeveloper.github.io/filament-dga-components/#examples) or [review the field settings](panel-theme.md#existing-form-controls).
 
-The installer publishes all assets on first install. When upgrading, run `php artisan filament:assets`. The complete theme requires v0.1.10 or later and the date and time pickers require v0.1.12 or later.
+The installer publishes all assets on first install. When upgrading, run `php artisan filament:assets`. The complete theme requires v0.1.10 or later, date and time picker defaults require v0.1.12 or later, and the dropdown, upload and additional control styling described above require v0.1.13 or later.
 
 Try the [two-field resource form](examples.md#form). The panel already includes the assets it needs.
 
@@ -115,7 +115,7 @@ php artisan vendor:publish --tag=filament-dga-lang
 
 ## Updates
 
-Review the [changelog](../CHANGELOG.md), then update and test in development. If you installed the theme preview or pinned an older version, run `composer require "filament-dga/filament-dga-components:^0.1.12"` in place of the update command below.
+Review the [changelog](../CHANGELOG.md), then update and test in development. If you installed the theme preview or pinned an older version, run `composer require "filament-dga/filament-dga-components:^0.1.13"` in place of the update command below.
 
 ```sh
 composer update filament-dga/filament-dga-components

@@ -48,7 +48,7 @@
 }
 
 /* Shared surfaces for text fields, composite fields, and async inputs. */
-.dga-panel :is(.fi-input-wrp, .fi-fo-textarea, .fi-fo-rich-editor, .fi-fo-code-editor, .fi-fo-markdown-editor, .fi-fo-tags-input-wrp, .fi-fo-key-value-wrp, .fi-fo-file-upload-input-ctn) {
+.dga-panel :is(.fi-input-wrp, .fi-fo-textarea, .fi-fo-rich-editor, .fi-fo-code-editor, .fi-fo-markdown-editor, .fi-fo-file-upload-input-ctn) {
     background-color: var(--dga-panel-field-surface);
     border-radius: var(--dga-panel-field-radius);
     box-shadow: var(--dga-panel-field-shadow);
@@ -56,15 +56,15 @@
     transition: box-shadow 120ms ease, background-color 120ms ease;
 }
 
-.dga-panel :is(.fi-input-wrp, .fi-fo-textarea, .fi-fo-rich-editor, .fi-fo-code-editor, .fi-fo-markdown-editor, .fi-fo-tags-input-wrp, .fi-fo-key-value-wrp, .fi-fo-file-upload-input-ctn):hover:not(.fi-disabled):not(.fi-invalid):not(:focus-within) {
+.dga-panel :is(.fi-input-wrp, .fi-fo-textarea, .fi-fo-rich-editor, .fi-fo-code-editor, .fi-fo-markdown-editor, .fi-fo-file-upload-input-ctn):hover:not(.fi-disabled):not(.fi-invalid):not(:focus-within) {
     background-color: var(--dga-panel-field-hover);
 }
 
-.dga-panel :is(.fi-input-wrp, .fi-fo-textarea, .fi-fo-rich-editor, .fi-fo-code-editor, .fi-fo-markdown-editor, .fi-fo-tags-input-wrp, .fi-fo-key-value-wrp, .fi-fo-file-upload-input-ctn):focus-within:not(.fi-disabled) {
+.dga-panel :is(.fi-input-wrp, .fi-fo-textarea, .fi-fo-rich-editor, .fi-fo-code-editor, .fi-fo-markdown-editor, .fi-fo-file-upload-input-ctn):focus-within:not(.fi-disabled) {
     box-shadow: var(--dga-panel-field-focus-shadow);
 }
 
-.dga-panel :is(.fi-input-wrp, .fi-fo-textarea, .fi-fo-rich-editor, .fi-fo-code-editor, .fi-fo-markdown-editor, .fi-fo-tags-input-wrp, .fi-fo-key-value-wrp, .fi-fo-file-upload-input-ctn):is(.fi-invalid, :has([aria-invalid='true'])) {
+.dga-panel :is(.fi-input-wrp, .fi-fo-textarea, .fi-fo-rich-editor, .fi-fo-code-editor, .fi-fo-markdown-editor, .fi-fo-file-upload-input-ctn):is(.fi-invalid, :has([aria-invalid='true'])) {
     box-shadow: var(--dga-panel-field-error-shadow);
 }
 
@@ -106,7 +106,7 @@
 }
 
 .dga-panel :is(.fi-input:disabled, .fi-select-input:disabled, .fi-select-input-btn:disabled, .fi-fo-textarea textarea:disabled, .fi-fo-tags-input .fi-input:disabled, .fi-fo-date-time-picker-trigger:disabled),
-.dga-panel :is(.fi-input-wrp, .fi-fo-textarea, .fi-fo-rich-editor, .fi-fo-code-editor, .fi-fo-markdown-editor, .fi-fo-tags-input, .fi-fo-key-value-wrp, .fi-fo-file-upload-input-ctn).fi-disabled,
+.dga-panel :is(.fi-input-wrp, .fi-fo-textarea, .fi-fo-rich-editor, .fi-fo-code-editor, .fi-fo-markdown-editor, .fi-fo-tags-input, .fi-fo-key-value, .fi-fo-file-upload-input-ctn).fi-disabled,
 .dga-panel :is(.fi-select-input-btn, .fi-select-input-search-ctn).fi-disabled {
     background-color: var(--ddga-color-muted);
     color: var(--ddga-color-muted-foreground);
@@ -114,7 +114,7 @@
     opacity: .78;
 }
 
-.dga-panel :is(.fi-input:read-only, .fi-fo-textarea textarea:read-only, .fi-fo-date-time-picker-display-text-input:read-only) {
+.dga-panel :is(.fi-input-wrp:has(.fi-input[readonly]), .fi-fo-textarea:has(textarea[readonly])) {
     background-color: var(--ddga-color-muted);
 }
 
@@ -143,6 +143,21 @@
     border-color: var(--ddga-color-border);
 }
 
+.dga-panel.dga-full .fi-fo-field :is(.fi-checkbox-input, .fi-radio-input) {
+    inline-size: var(--ddga-space-6);
+    block-size: var(--ddga-space-6);
+    margin-block-start: 0;
+}
+
+.dga-panel.dga-full .fi-fo-field .fi-checkbox-input {
+    border-radius: var(--ddga-radius-xs);
+}
+
+.dga-panel.dga-full :is(.fi-fo-radio-label-text, .fi-fo-checkbox-list-option-label, .fi-fo-field-label:has(.fi-checkbox-input, .fi-toggle) .fi-fo-field-label-content) {
+    font-size: var(--ddga-font-size-base);
+    line-height: var(--ddga-font-line-height-base);
+}
+
 /* Toggle and option-list fields. */
 .dga-panel .fi-toggle:is(.fi-color-primary, :not(.fi-color)) {
     min-block-size: 1.5rem;
@@ -165,6 +180,37 @@
 .dga-panel :is(.fi-toggle > div, .fi-toggle-on > div:first-child, .fi-toggle-off > div:first-child) {
     background-color: var(--ddga-color-primary-foreground);
     box-shadow: var(--ddga-shadow-sm);
+}
+
+.dga-panel.dga-full .fi-toggle {
+    --dga-switch-off: light-dark(var(--ddga-gray-950), var(--ddga-gray-300));
+    inline-size: var(--ddga-space-12);
+    block-size: var(--ddga-space-6);
+    border: 0;
+    padding: var(--ddga-space-1);
+}
+
+.dga-panel.dga-full .fi-toggle > div:first-child {
+    inline-size: var(--ddga-space-4);
+    block-size: var(--ddga-space-4);
+    box-shadow: none;
+}
+
+.dga-panel.dga-full .fi-toggle-off:not(.fi-color) {
+    background-color: transparent;
+    box-shadow: inset 0 0 0 1px var(--dga-switch-off);
+}
+
+.dga-panel.dga-full .fi-toggle-off:not(.fi-color) > div:first-child {
+    background-color: var(--dga-switch-off);
+}
+
+.dga-panel.dga-full .fi-toggle-on > div:first-child {
+    translate: var(--ddga-space-6);
+}
+
+.dga-panel.dga-full .fi-toggle-on:dir(rtl) > div:first-child {
+    translate: calc(-1 * var(--ddga-space-6));
 }
 
 .dga-panel :is(.fi-fo-radio, .fi-fo-checkbox-list) {
@@ -190,7 +236,7 @@
 }
 
 /* Dropdowns, searchable selects, color pickers, and date pickers. */
-.dga-panel :is(.fi-fo-select .fi-dropdown-panel, .fi-fo-select .fi-select-input-options-ctn, .fi-fo-date-time-picker-panel, .fi-fo-color-picker-panel, .fi-fo-builder-block-picker-ctn) {
+.dga-panel :is(.fi-select-input-ctn .fi-dropdown-panel, .fi-fo-date-time-picker-panel, .fi-fo-color-picker-panel, .fi-fo-builder-block-picker-ctn) {
     border: 1px solid var(--ddga-color-border);
     border-radius: var(--ddga-radius-md);
     background-color: var(--ddga-color-card);
@@ -212,6 +258,29 @@
     background-color: var(--dga-panel-selected);
     color: var(--dga-panel-link);
     font-weight: var(--ddga-font-weight-medium);
+}
+
+.dga-panel.dga-full .fi-select-input-ctn-multiple .fi-select-input-value-ctn {
+    min-block-size: var(--dga-panel-field-height);
+}
+
+.dga-panel.dga-full .fi-select-input-ctn .fi-select-input-option {
+    position: relative;
+    min-block-size: var(--ddga-space-8);
+    padding-inline: var(--ddga-space-3) var(--ddga-space-8);
+    font-size: var(--ddga-font-size-base);
+}
+
+.dga-panel.dga-full .fi-select-input-ctn .fi-select-input-option[aria-selected='true']::after {
+    content: '';
+    position: absolute;
+    inset-inline-end: var(--ddga-space-3);
+    inset-block-start: 50%;
+    inline-size: .45rem;
+    block-size: .8rem;
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    transform: translateY(-60%) rotate(45deg);
 }
 
 .dga-panel :is(.fi-fo-date-time-picker-calendar-day-today, .fi-fo-date-time-picker-calendar-day[aria-current='date']) {
@@ -316,6 +385,36 @@
     text-underline-offset: .15em;
 }
 
+.dga-panel.dga-full .fi-fo-file-upload-input-ctn:has([data-dga-upload]) {
+    background-color: var(--ddga-color-card);
+    border-color: var(--dga-panel-field-border);
+}
+
+.dga-panel.dga-full .fi-fo-file-upload-input-ctn:has([data-dga-upload]):not(.fi-invalid, :focus-within, :has([aria-invalid='true'])),
+.dga-panel.dga-full .fi-fo-file-upload .filepond--root:has([data-dga-upload]) {
+    box-shadow: none;
+}
+
+.dga-panel.dga-full .fi-fo-file-upload .filepond--root:has([data-dga-upload]) {
+    background-color: transparent;
+}
+
+.dga-panel.dga-full [data-dga-upload] {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--ddga-space-3);
+    padding-block: var(--ddga-space-4);
+    color: var(--ddga-text-primary);
+    font-size: var(--ddga-font-size-base);
+    font-weight: var(--ddga-font-weight-medium);
+}
+
+.dga-panel.dga-full [data-dga-upload] .filepond--label-action {
+    color: var(--ddga-text-primary);
+    text-decoration: none;
+}
+
 .dga-panel .fi-fo-file-upload :is(.filepond--browser, .filepond--file-action-button):focus-visible {
     outline: 2px solid var(--ddga-color-focus-ring);
     outline-offset: 2px;
@@ -328,6 +427,13 @@
 }
 
 /* Rich text, markdown, and code editors. */
+.dga-panel :is(.fi-fo-rich-editor, .fi-fo-markdown-editor, .fi-fo-code-editor) {
+    /* Opaque editor canvases would cover the standard inset field ring. */
+    --dga-panel-field-shadow: 0 0 0 1px var(--dga-panel-field-border);
+    --dga-panel-field-focus-shadow: 0 0 0 2px var(--ddga-color-focus-ring);
+    --dga-panel-field-error-shadow: 0 0 0 2px var(--ddga-color-error);
+}
+
 .dga-panel .fi-fo-rich-editor-content {
     color: var(--ddga-text-primary);
 }
@@ -348,8 +454,6 @@
 }
 
 .dga-panel :is(.fi-fo-code-editor, .fi-fo-markdown-editor) {
-    border: 1px solid var(--ddga-color-border);
-    border-radius: var(--ddga-radius-md);
     font-family: var(--ddga-font-mono);
 }
 
@@ -406,7 +510,7 @@
 }
 
 /* Range slider (noUiSlider is the native Filament implementation). */
-.dga-panel .fi-fo-slider .noUi-target {
+.dga-panel .fi-fo-slider.noUi-target {
     border: 0;
     border-radius: var(--ddga-radius-sm);
     background-color: var(--ddga-color-muted);
@@ -422,6 +526,26 @@
     border-radius: var(--ddga-radius-full);
     background-color: var(--ddga-color-primary);
     box-shadow: 0 0 0 1px var(--ddga-color-primary), var(--ddga-shadow-sm);
+}
+
+.dga-panel.dga-full .fi-fo-slider.noUi-horizontal {
+    block-size: var(--ddga-space-2);
+}
+
+.dga-panel.dga-full .fi-fo-slider.noUi-horizontal .noUi-handle {
+    inline-size: var(--ddga-space-4);
+    block-size: var(--ddga-space-4);
+    inset-block-start: calc(-1 * var(--ddga-space-1));
+    inset-inline-end: calc(-1 * var(--ddga-space-2));
+    border: 1px solid var(--ddga-success-700);
+    box-shadow: none;
+}
+
+.dga-panel.dga-full .fi-fo-slider.noUi-horizontal .noUi-touch-area {
+    position: absolute;
+    inset: calc(-1 * var(--ddga-space-1));
+    inline-size: auto;
+    block-size: auto;
 }
 
 .dga-panel .fi-fo-slider .noUi-handle::before,
@@ -446,18 +570,18 @@
 }
 
 /* Motion and forced-colors fallbacks preserve keyboard visibility. */
-.dga-panel :is(.fi-input, select.fi-select-input, .fi-select-input-btn, .fi-fo-textarea textarea, .fi-fo-date-time-picker-trigger, .fi-fo-file-upload-input-ctn, .fi-fo-rich-editor, .fi-fo-code-editor, .fi-fo-markdown-editor, .fi-fo-tags-input-wrp, .fi-fo-key-value-wrp, .fi-checkbox-input, .fi-radio-input, .fi-toggle) {
+.dga-panel :is(.fi-input, select.fi-select-input, .fi-select-input-btn, .fi-fo-textarea textarea, .fi-fo-date-time-picker-trigger, .fi-fo-file-upload-input-ctn, .fi-fo-rich-editor, .fi-fo-code-editor, .fi-fo-markdown-editor, .fi-checkbox-input, .fi-radio-input, .fi-toggle) {
     transition-duration: 120ms;
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .dga-panel :is(.fi-input-wrp, .fi-fo-textarea, .fi-fo-rich-editor, .fi-fo-code-editor, .fi-fo-markdown-editor, .fi-fo-tags-input-wrp, .fi-fo-key-value-wrp, .fi-toggle) {
+    .dga-panel :is(.fi-input-wrp, .fi-fo-textarea, .fi-fo-rich-editor, .fi-fo-code-editor, .fi-fo-markdown-editor, .fi-toggle) {
         transition: none;
     }
 }
 
 @media (forced-colors: active) {
-    .dga-panel :is(.fi-input-wrp, .fi-fo-textarea, .fi-fo-rich-editor, .fi-fo-code-editor, .fi-fo-markdown-editor, .fi-fo-tags-input-wrp, .fi-fo-key-value-wrp, .fi-fo-file-upload-input-ctn, .fi-fo-repeater-item, .fi-fo-builder-item, .fi-fo-table-repeater) {
+    .dga-panel :is(.fi-input-wrp, .fi-fo-textarea, .fi-fo-rich-editor, .fi-fo-code-editor, .fi-fo-markdown-editor, .fi-fo-file-upload-input-ctn, .fi-fo-repeater-item, .fi-fo-builder-item, .fi-fo-table-repeater) {
         border: 1px solid CanvasText;
         box-shadow: none;
     }
@@ -482,6 +606,12 @@
 .dga-panel .fi-one-time-code-input-digit:focus {
     border-color: var(--ddga-color-focus-ring);
     box-shadow: 0 0 0 1px var(--ddga-color-focus-ring);
+}
+
+.dga-panel.dga-full .fi-one-time-code-input-digit {
+    block-size: 2.75rem;
+    max-inline-size: 2.75rem;
+    border-radius: var(--ddga-radius-md);
 }
 
 .dga-panel .fi-one-time-code-input-digit[aria-invalid='true'] {
@@ -735,7 +865,7 @@
 
 /* noUiSlider keeps its own geometry. These bounds prevent a vertical or
    localized slider from becoming wider than its form column. */
-.dga-panel :is(.fi-fo-slider-wrp, .fi-fo-slider, .fi-fo-slider .noUi-target) {
+.dga-panel :is(.fi-fo-slider-wrp, .fi-fo-slider) {
     min-inline-size: 0;
     max-inline-size: 100%;
 }

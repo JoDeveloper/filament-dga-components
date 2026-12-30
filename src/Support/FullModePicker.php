@@ -7,8 +7,6 @@ namespace FilamentDga\Support;
 use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\TimePicker;
-use FilamentDga\Enums\IntegrationMode;
-use FilamentDga\FilamentDgaPlugin;
 use Illuminate\Support\Carbon;
 
 final class FullModePicker
@@ -17,33 +15,21 @@ final class FullModePicker
     {
         DateTimePicker::configureUsing(static function (DateTimePicker $field): void {
             if (! in_array($field::class, [DatePicker::class, DateTimePicker::class, TimePicker::class], true)
-                || ! self::isFullPanel() || $field->hasView()) {
+                || ! FullMode::active() || FullMode::hasCustomView($field)) {
                 return;
             }
 
             // Keep published views and explicit view() calls in control. Resolve
             // native() at render time, after the application's fluent calls.
-            $override = $field->getPublishedViewOverrideCheckPath();
-            if ($override && $field::hasPublishedEmbeddedViewOverride($override)) {
-                return;
-            }
-
             $field->weekStartsOnSunday()->defaultView(static function (DateTimePicker $component): ?string {
                 // A datalist is an explicit request for browser input suggestions.
-                if (! self::isFullPanel() || ! $component->isNative() || $component->getDatalistOptions()) {
+                if (! FullMode::active() || ! $component->isNative() || $component->getDatalistOptions()) {
                     return null;
                 }
 
                 return 'dga::filament.date-time-picker';
             });
         });
-    }
-
-    private static function isFullPanel(): bool
-    {
-        $plugin = filament()->getCurrentPanel()?->getPlugins()['filament-dga'] ?? null;
-
-        return $plugin instanceof FilamentDgaPlugin && $plugin->getMode() === IntegrationMode::Full;
     }
 
     /** @return array<string, mixed> */

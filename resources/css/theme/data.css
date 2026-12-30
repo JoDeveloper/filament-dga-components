@@ -391,6 +391,40 @@
 }
 
 /* Pagination */
+/* Filament renders these as plain HTML selects with Livewire bindings.
+   Style the popover too when the browser supports customizable selects. */
+@supports (appearance: base-select) and selector(::picker(select)) {
+    .dga-panel.dga-full :is(.fi-pagination, .fi-wi-chart-filter, .fi-ta-table-stacked-sorting) select.fi-select-input,
+    .dga-panel.dga-full :is(.fi-pagination, .fi-wi-chart-filter, .fi-ta-table-stacked-sorting) select.fi-select-input::picker(select) {
+        appearance: base-select;
+    }
+
+    .dga-panel.dga-full :is(.fi-pagination, .fi-wi-chart-filter, .fi-ta-table-stacked-sorting) select.fi-select-input::picker-icon {
+        display: none;
+    }
+
+    .dga-panel.dga-full :is(.fi-pagination, .fi-wi-chart-filter, .fi-ta-table-stacked-sorting) select.fi-select-input::picker(select) {
+        padding: var(--ddga-space-1);
+        border: 1px solid var(--dga-panel-data-border);
+        border-radius: var(--ddga-radius-md);
+        background-color: var(--dga-panel-data-surface);
+        color: var(--ddga-text-primary);
+        box-shadow: var(--ddga-shadow-sm);
+    }
+
+    .dga-panel.dga-full :is(.fi-pagination, .fi-wi-chart-filter, .fi-ta-table-stacked-sorting) select.fi-select-input option {
+        min-block-size: var(--ddga-space-8);
+        padding-inline: var(--ddga-space-3);
+        border-radius: var(--ddga-radius-sm);
+        background-color: transparent;
+    }
+
+    .dga-panel.dga-full :is(.fi-pagination, .fi-wi-chart-filter, .fi-ta-table-stacked-sorting) select.fi-select-input option:is(:checked, :hover, :focus-visible) {
+        background-color: var(--dga-panel-selected);
+        color: var(--dga-panel-link);
+    }
+}
+
 .dga-panel .fi-pagination {
     border-color: var(--dga-panel-data-divider);
     background: var(--dga-panel-data-surface);

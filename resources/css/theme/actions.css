@@ -317,6 +317,9 @@
 
 .dga-panel .fi-no-notification.fi-color {
     background-color: color-mix(in srgb, var(--ddga-color-card) 90%, var(--color-400));
+    border: 1px solid color-mix(in srgb, var(--color-600) 28%, var(--ddga-color-border));
+    border-radius: var(--ddga-radius-md);
+    box-shadow: var(--ddga-shadow-md);
 }
 
 .dga-panel .fi-no-notification:not(.fi-color) .fi-no-notification-icon {

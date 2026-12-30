@@ -31,6 +31,25 @@ $panel->plugin(FilamentDgaPlugin::make()->full());
 
 Refresh a resource. The sidebar, forms, tables and actions now use the DGA theme. Other panels keep their own settings.
 
+## Form fields and table filters
+
+Use your existing Filament fields with `->full()`.
+
+```php
+use Filament\Forms\Components\FileUpload;
+use Filament\Forms\Components\Select;
+use Filament\Forms\Components\Toggle;
+
+// In your schema
+Select::make('status')->options(['draft' => 'Draft', 'live' => 'Live']),
+Toggle::make('send_notifications'),
+FileUpload::make('attachment'),
+```
+
+Selects, choice filters and editable select columns open DGA dropdowns. For a single browser dropdown, use `->native(true)` on that select. Standard uploads show a localized drop zone. Filament still handles search, validation and file storage.
+
+[Try the form controls](https://jodeveloper.github.io/filament-dga-components/#examples)
+
 ## Date and time pickers
 
 Keep the standard Filament classes in your form schema.
@@ -52,7 +71,7 @@ Open a date field to switch between Gregorian and Hijri calendars. The date and 
 
 ## Choose a mode
 
-- `->full()` applies the complete theme, enables the DGA pickers and loads all optional components.
+- `->full()` applies the complete theme, enables DGA dropdowns, file uploads and date and time pickers, and loads all optional components.
 - `->panelTheme()` applies the panel theme and keeps Filament’s own controls.
 - `->theme()` adds basic field styling and loads the optional components.
 - `->componentsOnly()` loads the optional components and leaves your panel theme unchanged. This is the default.

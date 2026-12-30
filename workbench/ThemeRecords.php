@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Workbench;
 
 use Filament\Actions\Action;
+use Filament\Infolists\Components\TextEntry;
 use Filament\Pages\Page;
 use Filament\Tables\Columns\CheckboxColumn;
 use Filament\Tables\Columns\ColorColumn;
@@ -51,7 +52,7 @@ final class ThemeRecords extends Page implements HasTable
 
     protected function getHeaderWidgets(): array
     {
-        return [ThemeChart::class];
+        return [ThemeStats::class, ThemeChart::class];
     }
 
     public function table(Table $table): Table
@@ -93,7 +94,12 @@ final class ThemeRecords extends Page implements HasTable
             ->recordActions([
                 Action::make('details')->label($ar ? 'التفاصيل' : 'Details')->slideOver()
                     ->modalHeading(fn (array $record): string => $record['service'])
-                    ->modalDescription(fn (array $record): string => $record['status'])
+                    ->infolist([
+                        TextEntry::make('id')->label($ar ? 'الطلب' : 'Request'),
+                        TextEntry::make('service')->label($ar ? 'الخدمة' : 'Service'),
+                        TextEntry::make('status')->label($ar ? 'الحالة' : 'Status'),
+                        TextEntry::make('updated')->label($ar ? 'آخر تحديث' : 'Last updated'),
+                    ])
                     ->modalSubmitAction(false),
             ])
             ->selectable()

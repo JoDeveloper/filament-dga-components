@@ -89,7 +89,18 @@ Section::make('Application')
     ]);
 ```
 
-No DGA component is required in this schema. Existing Filament resources can adopt the panel theme by registering the plugin at the panel level.
+<a id="existing-form-controls"></a>
+
+### Existing form controls
+
+With `->full()`, keep the imports and field names above. The same defaults apply inside repeaters, builders, wizards and actions.
+
+- `Select`, `MorphToSelect`, editable `SelectColumn` fields, select filters and query builder choices open a DGA-styled Filament dropdown. Use `->native(true)` on a select to request a browser dropdown. Searchable and multiple selects keep Filament’s interactive controls and explicit `->optionsLimit()` settings.
+- Non-searchable lists show every option by default. For large lists, use `->searchable()` and set `->optionsLimit()` if needed. Filament’s configured search and option behavior remains in effect.
+- `FileUpload` uses a localized DGA drop zone with a Browse files button. Filament still handles files, validation and storage. Avatars, fixed-aspect panels, custom placeholders and custom views keep their configured presentation.
+- Checkboxes and radio buttons use 24 × 24 px controls, switches use 48 × 24 px controls, sliders use an 8 px track and 16 px thumb, and one-time-code inputs use 44 × 44 px cells. Filament keeps keyboard controls, validation, state and form bindings. Other custom views and explicitly configured options remain in effect.
+
+To preview these defaults, open [the full-mode workbench](http://127.0.0.1:8731/full/components?lang=en) after [starting the server](#local-workbench-preview).
 
 ### Date and time pickers in `full()`
 
@@ -109,7 +120,7 @@ TimePicker::make('alarm_at'),
 DatePicker::make('reviewed_at')->native(false), // Filament JavaScript picker
 ```
 
-After upgrading to v0.1.12, run `php artisan filament:assets` to publish the updated assets. [Try the three pickers](https://jodeveloper.github.io/filament-dga-components/#examples).
+After upgrading to v0.1.13, run `php artisan filament:assets` to publish the updated assets. [Try the dropdown and upload examples](https://jodeveloper.github.io/filament-dga-components/#examples). Date and time picker defaults have been available since v0.1.12.
 
 ## How we test the theme
 
@@ -138,7 +149,7 @@ Browse 14 sections from the sidebar or use the page picker on mobile. Press `Ctr
 
 Use the top bar to switch languages on the same example. Choose **Light**, **Dark** or **System**, then turn **DGA theme** off to compare the result with default Filament. Open **Theme setup** to copy the configuration.
 
-GitHub Pages uses the v0.1.12 panel stylesheet and sample charts. The demo simulates actions in the browser with sample data. Files and sign-in details stay on your device, and reloading clears your changes. Use the local workbench or your application panel to test Livewire and server validation.
+GitHub Pages uses the v0.1.13 panel stylesheet and sample charts. The demo simulates actions in the browser with sample data. Files and sign-in details stay on your device, and reloading clears your changes. Use the local workbench or your application panel to test Livewire and server validation.
 
 ## Local workbench preview
 
@@ -153,6 +164,8 @@ Open the [service request form](http://127.0.0.1:8731/theme/showcase?lang=en). A
 
 | Route | What to try |
 | --- | --- |
+| `/full/components` | Stock Filament dropdown, pickers and upload beside explicit DGA components |
+| `/full/fields`, `/full/layouts`, `/full/records` | Compare the same forms, schemas and tables in full mode |
 | `/theme/showcase` | Submit a request, search for it and review notifications |
 | `/theme/fields` | Inputs, choices, calendar, uploads, editors and repeaters |
 | `/theme/layouts` | Sections, tabs, wizards and infolists |

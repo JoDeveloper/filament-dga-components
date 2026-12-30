@@ -68,18 +68,28 @@ $panel->plugin(FilamentDgaPlugin::make()->full());
 
 حدّث الصفحة وتحقّق من مظهر القائمة الجانبية وعناوين الجدول وحقول النموذج وزر الحفظ. ستظهر جميعها بسمة DGA، وتحتفظ اللوحات الأخرى بمظهرها.
 
-إذا كان لديك حقل مثل هذا، اتركه كما هو.
+احتفظ بأسماء مكوّنات Filament المعتادة. مثلًا، تظهر الحقول التالية بسمة DGA تلقائيًا.
 
 <div dir="ltr">
 
 ```php
+use Filament\Forms\Components\FileUpload;
+use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\Toggle;
 
 // داخل مخطط النموذج الحالي
 TextInput::make('name')->required(),
+Select::make('status')->options(['draft' => 'مسودة', 'live' => 'منشور']),
+Toggle::make('published'),
+FileUpload::make('attachment'),
 ```
 
 </div>
+
+يعرض `Select` قائمة منسدلة بسمة DGA، ويعرض `FileUpload` منطقة لسحب الملفات وزرًا لاختيارها. وتستخدم مرشّحات الجداول والأعمدة القابلة للتعديل القائمة نفسها. [أمثلة القائمة المنسدلة ورفع الملفات](https://jodeveloper.github.io/filament-dga-components/#ar/examples)، أو [استخدام قائمة المتصفح](docs/panel-theme.ar.md#existing-form-controls).
+
+تظهر مربعات الاختيار ومفاتيح التبديل وأشرطة التمرير وحقول رمز التحقق بتنسيق DGA أيضًا. يحتفظ Filament بإعدادات البحث والتحقق والقيم المحفوظة. وتحتفظ حقول الصور الشخصية وتخطيطات الرفع المخصصة بمظهرها.
 
 اترك حقول `DatePicker` و`DateTimePicker` و`TimePicker` كما هي. في وضع `->full()`، يمكنك التبديل بين **التقويم الميلادي والهجري**. يتيح حقل التاريخ والوقت ضبط الساعة أيضًا، ويعرض حقل الوقت الساعة وحدها. يظلّ Filament مسؤولًا عن التحقق من البيانات وحفظها.
 
@@ -95,7 +105,7 @@ TextInput::make('name')->required(),
 
 | الوضع | مكوّنات Filament الأصلية | التنقّل وتخطيط اللوحة | مكوّنات DGA الإضافية |
 | --- | --- | --- | --- |
-| **<span dir="ltr">`->full()`</span>** | السمة الكاملة وحقول التاريخ والوقت من DGA | السمة الكاملة | نعم |
+| **<span dir="ltr">`->full()`</span>** | سمة DGA والقوائم المنسدلة ورفع الملفات وحقول التاريخ والوقت | السمة الكاملة | نعم |
 | <span dir="ltr">`->panelTheme()`</span> | السمة الكاملة | السمة الكاملة | لا |
 | <span dir="ltr">`->theme()`</span> | تنسيق أساسي | دون تغيير | نعم |
 | <span dir="ltr">`->componentsOnly()`</span> | دون تغيير | دون تغيير | نعم |
@@ -123,7 +133,7 @@ DgaDatePicker::make('start_date')->calendar('hijri'),
 
 ## التحديث والدعم
 
-لتفعيل حقول التاريخ والوقت الجديدة، حدّث الحزمة إلى الإصدار <span dir="ltr">`v0.1.12`</span> أو أحدث، ثم شغّل <span dir="ltr">`php artisan filament:assets`</span>. إذا بقي مظهر اللوحة كما هو، راجع [دليل حلّ المشكلات](docs/README.ar.md#troubleshooting).
+لتفعيل أحدث عناصر التحكم في الوضع الكامل، حدّث الحزمة إلى الإصدار <span dir="ltr">`v0.1.13`</span> أو أحدث، ثم شغّل <span dir="ltr">`php artisan filament:assets`</span>. إذا بقي مظهر اللوحة كما هو، راجع [دليل حلّ المشكلات](docs/README.ar.md#troubleshooting).
 
 [خطوات التحديث](docs/installation.ar.md#updates) · [سجلّ التغييرات](CHANGELOG.ar.md) · [إمكانية الوصول](docs/accessibility.ar.md) · [المساهمة](CONTRIBUTING.ar.md) · [الأمان](SECURITY.ar.md) · [ترخيص MIT](LICENSE)
 

@@ -354,6 +354,7 @@ final class ThemeLayouts extends Page implements HasSchemas
         Notification::make()
             ->title($this->lang === 'ar' ? 'تم اعتماد المعاينة' : 'Preview approved')
             ->success()
+            ->color('success')
             ->send();
     }
 

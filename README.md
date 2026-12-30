@@ -52,14 +52,24 @@ $panel->plugin(FilamentDgaPlugin::make()->full());
 
 Refresh the panel. Check the sidebar, table headers, form fields and Save button. They should all use the DGA theme. Other panels keep their own styles.
 
-A field like this stays exactly as it is.
+Keep your existing Filament classes. For example, this form already uses the DGA theme.
 
 ```php
+use Filament\Forms\Components\FileUpload;
+use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\Toggle;
 
 // In your existing form schema
 TextInput::make('name')->required(),
+Select::make('status')->options(['draft' => 'Draft', 'live' => 'Live']),
+Toggle::make('published'),
+FileUpload::make('attachment'),
 ```
+
+`Select` opens a DGA dropdown. `FileUpload` shows a drop zone and a Browse files button. Table filters and editable columns use the same dropdown. [See the dropdown and upload examples](https://jodeveloper.github.io/filament-dga-components/#examples), or [keep a browser select](docs/panel-theme.md#existing-form-controls).
+
+Checkboxes, switches, sliders and one-time codes also get DGA styling. Filament keeps your search settings, validation and saved values. Avatars and custom upload layouts keep their configured appearance.
 
 Keep your existing `DatePicker`, `DateTimePicker` and `TimePicker` fields too. In `->full()`, dates open a DGA calendar with **Gregorian and Hijri** tabs. Date and time fields include a clock. Time-only fields show just the clock. Filament still handles validation and saved values.
 
@@ -73,7 +83,7 @@ Use **one** mode per panel. Choose `->full()` for the complete setup. Calling `m
 
 | Mode | Native Filament controls | Navigation and layout | Optional DGA components |
 | --- | --- | --- | --- |
-| **`->full()`** | Full theme and DGA date and time pickers | Full theme | Yes |
+| **`->full()`** | DGA theme, dropdowns, file uploads and date and time pickers | Full theme | Yes |
 | `->panelTheme()` | Full theme | Full theme | No |
 | `->theme()` | Basic styling | Unchanged | Yes |
 | `->componentsOnly()` | Unchanged | Unchanged | Yes |
@@ -95,7 +105,7 @@ DgaDatePicker::make('start_date')->calendar('hijri'),
 
 ## Updates and support
 
-For the DGA pickers, upgrade to v0.1.12 or later and run `php artisan filament:assets`. If the panel still looks unchanged, check the [troubleshooting guide](docs/README.md#troubleshooting).
+For the latest full-mode controls, upgrade to v0.1.13 or later and run `php artisan filament:assets`. If the panel still looks unchanged, check the [troubleshooting guide](docs/README.md#troubleshooting).
 
 [Upgrade instructions](docs/installation.md#updates) · [Changelog](CHANGELOG.md) · [Accessibility](docs/accessibility.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [MIT license](LICENSE)
 
