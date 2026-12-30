@@ -4,6 +4,14 @@
 
 This independent community package has no affiliation with Saudi Arabia’s Digital Government Authority.
 
+<a id="0114-2026-12-30"></a>
+
+## [0.1.14](https://github.com/JoDeveloper/filament-dga-components/tree/v0.1.14) · 2026-12-30
+
+- Fixed a session startup error on Laravel 12 with PHP 8.6 that could prevent a page or notification from rendering. Keep your existing session driver and Filament components.
+- Added a regression test that saves a notification in a database session, follows a redirect and checks that the notification appears only once. CI now tests a fresh installation on Laravel 12 with PHP 8.6.
+- If you already use v0.1.13, run `composer update filament-dga/filament-dga-components`. This patch leaves published assets unchanged. See the [compatibility notes](docs/installation.md#requirements) for Laravel 12’s PHP support range.
+
 <a id="0113-2026-12-30"></a>
 
 ## [0.1.13](https://github.com/JoDeveloper/filament-dga-components/tree/v0.1.13) · 2026-12-30

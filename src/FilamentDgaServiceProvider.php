@@ -11,6 +11,7 @@ use FilamentDga\Commands\InstallCommand;
 use FilamentDga\Support\Dga;
 use FilamentDga\Support\DgaFont;
 use FilamentDga\Support\FullMode;
+use FilamentDga\Support\Laravel12SessionHandlers;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\ServiceProvider;
 
@@ -19,6 +20,10 @@ final class FilamentDgaServiceProvider extends ServiceProvider
     public function register(): void
     {
         $this->mergeConfigFrom(__DIR__.'/../config/filament-dga.php', 'filament-dga');
+
+        if (str_starts_with(PHP_VERSION, '8.6.') && str_starts_with($this->app->version(), '12.')) {
+            $this->callAfterResolving('session', Laravel12SessionHandlers::load(...));
+        }
     }
 
     public function boot(): void

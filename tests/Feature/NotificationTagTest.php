@@ -10,13 +10,53 @@ use FilamentDga\Components\DgaNotificationToast;
 use FilamentDga\Components\DgaTagInput;
 use FilamentDga\Support\TagRule;
 use FilamentDga\Tests\TestCase;
+use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Blade;
+use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Schema as DatabaseSchema;
 use Illuminate\Support\Facades\Validator;
 use Livewire\Livewire;
 use Workbench\NotificationForm;
 
 class NotificationTagTest extends TestCase
 {
+    public function test_database_sessions_deliver_a_scoped_toast_once_across_web_requests(): void
+    {
+        $this->withoutExceptionHandling();
+        config([
+            'database.connections.toasts' => ['driver' => 'sqlite', 'database' => ':memory:'],
+            'session.connection' => 'toasts',
+            'session.driver' => 'database',
+            'session.table' => 'sessions',
+        ]);
+        DatabaseSchema::connection('toasts')->create('sessions', static function (Blueprint $table): void {
+            $table->string('id')->primary();
+            $table->foreignId('user_id')->nullable();
+            $table->string('ip_address')->nullable();
+            $table->text('user_agent')->nullable();
+            $table->longText('payload');
+            $table->integer('last_activity');
+        });
+
+        Route::middleware('web')->get('/renew', static function () {
+            DgaNotificationToast::make('renewed')->store('licenses')->title('License renewed')->send();
+
+            return redirect('/licenses');
+        });
+        Route::middleware('web')->get('/licenses', static fn () => Blade::render('<x-dga::notification-toast store="licenses" />'));
+
+        $cookie = config('session.cookie');
+        $response = $this->get('/renew')->assertRedirect('/licenses')->assertCookie($cookie);
+        $id = $response->getCookie($cookie)->getValue();
+        $this->assertDatabaseHas('sessions', ['id' => $id], 'toasts');
+
+        // Force each request to read the saved session, even inside the same test process.
+        session()->forgetDrivers();
+        $this->withCookie($cookie, $id)->get('/licenses')->assertOk()->assertSee('License renewed');
+        session()->forgetDrivers();
+        $this->get('/licenses')->assertOk()->assertDontSee('License renewed');
+    }
+
     public function test_native_delivery_and_the_store_payload_have_independent_duration_defaults(): void
     {
         $toast = DgaNotificationToast::make('saved')->title('Saved')->variant('destructive');

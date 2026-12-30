@@ -80,8 +80,15 @@ Open a date field to switch between Gregorian and Hijri calendars. The date and 
 
 ## Updates
 
+Using Laravel 12 with PHP 8.6? Upgrade to [v0.1.14](https://github.com/JoDeveloper/filament-dga-components/releases/tag/v0.1.14) or later to fix a session startup error that could prevent pages and notifications from rendering. Keep your existing session driver. [Check PHP compatibility](https://github.com/JoDeveloper/filament-dga-components/blob/main/docs/installation.md#requirements).
+
 ```sh
 composer update filament-dga/filament-dga-components
+```
+
+If you’re upgrading from a version earlier than v0.1.13, republish the panel assets.
+
+```sh
 php artisan filament:assets
 ```
 

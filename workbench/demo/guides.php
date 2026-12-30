@@ -23,6 +23,11 @@ foreach (['en', 'ar'] as $locale) {
             <span dir="ltr">Filament 5.12.7+</span>
             <span dir="ltr">Livewire 4.4.9+</span>
         </div>
+        <p><?php if ($ar) { ?>
+            إذا كنت تستخدم Laravel 12 مع PHP 8.6، فإن الإصدار v0.1.14 يعالج خطأً عند بدء الجلسة مع الإبقاء على مشغّل الجلسات الذي ضبطته. <a href="https://laravel.com/docs/12.x/releases#support-policy">يدعم Laravel 12 رسميًا إصدارات PHP حتى 8.5</a>.
+        <?php } else { ?>
+            Using Laravel 12 with PHP 8.6? Version v0.1.14 fixes a session startup error and keeps your configured session driver. <a href="https://laravel.com/docs/12.x/releases#support-policy">Laravel 12 officially supports PHP through 8.5</a>.
+        <?php } ?></p>
         <ol class="setup">
             <li>
                 <h2><?= $ar ? 'ثبّت الحزمة' : 'Install the package' ?></h2>
@@ -226,19 +231,19 @@ CODE); ?>
     </template>
 
     <template id="updates-<?= $locale ?>">
-        <h2><?= $ar ? 'حدّث الحزمة وانشر الأصول' : 'Update the package and publish assets' ?></h2>
+        <h2><?= $ar ? 'حدّث الحزمة وأعد نشر الأصول عند الحاجة' : 'Update the package and republish assets when needed' ?></h2>
         <p><?= $ar
-            ? 'نفّذ الأمرين في بيئة التطوير، ثم اختبر اللوحة. إذا ثبّتّ إصدارًا أقدم بقيد محدّد، استخدم الأمر البديل أدناه.'
-            : 'Run both commands in development, then check your panel. If you pinned an older version, use the alternative below.' ?></p>
-        <?php $snippet('Shell', "composer update filament-dga/filament-dga-components\nphp artisan filament:assets"); ?>
+            ? 'إذا كنت تستخدم v0.1.13، حدّث الحزمة فقط. لم تتغيّر ملفات الأصول.'
+            : 'Already on v0.1.13? Update the package only. The assets are unchanged.' ?></p>
+        <?php $snippet('Shell', "composer update filament-dga/filament-dga-components"); ?>
         <details>
             <summary><?= $ar ? 'الترقية من إصدار محدّد أو تجريبي' : 'Upgrading from a pinned version or preview' ?></summary>
-            <?php $snippet('Shell', "composer require \"filament-dga/filament-dga-components:^0.1.13\"\nphp artisan filament:assets"); ?>
+            <?php $snippet('Shell', "composer require \"filament-dga/filament-dga-components:^0.1.14\""); ?>
         </details>
         <p><?php if ($ar) { ?>
-            احفظ <code>composer.lock</code> في المستودع. عند النشر، شغّل <code>composer install</code> ثم <code>php artisan filament:assets</code>.
+            إذا كنت تحدّث الحزمة من إصدار أقدم من v0.1.13، فشغّل <code>php artisan filament:assets</code> بعد التحديث. احفظ <code>composer.lock</code> في المستودع، ثم شغّل <code>composer install</code> عند النشر.
         <?php } else { ?>
-            Commit <code>composer.lock</code>. On deployment, run <code>composer install</code> followed by <code>php artisan filament:assets</code>.
+            If upgrading from before v0.1.13, run <code>php artisan filament:assets</code> after the update. Commit <code>composer.lock</code>, then run <code>composer install</code> on deployment.
         <?php } ?></p>
         <h2><?= $ar ? 'هل ما زال المظهر كما هو؟' : 'Still seeing the old styles?' ?></h2>
         <ul>

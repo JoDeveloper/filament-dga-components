@@ -105,7 +105,9 @@ DgaDatePicker::make('start_date')->calendar('hijri'),
 
 ## Updates and support
 
-For the latest full-mode controls, upgrade to v0.1.13 or later and run `php artisan filament:assets`. If the panel still looks unchanged, check the [troubleshooting guide](docs/README.md#troubleshooting).
+Using Laravel 12 with PHP 8.6? Upgrade to v0.1.14 or later for the [session fix](docs/installation.md#requirements). You can keep your current session driver.
+
+If you’re upgrading from before v0.1.13, run `php artisan filament:assets` to publish the latest full-mode controls. If the panel still looks unchanged, check the [troubleshooting guide](docs/README.md#troubleshooting).
 
 [Upgrade instructions](docs/installation.md#updates) · [Changelog](CHANGELOG.md) · [Accessibility](docs/accessibility.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [MIT license](LICENSE)
 

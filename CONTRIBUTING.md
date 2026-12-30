@@ -87,7 +87,7 @@ The automated result covers names, roles, focus and state in Chromium, Firefox a
 
 ## Verify changes
 
-The GitHub workflow tests PHP 8.3 and 8.4 with both Laravel 12 and 13. The lockfile targets PHP 8.3 and Laravel 13. Regenerate it on PHP 8.3 so contributors can run `composer install` on either runtime. It also verifies the archive, asset build and selected Chromium fixtures. Run the full visual and [accessibility checks](docs/accessibility.md) locally before a release.
+The GitHub workflow tests PHP 8.3 and 8.4 with both Laravel 12 and 13. It also runs the suite and fresh installation on Laravel 12 with PHP 8.6 to catch session regressions. The lockfile targets PHP 8.3 and Laravel 13. Regenerate it on PHP 8.3 so contributors can run `composer install` on either runtime. The workflow also verifies the archive, asset build and selected Chromium fixtures. Run the full visual and [accessibility checks](docs/accessibility.md) locally before a release.
 
 Run the focused checks while iterating, then run the full sequence before review.
 

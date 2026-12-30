@@ -19,6 +19,9 @@ jobs:
       matrix:
         php: ['8.3', '8.4']
         laravel: [12, 13]
+        include:
+          - php: '8.6'
+            laravel: 12
     name: Laravel ${{ matrix.laravel }} · PHP ${{ matrix.php }}
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5

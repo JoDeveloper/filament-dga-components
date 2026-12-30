@@ -8,10 +8,12 @@ Install the package once, then choose the setup for a [Filament panel](#filament
 
 | Dependency | Composer constraint | Tested versions |
 | --- | --- | --- |
-| PHP | `^8.3` | 8.3.38, 8.4.29 |
+| PHP | `^8.3` | 8.3.38, 8.4.29, 8.6.1 |
 | Laravel | `^12.0` or `^13.0` | 12.78.0, 13.49.0 |
 | Filament | `^5.12.7` | 5.12.7 |
 | Livewire | `^4.4.9` | 4.4.14 |
+
+Using Laravel 12 with PHP 8.6? Install v0.1.14 or later to avoid a session startup error. Keep your existing session driver. The package routes two warnings about future PHP session methods to Laravel’s deprecation channel. [Laravel 12 officially supports PHP through 8.5](https://laravel.com/docs/12.x/releases#support-policy), and its container can still emit `spl_object_hash()` deprecations on PHP 8.6.
 
 Deploying on PHP 8.3? Resolve your application’s lockfile on PHP 8.3 or set Composer’s `config.platform.php` to the deployment version. Run `composer check-platform-reqs` on the target host.
 
@@ -115,12 +117,14 @@ php artisan vendor:publish --tag=filament-dga-lang
 
 ## Updates
 
-Review the [changelog](../CHANGELOG.md), then update and test in development. If you installed the theme preview or pinned an older version, run `composer require "filament-dga/filament-dga-components:^0.1.13"` in place of the update command below.
+Review the [changelog](../CHANGELOG.md), then update and test in development. If you installed the theme preview or pinned an older version, run `composer require "filament-dga/filament-dga-components:^0.1.14"` in place of the update command below.
 
 ```sh
 composer update filament-dga/filament-dga-components
 php artisan filament:assets
 ```
+
+When updating from v0.1.13 to v0.1.14, you can skip `php artisan filament:assets` because the assets are unchanged.
 
 Commit the application’s `composer.lock`. On deployment, run `composer install`, republish assets and rebuild any configuration or view caches your application uses. The panel theme is loaded by the plugin registered on that panel, so republishing assets alone does not enable it. See [troubleshooting](README.md#troubleshooting) if a page still uses old styles.
 

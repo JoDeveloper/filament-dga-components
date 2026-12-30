@@ -39,8 +39,8 @@ $guides = [
     'updates' => [
         'icon' => 'arrow-path',
         'keywords' => ['upgrade', 'filament:assets', 'الترقية'],
-        'en' => ['name' => 'Updates and troubleshooting', 'intro' => 'Get the DGA dropdowns and file upload area in full mode with v0.1.13.'],
-        'ar' => ['name' => 'التحديث وحل المشكلات', 'intro' => 'حدّث إلى الإصدار v0.1.13 لتفعيل قوائم DGA المنسدلة ومنطقة رفع الملفات في الوضع الكامل.'],
+        'en' => ['name' => 'Updates and troubleshooting', 'intro' => 'Upgrade to v0.1.14 for the full-mode DGA controls and Laravel 12 session compatibility on PHP 8.6.'],
+        'ar' => ['name' => 'التحديث وحل المشكلات', 'intro' => 'حدّث إلى الإصدار v0.1.14 للحصول على عناصر DGA في الوضع الكامل وتوافق جلسات Laravel 12 مع PHP 8.6.'],
     ],
 ];
 $descriptions = json_decode(file_get_contents(__DIR__.'/descriptions.json'), true, flags: JSON_THROW_ON_ERROR);

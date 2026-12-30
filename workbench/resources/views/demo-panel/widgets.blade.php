@@ -69,7 +69,7 @@
         </span>
         <div class="fi-filament-info-widget-main">
             <h2 class="fi-filament-info-widget-heading" id="native-filament-info-heading">Filament DGA</h2>
-            <p class="fi-filament-info-widget-version">{{ $ar ? 'سمة اللوحة v0.1.13' : 'Panel theme v0.1.13' }}</p>
+            <p class="fi-filament-info-widget-version">{{ $ar ? 'سمة اللوحة v0.1.14' : 'Panel theme v0.1.14' }}</p>
         </div>
         <nav class="fi-filament-info-widget-links" aria-label="{{ $ar ? 'روابط المعلومات' : 'Information links' }}">
             <a href="https://github.com/JoDeveloper/filament-dga-components" rel="noopener noreferrer">{{ $ar ? 'المصدر' : 'Source' }}</a>

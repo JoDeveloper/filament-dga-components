@@ -133,9 +133,40 @@ try {
         const panelUrl = language === 'ar' ? 'panel-theme.html#ar' : 'panel-theme.html'
         assert.equal(await article.locator('a[href="' + panelUrl + '"]').count(), 1)
         assert.deepEqual(await article.locator('.snippet pre code').allTextContents(), setupCode)
+        const installationText = await article.innerText()
+        assert.match(
+            installationText,
+            language === 'ar' ? /Laravel 12 مع PHP 8\.6/ : /Laravel 12 with PHP 8\.6/,
+            language + ' installation guide explains PHP 8.6 session compatibility',
+        )
+        assert.match(
+            installationText,
+            language === 'ar' ? /الإبقاء على مشغّل الجلسات الذي ضبطته/ : /keeps your configured session driver/,
+            language + ' installation guide preserves the configured session driver',
+        )
+        assert.equal(
+            await article.locator('a[href="https://laravel.com/docs/12.x/releases#support-policy"]').count(),
+            1,
+            language + ' links to Laravel 12 official PHP support range',
+        )
         for (const button of await article.locator('[data-copy]').all()) await button.click()
         assert.deepEqual(await page.evaluate(() => window.__demoCopied.splice(0)), setupCode)
 
+        await page.goto(fileUrl + guideHash('updates', language))
+        await waitForGuide('updates', language)
+        const latestUpdate = article.locator('.snippet pre code').first()
+        assert.equal(await latestUpdate.textContent(), 'composer update filament-dga/filament-dga-components')
+        const pinnedUpdate = article.locator('.snippet pre code').nth(1)
+        assert.match(await pinnedUpdate.textContent(), /filament-dga-components:\^0\.1\.14/)
+        assert.doesNotMatch(await pinnedUpdate.textContent(), /filament:assets/)
+        assert.match(
+            await article.innerText(),
+            language === 'ar' ? /تستخدم v0\.1\.13، حدّث الحزمة فقط/ : /Already on v0\.1\.13\? Update the package only/,
+            language + ' v0.1.13 users do not republish unchanged assets',
+        )
+
+        await page.goto(fileUrl + guideHash('installation', language))
+        await waitForGuide('installation', language)
         await article.locator('a[href="' + guideHash('examples', language) + '"]').click()
         await waitForGuide('examples', language)
         const pickerExamples = article.locator('.picker-examples')
