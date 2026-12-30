@@ -105,7 +105,7 @@ DgaDatePicker::make('start_date')->calendar('hijri'),
 
 ## Updates and support
 
-Using Laravel 12 with PHP 8.6? Upgrade to v0.1.14 or later for the [session fix](docs/installation.md#requirements). You can keep your current session driver.
+Using Laravel 12 with PHP 8.6? [Upgrade to v0.1.15 or later](docs/installation.md#updates) to fix session startup errors and repeated `spl_object_hash()` notices from the container. Keep your current session driver.
 
 If you’re upgrading from before v0.1.13, run `php artisan filament:assets` to publish the latest full-mode controls. If the panel still looks unchanged, check the [troubleshooting guide](docs/README.md#troubleshooting).
 

@@ -4,6 +4,14 @@
 
 This independent community package has no affiliation with Saudi Arabia’s Digital Government Authority.
 
+<a id="0115-2026-12-30"></a>
+
+## [0.1.15](https://github.com/JoDeveloper/filament-dga-components/tree/v0.1.15) · 2026-12-30
+
+- Fixed repeated `spl_object_hash()` deprecation notices during application startup and Artisan commands on Laravel 12 with PHP 8.6. The container keeps the same keys for closure bindings. Other warnings and deprecations remain visible.
+- Added regression tests for nested closures, contextual bindings and the PHP and Laravel version checks.
+- From v0.1.13 or v0.1.14, run `composer update filament-dga/filament-dga-components`. The published assets are unchanged. [Upgrade guide](docs/installation.md#updates).
+
 <a id="0114-2026-12-30"></a>
 
 ## [0.1.14](https://github.com/JoDeveloper/filament-dga-components/tree/v0.1.14) · 2026-12-30

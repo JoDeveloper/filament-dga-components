@@ -133,7 +133,7 @@ DgaDatePicker::make('start_date')->calendar('hijri'),
 
 ## التحديث والدعم
 
-إذا كنت تستخدم Laravel 12 مع PHP 8.6، فحدّث الحزمة إلى الإصدار <span dir="ltr">`v0.1.14`</span> أو أحدث للحصول على [إصلاح الجلسات](docs/installation.ar.md#requirements). يمكنك الإبقاء على مشغّل الجلسات الحالي.
+إذا كنت تستخدم Laravel 12 مع PHP 8.6، [فحدّث الحزمة إلى الإصدار v0.1.15 أو أحدث](docs/installation.ar.md#updates) لمعالجة أخطاء بدء الجلسة وتنبيهات `spl_object_hash()` المتكررة من حاوية الخدمات. يمكنك الإبقاء على مشغّل الجلسات الحالي.
 
 إذا كنت تحدّث الحزمة من إصدار أقدم من <span dir="ltr">`v0.1.13`</span>، فشغّل <span dir="ltr">`php artisan filament:assets`</span> لنشر أحدث عناصر التحكم في الوضع الكامل. إذا بقي مظهر اللوحة كما هو، راجع [دليل حلّ المشكلات](docs/README.ar.md#troubleshooting).
 

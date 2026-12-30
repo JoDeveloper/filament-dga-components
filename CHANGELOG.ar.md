@@ -8,6 +8,14 @@
 
 هذا المشروع حزمة مجتمعية مستقلة وغير رسمية، ولا تتبع هيئة الحكومة الرقمية السعودية.
 
+<a id="0115-2026-12-30"></a>
+
+## [0.1.15](https://github.com/JoDeveloper/filament-dga-components/tree/v0.1.15) · 2026-12-30
+
+- عالجنا تكرار تنبيهات إهمال `spl_object_hash()` عند بدء التطبيق وتشغيل أوامر Artisan في Laravel 12 مع PHP 8.6. تحتفظ حاوية الخدمات بمفاتيح ربط الدوال المجهولة نفسها وتبقى التحذيرات والتنبيهات الأخرى ظاهرة.
+- أضفنا اختبارات للدوال المجهولة المتداخلة وربط الخدمات حسب السياق والتحقّق من إصدارات PHP وLaravel.
+- عند التحديث من v0.1.13 أو v0.1.14، يكفي تشغيل <span dir="ltr">`composer update filament-dga/filament-dga-components`</span>. لم تتغيّر الأصول المنشورة. [دليل التحديث](docs/installation.ar.md#updates).
+
 <a id="0114-2026-12-30"></a>
 
 ## [0.1.14](https://github.com/JoDeveloper/filament-dga-components/tree/v0.1.14) · 2026-12-30

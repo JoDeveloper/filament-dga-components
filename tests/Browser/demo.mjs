@@ -137,13 +137,15 @@ try {
         assert.match(
             installationText,
             language === 'ar' ? /Laravel 12 مع PHP 8\.6/ : /Laravel 12 with PHP 8\.6/,
-            language + ' installation guide explains PHP 8.6 session compatibility',
+            language + ' installation guide explains Laravel 12 PHP 8.6 compatibility',
         )
         assert.match(
             installationText,
-            language === 'ar' ? /الإبقاء على مشغّل الجلسات الذي ضبطته/ : /keeps your configured session driver/,
+            language === 'ar' ? /الإبقاء على مشغّل الجلسات الذي ضبطته/ : /keeping your configured session driver/,
             language + ' installation guide preserves the configured session driver',
         )
+        assert.match(installationText, /v0\.1\.15/)
+        assert.match(installationText, /spl_object_hash\(\)/)
         assert.equal(
             await article.locator('a[href="https://laravel.com/docs/12.x/releases#support-policy"]').count(),
             1,
@@ -157,13 +159,14 @@ try {
         const latestUpdate = article.locator('.snippet pre code').first()
         assert.equal(await latestUpdate.textContent(), 'composer update filament-dga/filament-dga-components')
         const pinnedUpdate = article.locator('.snippet pre code').nth(1)
-        assert.match(await pinnedUpdate.textContent(), /filament-dga-components:\^0\.1\.14/)
+        assert.match(await pinnedUpdate.textContent(), /filament-dga-components:\^0\.1\.15/)
         assert.doesNotMatch(await pinnedUpdate.textContent(), /filament:assets/)
         assert.match(
             await article.innerText(),
-            language === 'ar' ? /تستخدم v0\.1\.13، حدّث الحزمة فقط/ : /Already on v0\.1\.13\? Update the package only/,
-            language + ' v0.1.13 users do not republish unchanged assets',
+            language === 'ar' ? /v0\.1\.13 أو v0\.1\.14، حدّث الحزمة فقط/ : /Already on v0\.1\.13 or v0\.1\.14\? Update the package only/,
+            language + ' v0.1.13 and v0.1.14 users do not republish unchanged assets',
         )
+        assert.match(await article.innerText(), /spl_object_hash\(\)/)
 
         await page.goto(fileUrl + guideHash('installation', language))
         await waitForGuide('installation', language)

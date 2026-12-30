@@ -24,9 +24,9 @@ foreach (['en', 'ar'] as $locale) {
             <span dir="ltr">Livewire 4.4.9+</span>
         </div>
         <p><?php if ($ar) { ?>
-            إذا كنت تستخدم Laravel 12 مع PHP 8.6، فإن الإصدار v0.1.14 يعالج خطأً عند بدء الجلسة مع الإبقاء على مشغّل الجلسات الذي ضبطته. <a href="https://laravel.com/docs/12.x/releases#support-policy">يدعم Laravel 12 رسميًا إصدارات PHP حتى 8.5</a>.
+            إذا كنت تستخدم Laravel 12 مع PHP 8.6، فإن الإصدار v0.1.14 أصلح خطأ بدء الجلسة مع الإبقاء على مشغّل الجلسات الذي ضبطته. ويزيل الإصدار v0.1.15 تحذير إهمال <code>spl_object_hash()</code> من حاوية Laravel. <a href="https://laravel.com/docs/12.x/releases#support-policy">يدعم Laravel 12 رسميًا إصدارات PHP حتى 8.5</a>.
         <?php } else { ?>
-            Using Laravel 12 with PHP 8.6? Version v0.1.14 fixes a session startup error and keeps your configured session driver. <a href="https://laravel.com/docs/12.x/releases#support-policy">Laravel 12 officially supports PHP through 8.5</a>.
+            Using Laravel 12 with PHP 8.6? Version v0.1.14 fixed a session startup error while keeping your configured session driver. Version v0.1.15 also removes the container's <code>spl_object_hash()</code> deprecation. <a href="https://laravel.com/docs/12.x/releases#support-policy">Laravel 12 officially supports PHP through 8.5</a>.
         <?php } ?></p>
         <ol class="setup">
             <li>
@@ -233,12 +233,12 @@ CODE); ?>
     <template id="updates-<?= $locale ?>">
         <h2><?= $ar ? 'حدّث الحزمة وأعد نشر الأصول عند الحاجة' : 'Update the package and republish assets when needed' ?></h2>
         <p><?= $ar
-            ? 'إذا كنت تستخدم v0.1.13، حدّث الحزمة فقط. لم تتغيّر ملفات الأصول.'
-            : 'Already on v0.1.13? Update the package only. The assets are unchanged.' ?></p>
+            ? 'إذا كنت تستخدم v0.1.13 أو v0.1.14، حدّث الحزمة فقط. لم تتغيّر ملفات الأصول. أصلح v0.1.14 خطأ بدء الجلسة مع الحفاظ على مشغّلها المضبوط، ويزيل v0.1.15 تحذير إهمال spl_object_hash() في Laravel 12 مع PHP 8.6.'
+            : 'Already on v0.1.13 or v0.1.14? Update the package only. The assets are unchanged. v0.1.14 fixed a session startup error while preserving your configured driver. v0.1.15 fixes the spl_object_hash() deprecation in Laravel 12 with PHP 8.6.' ?></p>
         <?php $snippet('Shell', "composer update filament-dga/filament-dga-components"); ?>
         <details>
             <summary><?= $ar ? 'الترقية من إصدار محدّد أو تجريبي' : 'Upgrading from a pinned version or preview' ?></summary>
-            <?php $snippet('Shell', "composer require \"filament-dga/filament-dga-components:^0.1.14\""); ?>
+            <?php $snippet('Shell', "composer require \"filament-dga/filament-dga-components:^0.1.15\""); ?>
         </details>
         <p><?php if ($ar) { ?>
             إذا كنت تحدّث الحزمة من إصدار أقدم من v0.1.13، فشغّل <code>php artisan filament:assets</code> بعد التحديث. احفظ <code>composer.lock</code> في المستودع، ثم شغّل <code>composer install</code> عند النشر.
