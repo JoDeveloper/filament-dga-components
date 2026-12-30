@@ -4,6 +4,14 @@
 
 This independent community package has no affiliation with Saudi Arabia’s Digital Government Authority.
 
+<a id="0111-2026-12-30"></a>
+
+## [0.1.11](https://github.com/JoDeveloper/filament-dga-components/tree/v0.1.11) · 2026-12-30
+
+- The [demo](https://jodeveloper.github.io/filament-dga-components/#installation) opens with copyable installation steps in English and Arabic. Compare plugin modes, try Filament and Blade examples, and find update instructions alongside all 70 components.
+- The [panel preview](https://jodeveloper.github.io/filament-dga-components/panel-theme.html) links back to setup in the selected language. Existing component and variant links still work.
+- This release changes documentation and the demo only. Applications on v0.1.10 can keep their existing setup and published assets.
+
 <a id="0110-2026-12-30"></a>
 
 ## [0.1.10](https://github.com/JoDeveloper/filament-dga-components/tree/v0.1.10) · 2026-12-30

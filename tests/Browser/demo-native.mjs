@@ -345,7 +345,7 @@ async function verify(locale, width) {
         await page.locator('[data-route]').evaluateAll((items) => items.map((e) => e.dataset.route)),
         routes,
     )
-    assert.match(await page.locator('#guide').textContent(), /\^0\.1\.10\b/)
+    assert.match(await page.locator('#guide').textContent(), /\^0\.1\.11\b/)
     const inventory = { light: new Set(), dark: new Set() }
     for (const [slug, required] of Object.entries(coverage)) {
         if (width === 320) await page.locator('#page-select').selectOption(slug)

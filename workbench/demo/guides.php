@@ -157,7 +157,7 @@ CODE); ?>
         <?php $snippet('Shell', "composer update filament-dga/filament-dga-components\nphp artisan filament:assets"); ?>
         <details>
             <summary><?= $ar ? 'الترقية من إصدار محدّد أو تجريبي' : 'Upgrading from a pinned version or preview' ?></summary>
-            <?php $snippet('Shell', "composer require \"filament-dga/filament-dga-components:^0.1.10\"\nphp artisan filament:assets"); ?>
+            <?php $snippet('Shell', "composer require \"filament-dga/filament-dga-components:^0.1.11\"\nphp artisan filament:assets"); ?>
         </details>
         <p><?php if ($ar) { ?>
             احفظ <code>composer.lock</code> في المستودع. عند النشر، شغّل <code>composer install</code> ثم <code>php artisan filament:assets</code>.

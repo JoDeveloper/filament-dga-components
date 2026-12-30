@@ -8,7 +8,7 @@
     "support": {
         "issues": "https://github.com/JoDeveloper/filament-dga-components/issues",
         "source": "https://github.com/JoDeveloper/filament-dga-components",
-        "docs": "https://github.com/JoDeveloper/filament-dga-components/blob/main/docs/README.md",
+        "docs": "https://jodeveloper.github.io/filament-dga-components/#installation",
         "security": "https://github.com/JoDeveloper/filament-dga-components/blob/main/SECURITY.md"
     },
     "require": {

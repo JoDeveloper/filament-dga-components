@@ -118,7 +118,7 @@ Browse 14 sections from the sidebar or use the page picker on mobile. Press `Ctr
 
 Use the top bar to switch languages on the same example. Choose **Light**, **Dark** or **System**, then turn **DGA theme** off to compare the result with default Filament. Open **Theme setup** to copy the configuration.
 
-GitHub Pages uses the v0.1.10 panel stylesheet and sample charts. The demo simulates actions in the browser with sample data. Files and sign-in details stay on your device, and reloading clears your changes. Use the local workbench or your application panel to test Livewire and server validation.
+GitHub Pages uses the v0.1.11 panel stylesheet and sample charts. The demo simulates actions in the browser with sample data. Files and sign-in details stay on your device, and reloading clears your changes. Use the local workbench or your application panel to test Livewire and server validation.
 
 ## Local workbench preview
 

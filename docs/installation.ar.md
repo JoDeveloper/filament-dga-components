@@ -151,7 +151,7 @@ php artisan vendor:publish --tag=filament-dga-lang
 
 ## تحديث الحزمة
 
-راجع [سجل التغييرات](../CHANGELOG.ar.md)، ثم حدّث الحزمة واختبرها في بيئة التطوير. إذا كنت تستخدم النسخة التجريبية للسمة أو قيّدت الحزمة بإصدار أقدم، فنفّذ <span dir="ltr">`composer require "filament-dga/filament-dga-components:^0.1.10"`</span> بدلًا من أمر التحديث أدناه.
+راجع [سجل التغييرات](../CHANGELOG.ar.md)، ثم حدّث الحزمة واختبرها في بيئة التطوير. إذا كنت تستخدم النسخة التجريبية للسمة أو قيّدت الحزمة بإصدار أقدم، فنفّذ <span dir="ltr">`composer require "filament-dga/filament-dga-components:^0.1.11"`</span> بدلًا من أمر التحديث أدناه.
 
 <div dir="ltr">
 
