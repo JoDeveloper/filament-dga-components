@@ -39,7 +39,7 @@ Keep the version out of `composer.json`. Composer reads it from [version control
 
 ## Online demo
 
-Each push to `main` updates the [component explorer](https://jodeveloper.github.io/filament-dga-components/) and [panel theme demo](https://jodeveloper.github.io/filament-dga-components/panel-theme.html) after all four test jobs pass. GitHub Pages serves only the tested `index.html` and `panel-theme.html`. Both support English and Arabic. Pull requests and private repositories skip deployment.
+Each push to `main` updates the [guides and component explorer](https://jodeveloper.github.io/filament-dga-components/) and [panel theme demo](https://jodeveloper.github.io/filament-dga-components/panel-theme.html) after all four test jobs pass. GitHub Pages serves only the tested `index.html` and `panel-theme.html`. Both support English and Arabic. Pull requests and private repositories skip deployment.
 
 Open both links in a signed-out browser. If the site is out of date, confirm **GitHub Actions** is the source in [Pages settings](https://github.com/JoDeveloper/filament-dga-components/settings/pages) and run [Package checks](https://github.com/JoDeveloper/filament-dga-components/actions/workflows/tests.yml) on `main`. You can also [build the demo offline](../CONTRIBUTING.md#offline-demo).
 

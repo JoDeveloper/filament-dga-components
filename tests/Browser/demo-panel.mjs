@@ -53,7 +53,10 @@ async function assertPanelState(page, locale, width) {
 
     const components = page.locator('#components')
     assert.equal(await components.count(), 1)
-    assert.equal(await components.getAttribute('href'), arabic ? 'index.html#ar/button' : 'index.html')
+    assert.equal(await components.getAttribute('href'), arabic ? 'index.html#ar/button' : 'index.html#button')
+
+    const installation = arabic ? 'index.html#ar/installation' : 'index.html#installation'
+    assert.equal(await page.locator('#docs-installation').getAttribute('href'), installation)
 
     const theme = page.locator('#theme')
     assert.equal(await theme.count(), 1)
@@ -96,6 +99,7 @@ async function assertPanelState(page, locale, width) {
     await assertAccessible(page, state + ' guide')
     assert.match(await guide.innerText(), /panelTheme\(\)/)
     assert.match(await guide.innerText(), /filament-dga-panel\.css/)
+    assert.equal(await guide.locator('#guide-installation').getAttribute('href'), installation)
     await page.keyboard.press('Escape')
     await guide.waitFor({ state: 'hidden' })
 

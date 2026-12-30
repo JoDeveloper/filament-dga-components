@@ -184,24 +184,15 @@ body :where(a, button, input, select, summary, [tabindex]):focus-visible {
     font-size: 14px;
 }
 #help {
-    background: var(--app-accent);
-    color: var(--app-bg);
-    padding-inline: 15px;
-    height: 39px;
-    margin-inline-start: 9px;
-}
-#help:hover {
-    filter: brightness(0.89);
+    color: var(--app-muted);
 }
 #panel-theme {
-    background: var(--app-soft);
-    border: 1px solid var(--app-edge);
-    color: var(--app-accent);
+    background: var(--app-accent);
+    color: var(--app-bg);
     font-weight: 600;
 }
 #panel-theme:hover {
-    background: var(--app-hover);
-    color: var(--app-ink);
+    filter: brightness(0.9);
 }
 #theme .icon + svg,
 .dark #theme svg:first-child,
@@ -272,7 +263,12 @@ body :where(a, button, input, select, summary, [tabindex]):focus-visible {
 .nav-title {
     gap: 9px;
     font-size: 16px;
-    padding: 0 24px 12px;
+    padding: 0 10px 8px;
+}
+#guide-links {
+    margin-bottom: 18px;
+    padding-bottom: 18px;
+    border-block-end: 1px solid var(--app-edge);
 }
 #count {
     font-size: 12px;
@@ -325,6 +321,9 @@ body :where(a, button, input, select, summary, [tabindex]):focus-visible {
     border-radius: 7px;
     font-weight: 500;
     margin-block: 1px;
+}
+#menu a[data-guide] {
+    line-height: 1.4;
 }
 #menu a:hover {
     background: var(--app-hover);
@@ -401,6 +400,120 @@ body :where(a, button, input, select, summary, [tabindex]):focus-visible {
     line-height: 1.65;
     color: var(--app-muted);
     margin: 0 0 28px;
+}
+#documentation {
+    line-height: 1.7;
+    margin-bottom: 32px;
+    overflow-wrap: anywhere;
+}
+#documentation h2 {
+    font-size: 22px;
+    line-height: 1.4;
+    margin: 30px 0 8px;
+}
+#documentation p {
+    margin: 8px 0 14px;
+}
+#documentation :is(p, li, dt, dd) > code {
+    direction: ltr;
+    unicode-bidi: isolate;
+    color: var(--app-accent);
+    background: var(--app-hover);
+    border-radius: 4px;
+    padding: 2px 5px;
+    font: 0.87em var(--mono);
+}
+#documentation a {
+    color: var(--app-accent);
+    text-underline-offset: 3px;
+    font-weight: 600;
+}
+#documentation a:hover {
+    text-decoration-thickness: 2px;
+}
+.requirements {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 20px;
+    font-size: 14px;
+    border-block: 1px solid var(--app-edge);
+    padding-block: 13px;
+}
+.requirements span {
+    color: var(--app-muted);
+    font-weight: 500;
+    white-space: nowrap;
+}
+.setup {
+    padding: 0;
+    list-style: none;
+    counter-reset: step;
+}
+.setup li {
+    position: relative;
+    padding-inline-start: 46px;
+    counter-increment: step;
+}
+.setup li::before {
+    content: counter(step);
+    background: var(--app-soft);
+    color: var(--app-accent);
+    position: absolute;
+    inset-inline-start: 0;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+}
+.modes {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    border-block-end: 1px solid var(--app-edge);
+}
+.modes :is(dt, dd) {
+    padding: 16px 0;
+    margin: 0;
+    border-block-start: 1px solid var(--app-edge);
+}
+.modes dt {
+    padding-inline-end: 22px;
+}
+#documentation details {
+    margin-block: 16px;
+}
+#documentation summary {
+    cursor: pointer;
+    color: var(--app-accent);
+    font-weight: 600;
+}
+#documentation ul {
+    padding-inline-start: 22px;
+}
+#documentation ul li + li {
+    margin-top: 10px;
+}
+.guide-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+}
+.guide-actions a,
+.continue {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+.continue {
+    justify-content: end;
+    margin-block-start: 32px;
+    padding-top: 18px;
+    border-block-start: 1px solid var(--app-edge);
+}
+[dir='rtl'] .continue svg {
+    transform: scaleX(-1);
 }
 .panel {
     border: 1px solid var(--app-edge);
@@ -613,13 +726,50 @@ body :where(a, button, input, select, summary, [tabindex]):focus-visible {
     color: var(--app-accent);
     font-weight: 600;
 }
-.source {
+.source,
+.snippet {
     background: #14212a;
     color: #eef5f4;
     border-color: #23333d;
     margin-block: 24px;
     overflow: hidden;
     --app-focus: #84ebc6;
+}
+.snippet {
+    margin: 14px 0 18px;
+    border-radius: 10px;
+}
+.snippet .panel-head {
+    min-height: 42px;
+    height: auto;
+    border-color: #33434d;
+    padding-inline: 18px 8px;
+    gap: 8px;
+}
+.snippet .panel-head > span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: #b8c7cf;
+}
+.snippet .icon {
+    width: 17px;
+    height: 17px;
+}
+.snippet pre {
+    margin: 0;
+    padding: 14px 18px;
+    white-space: pre-wrap;
+}
+.snippet code {
+    font: 13.5px/1.8 var(--mono);
+}
+.snippet .line {
+    display: inline;
+}
+.snippet .line::before {
+    display: none;
 }
 .source .panel-head {
     border-color: #33434d;
@@ -645,18 +795,26 @@ body :where(a, button, input, select, summary, [tabindex]):focus-visible {
 .tabs button:hover {
     color: white;
 }
-#copy {
+#copy,
+.snippet .tool {
     font-size: 13px;
     color: #dbe6eb;
 }
-#copy:hover {
+.snippet .tool {
+    height: auto;
+    min-height: 36px;
+    white-space: normal;
+}
+#copy:hover,
+.snippet .tool:hover {
     background: #263841;
 }
 #code-panel {
     max-height: 410px;
     overflow: auto;
 }
-#code-panel:focus-visible {
+#code-panel:focus-visible,
+.snippet pre:focus-visible {
     outline-offset: -4px;
 }
 #code-panel pre {
@@ -882,6 +1040,34 @@ body:has(> dialog[open]) {
     }
 }
 @media (max-width: 540px) {
+    .requirements strong {
+        width: 100%;
+    }
+    .setup li {
+        padding-inline-start: 0;
+    }
+    .setup h2 {
+        padding-inline-start: 41px;
+    }
+    #documentation h2 {
+        font-size: 20px;
+    }
+    .modes {
+        display: block;
+    }
+    .modes dt {
+        padding-bottom: 5px;
+    }
+    .modes dd {
+        padding-top: 0;
+        border: none;
+    }
+    .snippet pre {
+        padding: 12px;
+    }
+    .snippet code {
+        font-size: 13px;
+    }
     .topbar {
         padding: 0 10px;
         gap: 4px;

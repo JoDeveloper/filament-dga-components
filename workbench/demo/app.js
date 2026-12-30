@@ -1,8 +1,13 @@
 // The data block contains only trusted, pre-rendered workbench examples.
 ;(() => {
     const byId = (id) => document.getElementById(id)
-    const { items, groups } = JSON.parse(byId('data').textContent)
+    const { items, groups, guides } = JSON.parse(byId('data').textContent)
+    const pages = { ...guides, ...items }
+    const documentation = byId('documentation')
+    const guideLinks = [...byId('menu').querySelectorAll('a[data-guide]')]
     const links = [...byId('menu').querySelectorAll('a[data-slug]')]
+    const navigation = [...guideLinks, ...links]
+    const pageKeys = navigation.map((link) => link.dataset.guide || link.dataset.slug)
     const search = byId('search')
     const sample = byId('sample')
     const state = byId('state')
@@ -13,13 +18,14 @@
     const root = document.documentElement
     const strings = {
         unofficial: ['Unofficial', 'غير رسمي'],
-        product: ['Component explorer', 'مستعرض المكوّنات'],
+        product: ['Documentation', 'التوثيق'],
+        start: ['Getting started', 'البدء'],
         panelTheme: ['Panel theme', 'سمة اللوحة'],
-        skip: ['Skip to preview', 'انتقل إلى المعاينة'],
-        menu: ['Browse components', 'تصفّح المكوّنات'],
+        skip: ['Skip to content', 'انتقل إلى المحتوى'],
+        menu: ['Browse documentation', 'تصفّح التوثيق'],
         components: ['Components', 'المكوّنات'],
-        search: ['Search components or variants', 'ابحث عن مكوّن أو نمط'],
-        noResults: ['No matching components.', 'لا توجد مكوّنات مطابقة.'],
+        search: ['Search docs', 'ابحث في التوثيق'],
+        noResults: ['No matching pages.', 'لا توجد صفحات مطابقة.'],
         preview: ['Live preview', 'معاينة تفاعلية'],
         state: ['Variant', 'النمط'],
         previewLanguage: ['Preview language', 'لغة المعاينة'],
@@ -49,7 +55,7 @@
         page: ['Page', 'الصفحة'],
         credits: ['Licenses', 'التراخيص'],
         close: ['Close', 'إغلاق'],
-        guide: ['Quick start', 'دليل البدء'],
+        guide: ['Demo help', 'دليل العرض'],
         about: [
             'Explore all 70 components offline. Examples run in this browser. Files and form values stay on your device.',
             'جرّب المكوّنات السبعين دون اتصال بالإنترنت. تعمل الأمثلة داخل المتصفح وتبقى ملفاتك وبياناتك على جهازك.',
@@ -70,7 +76,8 @@
             'مشروع مجتمعي مستقل وغير رسمي، لا يتبع هيئة الحكومة الرقمية السعودية.',
         ],
     }
-    let slug, lang, previewLang, previewDir, example, noticeTimeout, copyTimeout
+    let slug, lang, previewLang, previewDir, example, noticeTimeout
+    const copyTimers = new WeakMap()
     const previewOptions = document.querySelector('.preview-options')
     let revision = 0
     let tab = 'php'
@@ -98,15 +105,15 @@
             el.textContent = groups[el.dataset.group][ar ? 1 : 0]
         })
         search.placeholder = t('search')
-        for (const el of [menu, drawer]) el.setAttribute('aria-label', t('components'))
+        for (const el of [menu, drawer]) el.setAttribute('aria-label', t('product'))
         const toggle = byId('language').querySelector('span')
         toggle.lang = ar ? 'en' : 'ar'
         toggle.textContent = ar ? 'English' : 'العربية'
-        byId('brand').href = path('button')
+        byId('brand').href = path('installation')
         byId('panel-theme').href = 'panel-theme.html' + (ar ? '#ar' : '')
-        for (const link of links) {
-            link.href = path(link.dataset.slug)
-            link.querySelector('span').textContent = items[link.dataset.slug][lang].name
+        for (const link of guideLinks) {
+            link.href = path(link.dataset.guide)
+            link.querySelector('span').textContent = guides[link.dataset.guide][lang].name
         }
         setTheme(root.classList.contains('dark'))
     }
@@ -119,6 +126,14 @@
                 .replace(/[\p{M}\s_-]/gu, '')
                 .replaceAll('راسي', 'عمودي')
         const term = normalize(search.value)
+        for (const link of guideLinks) {
+            const key = link.dataset.guide
+            const guide = guides[key]
+            link.hidden = ![key, guide.en.name, guide.ar.name, ...guide.keywords].some((name) =>
+                normalize(name).includes(term),
+            )
+        }
+        byId('guide-links').hidden = guideLinks.every((link) => link.hidden)
         let count = 0
         for (const link of links) {
             const key = link.dataset.slug
@@ -142,7 +157,8 @@
             if (term && !group.hidden) group.open = true
         }
         byId('count').textContent = String(count)
-        byId('no-results').hidden = count !== 0
+        byId('component-heading').hidden = count === 0
+        byId('no-results').hidden = count !== 0 || !byId('guide-links').hidden
     }
     function clearSearch() {
         search.value = ''
@@ -164,11 +180,17 @@
             button.setAttribute('aria-selected', String(selected))
             if (selected) byId('code-panel').setAttribute('aria-labelledby', button.id)
         }
-        const code = byId('code')
+        highlight(byId('code'), example[tab])
+        clearTimeout(copyTimers.get(byId('copy')))
+        byId('code-panel').scrollTop = byId('code-panel').scrollLeft = 0
+        byId('copy').querySelector('span').textContent = t('copy')
+        byId('copy-result').textContent = ''
+    }
+    function highlight(code, text) {
         code.replaceChildren()
         const token =
             /('[^'\n]*'|"[^"\n]*"|\b(?:use|return|new|true|false|null|fn)\b|\bDga[A-Za-z]+|->\w+|x-dga::[\w-]+|\b\d+\b)/g
-        for (const line of example[tab].split('\n')) {
+        for (const line of text.split('\n')) {
             const row = document.createElement('span')
             row.className = 'line'
             line.split(token).forEach((part, index) => {
@@ -187,10 +209,19 @@
             if (code.childElementCount) code.append('\n')
             code.append(row)
         }
-        clearTimeout(copyTimeout)
-        byId('code-panel').scrollTop = byId('code-panel').scrollLeft = 0
-        byId('copy').querySelector('span').textContent = t('copy')
-        byId('copy-result').textContent = ''
+    }
+    function showGuide() {
+        ++revision
+        sample.replaceChildren()
+        document.title = guides[slug][lang].name + ' · Filament DGA'
+        const template = byId(slug + '-' + lang)
+        documentation.replaceChildren(template.content.cloneNode(true))
+        for (const block of documentation.querySelectorAll('.snippet')) {
+            const code = block.querySelector('code')
+            const button = block.querySelector('[data-copy]')
+            highlight(code, code.textContent)
+            button.onclick = () => copyCode(button, code)
+        }
     }
     function preview() {
         const current = items[slug][lang]
@@ -226,8 +257,8 @@
         const [route, query] = location.hash.split('?')
         const [, arabic, requested, variant] = route.match(/^#(ar\/)?([\w-]+)(?:\/([\w-]+))?$/) || []
         const settings = new URLSearchParams(query)
-        const selected = Object.hasOwn(items, requested) ? requested : 'button'
-        const locale = arabic ? 'ar' : 'en'
+        const selected = Object.hasOwn(pages, requested) ? requested : 'installation'
+        const locale = arabic || route === '#ar' ? 'ar' : 'en'
         const first = !slug
         const changed = lang !== locale
         if (drawer.open) drawer.close()
@@ -239,32 +270,43 @@
         previewDir = ['rtl', 'ltr'].includes(settings.get('dir')) ? settings.get('dir') : null
         if (changed) translate()
         clearSearch()
-        const item = items[slug]
+        const item = pages[slug]
+        const guide = Object.hasOwn(guides, slug)
         const current = item[lang]
-        byId('category').textContent = groups[item.category][lang === 'ar' ? 1 : 0]
+        byId('section').textContent = t(guide ? 'product' : 'components')
+        byId('category').textContent = guide ? t('start') : groups[item.category][lang === 'ar' ? 1 : 0]
         byId('title').textContent = current.name
         byId('intro').textContent = current.intro
-        const index = links.findIndex((a) => a.dataset.slug === slug)
-        for (const a of links) a.removeAttribute('aria-current')
-        const active = links[index]
+        const index = pageKeys.indexOf(slug)
+        menu.querySelector('[aria-current]')?.removeAttribute('aria-current')
+        const active = navigation[index]
         active.setAttribute('aria-current', 'page')
-        active.closest('details').open = true
+        if (!guide) active.closest('details').open = true
         for (const [id, offset] of [
             ['prev', -1],
             ['next', 1],
         ]) {
-            const key = links[(index + offset + links.length) % links.length].dataset.slug
+            const key = pageKeys[index + offset]
+            byId(id).hidden = !key
+            if (!key) continue
             byId(id).href = path(key)
-            label(byId(id), t(offset === 1 ? 'next' : 'previous') + ' · ' + items[key][lang].name)
+            label(byId(id), t(offset === 1 ? 'next' : 'previous') + ' · ' + pages[key][lang].name)
         }
-        state.replaceChildren(
-            new Option(t(slug === 'tabs' ? 'horizontal' : 'default'), 'default'),
-            ...Object.entries(current.states).map(([id, data]) => new Option(data.label, id)),
-        )
-        state.value = requested === slug && Object.hasOwn(current.states, variant) ? variant : 'default'
-        const canonical = previewPath()
+        documentation.hidden = !guide
+        for (const el of [byId('preview-slot'), document.querySelector('.source'), byId('tip')]) el.hidden = guide
+        if (guide) {
+            showGuide()
+        } else {
+            documentation.replaceChildren()
+            state.replaceChildren(
+                new Option(t(slug === 'tabs' ? 'horizontal' : 'default'), 'default'),
+                ...Object.entries(current.states).map(([id, data]) => new Option(data.label, id)),
+            )
+            state.value = Object.hasOwn(current.states, variant) ? variant : 'default'
+            preview()
+        }
+        const canonical = guide ? path(slug) : previewPath()
         if (location.hash && location.hash !== canonical) history.replaceState(null, '', canonical)
-        preview()
         if (!first && !changed) byId('title').focus({ preventScroll: true })
         window.scrollTo(0, 0)
         if (!drawer.contains(active)) active.scrollIntoView({ block: 'nearest' })
@@ -272,7 +314,7 @@
     window.addEventListener('hashchange', navigate)
     byId('theme').onclick = () => setTheme(!root.classList.contains('dark'))
     byId('language').onclick = () => {
-        location.hash = path(slug, lang === 'ar' ? 'en' : 'ar', state.value)
+        location.hash = path(slug, lang === 'ar' ? 'en' : 'ar', documentation.hidden ? state.value : 'default')
     }
     byId('skip').onclick = (event) => {
         event.preventDefault()
@@ -401,26 +443,27 @@
             byId(target).focus()
         }
     }
-    byId('copy').onclick = async () => {
-        const text = example[tab]
+    byId('copy').onclick = () => copyCode(byId('copy'), byId('code'), byId('copy-result'))
+    async function copyCode(button, code, status) {
         let result = t('copied')
         try {
-            await navigator.clipboard.writeText(text)
+            await navigator.clipboard.writeText(code.textContent)
         } catch {
             const range = document.createRange()
-            range.selectNodeContents(byId('code'))
+            range.selectNodeContents(code)
             const selection = getSelection()
             selection.removeAllRanges()
             selection.addRange(range)
             if (!document.execCommand('copy')) result = t('select')
             else selection.removeAllRanges()
         }
-        byId('copy-result').textContent = result
-        byId('copy').querySelector('span').textContent = result
-        clearTimeout(copyTimeout)
-        copyTimeout = setTimeout(() => {
-            byId('copy').querySelector('span').textContent = t('copy')
-        }, 2400)
+        if (status) status.textContent = result
+        const caption = button.querySelector('span')
+        caption.textContent = result
+        clearTimeout(copyTimers.get(button))
+        copyTimers.set(button, setTimeout(() => {
+            caption.textContent = t('copy')
+        }, 2400))
     }
     sample.addEventListener('click', (event) => {
         const link = event.target.closest('a[href]')

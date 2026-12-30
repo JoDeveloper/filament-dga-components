@@ -10,7 +10,7 @@ Use PHP 8.3 or 8.4, Composer 2, SQLite and the Node.js version supported by Vite
 
 ## Online and offline demos
 
-Try the [component explorer](https://jodeveloper.github.io/filament-dga-components/) or [panel theme](https://jodeveloper.github.io/filament-dga-components/panel-theme.html) in English and Arabic. Both demos run entirely in the browser.
+Open the [installation guide](https://jodeveloper.github.io/filament-dga-components/#installation), [component explorer](https://jodeveloper.github.io/filament-dga-components/#button) or [panel theme](https://jodeveloper.github.io/filament-dga-components/panel-theme.html) in English and Arabic. Both demo files run entirely in the browser.
 
 Build offline copies from the repository root.
 
@@ -20,7 +20,7 @@ npm ci
 npm run demo
 ```
 
-Open `test-results/demo/index.html` for the component explorer and `test-results/demo/panel-theme.html` for the native panel theme preview. Keep both files together because the language links between them are relative. Run `npm run demo:test` with Playwright Chromium installed to verify both files. Actions in the portable demos stay in the browser. For server-side validation, uploads and Livewire requests, use the [Laravel workbench](#set-up-the-workbench).
+Open `test-results/demo/index.html` for the guides and component explorer and `test-results/demo/panel-theme.html` for the native panel theme preview. Keep both files together because the links between them are relative. Run `npm run demo:test` with Playwright Chromium installed to verify both files. Actions in the portable demos stay in the browser. For server-side validation, uploads and Livewire requests, use the [Laravel workbench](#set-up-the-workbench).
 
 Define localized examples in `workbench/demo/variants/`. Each entry has an English label, an Arabic label and overrides for the default example. A fourth value selects a companion component such as `avatar-group` with its own properties. Run `php scripts/component-guide.php` to update the [variant guide](docs/variants.md) and `composer dga:guides` to verify both languages.
 

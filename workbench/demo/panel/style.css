@@ -147,8 +147,9 @@ html:not(.dark) #native-page :is(.fi-badge, .fi-wi-stats-overview-stat-descripti
 #range { margin-inline-end: auto; font-variant-numeric: tabular-nums }
 #saved { visibility: visible; max-width: none; background-color: var(--paper); color: var(--dga-panel-link, currentColor); padding: .75rem 1rem }
 #saved:empty { position: absolute; width: 1px; height: 1px; padding: 0; clip-path: inset(50%) }
-footer { font-size: .875rem; color: var(--quiet); justify-content: space-between }
-#credits { text-decoration: underline; text-underline-offset: .2em; padding-block: .35rem }
+footer { flex-wrap: wrap; font-size: .875rem; color: var(--quiet); justify-content: space-between }
+#credits, #docs-installation { text-decoration: underline; text-underline-offset: .2em; padding-block: .35rem }
+#guide-installation { color: var(--dga-panel-link, currentColor); text-underline-offset: .2em }
 body:has(dialog[open]) { overflow: hidden }
 dialog:modal {
     margin: auto;

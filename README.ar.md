@@ -8,7 +8,7 @@
 
 <a id="online-demo"></a>
 
-[معاينة اللوحة](https://jodeveloper.github.io/filament-dga-components/panel-theme.html#ar) · [تجربة المكوّنات](https://jodeveloper.github.io/filament-dga-components/#ar/button) · [التوثيق](docs/README.ar.md)
+[دليل التثبيت](https://jodeveloper.github.io/filament-dga-components/#ar/installation) · [معاينة اللوحة](https://jodeveloper.github.io/filament-dga-components/panel-theme.html#ar) · [تجربة المكوّنات](https://jodeveloper.github.io/filament-dga-components/#ar/button) · [التوثيق](docs/README.ar.md)
 
 [![أحدث إصدار مستقر على Packagist](https://img.shields.io/packagist/v/filament-dga/filament-dga-components)](https://packagist.org/packages/filament-dga/filament-dga-components)
 [![إجمالي التنزيلات على Packagist](https://img.shields.io/packagist/dt/filament-dga/filament-dga-components)](https://packagist.org/packages/filament-dga/filament-dga-components/stats)

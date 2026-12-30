@@ -14,7 +14,7 @@
 
 ## المعارض عبر الإنترنت ودون اتصال
 
-جرّب [معرض المكوّنات](https://jodeveloper.github.io/filament-dga-components/#ar/button) أو [سمة اللوحة](https://jodeveloper.github.io/filament-dga-components/panel-theme.html#ar) بالعربية والإنجليزية. تعمل المعاينتان بالكامل داخل المتصفّح.
+افتح [دليل التثبيت](https://jodeveloper.github.io/filament-dga-components/#ar/installation) أو [معرض المكوّنات](https://jodeveloper.github.io/filament-dga-components/#ar/button) أو [سمة اللوحة](https://jodeveloper.github.io/filament-dga-components/panel-theme.html#ar) بالعربية والإنجليزية. يعمل الملفان بالكامل داخل المتصفّح.
 
 أنشئ نسخًا تعمل دون اتصال بتنفيذ الأوامر التالية من جذر المستودع.
 
@@ -28,7 +28,7 @@ npm run demo
 
 </div>
 
-افتح `test-results/demo/index.html` لمعرض المكوّنات و`test-results/demo/panel-theme.html` لمعاينة سمة اللوحة الأصلية. أبقِ الملفين في المجلد نفسه لأن روابط اللغة بينهما نسبية. لاختبار الملفين، ثبّت Chromium عبر Playwright ثم شغّل `npm run demo:test`. تعمل التفاعلات في المعرضين داخل المتصفّح. لتجربة التحقّق على الخادم ورفع الملفات وطلبات Livewire، استخدم [بيئة عمل Laravel](#set-up-the-workbench).
+افتح `test-results/demo/index.html` للأدلة ومعرض المكوّنات و`test-results/demo/panel-theme.html` لمعاينة سمة اللوحة الأصلية. أبقِ الملفين في المجلد نفسه لأن الروابط بينهما نسبية. لاختبار الملفين، ثبّت Chromium عبر Playwright ثم شغّل `npm run demo:test`. تعمل التفاعلات في المعرضين داخل المتصفّح. لتجربة التحقّق على الخادم ورفع الملفات وطلبات Livewire، استخدم [بيئة عمل Laravel](#set-up-the-workbench).
 
 أضف الأمثلة إلى `workbench/demo/variants/`. لكل مثال تسمية بالإنجليزية وأخرى بالعربية وخصائص تعدّل المثال الافتراضي. يمكنك إضافة قيمة رابعة لاختيار مكوّن مرافق مثل `avatar-group` بخصائص مستقلة. نفّذ `php scripts/component-guide.php` لتحديث [دليل الأنماط](docs/variants.ar.md) ثم `composer dga:guides` للتحقّق من النسختين.
 

@@ -17,6 +17,32 @@ set_exception_handler(static function (Throwable $error): never {
 });
 
 $items = require __DIR__.'/catalog.php';
+$guides = [
+    'installation' => [
+        'icon' => 'arrow-down-tray',
+        'keywords' => ['composer', 'requirements', 'setup', 'المتطلبات', 'الإعداد'],
+        'en' => ['name' => 'Installation', 'intro' => 'Apply the DGA theme to an existing Filament panel. Keep your Filament imports, forms and validation.'],
+        'ar' => ['name' => 'التثبيت', 'intro' => 'طبّق سمة DGA على لوحة Filament الحالية مع الاحتفاظ بأسطر الاستيراد والنماذج وقواعد التحقّق.'],
+    ],
+    'plugin-modes' => [
+        'icon' => 'adjustments-horizontal',
+        'keywords' => ['->full()', '->panelTheme()', '->theme()', '->componentsOnly()', 'السمة'],
+        'en' => ['name' => 'Plugin modes', 'intro' => 'Choose one mode per panel. You can style the whole panel, keep its layout or add only the components you need.'],
+        'ar' => ['name' => 'أوضاع الإضافة', 'intro' => 'اختر وضعًا واحدًا لكل لوحة. يمكنك تنسيق اللوحة بالكامل أو الاحتفاظ بتخطيطها أو إضافة المكوّنات التي تحتاجها فقط.'],
+    ],
+    'examples' => [
+        'icon' => 'code-bracket',
+        'keywords' => ['Blade', 'schema', 'نموذج'],
+        'en' => ['name' => 'Examples', 'intro' => 'Use Filament fields alongside DGA components in a resource, or add a component to a standalone Blade page.'],
+        'ar' => ['name' => 'أمثلة', 'intro' => 'استخدم حقول Filament مع مكوّنات DGA في نموذج المورد، أو أضف مكوّنًا إلى صفحة Blade مستقلة.'],
+    ],
+    'updates' => [
+        'icon' => 'arrow-path',
+        'keywords' => ['upgrade', 'filament:assets', 'الترقية'],
+        'en' => ['name' => 'Updates and troubleshooting', 'intro' => 'The complete panel theme is included in full mode starting with v0.1.10.'],
+        'ar' => ['name' => 'التحديث وحل المشكلات', 'intro' => 'يشمل الوضع الكامل سمة اللوحة بأكملها بدءًا من الإصدار v0.1.10.'],
+    ],
+];
 $descriptions = json_decode(file_get_contents(__DIR__.'/descriptions.json'), true, flags: JSON_THROW_ON_ERROR);
 $usage = json_decode(file_get_contents('scripts/component-usage.json'), true, flags: JSON_THROW_ON_ERROR);
 $groups = [
@@ -134,7 +160,7 @@ $notices = [];
 foreach ($licenses as $file) {
     $notices[] = $file."\n\n".trim(file_get_contents($file));
 }
-$payload = json_encode(compact('items', 'groups'), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_THROW_ON_ERROR);
+$payload = json_encode(compact('items', 'groups', 'guides'), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_THROW_ON_ERROR);
 ob_start();
 require __DIR__.'/page.php';
 $html = ob_get_clean();

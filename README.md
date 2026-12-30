@@ -6,7 +6,7 @@ Give your existing Filament 5 panel the Saudi DGA look with `->full()`. Keep you
 
 <a id="online-demo"></a>
 
-[Preview the panel](https://jodeveloper.github.io/filament-dga-components/panel-theme.html) · [Try the components](https://jodeveloper.github.io/filament-dga-components/) · [Documentation](docs/README.md)
+[Installation guide](https://jodeveloper.github.io/filament-dga-components/#installation) · [Preview the panel](https://jodeveloper.github.io/filament-dga-components/panel-theme.html) · [Try the components](https://jodeveloper.github.io/filament-dga-components/#button) · [Documentation](docs/README.md)
 
 [![Latest stable version on Packagist](https://img.shields.io/packagist/v/filament-dga/filament-dga-components)](https://packagist.org/packages/filament-dga/filament-dga-components)
 [![Total downloads on Packagist](https://img.shields.io/packagist/dt/filament-dga/filament-dga-components)](https://packagist.org/packages/filament-dga/filament-dga-components/stats)

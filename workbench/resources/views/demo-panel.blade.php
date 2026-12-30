@@ -5,11 +5,13 @@
     $close = $ar ? 'إغلاق' : 'Close';
     $navigation = $ar ? 'استعراض مكوّنات Filament' : 'Browse Filament components';
     $find = $ar ? 'ابحث عن مكوّن' : 'Find a component';
+    $installation = $ar ? 'دليل التثبيت' : 'Installation guide';
+    $installationHref = $ar ? 'index.html#ar/installation' : 'index.html#installation';
 @endphp
 <a id="skip" class="skip" href="#panel-theme">{{ $ar ? 'انتقل إلى المحتوى' : 'Skip to content' }}</a>
 <header class="fi-topbar-ctn" data-native="Topbar">
     <div class="fi-topbar">
-        <a id="components" href="{{ $ar ? 'index.html#ar/button' : 'index.html' }}">
+        <a id="components" href="{{ $ar ? 'index.html#ar/button' : 'index.html#button' }}">
             <span class="wordmark fi-logo" data-native="Logo" dir="ltr">
                 <svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true">
                     <path d="M19 1 37 11 19 21 1 11Z" fill="#19a76b"/>
@@ -100,6 +102,7 @@
             <div id="native-page"></div>
             <footer>
                 <p>{{ $ar ? 'مشروع مجتمعي غير رسمي، لا يتبع هيئة الحكومة الرقمية السعودية.' : 'Unofficial community project. Independent of Saudi Arabia’s Digital Government Authority.' }}</p>
+                <a id="docs-installation" href="{{ $installationHref }}">{{ $installation }}</a>
                 <button id="credits" aria-haspopup="dialog">{{ $ar ? 'التراخيص' : 'Licenses' }}</button>
             </footer>
         </main>
@@ -111,9 +114,10 @@
         <button class="fi-icon-btn" data-close aria-label="{{ $close }}"><x-filament::icon icon="heroicon-o-x-mark" /></button>
     </div>
     <p>{{ $ar ? 'ثبّت الإصدار v0.1.10 أو أحدث في مشروع Laravel، ثم انشر ملفات الواجهة.' : 'Install v0.1.10 or later in your Laravel project and publish the assets.' }}</p>
+    <p><a id="guide-installation" href="{{ $installationHref }}">{{ $ar ? 'اقرأ دليل التثبيت الكامل' : 'Read the full installation guide' }}</a></p>
     <pre dir="ltr"><code>composer require "filament-dga/filament-dga-components:^0.1.10"
-php artisan filament-dga:install</code></pre>
-    <p>{{ $ar ? 'سجّل الإضافة مرة واحدة في مزوّد لوحة Filament.' : 'Register the plugin once in your Filament panel provider.' }}</p>
+php artisan filament-dga:install --no-interaction</code></pre>
+    <p>{{ $ar ? 'لسمة اللوحة وحدها، سجّل الإضافة مرة واحدة في مزوّد لوحة Filament. لإتاحة مكوّنات DGA أيضًا، اختر' : 'For the panel theme alone, register the plugin once in your Filament panel provider. To enable DGA components too, use' }} <code dir="ltr">-&gt;full()</code>.</p>
     <pre dir="ltr"><code id="snippet">use FilamentDga\FilamentDgaPlugin;
 
 $panel->plugin(FilamentDgaPlugin::make()->panelTheme());</code></pre>
