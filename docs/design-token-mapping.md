@@ -57,9 +57,9 @@ rules.
 
 ## Scope and override tokens
 
-Standalone components use `.dga`. Native Filament wrappers opt into `.dga-theme`,
-and full panel shell styling uses `.dga-full`. The package applies no unconditional
-document reset. Filament’s `.dark` state and `data-theme="dark"` activate dark
+Standalone components use `.dga`. Native Filament wrappers opt into `.dga-theme`.
+Both `full()` and `panelTheme()` scope the complete theme to a panel with a
+`template[data-dga-panel]` marker. The package applies no unconditional document reset. Filament’s `.dark` state and `data-theme="dark"` activate dark
 rules. CSS scope prevents a light provider from inheriting dark rules from an
 ancestor, while a nested dark provider can opt in again.
 

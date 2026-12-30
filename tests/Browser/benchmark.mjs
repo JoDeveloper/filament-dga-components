@@ -5,9 +5,9 @@ import assert from 'node:assert/strict'
 const browser = await chromium.launch()
 const base = process.env.DGA_URL || 'http://127.0.0.1:8731'
 const result = { runs: 5, assets: {} }
-for (const ext of ['css', 'js']) {
-    const file = readFileSync('dist/filament-dga.' + ext)
-    result.assets[ext] = { raw: file.length, gzip: gzipSync(file).length }
+for (const name of ['filament-dga.css', 'filament-dga.js', 'filament-dga-panel.css', 'filament-dga-panel.js']) {
+    const file = readFileSync('dist/' + name)
+    result.assets[name] = { raw: file.length, gzip: gzipSync(file).length }
 }
 const samples = { native: [], dga: [] }
 try {
@@ -27,8 +27,8 @@ try {
             const response = await p.goto(base + '/' + kind + '/benchmark')
             assert.equal(response.status(), 200)
             await p.evaluate(() => document.fonts.ready)
-            if (kind === 'native') assert.deepEqual(assets, [])
-            else assert.equal(assets.length, 2)
+            const assetNames = assets.map((url) => new URL(url).pathname.split('/').at(-1)).sort()
+            assert.deepEqual(assetNames, kind === 'native' ? [] : Object.keys(result.assets).sort())
             const metrics = await p.evaluate(() => {
                 const n = performance.getEntriesByType('navigation')[0]
                 return {

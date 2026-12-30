@@ -39,7 +39,7 @@ public function panel(Panel $panel): Panel
 
 </div>
 
-يحمّل <span dir="ltr">`make()->componentsOnly()`</span> ملفات تنسيق المكوّنات وبرمجياتها. أضف <span dir="ltr">`theme()`</span> لتنسيق عناصر Filament الأصلية، أو <span dir="ltr">`full()`</span> لتنسيق العناصر والتنقّل وهيكل اللوحة. ينسّق الخيار المنفصل <span dir="ltr">`panelTheme()`</span> لوحة أصلية كاملة.
+يحمّل <span dir="ltr">`make()->componentsOnly()`</span> ملفات تنسيق المكوّنات وبرمجياتها. أضف <span dir="ltr">`theme()`</span> لتنسيق عناصر Filament الأصلية. يحمّل <span dir="ltr">`full()`</span> أصول المكوّنات وسمة اللوحة الأصلية كاملة، بما في ذلك التنقّل وهيكل اللوحة. يطبّق <span dir="ltr">`panelTheme()`</span> السمة الأصلية كاملة دون أصول مكوّنات DGA.
 
 <a id="integration-paths"></a>
 
@@ -104,8 +104,8 @@ public function panel(Panel $panel): Panel
 | --- | --- |
 | لا توجد إضافة | تبقى الأصول متوقفة ما لم يطلبها قالب. |
 | <span dir="ltr">`FilamentDgaPlugin::make()->componentsOnly()`</span> | تحمّل تنسيقات وبرمجيات المكوّنات مرة واحدة في اللوحة. |
-| <span dir="ltr">`make()->theme()`</span> | يضيف `dga-theme` للعناصر والأسطح الأصلية. |
-| <span dir="ltr">`make()->full()`</span> | يضيف `dga-full` بجانب `dga-theme` لهيكل اللوحة. |
+| <span dir="ltr">`make()->theme()`</span> | ينسّق عناصر التحكم والأسطح الأصلية ويضيف `dga-theme`. |
+| <span dir="ltr">`make()->full()`</span> | يحمّل CSS وJavaScript للمكوّنات مع CSS سمة اللوحة ومساعد الرسوم البيانية، ويحافظ على الصنفين `dga-theme` و`dga-full` للتوافق. |
 | <span dir="ltr">`make()->panelTheme()`</span> | يحمّل `filament-dga-panel.css` ومساعد الرسوم البيانية الخفيف `filament-dga-panel.js` والخطوط المحلية لهيكل اللوحة الأصلي. تبقى بيئة تشغيل مكوّنات DGA غير محمّلة. |
 | <span dir="ltr">`componentsOnly()`</span> | يعيد الإعداد إلى نطاق المكوّنات. |
 
@@ -120,7 +120,7 @@ public function panel(Panel $panel): Panel
 استخدم قيمة hex من ثلاثة أو ستة أرقام وافحص الوضعين بعد أي تخصيص. راجع [دليل رموز
 التصميم](design-token-mapping.ar.md).
 
-تحمّل أوضاع المكوّنات ملف التنسيق وملف JavaScript. يحمّل وضع <span dir="ltr">`panelTheme()`</span> ملف التنسيق المنفصل ومساعد قيم الرسوم البيانية الخفيف. يقرأ المساعد قيم الرسوم البيانية الأصلية عند توفرها، وينسقها وفق لغة اللوحة، ويمكن تعطيله لرسم محدد باستخدام <span dir="ltr">`options.plugins['filament-dga-values'] = false`</span>. يضيف وضعا <span dir="ltr">`theme()`</span> و<span dir="ltr">`full()`</span> فقط برنامجًا يعيّن الأصناف على عنصر `body`. يستخدم وضع <span dir="ltr">`panelTheme()`</span> ملف تنسيق مستقلًا يقتصر تأثيره على اللوحة التي تحمل علامة السمة داخل `body`. تتحقق الخطافات من اللوحة النشطة وتستخدم قيمة `nonce` المهيّأة في Vite للتنسيقات المضمّنة. اختبر سياسات CSP المخصّصة والتنقّل داخل SPA في تطبيقك.
+تحمّل أوضاع المكوّنات ملف التنسيق وملف JavaScript. يحمّل وضعا <span dir="ltr">`panelTheme()`</span> و<span dir="ltr">`full()`</span> ملف تنسيق اللوحة المنفصل ومساعد قيم الرسوم البيانية الخفيف. يقرأ المساعد قيم الرسوم البيانية الأصلية عند توفرها، وينسقها وفق لغة اللوحة، ويمكن تعطيله لرسم محدد باستخدام <span dir="ltr">`options.plugins['filament-dga-values'] = false`</span>. يضيف وضعا <span dir="ltr">`theme()`</span> و<span dir="ltr">`full()`</span> برنامجًا يعيّن الأصناف على عنصر `body`. يقتصر تأثير السمة الكاملة في وضعَي <span dir="ltr">`full()`</span> و<span dir="ltr">`panelTheme()`</span> على اللوحة التي تحمل علامة السمة داخل `body`. تتحقق الخطافات من اللوحة النشطة وتستخدم قيمة `nonce` المهيّأة في Vite للتنسيقات المضمّنة. اختبر سياسات CSP المخصّصة والتنقّل داخل SPA في تطبيقك.
 
 <a id="rendering-and-state"></a>
 

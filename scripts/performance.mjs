@@ -4,11 +4,21 @@ import assert from 'node:assert/strict'
 
 const { result, samples } = JSON.parse(readFileSync('test-results/benchmark.json'))
 const { runs, assets, native, dga } = result
-for (const ext of ['css', 'js']) {
-    const contents = readFileSync('dist/filament-dga.' + ext)
-    assert.equal(assets[ext].raw, contents.length, 'Repeat benchmark after an asset build')
-    assert.equal(assets[ext].gzip, gzipSync(contents).length)
+const assetLabels = {
+    'filament-dga.css': ['Component CSS', 'CSS المكوّنات'],
+    'filament-dga.js': ['Component JavaScript', 'JavaScript للمكوّنات'],
+    'filament-dga-panel.css': ['Panel theme CSS', 'CSS سمة اللوحة'],
+    'filament-dga-panel.js': ['Panel chart helper', 'مساعد الرسوم البيانية للوحة'],
 }
+for (const name of Object.keys(assetLabels)) {
+    const contents = readFileSync('dist/' + name)
+    assert.equal(assets[name].raw, contents.length, 'Repeat benchmark after an asset build')
+    assert.equal(assets[name].gzip, gzipSync(contents).length)
+}
+const assetRows = (language) =>
+    Object.entries(assetLabels)
+        .map(([name, labels]) => '| ' + labels[language] + ' | ' + assets[name].raw + ' | ' + assets[name].gzip + ' |')
+        .join('\n')
 const fonts = readdirSync('dist/fonts').filter((file) => file.endsWith('.woff2'))
 const fontSize = fonts.reduce((n, file) => n + statSync('dist/fonts/' + file).size, 0)
 const range = (name, key) => {
@@ -55,17 +65,16 @@ const english = `# Performance
 
 See [before-and-after results for all 70 components](component-performance.md) for individual Blade, Filament and Chromium timings and large-list benchmarks.
 
-An enabled panel requests one stylesheet, one Alpine extension bundle and the local font subsets it uses. The native control panel makes zero package asset requests. The [browser benchmark](https://github.com/JoDeveloper/filament-dga-components/blob/main/tests/Browser/benchmark.mjs) checks both conditions.
+The full DGA panel requests the component stylesheet and JavaScript, the native panel theme stylesheet and chart helper, plus the local font subsets it uses. The native control panel makes zero package asset requests. The [browser benchmark](https://github.com/JoDeveloper/filament-dga-components/blob/main/tests/Browser/benchmark.mjs) checks both conditions.
 
 ## Download size
 
 | Asset | Bytes | gzip bytes |
 | --- | ---: | ---: |
-| Scoped CSS | ${assets.css.raw} | ${assets.css.gzip} |
-| Alpine extensions | ${assets.js.raw} | ${assets.js.gzip} |
+${assetRows(0)}
 | ${fonts.length} WOFF2 subsets | ${fontSize} | — |
 
-WOFF2 files are already compressed and cached separately. Alpine initializes controls when their markup mounts. All interactive controls share one script.
+WOFF2 files are already compressed and cached separately. The component script initializes DGA controls, and the panel helper adds localized values beneath supported native charts.
 
 ## Local measurements
 
@@ -112,7 +121,7 @@ const arabic = `<div dir="rtl" lang="ar">
 
 اطّلع على [نتائج المكوّنات السبعين قبل التحسين وبعده](component-performance.ar.md) لمراجعة أزمنة كل مكوّن في Blade وFilament وChromium واختبارات القوائم الكبيرة.
 
-تطلب اللوحة التي تستخدم الإضافة ملف تنسيق واحدًا وحزمة واحدة لإضافات Alpine وأجزاء الخطوط المحلية التي تحتاج إليها. لا تطلب لوحة المقارنة التي تستخدم Filament وحده أي ملفات من الحزمة. يتحقّق [اختبار الأداء في المتصفح](https://github.com/JoDeveloper/filament-dga-components/blob/main/tests/Browser/benchmark.mjs) من الحالتين.
+تطلب لوحة DGA الكاملة ملف تنسيق وبرمجيات المكوّنات، وملف تنسيق سمة اللوحة ومساعد الرسوم البيانية، إضافة إلى أجزاء الخطوط المحلية التي تحتاج إليها. لا تطلب لوحة المقارنة التي تستخدم Filament وحده أي ملفات من الحزمة. يتحقّق [اختبار الأداء في المتصفح](https://github.com/JoDeveloper/filament-dga-components/blob/main/tests/Browser/benchmark.mjs) من الحالتين.
 
 <a id="download-size"></a>
 
@@ -120,11 +129,10 @@ const arabic = `<div dir="rtl" lang="ar">
 
 | الأصل | بايت | بايت بعد gzip |
 | --- | ---: | ---: |
-| CSS المقيّد | ${assets.css.raw} | ${assets.css.gzip} |
-| امتدادات Alpine | ${assets.js.raw} | ${assets.js.gzip} |
+${assetRows(1)}
 | ${fonts.length} أجزاء WOFF2 | ${fontSize} | — |
 
-ملفات WOFF2 مضغوطة أصلًا وتُخزّن مؤقتًا بصورة مستقلة. تهيّئ Alpine عناصر التحكّم عند تركيب علاماتها، وتستخدم جميع العناصر التفاعلية ملف JavaScript واحدًا.
+ملفات WOFF2 مضغوطة أصلًا وتُخزّن مؤقتًا بصورة مستقلة. يهيّئ ملف المكوّنات عناصر DGA، ويضيف مساعد اللوحة قيمًا محلية أسفل الرسوم البيانية الأصلية المدعومة.
 
 <a id="local-measurements"></a>
 

@@ -77,11 +77,32 @@ class IntegrationTest extends TestCase
             $body = FilamentView::renderHook(PanelsRenderHook::BODY_START)->toHtml();
             self::assertSame($panel === $plain ? 0 : 1, substr_count($styles, 'filament-dga.css'));
             self::assertSame($panel === $plain ? 0 : 1, substr_count($scripts, 'filament-dga.js'));
+            self::assertSame($panel === $full ? 1 : 0, substr_count($styles, 'filament-dga-panel.css'));
+            self::assertSame($panel === $full ? 1 : 0, substr_count($scripts, 'filament-dga-panel.js'));
+            self::assertSame($panel === $full ? 1 : 0, substr_count($body, 'data-dga-panel'));
             self::assertSame($panel === $brand, str_contains($styles, '--dga-brand-600:#123456;'));
             self::assertSame($panel === $full || $panel === $brand, str_contains($body, 'dga-theme'));
             self::assertSame($panel === $full, str_contains($body, 'dga-full'));
         }
         self::assertSame($originalLocale, app()->getLocale());
+    }
+
+    public function test_full_mode_applies_the_same_brand_and_nonce_to_both_asset_sets(): void
+    {
+        $panel = Panel::make()->id('full')
+            ->colors(['success' => Color::Emerald])
+            ->plugin(FilamentDgaPlugin::make()->full()->brand([600 => '#123456']));
+        filament()->setCurrentPanel($panel);
+        $panel->boot();
+        Vite::useCspNonce('full-nonce');
+
+        $styles = FilamentView::renderHook(PanelsRenderHook::STYLES_AFTER)->toHtml();
+        $scripts = FilamentView::renderHook(PanelsRenderHook::SCRIPTS_BEFORE)->toHtml();
+        $body = FilamentView::renderHook(PanelsRenderHook::BODY_START)->toHtml();
+        self::assertSame(2, substr_count($styles, '--dga-brand-600:#123456;'));
+        self::assertSame(2, substr_count($styles, 'nonce="full-nonce"'));
+        self::assertSame(2, substr_count($scripts, 'nonce="full-nonce"'));
+        self::assertStringContainsString('data-keep-colors="success"', $body);
     }
 
     public function test_native_panel_theme_is_isolated_and_uses_only_the_panel_assets(): void

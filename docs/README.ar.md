@@ -16,7 +16,7 @@
 
 افتح [دليل الأنماط والحالات](variants.ar.md) لمقارنة الإعدادات ونسخ الأمثلة.
 
-استخدم [سمة اللوحة الأصلية](panel-theme.ar.md) لتنسيق اللوحة كاملة مع الاحتفاظ بنماذج Filament وجداولها الحالية. يطبّق الإصدار v0.1.9 إصلاحات الاستجابة والتباين ومؤشر التركيز واتجاه RTL داخل أصول سمة اللوحة المنشورة، بما في ذلك مساعد قيم الرسوم البيانية الخفيف. جرّب [المعاينة العربية عبر الإنترنت](https://jodeveloper.github.io/filament-dga-components/panel-theme.html#ar) أو [المعاينة الإنجليزية](https://jodeveloper.github.io/filament-dga-components/panel-theme.html).
+استخدم `full()` للإبقاء على أسماء مكوّنات Filament المعتادة وتطبيق سمة DGA الكاملة للوحة مع تفعيل مكوّنات DGA. يطبّق `panelTheme()` السمة كاملة دون مكوّنات DGA. راجع [دليل سمة اللوحة](panel-theme.ar.md)، وجرّب [المعاينة العربية عبر الإنترنت](https://jodeveloper.github.io/filament-dga-components/panel-theme.html#ar) أو [المعاينة الإنجليزية](https://jodeveloper.github.io/filament-dga-components/panel-theme.html).
 
 <a id="find-a-component"></a>
 

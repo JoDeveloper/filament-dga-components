@@ -12,7 +12,7 @@ Build forms, actions and page layouts with Filament, Blade or Livewire. This is 
 
 Use the [variant guide](variants.md) to compare settings and copy examples.
 
-Keep your existing Filament forms and tables and style the entire panel with the [native panel theme](panel-theme.md) in Filament 5. Version 0.1.9 applies the responsive, contrast, keyboard-focus and RTL fixes to the shipped panel theme assets, including the lightweight chart-value helper. Try the [English online preview](https://jodeveloper.github.io/filament-dga-components/panel-theme.html) or its [Arabic RTL view](https://jodeveloper.github.io/filament-dga-components/panel-theme.html#ar).
+Use `full()` to keep Filament's usual component names, apply the complete DGA panel theme and enable DGA components. `panelTheme()` applies the complete theme without DGA components. See the [panel theme guide](panel-theme.md) and the [English online preview](https://jodeveloper.github.io/filament-dga-components/panel-theme.html) or its [Arabic RTL view](https://jodeveloper.github.io/filament-dga-components/panel-theme.html#ar).
 
 ## Find a component
 

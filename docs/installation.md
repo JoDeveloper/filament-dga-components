@@ -11,7 +11,7 @@ Install the package once, then choose the setup for a [Filament panel](#filament
 | PHP | `^8.3` | 8.3.38, 8.4.29 |
 | Laravel | `^12.0` or `^13.0` | 12.78.0, 13.49.0 |
 | Filament | `^5.12.7` | 5.12.7 |
-| Livewire | `^4.4.9` | 4.4.13 |
+| Livewire | `^4.4.9` | 4.4.14 |
 
 Deploying on PHP 8.3? Resolve your application’s lockfile on PHP 8.3 or set Composer’s `config.platform.php` to the deployment version. Run `composer check-platform-reqs` on the target host.
 
@@ -43,12 +43,12 @@ composer update --lock --no-install
 
 ## Filament panel
 
-Add the import at the top of your panel provider. In `panel()`, call `plugin()` on the existing panel before returning it.
+Add the import to your panel provider and register the plugin before returning the panel. `full()` applies the complete panel theme and enables DGA components.
 
 ```php
 use FilamentDga\FilamentDgaPlugin;
 
-$panel->plugin(FilamentDgaPlugin::make());
+$panel->plugin(FilamentDgaPlugin::make()->full());
 ```
 
 The plugin loads assets for this panel. Choose how much of the panel to style.
@@ -58,10 +58,12 @@ The plugin loads assets for this panel. Choose how much of the panel to style.
 | `FilamentDgaPlugin::make()` | DGA components only |
 | `FilamentDgaPlugin::make()->componentsOnly()` | DGA components only (explicit mode) |
 | `FilamentDgaPlugin::make()->theme()` | DGA components and native controls |
-| `FilamentDgaPlugin::make()->full()` | Controls, navigation and the panel shell |
-| `FilamentDgaPlugin::make()->panelTheme()` | Native controls and the complete panel shell, with the dedicated panel theme asset |
+| `FilamentDgaPlugin::make()->full()` | DGA components plus the complete DGA theme for native Filament controls, navigation and the panel shell |
+| `FilamentDgaPlugin::make()->panelTheme()` | Native Filament controls, navigation and the panel shell, without loading DGA components |
 
-The [native panel theme](panel-theme.md) is available from v0.1.7. Use v0.1.9 or later for the responsive, contrast, focus and RTL fixes in the actual panel theme. After installing or upgrading, run `php artisan filament:assets` to publish the new `filament-dga-panel.css` stylesheet, lightweight chart helper and local fonts.
+Keep using Filament classes such as `TextInput`, `Select`, `DatePicker` and `Section`. Filament retains their behavior and state. Add a `Dga*` component when you need one. The theme applies only to the panel where you register the plugin.
+
+The complete panel theme is included in `full()` starting with v0.1.10. The install command publishes assets on first install. After upgrading, run `php artisan filament:assets` to publish updated styles and fonts.
 
 Try the [two-field resource form](examples.md#form). The panel already includes the assets it needs.
 
@@ -113,7 +115,7 @@ php artisan vendor:publish --tag=filament-dga-lang
 
 ## Updates
 
-Review the [changelog](../CHANGELOG.md), then update and test in development. If you installed the theme preview or pinned an older version, run `composer require "filament-dga/filament-dga-components:^0.1.9"` in place of the update command below.
+Review the [changelog](../CHANGELOG.md), then update and test in development. If you installed the theme preview or pinned an older version, run `composer require "filament-dga/filament-dga-components:^0.1.10"` in place of the update command below.
 
 ```sh
 composer update filament-dga/filament-dga-components

@@ -56,6 +56,7 @@ final class FilamentDgaPlugin implements Plugin
         return $this;
     }
 
+    /** Apply the complete native panel theme and enable DGA components. */
     public function full(): self
     {
         $this->mode = IntegrationMode::Full;
@@ -84,7 +85,15 @@ final class FilamentDgaPlugin implements Plugin
             $panel->darkMode($this->dark);
         }
 
-        if ($this->mode === IntegrationMode::PanelTheme) {
+        if ($this->mode !== IntegrationMode::PanelTheme) {
+            $panel
+                ->renderHook(PanelsRenderHook::STYLES_AFTER, fn (): View|string => filament()->getCurrentPanel() === $panel
+                    ? view('dga::filament.styles', ['brand' => $this->brand]) : '')
+                ->renderHook(PanelsRenderHook::SCRIPTS_BEFORE, fn (): View|string => filament()->getCurrentPanel() === $panel
+                    ? view('dga::filament.scripts') : '');
+        }
+
+        if ($this->mode === IntegrationMode::PanelTheme || $this->mode === IntegrationMode::Full) {
             $panel
                 ->renderHook(PanelsRenderHook::STYLES_AFTER, fn (): View|string => filament()->getCurrentPanel() === $panel
                     ? view('dga::filament.panel-styles', ['brand' => $this->brand]) : '')
@@ -92,17 +101,9 @@ final class FilamentDgaPlugin implements Plugin
                     ? view('dga::filament.panel-scripts') : '')
                 ->renderHook(PanelsRenderHook::BODY_START, fn (): View|string => filament()->getCurrentPanel() === $panel
                     ? view('dga::filament.panel-marker') : '');
-
-            return;
         }
 
-        $panel
-            ->renderHook(PanelsRenderHook::STYLES_AFTER, fn (): View|string => filament()->getCurrentPanel() === $panel
-                ? view('dga::filament.styles', ['brand' => $this->brand]) : '')
-            ->renderHook(PanelsRenderHook::SCRIPTS_BEFORE, fn (): View|string => filament()->getCurrentPanel() === $panel
-                ? view('dga::filament.scripts') : '');
-
-        if ($this->mode !== IntegrationMode::Components) {
+        if ($this->mode->classes() !== '') {
             $panel->renderHook(PanelsRenderHook::BODY_START, fn (): View|string => filament()->getCurrentPanel() === $panel
                 ? view('dga::filament.theme', ['classes' => $this->mode->classes()]) : '');
         }

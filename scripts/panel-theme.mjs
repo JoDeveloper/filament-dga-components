@@ -64,7 +64,15 @@ export async function buildPanelTheme({ css, scope, dark, fonts }) {
             if (!rule.selectors.every((selector) => /^\.dga-panel(?=$|[\s:.>])/.test(selector))) {
                 throw new Error('Unscoped panel rule in ' + name + ': ' + rule.selector)
             }
-            rule.selector = rule.selector.replaceAll('.dga-panel', panel)
+            // Keep explicit DGA fields and actions in charge of their sizes
+            // and variants, including when nested beside ordinary controls.
+            rule.selectors = rule.selectors.map((selector) => {
+                const native = selector.replaceAll('.dga-panel', panel)
+                if (native === panel || (name !== 'forms' && name !== 'actions')) return native
+                const component = name === 'forms' ? '[data-field-wrapper][data-dga-component] *' : '.dga[data-dga-component]'
+                // Insert the zero-specificity guard before any pseudo-element.
+                return native.replace(/(::[\w-]+)?$/, ':where(:not(' + component + '))$1')
+            })
         })
         output.append(sheet)
     }

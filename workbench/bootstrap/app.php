@@ -6,6 +6,7 @@ use FilamentDga\FilamentDgaServiceProvider;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
+use Workbench\FullPanel;
 use Workbench\GalleryPanel;
 use Workbench\NativePanel;
 use Workbench\ThemePanel;
@@ -34,7 +35,7 @@ $_ENV['DB_DATABASE'] = ':memory:';
 $_ENV['DB_CONNECTION'] = 'sqlite';
 
 $app = Application::configure(basePath: $root)
-    ->withProviders([FilamentDgaServiceProvider::class, GalleryPanel::class, NativePanel::class, ThemePanel::class])
+    ->withProviders([FilamentDgaServiceProvider::class, GalleryPanel::class, NativePanel::class, ThemePanel::class, FullPanel::class])
     ->withRouting(web: $root.'/routes.php')
     ->withMiddleware(fn (Middleware $middleware) => $middleware->redirectGuestsTo('/dga/gallery'))
     ->withExceptions(fn (Exceptions $exceptions) => null)

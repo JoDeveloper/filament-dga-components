@@ -17,7 +17,7 @@
 | PHP | `^8.3` | 8.3.38 و8.4.29 |
 | Laravel | `^12.0` أو `^13.0` | 12.78.0 و13.49.0 |
 | Filament | `^5.12.7` | 5.12.7 |
-| Livewire | `^4.4.9` | 4.4.13 |
+| Livewire | `^4.4.9` | 4.4.14 |
 
 عند النشر على PHP 8.3، أنشئ ملف القفل الخاص بالتطبيق باستخدام PHP 8.3 أو اضبط `config.platform.php` في Composer على إصدار بيئة النشر. نفّذ `composer check-platform-reqs` على الخادم المستهدف.
 
@@ -61,14 +61,14 @@ composer update --lock --no-install
 
 ## لوحة Filament
 
-أضف الاستيراد في أعلى مزوّد اللوحة. داخل <span dir="ltr">`panel()`</span>، استدعِ <span dir="ltr">`plugin()`</span> على اللوحة الحالية قبل إرجاعها.
+أضف الاستيراد إلى مزوّد اللوحة وسجّل الإضافة قبل إرجاع اللوحة. يطبّق `full()` سمة اللوحة كاملة ويفعّل مكوّنات DGA.
 
 <div dir="ltr">
 
 ```php
 use FilamentDga\FilamentDgaPlugin;
 
-$panel->plugin(FilamentDgaPlugin::make());
+$panel->plugin(FilamentDgaPlugin::make()->full());
 ```
 
 </div>
@@ -80,10 +80,12 @@ $panel->plugin(FilamentDgaPlugin::make());
 | <span dir="ltr">`FilamentDgaPlugin::make()`</span> | مكوّنات DGA فقط |
 | <span dir="ltr">`FilamentDgaPlugin::make()->componentsOnly()`</span> | مكوّنات DGA فقط (إعداد صريح) |
 | <span dir="ltr">`FilamentDgaPlugin::make()->theme()`</span> | مكوّنات DGA وعناصر Filament الأصلية |
-| <span dir="ltr">`FilamentDgaPlugin::make()->full()`</span> | عناصر التحكم والتنقّل وهيكل اللوحة |
-| <span dir="ltr">`FilamentDgaPlugin::make()->panelTheme()`</span> | عناصر Filament الأصلية وهيكل اللوحة كاملًا مع ملف سمة اللوحة المخصص |
+| <span dir="ltr">`FilamentDgaPlugin::make()->full()`</span> | مكوّنات DGA مع السمة الكاملة لعناصر Filament الأصلية والتنقّل وهيكل اللوحة |
+| <span dir="ltr">`FilamentDgaPlugin::make()->panelTheme()`</span> | عناصر Filament الأصلية والتنقّل وهيكل اللوحة، دون تحميل مكوّنات DGA |
 
-تتوفر [سمة اللوحة الأصلية](panel-theme.ar.md) منذ الإصدار v0.1.7. استخدم الإصدار v0.1.9 أو أحدث للاستفادة من إصلاحات الاستجابة والتباين ومؤشر التركيز واتجاه RTL داخل سمة اللوحة الفعلية. بعد التثبيت أو التحديث، نفّذ `php artisan filament:assets` لنشر ملف `filament-dga-panel.css` الجديد ومساعد الرسوم البيانية الخفيف والخطوط المحلية.
+واصل استخدام أصناف Filament مثل `TextInput` و`Select` و`DatePicker` و`Section`. يحتفظ Filament بسلوكها وحالتها. أضف مكوّنًا من `Dga*` عند الحاجة إليه. تطبّق السمة على اللوحة التي تسجّل الإضافة فيها فقط.
+
+بدءًا من الإصدار v0.1.10، يشمل وضع `full()` سمة اللوحة الكاملة. ينشر أمر التثبيت الأصول عند التثبيت الأول. بعد التحديث، نفّذ `php artisan filament:assets` لنشر التنسيقات والخطوط المحدّثة.
 
 جرّب [نموذجًا بحقلين في المورد](examples.ar.md#form). تتضمن اللوحة الأصول المطلوبة بعد تسجيل الإضافة.
 
@@ -149,7 +151,7 @@ php artisan vendor:publish --tag=filament-dga-lang
 
 ## تحديث الحزمة
 
-راجع [سجل التغييرات](../CHANGELOG.ar.md)، ثم حدّث الحزمة واختبرها في بيئة التطوير. إذا كنت تستخدم النسخة التجريبية للسمة أو قيّدت الحزمة بإصدار أقدم، فنفّذ <span dir="ltr">`composer require "filament-dga/filament-dga-components:^0.1.9"`</span> بدلًا من أمر التحديث أدناه.
+راجع [سجل التغييرات](../CHANGELOG.ar.md)، ثم حدّث الحزمة واختبرها في بيئة التطوير. إذا كنت تستخدم النسخة التجريبية للسمة أو قيّدت الحزمة بإصدار أقدم، فنفّذ <span dir="ltr">`composer require "filament-dga/filament-dga-components:^0.1.10"`</span> بدلًا من أمر التحديث أدناه.
 
 <div dir="ltr">
 

@@ -4,6 +4,13 @@
 
 This independent community package has no affiliation with Saudi Arabia’s Digital Government Authority.
 
+<a id="0110-2026-12-30"></a>
+
+## [0.1.10](https://github.com/JoDeveloper/filament-dga-components/tree/v0.1.10) · 2026-12-30
+
+- `->full()` now applies the same complete native theme and chart helper as `->panelTheme()` and also loads the DGA components. Keep your existing Filament classes. After updating, run `php artisan filament:assets`.
+- The English and Arabic quick starts now show one setup path, an unchanged Filament field and a comparison of all four plugin modes.
+
 <a id="019-2026-12-27"></a>
 
 ## [0.1.9](https://github.com/JoDeveloper/filament-dga-components/tree/v0.1.9) · 2026-12-27

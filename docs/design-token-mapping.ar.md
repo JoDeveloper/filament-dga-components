@@ -72,8 +72,8 @@
 
 ## نطاق الرموز وتجاوزاتها
 
-تستخدم المكوّنات المستقلة <span dir="ltr">`.dga`</span>، وتختار أغلفة Filament الأصلية <span dir="ltr">`.dga-theme`</span>، بينما
-يستخدم هيكل اللوحة الكامل <span dir="ltr">`.dga-full`</span>. لا تطبق الحزمة إعادة ضبط عامة غير مشروطة.
+تستخدم المكوّنات المستقلة <span dir="ltr">`.dga`</span>، وتستخدم أغلفة Filament الأصلية <span dir="ltr">`.dga-theme`</span>.
+يطبّق وضعا <span dir="ltr">`full()`</span> و<span dir="ltr">`panelTheme()`</span> السمة الكاملة على اللوحة التي تحمل العلامة <span dir="ltr">`template[data-dga-panel]`</span> فقط. لا تطبق الحزمة إعادة ضبط عامة غير مشروطة.
 يفعّل صنف <span dir="ltr">`.dark`</span> في Filament والسمة `data-theme="dark"` قواعد الوضع الداكن. يمنع
 النطاق `CSS` المزوّد الفاتح من وراثة قواعد داكنة من سلفه، ويمكن لمزوّد داكن متداخل
 تفعيل الوضع مرة أخرى.

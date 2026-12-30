@@ -7,6 +7,8 @@ const base = process.env.DGA_URL || 'http://127.0.0.1:8731'
 const browser = await launchBrowser()
 const errors = []
 const marker = 'body.fi-body > template[data-dga-panel]'
+const panelAssets = ['filament-dga-panel.css', 'filament-dga-panel.js']
+const fullAssets = [...panelAssets, 'filament-dga.css', 'filament-dga.js']
 const assets = async (page) =>
     page.locator('link[rel=stylesheet], script[src]').evaluateAll((nodes) =>
         nodes
@@ -24,7 +26,7 @@ async function checkAccessibility(page, state) {
     }
 }
 
-async function checkControls(page, lang, width) {
+async function checkControls(page, lang) {
     const ar = lang === 'ar'
     const heading = page.getByRole('heading', {
         name: ar ? 'طلبات الخدمات' : 'Service requests',
@@ -73,8 +75,7 @@ async function checkControls(page, lang, width) {
     assert.equal(await rows.count(), 3)
     await page.locator('.fi-ta-header-cell-sort-btn').press('Enter')
     await rows.first().getByText('2044', { exact: true }).waitFor()
-    const next =
-        width < 640 ? page.locator('.fi-pagination-next-btn') : page.locator('.fi-pagination-item-btn').last()
+    const next = page.locator('.fi-pagination-next-btn:visible, .fi-pagination-item-btn:visible').last()
     await next.press('Enter')
     await rows.first().getByText('2047', { exact: true }).waitFor()
     await page.locator('input[type=search]').fill('2045')
@@ -100,7 +101,7 @@ async function checkPanel(lang, colorScheme, width) {
     assert((await page.goto(base + '/theme/showcase?lang=' + lang)).ok())
     await page.waitForFunction(() => !!window.Livewire)
     await page.evaluate(() => document.fonts.ready)
-    assert.deepEqual(await assets(page), ['filament-dga-panel.css', 'filament-dga-panel.js'])
+    assert.deepEqual(await assets(page), panelAssets)
     assert.equal(await page.locator(marker).count(), 1)
     assert.equal(await page.locator('html').getAttribute('dir'), lang === 'ar' ? 'rtl' : 'ltr')
     assert.equal(await page.locator('html').getAttribute('lang'), lang)
@@ -154,7 +155,7 @@ async function checkPanel(lang, colorScheme, width) {
         await page.locator('.fi-topbar-open-sidebar-btn[aria-expanded="false"]:focus').waitFor()
     }
     try {
-        await checkControls(page, lang, width)
+        await checkControls(page, lang)
     } catch (error) {
         console.error(state, errors)
         throw error
@@ -169,17 +170,86 @@ async function checkPanel(lang, colorScheme, width) {
     console.log('Passed native panel', state)
 }
 
+// Compare actual Filament controls. Loading both stylesheets must not reapply
+// the lighter theme() overrides to the top bar, table, fields or buttons.
+async function nativeStyles(page, panel, lang) {
+    assert((await page.goto(base + '/' + panel + '/showcase?lang=' + lang)).ok())
+    await page.waitForFunction(() => !!window.Livewire)
+    await page.evaluate(() => document.fonts.ready)
+    assert.deepEqual(await assets(page), panel === 'full' ? fullAssets : panelAssets)
+    assert.equal(await page.locator(marker).count(), 1)
+    await page.locator('[id="form.applicant"]').focus()
+    return page.evaluate(() => {
+        const style = (selector) => getComputedStyle(document.querySelector(selector))
+        return {
+            body: getComputedStyle(document.body).backgroundColor,
+            topbar: style('.fi-topbar').borderBlockEndWidth,
+            tableHeader: style('.fi-ta-header-cell').backgroundColor,
+            button: style('.fi-btn.fi-color-primary').backgroundColor,
+            field: style('.fi-input-wrp:focus-within').boxShadow,
+            height: style('[id="form.applicant"]').minBlockSize,
+        }
+    })
+}
+
+async function checkFullComponents(page, lang, nativeHeight) {
+    const ar = lang === 'ar'
+    assert((await page.goto(base + '/full/components?lang=' + lang)).ok())
+    assert.equal(await page.locator('html').getAttribute('lang'), lang)
+    assert.equal(await page.locator('html').getAttribute('dir'), ar ? 'rtl' : 'ltr')
+    await page.evaluate(() => document.fonts.ready)
+
+    const native = page.locator('[id="form.native"]')
+    const dga = page.locator('[id="form.dga"]')
+    const name = ar ? 'فو بار' : 'Foo Bar'
+    assert.equal(await native.inputValue(), name)
+    assert.equal(await dga.inputValue(), name)
+    assert.equal(await native.evaluate((el) => getComputedStyle(el).minBlockSize), nativeHeight)
+    assert.equal(await dga.evaluate((el) => getComputedStyle(el).minBlockSize), '32px')
+
+    // A medium DGA button must keep its 32px height beside native 40px controls.
+    const clear = page.getByRole('button', { name: ar ? 'مسح الحقول' : 'Clear fields', exact: true })
+    assert.equal(await clear.evaluate((el) => el.getBoundingClientRect().height), 32, 'DGA button height')
+    await clear.click()
+    await page.waitForFunction(() => document.getElementById('form.native')?.value === '')
+    assert.equal(await dga.inputValue(), '')
+
+    // Check the localized Hijri calendar after a Livewire round trip, regardless of today's date.
+    await page.locator('[data-slot="date-picker-trigger-button"]').click()
+    const picker = page.locator('[data-slot="date-picker-popover"]:visible')
+    const month = picker.getByRole('combobox', { name: ar ? 'الشهر' : 'Month', exact: true })
+    assert.equal(await month.locator('option').first().textContent(), ar ? 'محرم' : 'Muharram')
+}
+
+async function checkFullMode(lang, colorScheme) {
+    const context = await browser.newContext({ colorScheme, reducedMotion: 'reduce' })
+    const page = await context.newPage()
+    page.setDefaultTimeout(8500)
+    page.on('pageerror', (error) => errors.push(['full', lang, error.message]))
+    const themed = await nativeStyles(page, 'theme', lang)
+    assert.deepEqual(await nativeStyles(page, 'full', lang), themed)
+    assert.equal(await page.locator('body.dga-theme.dga-full').count(), 1)
+    await checkAccessibility(page, 'full ' + lang)
+    await checkControls(page, lang)
+
+    await checkFullComponents(page, lang, themed.height)
+    await context.close()
+    console.log('Passed full panel', lang, colorScheme)
+}
+
 try {
     for (const lang of ['en', 'ar']) {
         for (const colorScheme of ['light', 'dark']) {
             for (const width of [1360, 320]) await checkPanel(lang, colorScheme, width)
         }
     }
+    await checkFullMode('en', 'light')
+    await checkFullMode('ar', 'dark')
     const page = await browser.newPage()
     for (const panel of ['native', 'dga']) {
         assert((await page.goto(base + '/' + panel + '/benchmark')).ok())
-        assert.equal(await page.locator(marker).count(), 0)
-        assert.deepEqual(await assets(page), panel === 'native' ? [] : ['filament-dga.css', 'filament-dga.js'])
+        assert.equal(await page.locator(marker).count(), panel === 'native' ? 0 : 1)
+        assert.deepEqual(await assets(page), panel === 'native' ? [] : fullAssets)
     }
     assert.deepEqual(errors, [])
     console.log(engine + ' native panel theme, accessibility and panel isolation passed')

@@ -8,6 +8,13 @@
 
 هذا المشروع حزمة مجتمعية مستقلة وغير رسمية، ولا تتبع هيئة الحكومة الرقمية السعودية.
 
+<a id="0110-2026-12-30"></a>
+
+## [0.1.10](https://github.com/JoDeveloper/filament-dga-components/tree/v0.1.10) · 2026-12-30
+
+- يطبّق وضع <span dir="ltr">`->full()`</span> الآن سمة اللوحة الكاملة ومساعد الرسوم البيانية مثل <span dir="ltr">`->panelTheme()`</span>، ويحمّل مكوّنات DGA أيضًا. احتفظ بأسماء مكوّنات Filament الحالية وشغّل <span dir="ltr">`php artisan filament:assets`</span> بعد التحديث.
+- توضّح البداية السريعة بالعربية والإنجليزية خطوات الإعداد بمثال لحقل Filament يبقى كما هو، وتقارن بين أوضاع الإضافة الأربعة.
+
 <a id="019-2026-12-27"></a>
 
 ## [0.1.9](https://github.com/JoDeveloper/filament-dga-components/tree/v0.1.9) · 2026-12-27
