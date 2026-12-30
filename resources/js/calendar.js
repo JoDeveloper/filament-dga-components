@@ -11,7 +11,10 @@ const today = () => {
 }
 const calendarName = system => system === 'hijri' ? 'islamic-umalqura' : 'gregory'
 
-export function calendar(current, range, system, minimum, maximum, secondary) {
+export function calendar(current, range, system, minimum, maximum, secondary, settings = {}) {
+    const disabled = new Set(settings.disabledDates)
+    const weekStart = settings.firstDay ?? 0
+    const weekdayIndex = time => (new Date(time).getUTCDay() - weekStart + 7) % 7
     let stop, locale, numeric, monthName, longDate, opposite, minimumYear, maximumYear, gridToday
     const parts = time => {
         const result = {}
@@ -32,10 +35,13 @@ export function calendar(current, range, system, minimum, maximum, secondary) {
         month: 0, year: 0, weekdays: [], weeks: [], months: [], years: [],
         min: minimum, max: maximum,
         get hijri() { return this.system === 'hijri' },
-        get from() { return (range ? this.current?.from : this.current) ?? '' },
+        get from() {
+            if (settings.hasTime) return settings.hasDate ? this.current?.slice(0,10) ?? '' : ''
+            return (range ? this.current?.from : this.current) ?? ''
+        },
         get to() { return range ? this.current?.to ?? '' : '' },
         init() {
-            locale = this.$root.closest('[lang]')?.lang?.replace('_','-') || 'en'
+            locale = (settings.locale || this.$root.closest('[lang]')?.lang || 'en').replace('_','-')
             try { new Intl.Locale(locale) } catch { locale = 'en' }
             this.prepare()
         },
@@ -55,7 +61,7 @@ export function calendar(current, range, system, minimum, maximum, secondary) {
             if (secondary) opposite = new Intl.DateTimeFormat(locale, { ...options, calendar: this.hijri ? 'gregory' : 'islamic-umalqura', day:'numeric' })
             const weekday = new Intl.DateTimeFormat(locale, { ...options, weekday: 'short' })
             this.weekdays = Array.from({ length:7 }, (_,i) => {
-                const label = weekday.format(Date.UTC(2024,8,1+i))
+                const label = weekday.format(Date.UTC(2024,8,1+weekStart+i))
                 return locale.startsWith('ar') ? label : label.slice(0,2)
             })
         },
@@ -81,10 +87,14 @@ export function calendar(current, range, system, minimum, maximum, secondary) {
             if (this.expanded || this.$refs.button.disabled) return
             this.expanded = true
             this.selecting = false
-            this.render(Date.parse(valid(this.from) ? this.from : today()))
+            if (settings.hasDate !== false) {
+                const initial = settings.focusedDate?.slice(0,10)
+                this.render(Date.parse(valid(this.from) ? this.from : valid(initial) ? initial : today()))
+            }
             this.$refs.popup.showPopover()
             stop = follow(this.$refs.trigger, this.$refs.popup, 'bottom', false, 'start', 6)
-            this.focus()
+            if (settings.hasDate === false) this.$refs.hour.focus({ preventScroll: true })
+            else this.focus()
         },
         hide(restore = true) {
             if (!this.expanded) return
@@ -99,6 +109,17 @@ export function calendar(current, range, system, minimum, maximum, secondary) {
         },
         render(time) {
             time = clip(time)
+            // Skip disabled dates in the direction of keyboard navigation.
+            if (disabled.has(iso(time))) {
+                const direction = iso(time) < this.cursor ? -day : day
+                let candidate = time
+                while (clip(candidate) === candidate && disabled.has(iso(candidate))) candidate += direction
+                if (clip(candidate) !== candidate) {
+                    candidate = time
+                    while (clip(candidate) === candidate && disabled.has(iso(candidate))) candidate -= direction
+                }
+                time = clip(candidate)
+            }
             this.cursor = iso(time)
             const p = parts(time)
             const localToday = today()
@@ -112,7 +133,7 @@ export function calendar(current, range, system, minimum, maximum, secondary) {
             this.year = p.year
             const start = first(time, p)
             this.caption = monthName.format(start) + ' ' + this.year
-            const startOfGrid = start - new Date(start).getUTCDay() * day
+            const startOfGrid = start - weekdayIndex(start) * day
             const end = adjacent(start, 1)
             const rows = []
             for (let t = startOfGrid; t < end; t += 7 * day) {
@@ -121,7 +142,7 @@ export function calendar(current, range, system, minimum, maximum, secondary) {
                     const date = iso(stamp)
                     return {
                         date, day: parts(stamp).day, full: longDate.format(stamp), today: date === localToday,
-                        other: secondary ? opposite.format(stamp) : '', disabled: stamp !== clip(stamp),
+                        other: secondary ? opposite.format(stamp) : '', disabled: stamp !== clip(stamp) || disabled.has(date),
                         outside: stamp < start || stamp >= end,
                     }
                 }))
@@ -175,7 +196,7 @@ export function calendar(current, range, system, minimum, maximum, secondary) {
         key(event) {
             const rtl = getComputedStyle(this.$root).direction === 'rtl'
             const time = Date.parse(this.cursor)
-            const weekday = new Date(time).getUTCDay()
+            const weekday = weekdayIndex(time)
             const delta = { ArrowLeft:rtl?1:-1, ArrowRight:rtl?-1:1, ArrowUp:-7, ArrowDown:7, Home:-weekday, End:6-weekday }[event.key]
             if (event.key === 'PageUp' || event.key === 'PageDown') this.step(event.key === 'PageUp' ? -1 : 1)
             else if (delta != null) this.render(time + delta*day)

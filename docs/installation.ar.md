@@ -83,9 +83,9 @@ $panel->plugin(FilamentDgaPlugin::make()->full());
 | <span dir="ltr">`FilamentDgaPlugin::make()->full()`</span> | مكوّنات DGA مع السمة الكاملة لعناصر Filament الأصلية والتنقّل وهيكل اللوحة |
 | <span dir="ltr">`FilamentDgaPlugin::make()->panelTheme()`</span> | عناصر Filament الأصلية والتنقّل وهيكل اللوحة، دون تحميل مكوّنات DGA |
 
-واصل استخدام أصناف Filament مثل `TextInput` و`Select` و`DatePicker` و`Section`. يحتفظ Filament بسلوكها وحالتها. أضف مكوّنًا من `Dga*` عند الحاجة إليه. تطبّق السمة على اللوحة التي تسجّل الإضافة فيها فقط.
+استخدم أصناف Filament المعتادة. في وضع `full()`، يفتح `DatePicker` و`DateTimePicker` تقويم DGA الميلادي والهجري. ويمكنك ضبط الوقت في `TimePicker` و`DateTimePicker`. يستمر Filament في التحقق من البيانات وحفظها. [جرّب الحقول](https://jodeveloper.github.io/filament-dga-components/#ar/examples).
 
-بدءًا من الإصدار v0.1.10، يشمل وضع `full()` سمة اللوحة الكاملة. ينشر أمر التثبيت الأصول عند التثبيت الأول. بعد التحديث، نفّذ `php artisan filament:assets` لنشر التنسيقات والخطوط المحدّثة.
+ينشر أمر التثبيت الأصول عند التثبيت الأول. بعد التحديث، نفّذ `php artisan filament:assets`. تتوفّر السمة الكاملة منذ الإصدار v0.1.10 وحقول التاريخ والوقت الجديدة منذ الإصدار v0.1.12.
 
 جرّب [نموذجًا بحقلين في المورد](examples.ar.md#form). تتضمن اللوحة الأصول المطلوبة بعد تسجيل الإضافة.
 
@@ -151,7 +151,7 @@ php artisan vendor:publish --tag=filament-dga-lang
 
 ## تحديث الحزمة
 
-راجع [سجل التغييرات](../CHANGELOG.ar.md)، ثم حدّث الحزمة واختبرها في بيئة التطوير. إذا كنت تستخدم النسخة التجريبية للسمة أو قيّدت الحزمة بإصدار أقدم، فنفّذ <span dir="ltr">`composer require "filament-dga/filament-dga-components:^0.1.11"`</span> بدلًا من أمر التحديث أدناه.
+راجع [سجل التغييرات](../CHANGELOG.ar.md)، ثم حدّث الحزمة واختبرها في بيئة التطوير. إذا كنت تستخدم النسخة التجريبية للسمة أو قيّدت الحزمة بإصدار أقدم، فنفّذ <span dir="ltr">`composer require "filament-dga/filament-dga-components:^0.1.12"`</span> بدلًا من أمر التحديث أدناه.
 
 <div dir="ltr">
 

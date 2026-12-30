@@ -81,7 +81,9 @@ TextInput::make('name')->required(),
 
 </div>
 
-ينطبق ذلك أيضًا على `Select` و`DatePicker` و`TextColumn` وبقية مكوّنات Filament الأصلية. يظلّ Filament مسؤولًا عن التحقّق من البيانات وتحديثات Livewire.
+اترك حقول `DatePicker` و`DateTimePicker` و`TimePicker` كما هي. في وضع `->full()`، يمكنك التبديل بين **التقويم الميلادي والهجري**. يتيح حقل التاريخ والوقت ضبط الساعة أيضًا، ويعرض حقل الوقت الساعة وحدها. يظلّ Filament مسؤولًا عن التحقق من البيانات وحفظها.
+
+[جرّب الحقول الثلاثة](https://jodeveloper.github.io/filament-dga-components/#ar/examples)
 
 [![لوحة طلبات الخدمات بالعربية مع سمة DGA ومرشّحات للحالة وجدول يدعم البحث](docs/panel-theme-ar.png)](https://jodeveloper.github.io/filament-dga-components/panel-theme.html#ar)
 
@@ -93,7 +95,7 @@ TextInput::make('name')->required(),
 
 | الوضع | مكوّنات Filament الأصلية | التنقّل وتخطيط اللوحة | مكوّنات DGA الإضافية |
 | --- | --- | --- | --- |
-| **<span dir="ltr">`->full()`</span>** | السمة الكاملة | السمة الكاملة | نعم |
+| **<span dir="ltr">`->full()`</span>** | السمة الكاملة وحقول التاريخ والوقت من DGA | السمة الكاملة | نعم |
 | <span dir="ltr">`->panelTheme()`</span> | السمة الكاملة | السمة الكاملة | لا |
 | <span dir="ltr">`->theme()`</span> | تنسيق أساسي | دون تغيير | نعم |
 | <span dir="ltr">`->componentsOnly()`</span> | دون تغيير | دون تغيير | نعم |
@@ -121,7 +123,7 @@ DgaDatePicker::make('start_date')->calendar('hijri'),
 
 ## التحديث والدعم
 
-بدءًا من الإصدار <span dir="ltr">`v0.1.10`</span>، يشمل وضع <span dir="ltr">`->full()`</span> سمة اللوحة الكاملة. بعد تحديث الحزمة، شغّل <span dir="ltr">`php artisan filament:assets`</span> لنشر الملفات الجديدة. إذا بقي مظهر اللوحة كما هو، راجع [دليل حلّ المشكلات](docs/README.ar.md#troubleshooting).
+لتفعيل حقول التاريخ والوقت الجديدة، حدّث الحزمة إلى الإصدار <span dir="ltr">`v0.1.12`</span> أو أحدث، ثم شغّل <span dir="ltr">`php artisan filament:assets`</span>. إذا بقي مظهر اللوحة كما هو، راجع [دليل حلّ المشكلات](docs/README.ar.md#troubleshooting).
 
 [خطوات التحديث](docs/installation.ar.md#updates) · [سجلّ التغييرات](CHANGELOG.ar.md) · [إمكانية الوصول](docs/accessibility.ar.md) · [المساهمة](CONTRIBUTING.ar.md) · [الأمان](SECURITY.ar.md) · [ترخيص MIT](LICENSE)
 

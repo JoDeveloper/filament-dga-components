@@ -1,6 +1,8 @@
 <?php
 // Render both languages at build time so each guide works from a local file.
+$originalGuideLocale = app()->getLocale();
 foreach (['en', 'ar'] as $locale) {
+    app()->setLocale($locale);
     $ar = $locale === 'ar';
     $prefix = $ar ? '#ar/' : '#';
     $panel = $ar ? 'panel-theme.html#ar' : 'panel-theme.html';
@@ -98,6 +100,48 @@ foreach (['en', 'ar'] as $locale) {
     </template>
 
     <template id="examples-<?= $locale ?>">
+        <h2><?= $ar ? 'حقول التاريخ والوقت الأصلية' : 'Filament date and time fields' ?></h2>
+        <p><?php if ($ar) { ?>
+            استخدم وضع <code>->full()</code> واحتفظ بحقول Filament المعتادة. اضغط على التاريخ للتبديل بين التقويمين الميلادي والهجري، أو على الوقت لضبط الساعة والدقيقة والثانية. يحفظ Filament القيم بصيغتها المعتادة.
+        <?php } else { ?>
+            Use <code>->full()</code> and keep your Filament fields. Click a date to switch between Gregorian and Hijri calendars. Click a time to edit hours, minutes and seconds. Filament keeps the usual storage format.
+        <?php } ?></p>
+        <?php $snippet('PHP', <<<'CODE'
+use Filament\Forms\Components\DatePicker;
+use Filament\Forms\Components\DateTimePicker;
+use Filament\Forms\Components\TimePicker;
+CODE); ?>
+        <?php $snippet('PHP', <<<'CODE'
+DatePicker::make('date_of_birth'),
+DateTimePicker::make('published_at'),
+TimePicker::make('alarm_at'),
+CODE); ?>
+        <div class="picker-examples" role="group" aria-label="<?= $ar ? 'أمثلة حقول التاريخ والوقت' : 'Date and time field examples' ?>">
+            <?php
+            $pickerPreview = static fn (string $id, array $options, string $value, string $label): string => view('dga::partials.date-time-picker', [
+                'id' => $id,
+                'options' => [...$options, 'locale' => $locale],
+                'value' => $value,
+                'label' => $label,
+            ])->render();
+            ?>
+            <div class="picker-example">
+                <h3><?= $ar ? 'التاريخ' : 'Date' ?></h3>
+                <label class="picker-example-label" for="guide-date-of-birth-<?= $locale ?>"><?= $ar ? 'تاريخ الميلاد' : 'Date of birth' ?></label>
+                <?= $pickerPreview('guide-date-of-birth-'.$locale, ['hasDate' => true, 'hasTime' => false, 'hasSeconds' => true, 'closeOnSelect' => true], '2026-12-20', $ar ? 'تاريخ الميلاد' : 'Date of birth') ?>
+            </div>
+            <div class="picker-example">
+                <h3><?= $ar ? 'التاريخ والوقت' : 'Date and time' ?></h3>
+                <label class="picker-example-label" for="guide-published-at-<?= $locale ?>"><?= $ar ? 'تاريخ النشر ووقته' : 'Published at' ?></label>
+                <?= $pickerPreview('guide-published-at-'.$locale, ['hasDate' => true, 'hasTime' => true, 'hasSeconds' => true, 'closeOnSelect' => false], '2026-12-20 09:30:00', $ar ? 'تاريخ النشر ووقته' : 'Published at') ?>
+            </div>
+            <div class="picker-example">
+                <h3><?= $ar ? 'الوقت' : 'Time' ?></h3>
+                <label class="picker-example-label" for="guide-alarm-at-<?= $locale ?>"><?= $ar ? 'وقت التنبيه' : 'Alarm time' ?></label>
+                <?= $pickerPreview('guide-alarm-at-'.$locale, ['hasDate' => false, 'hasTime' => true, 'hasSeconds' => true, 'closeOnSelect' => false], '09:30:00', $ar ? 'وقت التنبيه' : 'Alarm time') ?>
+            </div>
+        </div>
+
         <h2><?= $ar ? 'نموذج Filament بتقويم هجري' : 'A Filament form with a Hijri calendar' ?></h2>
         <p><?php if ($ar) { ?>
             بعد <a href="<?= $prefix ?>installation">التثبيت</a> في وضع <code>->full()</code>، أضف أسطر الاستيراد في أعلى ملف المورد.
@@ -157,7 +201,7 @@ CODE); ?>
         <?php $snippet('Shell', "composer update filament-dga/filament-dga-components\nphp artisan filament:assets"); ?>
         <details>
             <summary><?= $ar ? 'الترقية من إصدار محدّد أو تجريبي' : 'Upgrading from a pinned version or preview' ?></summary>
-            <?php $snippet('Shell', "composer require \"filament-dga/filament-dga-components:^0.1.11\"\nphp artisan filament:assets"); ?>
+            <?php $snippet('Shell', "composer require \"filament-dga/filament-dga-components:^0.1.12\"\nphp artisan filament:assets"); ?>
         </details>
         <p><?php if ($ar) { ?>
             احفظ <code>composer.lock</code> في المستودع. عند النشر، شغّل <code>composer install</code> ثم <code>php artisan filament:assets</code>.
@@ -184,4 +228,6 @@ CODE); ?>
         </ul>
         <a class="continue" href="<?= $prefix ?>button"><?= $ar ? 'تصفّح المكوّنات' : 'Browse components' ?><?= icon('arrow-right') ?></a>
     </template>
-<?php } ?>
+<?php }
+app()->setLocale($originalGuideLocale);
+?>

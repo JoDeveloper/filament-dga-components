@@ -102,3 +102,39 @@
     .dga-slider-input::-webkit-slider-thumb {background:Highlight;border-color:CanvasText}
     .dga-slider-input::-moz-range-thumb {background:Highlight;border-color:CanvasText}
 }
+
+/* Full-mode pickers share the DGA calendar and use Filament's field wrapper. */
+.dga-picker { inline-size: 100%; }
+/* Keep the full content height measurable when the popover flips or scrolls. */
+.dga-picker .ddga-calendar-dialog { max-block-size: none; overflow: visible; }
+@media (max-width: 460px) {
+    .dga-picker:lang(ar) .ddga-calendar__weekday { font-size: .75rem; white-space: nowrap; }
+}
+.fi-input-wrp .dga-picker .ddga-date-picker-trigger { border: none; background: transparent; color: inherit; }
+.dga-picker .dga-picker-display {
+    flex: 1; inline-size: 100%; block-size: 100%; min-inline-size: 0; cursor: pointer;
+    font: inherit; font-variant-numeric: tabular-nums; text-align: start;
+    border: 0; padding: 0; background: transparent; color: inherit;
+}
+.dga-picker .dga-picker-display:disabled { cursor: not-allowed; }
+.dga-picker .dga-picker-clear {
+    flex: none; inline-size: 28px; block-size: 28px; color: var(--ddga-text-secondary);
+    background: transparent; border: 0; border-radius: var(--ddga-radius-sm);
+    font-size: 20px; line-height: 1; cursor: pointer;
+}
+.dga-picker .dga-picker-clear:hover { background: var(--ddga-color-muted); }
+.dga-picker-time, .dga-picker-parts { display: flex; align-items: end; gap: var(--ddga-space-2); }
+.dga-picker-time { justify-content: space-between; flex-wrap: wrap; }
+.ddga-calendar + .dga-picker-time { margin-block-start: var(--ddga-space-3); border-block-start: 1px solid var(--ddga-color-border); padding-block-start: var(--ddga-space-3); }
+.dga-picker-parts > span { line-height: 40px; }
+.dga-picker-parts label { display: grid; text-align: center; gap: var(--ddga-space-1); color: var(--ddga-text-secondary); font-size: var(--ddga-font-size-sm); }
+.dga-picker-parts input {
+    border: 1px solid var(--ddga-gray-400); border-radius: var(--ddga-radius-sm); background: var(--ddga-color-background);
+    color: var(--ddga-text-primary); block-size: 40px; inline-size: 3.5rem; text-align: center; padding: 0;
+    font: inherit; font-size: var(--ddga-font-size-base); font-variant-numeric: tabular-nums;
+}
+.dga-picker .dga-picker-done {
+    border-radius: var(--ddga-radius-sm); border: none; cursor: pointer; padding-inline: var(--ddga-space-4);
+    background: var(--ddga-color-primary); color: var(--ddga-color-primary-foreground); block-size: 40px;
+    font: inherit; font-weight: var(--ddga-font-weight-medium);
+}

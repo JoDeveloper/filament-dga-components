@@ -4,6 +4,13 @@
 
 This independent community package has no affiliation with Saudi Arabia’s Digital Government Authority.
 
+<a id="0112-2026-12-30"></a>
+
+## [0.1.12](https://github.com/JoDeveloper/filament-dga-components/tree/v0.1.12) · 2026-12-30
+
+- In `->full()`, Filament’s `DatePicker` and `DateTimePicker` now open a DGA calendar with Gregorian and Hijri tabs. `DateTimePicker` and `TimePicker` include DGA time controls. Saved formats, custom views and explicit `->native(false)` pickers stay intact.
+- After updating, run `php artisan filament:assets` to publish the updated assets.
+
 <a id="0111-2026-12-30"></a>
 
 ## [0.1.11](https://github.com/JoDeveloper/filament-dga-components/tree/v0.1.11) · 2026-12-30

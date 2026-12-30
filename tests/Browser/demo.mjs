@@ -138,6 +138,55 @@ try {
 
         await article.locator('a[href="' + guideHash('examples', language) + '"]').click()
         await waitForGuide('examples', language)
+        const pickerExamples = article.locator('.picker-examples')
+        assert.equal(await pickerExamples.locator('[data-dga-picker]').count(), 3)
+        const exampleCode = (await article.locator('.snippet pre code').allTextContents()).join('\n')
+        for (const declaration of [
+            "DatePicker::make('date_of_birth'),",
+            "DateTimePicker::make('published_at'),",
+            "TimePicker::make('alarm_at'),",
+        ]) assert(exampleCode.includes(declaration), language + ' full mode keeps the stock Filament picker declaration')
+
+        const labels = language === 'ar'
+            ? ['تاريخ الميلاد', 'تاريخ النشر ووقته', 'وقت التنبيه']
+            : ['Date of birth', 'Published at', 'Alarm time']
+        for (const label of labels)
+            assert.equal(await pickerExamples.getByRole('combobox', { name: label, exact: true }).count(), 1, language + ' picker input label: ' + label)
+
+        const dateInput = pickerExamples.locator('[data-dga-picker="date"] input[type="text"]')
+        const originalDate = await dateInput.inputValue()
+        await dateInput.click()
+        const picker = page.locator('[data-slot="date-picker-popover"]:visible')
+        assert.deepEqual(await picker.locator('[data-slot="calendar-toggle"] button').allInnerTexts(),
+            language === 'ar' ? ['ميلادي', 'هجري'] : ['Gregorian', 'Hijri'])
+        await picker.locator('[data-slot="calendar-toggle"] button').last().click()
+        await picker.locator('[data-slot="date-picker-day-cell"]:not([disabled])').first().click()
+        assert.notEqual(await dateInput.inputValue(), originalDate, language + ' date preview is interactive')
+
+        const dateTimeInput = pickerExamples.locator('[data-dga-picker="datetime"] input[type="text"]')
+        await dateTimeInput.click()
+        const dateTimePicker = page.locator('[data-slot="date-picker-popover"]:visible')
+        await dateTimePicker.locator('[data-slot="calendar-toggle"] button').last().click()
+        await dateTimePicker.locator('[data-slot="date-picker-day-cell"]:not([disabled])').first().click()
+        for (const [part, value] of [['hour', '14'], ['minute', '35'], ['second', '42']]) {
+            const input = dateTimePicker.locator(`[data-dga-time-part="${part}"]`)
+            await input.fill(value)
+            await input.press('Tab')
+        }
+        assert.match(await dateTimeInput.inputValue(), /14:35:42$/)
+        await page.keyboard.press('Escape')
+
+        const timeInput = pickerExamples.locator('[data-dga-picker="time"] input[type="text"]')
+        await timeInput.click()
+        const timePicker = page.locator('[data-slot="date-picker-popover"]:visible')
+        for (const [part, value] of [['hour', '16'], ['minute', '25'], ['second', '37']]) {
+            const input = timePicker.locator(`[data-dga-time-part="${part}"]`)
+            await input.fill(value)
+            await input.press('Tab')
+        }
+        assert.equal(await timeInput.inputValue(), '16:25:37')
+        await page.keyboard.press('Escape')
+
         await article.locator('a[href="' + guideHash('date-picker/hijri', language) + '"]').click()
         await waitForRender('date-picker', 'hijri')
         await page.locator('#brand').click()

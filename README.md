@@ -61,7 +61,9 @@ use Filament\Forms\Components\TextInput;
 TextInput::make('name')->required(),
 ```
 
-The same applies to `Select`, `DatePicker`, `TextColumn` and other native components. Filament still handles validation and Livewire updates.
+Keep your existing `DatePicker`, `DateTimePicker` and `TimePicker` fields too. In `->full()`, dates open a DGA calendar with **Gregorian and Hijri** tabs. Date and time fields include a clock. Time-only fields show just the clock. Filament still handles validation and saved values.
+
+[Try the three pickers](https://jodeveloper.github.io/filament-dga-components/#examples)
 
 [![English service requests panel with DGA styling, filters and a searchable table](docs/panel-theme-en.png)](https://jodeveloper.github.io/filament-dga-components/panel-theme.html)
 
@@ -71,7 +73,7 @@ Use **one** mode per panel. Choose `->full()` for the complete setup. Calling `m
 
 | Mode | Native Filament controls | Navigation and layout | Optional DGA components |
 | --- | --- | --- | --- |
-| **`->full()`** | Full theme | Full theme | Yes |
+| **`->full()`** | Full theme and DGA date and time pickers | Full theme | Yes |
 | `->panelTheme()` | Full theme | Full theme | No |
 | `->theme()` | Basic styling | Unchanged | Yes |
 | `->componentsOnly()` | Unchanged | Unchanged | Yes |
@@ -93,7 +95,7 @@ DgaDatePicker::make('start_date')->calendar('hijri'),
 
 ## Updates and support
 
-The complete panel theme is included in `->full()` from v0.1.10. After upgrading, run `php artisan filament:assets` to refresh the published files. If the panel still looks unchanged, check the [troubleshooting guide](docs/README.md#troubleshooting).
+For the DGA pickers, upgrade to v0.1.12 or later and run `php artisan filament:assets`. If the panel still looks unchanged, check the [troubleshooting guide](docs/README.md#troubleshooting).
 
 [Upgrade instructions](docs/installation.md#updates) · [Changelog](CHANGELOG.md) · [Accessibility](docs/accessibility.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [MIT license](LICENSE)
 

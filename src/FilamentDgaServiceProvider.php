@@ -10,6 +10,7 @@ use Filament\Support\Facades\FilamentAsset;
 use FilamentDga\Commands\InstallCommand;
 use FilamentDga\Support\Dga;
 use FilamentDga\Support\DgaFont;
+use FilamentDga\Support\FullModePicker;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\ServiceProvider;
 
@@ -24,6 +25,8 @@ final class FilamentDgaServiceProvider extends ServiceProvider
     {
         $this->loadViewsFrom(__DIR__.'/../resources/views', 'dga');
         $this->loadTranslationsFrom(__DIR__.'/../resources/lang', 'dga');
+
+        FullModePicker::register();
 
         Blade::directive('dgaStyles', static fn (): string => "<?php echo view('dga::filament.styles')->render(); ?>");
         Blade::directive('dgaScripts', static fn (): string => "<?php echo view('dga::filament.scripts')->render(); ?>");

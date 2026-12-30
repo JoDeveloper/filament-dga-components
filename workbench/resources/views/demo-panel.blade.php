@@ -69,7 +69,7 @@
             <div class="panel-version">
                 <x-filament::icon icon="heroicon-o-swatch" />
                 <span>{{ $ar ? 'سمة اللوحة' : 'Panel theme' }}</span>
-                <bdi>v0.1.11</bdi>
+                <bdi>v0.1.12</bdi>
             </div>
         </nav>
     </aside>
@@ -113,9 +113,9 @@
         <h2 id="guide-title" class="fi-modal-heading">{{ $setup }}</h2>
         <button class="fi-icon-btn" data-close aria-label="{{ $close }}"><x-filament::icon icon="heroicon-o-x-mark" /></button>
     </div>
-    <p>{{ $ar ? 'ثبّت الإصدار v0.1.11 أو أحدث في مشروع Laravel، ثم انشر ملفات الواجهة.' : 'Install v0.1.11 or later in your Laravel project and publish the assets.' }}</p>
+    <p>{{ $ar ? 'ثبّت الإصدار v0.1.12 أو أحدث في مشروع Laravel، ثم انشر ملفات الواجهة.' : 'Install v0.1.12 or later in your Laravel project and publish the assets.' }}</p>
     <p><a id="guide-installation" href="{{ $installationHref }}">{{ $ar ? 'اقرأ دليل التثبيت الكامل' : 'Read the full installation guide' }}</a></p>
-    <pre dir="ltr"><code>composer require "filament-dga/filament-dga-components:^0.1.11"
+    <pre dir="ltr"><code>composer require "filament-dga/filament-dga-components:^0.1.12"
 php artisan filament-dga:install --no-interaction</code></pre>
     <p>{{ $ar ? 'لسمة اللوحة وحدها، سجّل الإضافة مرة واحدة في مزوّد لوحة Filament. لإتاحة مكوّنات DGA أيضًا، اختر' : 'For the panel theme alone, register the plugin once in your Filament panel provider. To enable DGA components too, use' }} <code dir="ltr">-&gt;full()</code>.</p>
     <pre dir="ltr"><code id="snippet">use FilamentDga\FilamentDgaPlugin;

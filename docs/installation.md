@@ -61,9 +61,9 @@ The plugin loads assets for this panel. Choose how much of the panel to style.
 | `FilamentDgaPlugin::make()->full()` | DGA components plus the complete DGA theme for native Filament controls, navigation and the panel shell |
 | `FilamentDgaPlugin::make()->panelTheme()` | Native Filament controls, navigation and the panel shell, without loading DGA components |
 
-Keep using Filament classes such as `TextInput`, `Select`, `DatePicker` and `Section`. Filament retains their behavior and state. Add a `Dga*` component when you need one. The theme applies only to the panel where you register the plugin.
+Keep your existing Filament classes. In `full()`, `DatePicker` and `DateTimePicker` open a DGA calendar with Gregorian and Hijri tabs. `TimePicker` and `DateTimePicker` include DGA time controls. Filament continues to handle validation and saved values. [Try the fields](https://jodeveloper.github.io/filament-dga-components/#examples).
 
-The complete panel theme is included in `full()` starting with v0.1.10. The install command publishes assets on first install. After upgrading, run `php artisan filament:assets` to publish updated styles and fonts.
+The installer publishes all assets on first install. When upgrading, run `php artisan filament:assets`. The complete theme requires v0.1.10 or later and the date and time pickers require v0.1.12 or later.
 
 Try the [two-field resource form](examples.md#form). The panel already includes the assets it needs.
 
@@ -115,7 +115,7 @@ php artisan vendor:publish --tag=filament-dga-lang
 
 ## Updates
 
-Review the [changelog](../CHANGELOG.md), then update and test in development. If you installed the theme preview or pinned an older version, run `composer require "filament-dga/filament-dga-components:^0.1.11"` in place of the update command below.
+Review the [changelog](../CHANGELOG.md), then update and test in development. If you installed the theme preview or pinned an older version, run `composer require "filament-dga/filament-dga-components:^0.1.12"` in place of the update command below.
 
 ```sh
 composer update filament-dga/filament-dga-components

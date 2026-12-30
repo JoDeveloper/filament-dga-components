@@ -2,7 +2,7 @@
 
 [Documentation](README.md) · [Installation](installation.md) · [Online preview](https://jodeveloper.github.io/filament-dga-components/panel-theme.html) · [العربية](panel-theme.ar.md)
 
-Apply a DGA-inspired theme to your existing Filament panel with one plugin call. For the full integration, use `full()` to style the complete panel and load DGA components. Existing Filament fields and schemas keep their familiar names and behavior.
+Apply a DGA-inspired theme to your existing Filament panel with one plugin call. For the full integration, use `full()` to style the complete panel and load DGA components. Existing Filament fields and schemas keep their familiar names and validation rules.
 
 Choose `panelTheme()` if you only need the native panel theme. It skips the DGA component assets.
 
@@ -20,7 +20,7 @@ use FilamentDga\FilamentDgaPlugin;
 $panel->plugin(FilamentDgaPlugin::make()->full());
 ```
 
-`full()` loads the DGA component stylesheet and scripts with the complete native panel theme, local IBM Plex fonts and lightweight chart helper. Use your existing Filament classes in resources. For example, `TextInput`, `Select`, `DatePicker` and `Section` remain ordinary Filament components. Filament owns their state, validation, keyboard behavior and requests. Responsive, RTL, contrast, focus, table, form, action, widget, calendar and tab styles apply to native Filament markup in the registered panel.
+`full()` loads the DGA component stylesheet and scripts with the complete native panel theme, local IBM Plex fonts and lightweight chart helper. Use your existing Filament classes in resources. For example, `TextInput`, `Select`, `DatePicker` and `Section` remain ordinary Filament components. Filament owns their state, validation and requests. Responsive, RTL, contrast, focus, table, form, action, widget, calendar and tab styles apply to native Filament markup in the registered panel.
 
 ## Theme options
 
@@ -68,9 +68,9 @@ return $panel
 
 `brand()` accepts hexadecimal values keyed by DGA brand steps. The theme uses logical spacing and alignment, so native Filament layouts continue to work in both LTR and RTL interfaces. Dark mode follows Filament’s preference or the explicit `darkMode()` setting.
 
-## Native controls remain native
+## Use existing Filament components
 
-The theme styles the panel shell, sidebar, topbar, page headings, breadcrumbs, forms, validation messages, actions, menus, modals, tables, filters, pagination, infolists, statistics and chart widgets. Filament still owns their keyboard behavior, Livewire requests, validation and state.
+The theme styles the panel shell, sidebar, topbar, page headings, breadcrumbs, forms, validation messages, actions, menus, modals, tables, filters, pagination, infolists, statistics and chart widgets. Filament still owns Livewire requests, validation and state.
 
 ```php
 use Filament\Forms\Components\DatePicker;
@@ -90,6 +90,26 @@ Section::make('Application')
 ```
 
 No DGA component is required in this schema. Existing Filament resources can adopt the panel theme by registering the plugin at the panel level.
+
+### Date and time pickers in `full()`
+
+In `full()`, open `DatePicker` or `DateTimePicker` to switch between Gregorian and Hijri calendars. Use `DateTimePicker` or `TimePicker` to edit hours, minutes and optional seconds. Filament keeps its usual state formats, validation and Livewire bindings.
+
+`->native(true)` keeps the default DGA controls. Use `->native(false)` to keep Filament's JavaScript picker. Fields with browser suggestions via `->datalist([...])` and fields with custom views keep their own renderers. `DgaDatePicker` remains available for its own options.
+
+```php
+use Filament\Forms\Components\DatePicker;
+use Filament\Forms\Components\DateTimePicker;
+use Filament\Forms\Components\TimePicker;
+
+// In your existing form schema
+DateTimePicker::make('published_at'),
+DatePicker::make('date_of_birth'),
+TimePicker::make('alarm_at'),
+DatePicker::make('reviewed_at')->native(false), // Filament JavaScript picker
+```
+
+After upgrading to v0.1.12, run `php artisan filament:assets` to publish the updated assets. [Try the three pickers](https://jodeveloper.github.io/filament-dga-components/#examples).
 
 ## How we test the theme
 
@@ -118,7 +138,7 @@ Browse 14 sections from the sidebar or use the page picker on mobile. Press `Ctr
 
 Use the top bar to switch languages on the same example. Choose **Light**, **Dark** or **System**, then turn **DGA theme** off to compare the result with default Filament. Open **Theme setup** to copy the configuration.
 
-GitHub Pages uses the v0.1.11 panel stylesheet and sample charts. The demo simulates actions in the browser with sample data. Files and sign-in details stay on your device, and reloading clears your changes. Use the local workbench or your application panel to test Livewire and server validation.
+GitHub Pages uses the v0.1.12 panel stylesheet and sample charts. The demo simulates actions in the browser with sample data. Files and sign-in details stay on your device, and reloading clears your changes. Use the local workbench or your application panel to test Livewire and server validation.
 
 ## Local workbench preview
 

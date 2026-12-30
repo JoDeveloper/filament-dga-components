@@ -8,6 +8,13 @@
 
 هذا المشروع حزمة مجتمعية مستقلة وغير رسمية، ولا تتبع هيئة الحكومة الرقمية السعودية.
 
+<a id="0112-2026-12-30"></a>
+
+## [0.1.12](https://github.com/JoDeveloper/filament-dga-components/tree/v0.1.12) · 2026-12-30
+
+- في وضع `->full()`، تستخدم منتقيات Filament الأصلية `DatePicker` و`DateTimePicker` و`TimePicker` عناصر تحكم DGA افتراضيًا بدلًا من منتقي المتصفح. يحافظ `->native(false)` على منتقي Filament المعتمد على JavaScript، بينما يستخدم `->native(true)` عناصر DGA مثل الإعداد الافتراضي. تظل العروض المخصصة و`DgaDatePicker` مدعومة، ولا تتغير صيغ الحالة في PHP.
+- بعد التحديث، شغّل `php artisan filament:assets` لنشر الأصول المحدّثة.
+
 <a id="0111-2026-12-30"></a>
 
 ## [0.1.11](https://github.com/JoDeveloper/filament-dga-components/tree/v0.1.11) · 2026-12-30

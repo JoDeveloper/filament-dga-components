@@ -4,7 +4,10 @@ declare(strict_types=1);
 
 namespace Workbench;
 
+use Filament\Forms\Components\DatePicker;
+use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\TimePicker;
 use Filament\Pages\Page;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Concerns\InteractsWithSchemas;
@@ -42,7 +45,13 @@ final class FullComponents extends Page implements HasSchemas
         app()->setLocale($this->lang);
 
         $name = ThemeSamples::accountName($this->lang === 'ar');
-        $this->form->fill(['native' => $name, 'dga' => $name]);
+        $this->form->fill([
+            'native' => $name,
+            'dga' => $name,
+            'date_of_birth' => '2026-12-20',
+            'published_at' => '2026-12-20 09:30:00',
+            'alarm_at' => '09:30:00',
+        ]);
     }
 
     public function form(Schema $schema): Schema
@@ -56,6 +65,12 @@ final class FullComponents extends Page implements HasSchemas
                     ->schema([
                         TextInput::make('native')->label($ar ? 'حقل Filament' : 'Filament field'),
                         DgaTextInput::make('dga')->label($ar ? 'حقل DGA' : 'DGA field')->size('sm'),
+                        DatePicker::make('date_of_birth')
+                            ->label($ar ? 'تاريخ Filament' : 'Filament date'),
+                        DateTimePicker::make('published_at')
+                            ->label($ar ? 'موعد Filament' : 'Filament date and time'),
+                        TimePicker::make('alarm_at')
+                            ->label($ar ? 'وقت Filament' : 'Filament time'),
                         DgaDatePicker::make('date')->label($ar ? 'التاريخ' : 'Date')->calendar('hijri'),
                         DgaButton::make('clearFields')
                             ->label($ar ? 'مسح الحقول' : 'Clear fields')

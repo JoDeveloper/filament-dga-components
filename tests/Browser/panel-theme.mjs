@@ -207,6 +207,72 @@ async function checkFullComponents(page, lang, nativeHeight) {
     assert.equal(await native.evaluate((el) => getComputedStyle(el).minBlockSize), nativeHeight)
     assert.equal(await dga.evaluate((el) => getComputedStyle(el).minBlockSize), '32px')
 
+    // The unmodified Filament picker calls should use the DGA dual-calendar UI
+    // while keeping the normal Filament field values in Livewire state.
+    const nativeDate = page.locator('[data-dga-picker="date"] input[type="text"]')
+    const nativeDateTime = page.locator('[data-dga-picker="datetime"] input[type="text"]')
+    const nativeTime = page.locator('[data-dga-picker="time"] input[type="text"]')
+    const localizedDate = ar ? '20/12/2026' : '12/20/2026'
+    assert.equal(await nativeDate.inputValue(), localizedDate)
+    assert.equal((await nativeDateTime.inputValue()).slice(0, 10), localizedDate)
+    assert.equal(await nativeTime.inputValue(), '09:30:00')
+
+    await nativeDate.click()
+    const datePicker = page.locator('[data-slot="date-picker-popover"]:visible')
+    await datePicker.waitFor()
+    await datePicker.locator('[data-slot="calendar-toggle"] button').last().click()
+    await datePicker.locator('[data-slot="date-picker-day-cell"]:not([disabled])').first().click()
+    await page.waitForFunction((initial) => document.querySelector('[data-dga-picker="date"] input[type="text"]')?.value !== initial, localizedDate)
+
+    await nativeDateTime.click()
+    const dateTimePicker = page.locator('[data-slot="date-picker-popover"]:visible')
+    await dateTimePicker.waitFor()
+    await dateTimePicker.locator('[data-slot="calendar-toggle"] button').last().click()
+    await dateTimePicker.locator('[data-slot="date-picker-day-cell"]:not([disabled])').first().click()
+    for (const [part, value] of [['hour', '14'], ['minute', '35'], ['second', '42']]) {
+        const field = dateTimePicker.locator(`[data-dga-time-part="${part}"]`)
+        await field.fill(value)
+        await field.press('Tab')
+    }
+
+    await page.keyboard.press('Escape')
+    await dateTimePicker.waitFor({ state: 'hidden' })
+    await nativeTime.click()
+    const timePicker = page.locator('[data-slot="date-picker-popover"]:visible')
+    await timePicker.waitFor()
+    for (const [part, value] of [['hour', '16'], ['minute', '25'], ['second', '37']]) {
+        const field = timePicker.locator(`[data-dga-time-part="${part}"]`)
+        await field.fill(value)
+        await field.press('Tab')
+    }
+    await page.keyboard.press('Escape')
+    await timePicker.waitFor({ state: 'hidden' })
+
+    const selectedDate = await nativeDate.inputValue()
+    const selectedDateTime = await nativeDateTime.inputValue()
+    const selectedTime = await nativeTime.inputValue()
+    assert.notEqual(selectedDate, localizedDate)
+    assert.match(selectedDateTime, /14:35:42$/)
+    assert.equal(selectedTime, '16:25:37')
+    const componentId = await nativeDate.evaluate((el) => el.closest('[wire\\:id]')?.getAttribute('wire:id'))
+    assert(componentId, 'full components page has a Livewire component root')
+    await page.evaluate(async (id) => window.Livewire.find(id).$refresh(), componentId)
+    assert.equal(await nativeDate.inputValue(), selectedDate)
+    assert.equal(await nativeDateTime.inputValue(), selectedDateTime)
+    assert.equal(await nativeTime.inputValue(), selectedTime)
+    const state = await page.evaluate((id) => window.Livewire.find(id).data, componentId)
+    assert.match(state.date_of_birth, /^\d{4}-\d{2}-\d{2}$/)
+    assert.notEqual(state.date_of_birth, '2026-12-20')
+    assert.match(state.published_at, /^\d{4}-\d{2}-\d{2} 14:35:42$/)
+    assert.equal(state.alarm_at, '16:25:37')
+    await nativeDate.press('Enter')
+    await datePicker.waitFor()
+    await page.keyboard.press('Escape')
+    await datePicker.waitFor({ state: 'hidden' })
+    assert.equal(await nativeDate.inputValue(), selectedDate)
+    await nativeDate.press('Delete')
+    assert.equal(await nativeDate.inputValue(), '')
+
     // A medium DGA button must keep its 32px height beside native 40px controls.
     const clear = page.getByRole('button', { name: ar ? 'مسح الحقول' : 'Clear fields', exact: true })
     assert.equal(await clear.evaluate((el) => el.getBoundingClientRect().height), 32, 'DGA button height')
@@ -215,8 +281,9 @@ async function checkFullComponents(page, lang, nativeHeight) {
     assert.equal(await dga.inputValue(), '')
 
     // Check the localized Hijri calendar after a Livewire round trip, regardless of today's date.
-    await page.locator('[data-slot="date-picker-trigger-button"]').click()
-    const picker = page.locator('[data-slot="date-picker-popover"]:visible')
+    const dgaDateField = page.locator('[data-slot="date-picker-field"]')
+    await dgaDateField.locator('[data-slot="date-picker-trigger-button"]').click()
+    const picker = dgaDateField.locator('[data-slot="date-picker-popover"]:visible')
     const month = picker.getByRole('combobox', { name: ar ? 'الشهر' : 'Month', exact: true })
     assert.equal(await month.locator('option').first().textContent(), ar ? 'محرم' : 'Muharram')
 }

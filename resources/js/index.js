@@ -1,6 +1,7 @@
 import { toastViewport } from './toasts.js'
 import { command } from './command.js'
 import { calendar } from './calendar.js'
+import { dateTimePicker } from './date-time-picker.js'
 import { files } from './files.js'
 import { tabs, code } from './tabs.js'
 import { alertMessage, popup } from './overlays.js'
@@ -16,6 +17,7 @@ function register(Alpine) {
     Alpine.data('dgaToastViewport', toastViewport)
     Alpine.data('dgaCommand', command)
     Alpine.data('dgaCalendar', calendar)
+    Alpine.data('dgaDateTimePicker', dateTimePicker)
     Alpine.data('dgaFiles', files)
     Alpine.data('dgaTabs', tabs)
     Alpine.data('dgaCode', code)
