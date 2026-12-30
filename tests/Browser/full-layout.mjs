@@ -122,13 +122,16 @@ export async function checkFullLayout(page, base) {
             lang + ': action menu uses DGA surface tokens',
         )
         await page.keyboard.press('Escape')
+        await menu.waitFor({ state: 'hidden' })
 
         if (lang === 'en') {
             await page.setViewportSize({ width: 320, height: 800 })
-            assert(
-                await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1),
-                'full layouts page has no horizontal overflow at 320px',
-            )
+            const overflow = await page.evaluate(async () => {
+                // Let Filament's resize handlers run before measuring the compact layout.
+                await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)))
+                return document.documentElement.scrollWidth - innerWidth
+            })
+            assert(overflow <= 1, 'full layouts page overflows by ' + overflow + 'px at 320px')
         }
     }
 }
